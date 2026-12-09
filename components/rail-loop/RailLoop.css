@@ -1,0 +1,147 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-rail-loop-root {
+  --rl-bg: var(--maito-surface, #ffffff);
+  --rl-ink: var(--maito-ink, #121016);
+  --rl-ink-2: var(--maito-ink-2, #6e6880);
+  --rl-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --rl-haze: var(--maito-haze, #dccbf8);
+  --rl-accent: var(--maito-accent, #8f3df2);
+  --rl-indigo: var(--maito-indigo, #6b4cf6);
+  --rl-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  width: min(100%, 280px);
+  margin-inline: auto;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--rl-ink);
+}
+
+.maito-rail-loop-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* press commits the whole ring; release springs back */
+.maito-rail-loop-stage {
+  transform-origin: 120px 120px;
+  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-rail-loop-svg:active .maito-rail-loop-stage {
+  transform: scale(.97);
+  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-rail-loop-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 30;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  cursor: pointer;
+  outline: none;
+}
+
+.maito-rail-loop-focus {
+  fill: none;
+  stroke: var(--rl-accent);
+  stroke-width: 24;
+  stroke-linecap: round;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-rail-loop-hit:focus-visible + .maito-rail-loop-focus { opacity: 1; }
+
+.maito-rail-loop-body {
+  fill: none;
+  stroke: var(--rl-line);
+  stroke-width: 16;
+  stroke-linecap: round;
+  pointer-events: none;
+  transform-origin: 120px 120px;
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-rail-loop-aurora {
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-rail-loop-sel .maito-rail-loop-aurora {
+  opacity: 1;
+  transition: opacity 420ms cubic-bezier(.22, 1, .36, 1) 140ms;
+}
+
+@media (hover: hover) {
+  .maito-rail-loop-piece:not(.maito-rail-loop-sel):hover .maito-rail-loop-body {
+    transform: scale(1.012);
+  }
+}
+
+.maito-rail-loop-stop-a { stop-color: var(--rl-haze); }
+.maito-rail-loop-stop-b { stop-color: var(--rl-orchid); }
+.maito-rail-loop-stop-c { stop-color: var(--rl-indigo); }
+
+.maito-rail-loop-bead {
+  fill: var(--rl-bg);
+  stroke: var(--rl-line);
+  stroke-width: 1;
+  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 4px 6px rgba(59, 36, 102, .22));
+  transition: filter 440ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-rail-loop-svg:active .maito-rail-loop-bead {
+  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, .08)) drop-shadow(0 1px 2px rgba(59, 36, 102, .22));
+  transition: filter 140ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-rail-loop-dot { fill: var(--rl-accent); }
+
+.maito-rail-loop-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.maito-rail-loop-number {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.maito-rail-loop-label {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--rl-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.maito-rail-loop-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-rail-loop-stage,
+  .maito-rail-loop-body,
+  .maito-rail-loop-focus,
+  .maito-rail-loop-aurora,
+  .maito-rail-loop-bead,
+  .maito-rail-loop-svg:active .maito-rail-loop-stage,
+  .maito-rail-loop-svg:active .maito-rail-loop-bead,
+  .maito-rail-loop-sel .maito-rail-loop-aurora {
+    transition: none;
+  }
+}

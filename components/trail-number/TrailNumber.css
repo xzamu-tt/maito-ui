@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-trail-number{
+  --tn-bg:var(--maito-surface, #ffffff);
+  --tn-ink:var(--maito-ink, #121016);
+  --tn-haze:var(--maito-haze, #dccbf8);
+  --tn-accent:var(--maito-accent, #8f3df2);
+  --tn-indigo:var(--maito-indigo, #6b4cf6);
+  --tn-orchid:var(--maito-orchid, #b25cf0);
+  position:relative; box-sizing:border-box; display:block;
+  width:3ch; max-width:100%; height:244px; /* 100 points × 1.8px + 64px digit */
+  border-radius:16px; outline:none;
+  color:var(--tn-ink);
+  font-family:inherit; font-weight:600; font-size:64px; line-height:1;
+  letter-spacing:-0.01em; font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+.maito-trail-number:focus-visible{outline:2px solid var(--tn-accent); outline-offset:8px}
+
+.maito-trail-number-now,
+.maito-trail-number-ghost{position:absolute; left:0; top:0; white-space:nowrap}
+.maito-trail-number-now{pointer-events:none}
+
+/* Aurora only while the number travels; it settles back to ink at rest. */
+.maito-trail-number-ink,
+.maito-trail-number-aurora{display:block; transition:opacity 700ms ease-in-out}
+.maito-trail-number-aurora{
+  position:absolute; left:0; top:0; opacity:0;
+  background:linear-gradient(160deg, var(--tn-bg) -30%, var(--tn-haze) 5%, var(--tn-orchid) 50%, var(--tn-indigo) 100%);
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+}
+.maito-trail-number-now[data-moving] .maito-trail-number-ink{opacity:0; transition:opacity 160ms cubic-bezier(.22,1,.36,1)}
+.maito-trail-number-now[data-moving] .maito-trail-number-aurora{opacity:1; transition:opacity 160ms cubic-bezier(.22,1,.36,1)}
+
+.maito-trail-number-fade{
+  display:block; color:var(--tn-accent); opacity:var(--tn-o);
+  animation:maito-trail-number-in 480ms cubic-bezier(.34,1.56,.64,1) both;
+  transition:opacity 180ms cubic-bezier(.22,1,.36,1), transform 180ms cubic-bezier(.22,1,.36,1);
+}
+.maito-trail-number-ghost:hover .maito-trail-number-fade{opacity:.85; transform:translateX(2px)}
+
+@keyframes maito-trail-number-in{from{opacity:0; transform:scale(.94)}}
+
+.maito-trail-number-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-trail-number-ink,
+  .maito-trail-number-aurora,
+  .maito-trail-number-fade{animation:none; transition:none}
+}

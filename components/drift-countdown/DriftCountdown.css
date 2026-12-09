@@ -1,0 +1,113 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-drift-countdown {
+  --dc-bg: var(--maito-surface, #ffffff);
+  --dc-ink: var(--maito-ink, #121016);
+  --dc-ink-2: var(--maito-ink-2, #6e6880);
+  --dc-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --dc-haze: var(--maito-haze, #dccbf8);
+  --dc-accent: var(--maito-accent, #8f3df2);
+  --dc-indigo: var(--maito-indigo, #6b4cf6);
+  --dc-orchid: var(--maito-orchid, #b25cf0);
+  --dc-ease: cubic-bezier(.22, 1, .36, 1);
+  --dc-spring: cubic-bezier(.34, 1.56, .64, 1);
+  box-sizing: border-box;
+  max-width: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--dc-ink);
+  font-family: inherit;
+}
+
+.maito-drift-countdown-figure {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  max-width: 100%;
+  padding: 22px 30px 24px;
+  border: 1px solid var(--dc-line);
+  border-radius: 16px;
+  background: var(--dc-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  transition: transform 440ms var(--dc-spring);
+}
+/* the soft shadow lives on its own layer so press can tighten it with opacity */
+.maito-drift-countdown-figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  pointer-events: none;
+  transition: opacity 160ms var(--dc-ease);
+}
+.maito-drift-countdown-figure:hover { transform: translateY(-1px); }
+.maito-drift-countdown-figure[data-held] { transform: scale(.97); transition: transform 140ms var(--dc-ease); }
+.maito-drift-countdown-figure[data-held]::after { opacity: .35; }
+.maito-drift-countdown-figure:focus-visible { outline: 2px solid var(--dc-accent); outline-offset: 3px; }
+
+.maito-drift-countdown-num {
+  display: inline-flex;
+  font-size: clamp(64px, 20vw, 112px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+}
+.maito-drift-countdown-dig { display: inline-block; height: 1em; overflow: hidden; animation: maito-drift-countdown-in 440ms var(--dc-spring) backwards; }
+.maito-drift-countdown-dig > span {
+  display: flex;
+  flex-direction: column;
+  transition: transform 480ms var(--dc-spring);
+  transition-delay: calc(70ms + var(--k) * 40ms);
+}
+.maito-drift-countdown-dig i { font-style: normal; height: 1em; line-height: 1; }
+
+.maito-drift-countdown-unit { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--dc-ink-2); }
+
+/* aurora hairline: only while the value is changing */
+.maito-drift-countdown-aurora {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 12px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--dc-bg), var(--dc-haze), var(--dc-orchid), var(--dc-indigo));
+  transform-origin: left center;
+  transform: scaleX(.2);
+  opacity: 0;
+  transition: transform 700ms ease-in-out, opacity 700ms ease-in-out;
+}
+.maito-drift-countdown-figure[data-live] .maito-drift-countdown-aurora {
+  transform: scaleX(1);
+  opacity: 1;
+  transition: transform 460ms var(--dc-spring), opacity 160ms var(--dc-ease);
+}
+
+.maito-drift-countdown-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@keyframes maito-drift-countdown-in {
+  from { opacity: 0; transform: translateY(18%) scale(.9); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-drift-countdown-figure,
+  .maito-drift-countdown-figure::after,
+  .maito-drift-countdown-dig > span,
+  .maito-drift-countdown-aurora { transition: none; }
+  .maito-drift-countdown-dig { animation: none; }
+  .maito-drift-countdown-figure:hover,
+  .maito-drift-countdown-figure[data-held] { transform: none; }
+}

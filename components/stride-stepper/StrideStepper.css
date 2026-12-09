@@ -1,0 +1,167 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-stride-stepper-root {
+  --ss-bg: var(--maito-surface, #ffffff);
+  --ss-mist: var(--maito-mist, #fbfaff);
+  --ss-ink-2: var(--maito-ink-2, #6e6880);
+  --ss-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ss-haze: var(--maito-haze, #dccbf8);
+  --ss-accent: var(--maito-accent, #8f3df2);
+  --ss-indigo: var(--maito-indigo, #6b4cf6);
+  --ss-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  padding: 20px 0;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-stride-stepper-track {
+  position: relative;
+  height: 40px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.maito-stride-stepper-slot {
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-stride-stepper-dot {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ss-line);
+  border-radius: 999px;
+  background: var(--ss-bg);
+  color: var(--ss-ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-stride-stepper-dot:hover {
+  transform: translateY(-1px);
+}
+
+.maito-stride-stepper-dot:active {
+  transform: scale(0.97);
+}
+
+.maito-stride-stepper-dot:focus-visible {
+  outline: 2px solid var(--ss-accent);
+  outline-offset: 3px;
+}
+
+.maito-stride-stepper-done {
+  background: var(--ss-mist);
+  border-color: var(--ss-haze);
+  color: var(--ss-accent);
+  font-weight: 600;
+}
+
+/* the current step's button is the slot under the pill */
+.maito-stride-stepper-here {
+  width: 116px;
+  height: 40px;
+  opacity: 0;
+  cursor: default;
+}
+
+.maito-stride-stepper-here:hover,
+.maito-stride-stepper-here:active {
+  transform: none;
+}
+
+.maito-stride-stepper-here:focus-visible {
+  opacity: 1;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+
+.maito-stride-stepper-float {
+  pointer-events: none;
+}
+
+.maito-stride-stepper-pill {
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 40px;
+  border-radius: 999px;
+  background: linear-gradient(115deg, var(--ss-bg) -30%, var(--ss-haze) -5%, var(--ss-orchid) 45%, var(--ss-indigo) 100%);
+  color: var(--ss-bg);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.maito-stride-stepper-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 96px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  animation: maito-stride-stepper-in 200ms cubic-bezier(0.22, 1, 0.36, 1) 60ms backwards;
+}
+
+.maito-stride-stepper-label > b {
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.maito-stride-stepper-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes maito-stride-stepper-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-stride-stepper-slot,
+  .maito-stride-stepper-dot {
+    transition: none;
+  }
+
+  .maito-stride-stepper-label {
+    animation: none;
+  }
+}

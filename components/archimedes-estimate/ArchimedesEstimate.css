@@ -1,0 +1,233 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-archimedes-estimate {
+  --ae-bg: var(--maito-surface, #ffffff);
+  --ae-ink: var(--maito-ink, #121016);
+  --ae-ink-2: var(--maito-ink-2, #6e6880);
+  --ae-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ae-haze: var(--maito-haze, #dccbf8);
+  --ae-accent: var(--maito-accent, #8f3df2);
+  --ae-indigo: var(--maito-indigo, #6b4cf6);
+  --ae-orchid: var(--maito-orchid, #b25cf0);
+  --ae-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ae-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 16px;
+  color: var(--ae-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  outline: none;
+  transition: transform 160ms var(--ae-feedback);
+}
+
+.maito-archimedes-estimate:hover {
+  transform: translateY(-1px);
+}
+
+.maito-archimedes-estimate:focus-visible {
+  box-shadow: 0 0 0 2px var(--ae-bg), 0 0 0 4px var(--ae-accent);
+}
+
+.maito-archimedes-estimate-piece {
+  position: relative;
+  width: min(220px, 62vw);
+  aspect-ratio: 1;
+}
+
+.maito-archimedes-estimate-layer {
+  position: absolute;
+  inset: 0;
+  transition: transform 460ms var(--ae-spring);
+}
+
+.maito-archimedes-estimate-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* the band between the two shapes is the uncertainty */
+.maito-archimedes-estimate-outer polygon {
+  fill: var(--ae-haze);
+}
+
+.maito-archimedes-estimate-inner {
+  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.08)) drop-shadow(0 6px 10px rgba(59, 36, 102, 0.16));
+}
+
+.maito-archimedes-estimate-inner polygon {
+  fill: var(--ae-bg);
+}
+
+.maito-archimedes-estimate-ring circle {
+  fill: none;
+  stroke: var(--ae-ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+  transition: opacity 200ms var(--ae-feedback);
+}
+
+/* confirmed: low and high met, the circle fills with the aurora */
+.maito-archimedes-estimate-aurora {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 53.6%;
+  aspect-ratio: 1;
+  margin: -26.8% 0 0 -26.8%;
+  border-radius: 999px;
+  background: linear-gradient(140deg, var(--ae-bg) 4%, var(--ae-haze) 34%, var(--ae-orchid) 68%, var(--ae-indigo) 100%);
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 180ms var(--ae-feedback), transform 180ms var(--ae-feedback);
+}
+
+.maito-archimedes-estimate-done .maito-archimedes-estimate-aurora {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 320ms var(--ae-feedback) 120ms, transform 500ms var(--ae-spring) 120ms;
+}
+
+.maito-archimedes-estimate-done .maito-archimedes-estimate-ring circle {
+  opacity: 0;
+}
+
+/* slivers cut off or snapped on when the side count changes */
+.maito-archimedes-estimate-bit {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.maito-archimedes-estimate-fall {
+  animation: maito-archimedes-estimate-fall 420ms var(--ae-feedback) both;
+}
+
+.maito-archimedes-estimate-glue {
+  animation: maito-archimedes-estimate-glue 440ms var(--ae-spring) both;
+}
+
+@keyframes maito-archimedes-estimate-fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * -0.12), calc(var(--dy) * -0.12)) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.5);
+  }
+}
+
+@keyframes maito-archimedes-estimate-glue {
+  0% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.maito-archimedes-estimate-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 28px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.maito-archimedes-estimate-rel {
+  align-self: center;
+  width: 18px;
+  height: 16px;
+  overflow: visible;
+}
+
+.maito-archimedes-estimate-rel path {
+  fill: none;
+  stroke: var(--ae-ink-2);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.maito-archimedes-estimate-wave,
+.maito-archimedes-estimate-eq {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 180ms var(--ae-feedback), transform 420ms var(--ae-spring);
+}
+
+.maito-archimedes-estimate-eq {
+  opacity: 0;
+  transform: scaleX(0.6);
+}
+
+.maito-archimedes-estimate-done .maito-archimedes-estimate-wave {
+  opacity: 0;
+  transform: scaleY(0.2);
+}
+
+.maito-archimedes-estimate-done .maito-archimedes-estimate-eq {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.maito-archimedes-estimate-done .maito-archimedes-estimate-rel path {
+  stroke: var(--ae-accent);
+}
+
+.maito-archimedes-estimate-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-archimedes-estimate-unit {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ae-ink-2);
+}
+
+.maito-archimedes-estimate-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-archimedes-estimate,
+  .maito-archimedes-estimate-layer,
+  .maito-archimedes-estimate-aurora,
+  .maito-archimedes-estimate-done .maito-archimedes-estimate-aurora,
+  .maito-archimedes-estimate-ring circle,
+  .maito-archimedes-estimate-wave,
+  .maito-archimedes-estimate-eq {
+    transition: none;
+  }
+
+  .maito-archimedes-estimate:hover {
+    transform: none;
+  }
+
+  .maito-archimedes-estimate-bit {
+    display: none;
+    animation: none;
+  }
+}

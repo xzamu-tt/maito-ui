@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-activity-tunnel-root{
+  --at-bg:var(--maito-surface,#ffffff);
+  --at-ink:var(--maito-ink,#121016);
+  --at-ink-2:var(--maito-ink-2,#6e6880);
+  --at-line:var(--maito-line,rgba(18,16,22,.08));
+  --at-haze:var(--maito-haze,#dccbf8);
+  --at-accent:var(--maito-accent,#8f3df2);
+  --at-indigo:var(--maito-indigo,#6b4cf6);
+  --at-orchid:var(--maito-orchid,#b25cf0);
+  position:relative;width:min(440px,100%);aspect-ratio:1;margin:0 auto;box-sizing:border-box;container-type:inline-size;
+  color:var(--at-ink);font-family:inherit;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+}
+.maito-activity-tunnel-grid{position:absolute;inset:0;border-radius:50%;outline:none;touch-action:pan-x pan-y;cursor:crosshair}
+.maito-activity-tunnel-grid:focus-visible{outline:2px solid var(--at-accent);outline-offset:2px}
+.maito-activity-tunnel-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.maito-activity-tunnel-hole{
+  position:absolute;inset:0;margin:auto;aspect-ratio:1;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;
+  border:1px solid var(--at-line);border-radius:999px;background:var(--at-bg);color:var(--at-ink);font:inherit;letter-spacing:inherit;cursor:pointer;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  transition:transform 440ms cubic-bezier(.34,1.56,.64,1),box-shadow 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-activity-tunnel-hole:hover{transform:translateY(-1px)}
+.maito-activity-tunnel-hole:active{
+  transform:scale(.97);box-shadow:0 1px 2px rgba(59,36,102,.12),0 3px 8px -4px rgba(59,36,102,.22);
+  transition:transform 140ms cubic-bezier(.22,1,.36,1),box-shadow 140ms cubic-bezier(.22,1,.36,1);
+}
+.maito-activity-tunnel-hole:focus-visible{outline:2px solid var(--at-accent);outline-offset:2px}
+.maito-activity-tunnel-value{font-size:9cqi;font-weight:600;line-height:1;letter-spacing:-.02em}
+.maito-activity-tunnel-day{font-size:max(10px,2.8cqi);font-weight:500;color:var(--at-ink-2);white-space:nowrap}
+
+.maito-activity-tunnel-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-activity-tunnel-hole,.maito-activity-tunnel-hole:hover,.maito-activity-tunnel-hole:active{transition:none;transform:none}
+}

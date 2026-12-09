@@ -1,0 +1,74 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-loop-track-dial{
+  --ltd-bg:var(--maito-surface,#ffffff);
+  --ltd-ink:var(--maito-ink,#121016);
+  --ltd-ink-2:var(--maito-ink-2,#6e6880);
+  --ltd-line:var(--maito-line,rgba(18,16,22,.08));
+  --ltd-haze:var(--maito-haze,#dccbf8);
+  --ltd-accent:var(--maito-accent,#8f3df2);
+  --ltd-indigo:var(--maito-indigo,#6b4cf6);
+  --ltd-orchid:var(--maito-orchid,#b25cf0);
+  box-sizing:border-box;
+  position:relative;
+  width:100%;max-width:240px;
+  color:var(--ltd-ink);
+  font-family:inherit;
+  -webkit-font-smoothing:antialiased;
+}
+
+.maito-loop-track-dial-stage{
+  position:relative;
+  border-radius:16px;outline:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.maito-loop-track-dial-stage:focus-visible{outline:2px solid var(--ltd-accent);outline-offset:4px}
+.maito-loop-track-dial-svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
+
+.maito-loop-track-dial-track,.maito-loop-track-dial-fill{fill:none;stroke-width:10;stroke-linecap:round;cursor:pointer}
+.maito-loop-track-dial-track{stroke:var(--ltd-line)}
+.maito-loop-track-dial-stop-a{stop-color:var(--ltd-haze)}
+.maito-loop-track-dial-stop-b{stop-color:var(--ltd-orchid)}
+.maito-loop-track-dial-stop-c{stop-color:var(--ltd-indigo)}
+
+.maito-loop-track-dial-thumb{
+  cursor:grab;
+  transform-box:fill-box;transform-origin:center;
+  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 6px 10px rgba(59,36,102,.22));
+  transition:transform 420ms cubic-bezier(.34,1.56,.64,1),filter 420ms cubic-bezier(.22,1,.36,1);
+}
+.maito-loop-track-dial-knob{fill:var(--ltd-bg);stroke:var(--ltd-line);stroke-width:1}
+.maito-loop-track-dial-dot{
+  fill:var(--ltd-accent);
+  transform-box:fill-box;transform-origin:center;
+  transition:transform 420ms cubic-bezier(.34,1.56,.64,1);
+}
+@media (hover:hover){
+  .maito-loop-track-dial-thumb:hover{transform:scale(1.06)}
+}
+.maito-loop-track-dial-stage[data-held="true"] .maito-loop-track-dial-thumb{
+  cursor:grabbing;
+  transform:scale(.92);
+  filter:drop-shadow(0 1px 1px rgba(59,36,102,.1)) drop-shadow(0 2px 4px rgba(59,36,102,.2));
+  transition-duration:140ms;transition-timing-function:cubic-bezier(.22,1,.36,1);
+}
+.maito-loop-track-dial-stage[data-held="true"] .maito-loop-track-dial-dot{
+  transform:scale(1.5);
+  transition-duration:140ms;transition-timing-function:cubic-bezier(.22,1,.36,1);
+}
+
+.maito-loop-track-dial-read{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  pointer-events:none;
+}
+.maito-loop-track-dial-num{display:flex;align-items:baseline;gap:3px;font-size:44px;font-weight:600;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.maito-loop-track-dial-unit{font-size:16px;font-weight:500;color:var(--ltd-ink-2)}
+.maito-loop-track-dial-label{font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--ltd-ink-2)}
+
+.maito-loop-track-dial-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (prefers-reduced-motion: reduce){
+  .maito-loop-track-dial-thumb,.maito-loop-track-dial-dot{transition:none}
+}

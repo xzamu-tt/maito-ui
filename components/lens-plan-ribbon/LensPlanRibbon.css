@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-lens-plan-ribbon{
+  --lpr-bg:var(--maito-surface,#ffffff);
+  --lpr-ink:var(--maito-ink,#121016);
+  --lpr-line:var(--maito-line,rgba(18,16,22,.08));
+  --lpr-haze:var(--maito-haze,#dccbf8);
+  --lpr-accent:var(--maito-accent,#8f3df2);
+  --lpr-indigo:var(--maito-indigo,#6b4cf6);
+  --lpr-orchid:var(--maito-orchid,#b25cf0);
+  --lpr-fs:clamp(32px,9cqw,56px);
+  --lpr-gap:clamp(32px,8cqw,60px);
+  --lpr-lens:clamp(128px,36cqw,212px);
+  position:relative;box-sizing:border-box;container-type:inline-size;
+  width:min(100%,640px);height:208px;margin:0 auto;
+  border:1px solid var(--lpr-line);border-radius:16px;background:var(--lpr-bg);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  color:var(--lpr-ink);font-family:inherit;font-weight:600;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
+}
+.maito-lens-plan-ribbon[data-size="compact"]{
+  height:136px;
+  --lpr-fs:clamp(26px,6.4cqw,38px);
+  --lpr-gap:clamp(26px,6cqw,44px);
+  --lpr-lens:clamp(104px,26cqw,150px);
+}
+.maito-lens-plan-ribbon[data-dragging]{cursor:grabbing}
+
+/* the ribbon: one row of names, moved only with transform; the window fades it at the edges */
+.maito-lens-plan-ribbon-window{
+  position:absolute;inset:0;overflow:hidden;border-radius:15px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+}
+.maito-lens-plan-ribbon-track,.maito-lens-plan-ribbon-lit{
+  position:absolute;left:50%;top:50%;
+  display:flex;align-items:center;gap:var(--lpr-gap);
+  transform:translate3d(0,-50%,0);will-change:transform;
+}
+.maito-lens-plan-ribbon-name,.maito-lens-plan-ribbon-word{
+  flex:none;box-sizing:border-box;margin:0;padding:0;border:0;background:none;
+  font:inherit;font-size:var(--lpr-fs);line-height:1.1;letter-spacing:inherit;white-space:nowrap;
+}
+.maito-lens-plan-ribbon-name{
+  color:var(--lpr-ink);cursor:inherit;opacity:.3;
+  transition:opacity .18s cubic-bezier(.22,1,.36,1);
+}
+.maito-lens-plan-ribbon-name[data-on]{opacity:1}
+.maito-lens-plan-ribbon-name:focus{outline:none}
+
+/* the lens: fixed in the middle, carries a white copy of the ribbon, so a name changes colour as it crosses */
+.maito-lens-plan-ribbon-lens{
+  position:absolute;left:50%;top:50%;pointer-events:none;
+  width:var(--lpr-lens);height:calc(var(--lpr-fs) * 1.9);
+  transform:translate3d(-50%,-50%,0);will-change:transform;
+}
+.maito-lens-plan-ribbon-body{
+  position:relative;box-sizing:border-box;width:100%;height:100%;overflow:hidden;border-radius:999px;
+  background:radial-gradient(130% 150% at 8% -10%,var(--lpr-bg) 0,var(--lpr-haze) 16%,var(--lpr-orchid) 46%,var(--lpr-indigo) 100%);
+  filter:drop-shadow(0 8px 12px rgba(59,36,102,.26));
+  transition:transform .44s cubic-bezier(.34,1.56,.64,1),filter .44s cubic-bezier(.34,1.56,.64,1);
+}
+.maito-lens-plan-ribbon-word{color:var(--lpr-bg)}
+
+@media (hover:hover){
+  .maito-lens-plan-ribbon:hover .maito-lens-plan-ribbon-body{transform:translate3d(0,-1px,0)}
+}
+.maito-lens-plan-ribbon:active .maito-lens-plan-ribbon-body{
+  transform:scale(.97);filter:drop-shadow(0 2px 4px rgba(59,36,102,.3));
+  transition-duration:.14s;transition-timing-function:cubic-bezier(.22,1,.36,1);
+}
+.maito-lens-plan-ribbon-window:has(:focus-visible) + .maito-lens-plan-ribbon-lens .maito-lens-plan-ribbon-body{
+  outline:2px solid var(--lpr-accent);outline-offset:3px;
+}
+
+.maito-lens-plan-ribbon-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-lens-plan-ribbon-name,.maito-lens-plan-ribbon-body{transition:none}
+  .maito-lens-plan-ribbon:hover .maito-lens-plan-ribbon-body,
+  .maito-lens-plan-ribbon:active .maito-lens-plan-ribbon-body{transform:none}
+}

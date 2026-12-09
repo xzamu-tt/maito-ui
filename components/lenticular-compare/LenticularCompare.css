@@ -1,0 +1,106 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-lenticular-compare-root {
+  --lc-bg: var(--maito-surface, #ffffff);
+  --lc-ink: var(--maito-ink, #121016);
+  --lc-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --lc-haze: var(--maito-haze, #dccbf8);
+  --lc-accent: var(--maito-accent, #8f3df2);
+  --lc-indigo: var(--maito-indigo, #6b4cf6);
+  --lc-orchid: var(--maito-orchid, #b25cf0);
+  --lc-bw: 100%;
+  --lc-bh: 100%;
+  position: relative;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--lc-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  color: var(--lc-ink);
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  cursor: ew-resize;
+  /* release springs back */
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .45s cubic-bezier(.22, 1, .36, 1);
+}
+/* press commits: the sheet sinks and its shadow tightens */
+.maito-lenticular-compare-press {
+  transform: scale(.97);
+  box-shadow: 0 1px 1px rgba(59, 36, 102, .12), 0 4px 10px -6px rgba(59, 36, 102, .28);
+  transition-duration: .16s;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.maito-lenticular-compare-root:focus-visible {
+  outline: 2px solid var(--lc-accent);
+  outline-offset: 3px;
+}
+/* hairline edge */
+.maito-lenticular-compare-root::after {
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--lc-line);
+  pointer-events: none;
+}
+
+.maito-lenticular-compare-base,
+.maito-lenticular-compare-strips { position: absolute; inset: 0; }
+.maito-lenticular-compare-base { background-size: 100% 100%; background-repeat: no-repeat; }
+/* before: white. after: the aurora, shown only on pleats that have turned */
+.maito-lenticular-compare-img-a { background-color: var(--lc-bg); color: var(--lc-ink); }
+.maito-lenticular-compare-img-b {
+  background-image: linear-gradient(135deg, var(--lc-bg) 0%, var(--lc-haze) 16%, var(--lc-orchid) 52%, var(--lc-indigo) 100%);
+  color: var(--lc-bg);
+}
+
+.maito-lenticular-compare-strip { position: absolute; top: 0; bottom: 0; }
+.maito-lenticular-compare-spine,
+.maito-lenticular-compare-card,
+.maito-lenticular-compare-face,
+.maito-lenticular-compare-lit { position: absolute; inset: 0; }
+/* what shows behind a pleat while it is edge-on */
+.maito-lenticular-compare-spine { visibility: hidden; background: var(--lc-haze); }
+.maito-lenticular-compare-face {
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-size: var(--lc-bw) var(--lc-bh);
+}
+.maito-lenticular-compare-word {
+  position: absolute; top: 0; left: 0;
+  width: var(--lc-bw); height: var(--lc-bh);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11cqw; line-height: 1; white-space: nowrap;
+}
+.maito-lenticular-compare-face.maito-lenticular-compare-img-b,
+.maito-lenticular-compare-on .maito-lenticular-compare-img-a { visibility: hidden; }
+.maito-lenticular-compare-on .maito-lenticular-compare-img-b { visibility: visible; }
+/* light across a turning face: bright near edge, violet far edge; script sets its strength */
+.maito-lenticular-compare-lit {
+  visibility: hidden;
+  opacity: 0;
+  background: linear-gradient(90deg, var(--lc-bg) 0, transparent 30%, transparent 50%, var(--lc-indigo) 100%);
+  pointer-events: none;
+}
+.maito-lenticular-compare-live > .maito-lenticular-compare-spine,
+.maito-lenticular-compare-live > .maito-lenticular-compare-lit { visibility: visible; }
+.maito-lenticular-compare-live > .maito-lenticular-compare-card,
+.maito-lenticular-compare-live > .maito-lenticular-compare-lit { will-change: transform; }
+
+.maito-lenticular-compare-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* reduced motion: pleats swap sides at once, the press does not move */
+@media (prefers-reduced-motion: reduce) {
+  .maito-lenticular-compare-root { transition: none; }
+  .maito-lenticular-compare-press { transform: none; }
+}

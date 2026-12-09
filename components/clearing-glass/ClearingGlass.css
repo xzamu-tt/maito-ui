@@ -1,0 +1,102 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-clearing-glass-root{
+  --cg-bg:var(--maito-surface,#ffffff);
+  --cg-mist:var(--maito-mist,#fbfaff);
+  --cg-ink:var(--maito-ink,#121016);
+  --cg-ink-2:var(--maito-ink-2,#6e6880);
+  --cg-line:var(--maito-line,rgba(18,16,22,.08));
+  --cg-haze:var(--maito-haze,#dccbf8);
+  --cg-accent:var(--maito-accent,#8f3df2);
+  --cg-indigo:var(--maito-indigo,#6b4cf6);
+  --cg-orchid:var(--maito-orchid,#b25cf0);
+  --cg-p:0;
+  --cg-blur:5px;
+  --cg-spring:cubic-bezier(.34,1.56,.64,1);
+  --cg-feedback:cubic-bezier(.22,1,.36,1);
+  position:relative;width:100%;max-width:100%;box-sizing:border-box;padding:24px 16px;
+  display:grid;place-items:center;
+  font-family:inherit;font-weight:500;letter-spacing:-.01em;color:var(--cg-ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* The pane: hover whispers, press commits, release springs back. */
+.maito-clearing-glass-pane{
+  position:relative;display:block;width:min(100%,280px);height:168px;padding:0;margin:0;border:0;
+  border-radius:16px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform 440ms var(--cg-spring);
+}
+.maito-clearing-glass-pane::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  transition:opacity 160ms var(--cg-feedback);
+}
+.maito-clearing-glass-pane:hover{transform:translateY(-1px)}
+.maito-clearing-glass-pane:active{transform:scale(.97);transition:transform 140ms var(--cg-feedback)}
+.maito-clearing-glass-pane:active::before{opacity:.35}
+.maito-clearing-glass-pane:focus{outline:none}
+.maito-clearing-glass-pane:focus-visible{outline:2px solid var(--cg-accent);outline-offset:3px}
+
+.maito-clearing-glass-glass{
+  position:absolute;inset:0;overflow:hidden;border-radius:inherit;box-sizing:border-box;
+  background:var(--cg-bg);border:1px solid var(--cg-line);
+}
+.maito-clearing-glass-text{
+  position:absolute;inset:0;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;
+  filter:blur(var(--cg-blur));
+}
+.maito-clearing-glass-label{font-size:14px;font-weight:600;color:var(--cg-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:36px}
+.maito-clearing-glass-value{font-size:56px;font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.maito-clearing-glass-unit{font-size:24px;font-weight:500;color:var(--cg-ink-2);margin-left:2px;letter-spacing:-.01em}
+
+/* Fog: a tall veil with a soft lower edge. It lifts as the work advances, so the pane clears from the bottom up. */
+.maito-clearing-glass-fog{
+  position:absolute;left:0;right:0;top:0;height:150%;pointer-events:none;opacity:.8;
+  background:linear-gradient(to bottom,var(--cg-mist) 0%,var(--cg-mist) 40%,var(--cg-haze) 68%,transparent 100%);
+  transform:translateY(calc(var(--cg-p) * -100%));
+}
+
+/* Confirmed moment: the pane dips, an aurora glint crosses it, the check springs in. */
+.maito-clearing-glass-glint{
+  position:absolute;top:-20%;bottom:-20%;left:0;width:70%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent 0%,var(--cg-bg) 22%,var(--cg-haze) 46%,var(--cg-orchid) 66%,var(--cg-indigo) 80%,transparent 100%);
+  filter:blur(14px);
+  transform:translateX(-130%) skewX(-18deg);
+}
+.maito-clearing-glass-check{
+  position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;
+  color:var(--cg-bg);
+  background:linear-gradient(135deg,var(--cg-bg) -30%,var(--cg-haze) 8%,var(--cg-orchid) 52%,var(--cg-indigo) 100%);
+  opacity:0;transform:scale(.4);
+  transition:opacity 160ms var(--cg-feedback),transform 160ms var(--cg-feedback);
+}
+.maito-clearing-glass-done .maito-clearing-glass-glass{animation:maito-clearing-glass-settle 720ms ease-in-out both}
+.maito-clearing-glass-done .maito-clearing-glass-glint{animation:maito-clearing-glass-glint 820ms var(--cg-feedback) 90ms both}
+.maito-clearing-glass-done .maito-clearing-glass-check{
+  opacity:1;transform:none;
+  transition:opacity 180ms var(--cg-feedback) 180ms,transform 460ms var(--cg-spring) 180ms;
+}
+
+@keyframes maito-clearing-glass-settle{
+  0%{transform:scale(1)}
+  18%{transform:scale(.982)}
+  52%{transform:scale(1.014)}
+  100%{transform:scale(1)}
+}
+@keyframes maito-clearing-glass-glint{
+  0%{opacity:0;transform:translateX(-130%) skewX(-18deg)}
+  30%{opacity:.55}
+  100%{opacity:0;transform:translateX(190%) skewX(-18deg)}
+}
+
+.maito-clearing-glass-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-clearing-glass-pane,.maito-clearing-glass-pane::before,.maito-clearing-glass-check{transition:none}
+  .maito-clearing-glass-pane:hover,.maito-clearing-glass-pane:active{transform:none}
+  .maito-clearing-glass-done .maito-clearing-glass-glass,.maito-clearing-glass-done .maito-clearing-glass-glint{animation:none}
+  .maito-clearing-glass-fog{opacity:0}
+  .maito-clearing-glass-text{filter:none}
+}

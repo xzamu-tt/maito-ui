@@ -1,0 +1,169 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-annotated-line-chart {
+  --alc-bg: var(--maito-surface, #ffffff);
+  --alc-ink: var(--maito-ink, #121016);
+  --alc-ink-2: var(--maito-ink-2, #6e6880);
+  --alc-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --alc-haze: var(--maito-haze, #dccbf8);
+  --alc-accent: var(--maito-accent, #8f3df2);
+  --alc-indigo: var(--maito-indigo, #6b4cf6);
+  --alc-orchid: var(--maito-orchid, #b25cf0);
+  --alc-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --alc-out: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--alc-line);
+  border-radius: 16px;
+  background: var(--alc-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  color: var(--alc-ink);
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.maito-annotated-line-chart:focus-visible {
+  outline: 2px solid var(--alc-accent);
+  outline-offset: 3px;
+}
+
+.maito-annotated-line-chart-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.maito-annotated-line-chart-line {
+  fill: none;
+  stroke: var(--alc-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: maito-annotated-line-chart-in 480ms var(--alc-spring) both;
+}
+@keyframes maito-annotated-line-chart-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* zero-size anchors that the script moves along the curve */
+.maito-annotated-line-chart-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.maito-annotated-line-chart-dot {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid var(--alc-bg);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--alc-bg), var(--alc-haze) 22%, var(--alc-orchid) 58%, var(--alc-indigo));
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 4px 10px -2px rgba(59, 36, 102, .22);
+  opacity: 0;
+  transform: scale(0);
+  transition: transform 160ms var(--alc-out), opacity 160ms var(--alc-out);
+}
+.maito-annotated-line-chart-drop {
+  position: absolute;
+  left: -0.5px;
+  top: 10px;
+  width: 1px;
+  height: 88px;
+  background: linear-gradient(var(--alc-indigo), var(--alc-orchid) 40%, var(--alc-haze) 75%, var(--alc-bg));
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 160ms var(--alc-out), opacity 160ms var(--alc-out);
+}
+.maito-annotated-line-chart-tip {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--alc-line);
+  border-radius: 999px;
+  background: var(--alc-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  color: var(--alc-ink-2);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px) scale(.94);
+  transform-origin: 50% 100%;
+  transition: transform 160ms var(--alc-out), opacity 160ms var(--alc-out);
+}
+.maito-annotated-line-chart-num {
+  color: var(--alc-ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.maito-annotated-line-chart-when {
+  min-width: 44px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* arrival: dot, then pill, then drop line */
+.maito-annotated-line-chart-active .maito-annotated-line-chart-dot {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 440ms var(--alc-spring), opacity 140ms var(--alc-out);
+}
+.maito-annotated-line-chart-active .maito-annotated-line-chart-tip {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  transition: transform 460ms var(--alc-spring) 40ms, opacity 160ms var(--alc-out) 40ms;
+}
+.maito-annotated-line-chart-active .maito-annotated-line-chart-drop {
+  opacity: 1;
+  transform: scaleY(1);
+  transition: transform 420ms var(--alc-out) 80ms, opacity 160ms var(--alc-out) 80ms;
+}
+.maito-annotated-line-chart-active:active .maito-annotated-line-chart-dot {
+  transform: scale(.82);
+  transition: transform 140ms var(--alc-out);
+}
+
+.maito-annotated-line-chart-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-annotated-line-chart-line { animation: none; }
+  .maito-annotated-line-chart-dot,
+  .maito-annotated-line-chart-drop,
+  .maito-annotated-line-chart-tip,
+  .maito-annotated-line-chart-active .maito-annotated-line-chart-dot,
+  .maito-annotated-line-chart-active .maito-annotated-line-chart-drop,
+  .maito-annotated-line-chart-active .maito-annotated-line-chart-tip { transition: none; }
+}

@@ -1,0 +1,84 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-light-drift-inbox-root{
+  --ldi-bg:var(--maito-surface,#ffffff);
+  --ldi-ink:var(--maito-ink,#121016);
+  --ldi-ink-2:var(--maito-ink-2,#6e6880);
+  --ldi-line:var(--maito-line,rgba(18,16,22,.08));
+  --ldi-haze:var(--maito-haze,#dccbf8);
+  --ldi-accent:var(--maito-accent,#8f3df2);
+  --ldi-indigo:var(--maito-indigo,#6b4cf6);
+  --ldi-orchid:var(--maito-orchid,#b25cf0);
+  --ldi-spring:cubic-bezier(.34,1.56,.64,1);
+  --ldi-snap:cubic-bezier(.22,1,.36,1);
+  position:relative;box-sizing:border-box;width:min(100%,320px);height:84px;margin:0 auto;
+  color:var(--ldi-ink);font:inherit;font-weight:500;font-size:14px;line-height:1.2;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+  user-select:none;-webkit-user-select:none;outline:none;
+}
+.maito-light-drift-inbox-pile{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.maito-light-drift-inbox-give-a{animation:maito-light-drift-inbox-give-a 620ms ease-in-out 300ms both}
+.maito-light-drift-inbox-give-b{animation:maito-light-drift-inbox-give-b 620ms ease-in-out 300ms both}
+@keyframes maito-light-drift-inbox-give-a{0%{transform:translateY(0)}38%{transform:translateY(3px)}100%{transform:translateY(0)}}
+@keyframes maito-light-drift-inbox-give-b{0%{transform:translateY(0)}38%{transform:translateY(3px)}100%{transform:translateY(0)}}
+
+.maito-light-drift-inbox-card{
+  --ldi-lift:0px;--ldi-press:1;
+  position:absolute;left:0;right:0;top:0;height:56px;margin:0;padding:0;
+  transform-origin:50% 100%;
+  transform:translate3d(var(--ldi-x),calc(var(--ldi-y) + var(--ldi-lift)),0) rotate(var(--ldi-r)) scale(calc(var(--ldi-s) * var(--ldi-press)));
+  opacity:var(--ldi-o);
+  transition:transform 460ms var(--ldi-spring) var(--ldi-wait),opacity 220ms var(--ldi-snap) var(--ldi-wait);
+}
+.maito-light-drift-inbox-fresh{transition:none}
+.maito-light-drift-inbox-held{transition:none}
+.maito-light-drift-inbox-leaving{transition:transform var(--ldi-ms) var(--ldi-snap),opacity var(--ldi-ms) ease-in;pointer-events:none}
+.maito-light-drift-inbox-top:hover{--ldi-lift:-1px}
+.maito-light-drift-inbox-top:active{--ldi-lift:0px;--ldi-press:.97;transition-duration:160ms,220ms;transition-timing-function:var(--ldi-snap);transition-delay:0ms}
+.maito-light-drift-inbox-held.maito-light-drift-inbox-top{--ldi-lift:0px;--ldi-press:1;transition:none}
+
+.maito-light-drift-inbox-face{
+  position:relative;display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;height:100%;
+  margin:0;padding:0 18px 0 16px;border:1px solid var(--ldi-line);border-radius:16px;
+  background:var(--ldi-bg);color:inherit;font:inherit;letter-spacing:inherit;text-align:left;
+  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y;pointer-events:none;
+}
+.maito-light-drift-inbox-top .maito-light-drift-inbox-face{pointer-events:auto;cursor:grab}
+.maito-light-drift-inbox-held .maito-light-drift-inbox-face{cursor:grabbing}
+.maito-light-drift-inbox-face::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);opacity:0;transition:opacity 180ms var(--ldi-snap);
+}
+.maito-light-drift-inbox-top .maito-light-drift-inbox-face::after{opacity:1}
+.maito-light-drift-inbox-top:active .maito-light-drift-inbox-face::after{opacity:.35}
+.maito-light-drift-inbox-face:focus-visible{outline:2px solid var(--ldi-accent);outline-offset:3px}
+
+.maito-light-drift-inbox-dot{
+  flex:none;width:10px;height:10px;border-radius:999px;
+  background:linear-gradient(135deg,var(--ldi-bg),var(--ldi-haze) 28%,var(--ldi-orchid) 62%,var(--ldi-indigo));
+  opacity:0;transform:scale(.4);
+  transition:opacity 200ms var(--ldi-snap),transform 420ms var(--ldi-spring);
+}
+.maito-light-drift-inbox-top .maito-light-drift-inbox-dot{opacity:1;transform:scale(1);transition-delay:160ms}
+.maito-light-drift-inbox-title{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
+.maito-light-drift-inbox-meta{flex:none;color:var(--ldi-ink-2)}
+
+.maito-light-drift-inbox-empty{
+  position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;justify-content:center;
+  color:var(--ldi-ink-2);opacity:0;transform:scale(.96);
+  transition:opacity 200ms var(--ldi-snap),transform 420ms var(--ldi-spring);
+}
+.maito-light-drift-inbox-shown{opacity:1;transform:scale(1);transition-delay:140ms}
+.maito-light-drift-inbox-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-light-drift-inbox-card,
+  .maito-light-drift-inbox-leaving,
+  .maito-light-drift-inbox-face::after,
+  .maito-light-drift-inbox-dot,
+  .maito-light-drift-inbox-empty{transition:none}
+  .maito-light-drift-inbox-give-a,
+  .maito-light-drift-inbox-give-b{animation:none}
+}

@@ -1,0 +1,127 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-perched-permission{
+  --pp-bg:var(--maito-surface,#ffffff);
+  --pp-ink:var(--maito-ink,#121016);
+  --pp-ink-2:var(--maito-ink-2,#6e6880);
+  --pp-line:var(--maito-line,rgba(18,16,22,.08));
+  --pp-haze:var(--maito-haze,#dccbf8);
+  --pp-accent:var(--maito-accent,#8f3df2);
+  --pp-indigo:var(--maito-indigo,#6b4cf6);
+  --pp-orchid:var(--maito-orchid,#b25cf0);
+  --pp-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  --pp-spring:cubic-bezier(.34,1.56,.64,1);
+  --pp-feedback:cubic-bezier(.22,1,.36,1);
+  position:relative;display:inline-block;vertical-align:top;
+  font:inherit;font-weight:500;font-size:14px;line-height:1.4;letter-spacing:-.01em;
+  color:var(--pp-ink);-webkit-font-smoothing:antialiased;
+}
+
+.maito-perched-permission-perch{display:inline-block;vertical-align:top}
+
+.maito-perched-permission-pill{
+  position:relative;display:inline-flex;align-items:center;gap:8px;
+  box-sizing:border-box;height:40px;margin:0;padding:0 16px 0 11px;
+  border:1px solid var(--pp-line);border-radius:999px;
+  background:var(--pp-bg);color:var(--pp-ink);
+  font:inherit;font-weight:600;letter-spacing:inherit;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .44s var(--pp-spring);
+}
+.maito-perched-permission-pill::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  box-shadow:var(--pp-shadow);
+  transition:opacity .16s var(--pp-feedback);
+}
+.maito-perched-permission-pill:focus-visible,
+.maito-perched-permission-allow:focus-visible,
+.maito-perched-permission-dismiss:focus-visible{outline:2px solid var(--pp-accent);outline-offset:2px}
+.maito-perched-permission-pill:active,
+.maito-perched-permission-allow:active,
+.maito-perched-permission-dismiss:active{transform:scale(.97);transition-duration:.14s;transition-timing-function:var(--pp-feedback)}
+.maito-perched-permission-pill:active::before{opacity:.45}
+.maito-perched-permission[data-phase="denied"] .maito-perched-permission-pill,
+.maito-perched-permission[data-phase="blocked"] .maito-perched-permission-pill{color:var(--pp-ink-2)}
+.maito-perched-permission[data-phase="blocked"] .maito-perched-permission-pill{cursor:not-allowed}
+
+.maito-perched-permission-mark{
+  position:relative;flex:none;box-sizing:border-box;width:18px;height:18px;
+  border:1.5px solid var(--pp-line);border-radius:999px;
+}
+.maito-perched-permission-aurora{
+  position:absolute;inset:-1.5px;border-radius:inherit;
+  background:linear-gradient(135deg,var(--pp-bg) -25%,var(--pp-haze) 12%,var(--pp-orchid) 55%,var(--pp-indigo) 100%);
+  opacity:0;transform:scale(.3);
+  transition:opacity .16s var(--pp-feedback),transform .2s var(--pp-feedback);
+}
+.maito-perched-permission-check{
+  position:absolute;inset:-1.5px;width:18px;height:18px;stroke:var(--pp-bg);
+  opacity:0;transform:scale(.4) rotate(-20deg);
+  transition:opacity .16s var(--pp-feedback),transform .2s var(--pp-feedback);
+}
+.maito-perched-permission[data-phase="granted"] .maito-perched-permission-aurora{
+  opacity:1;transform:none;
+  transition:opacity .18s var(--pp-feedback) .2s,transform .48s var(--pp-spring) .2s;
+}
+.maito-perched-permission[data-phase="granted"] .maito-perched-permission-check{
+  opacity:1;transform:none;
+  transition:opacity .18s var(--pp-feedback) .25s,transform .48s var(--pp-spring) .25s;
+}
+
+.maito-perched-permission-sheet{
+  position:absolute;z-index:5;top:calc(100% + 10px);left:50%;
+  box-sizing:border-box;width:232px;max-width:calc(100vw - 32px);padding:16px;
+  display:flex;flex-direction:column;gap:4px;
+  border:1px solid var(--pp-line);border-radius:16px;
+  background:var(--pp-bg);box-shadow:var(--pp-shadow);
+  transform-origin:50% 0;
+  opacity:0;visibility:hidden;transform:translate(-50%,-22px) scale(.46,.2);
+  transition:transform .2s var(--pp-feedback),opacity .16s var(--pp-feedback),visibility 0s linear .2s;
+}
+.maito-perched-permission[data-phase="open"] .maito-perched-permission-sheet,
+.maito-perched-permission[data-phase="waiting"] .maito-perched-permission-sheet{
+  opacity:1;visibility:visible;transform:translate(-50%,0);
+  transition:transform .46s var(--pp-spring),opacity .16s var(--pp-feedback),visibility 0s;
+}
+
+.maito-perched-permission-title{font-size:15px;font-weight:600}
+.maito-perched-permission-reason{color:var(--pp-ink-2);font-size:13px;line-height:1.45;text-wrap:pretty}
+
+.maito-perched-permission-actions{display:flex;gap:8px;margin-top:12px;transition:opacity .16s var(--pp-feedback)}
+.maito-perched-permission[data-phase="waiting"] .maito-perched-permission-actions{opacity:.5}
+.maito-perched-permission-allow,
+.maito-perched-permission-dismiss{
+  flex:1;box-sizing:border-box;height:40px;margin:0;padding:0 14px;
+  border:1px solid var(--pp-line);border-radius:999px;
+  background:var(--pp-bg);color:var(--pp-ink-2);
+  font:inherit;font-weight:600;letter-spacing:inherit;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .44s var(--pp-spring);
+}
+.maito-perched-permission-allow{border-color:var(--pp-ink);background:var(--pp-ink);color:var(--pp-bg)}
+.maito-perched-permission-allow:disabled,
+.maito-perched-permission-dismiss:disabled{cursor:default}
+
+.maito-perched-permission-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (hover:hover){
+  .maito-perched-permission-pill:hover:not(:active),
+  .maito-perched-permission-allow:hover:not(:active):not(:disabled),
+  .maito-perched-permission-dismiss:hover:not(:active):not(:disabled){transform:translateY(-1px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-perched-permission-pill,
+  .maito-perched-permission-pill::before,
+  .maito-perched-permission-aurora,
+  .maito-perched-permission-check,
+  .maito-perched-permission-sheet,
+  .maito-perched-permission-actions,
+  .maito-perched-permission-allow,
+  .maito-perched-permission-dismiss,
+  .maito-perched-permission[data-phase] .maito-perched-permission-aurora,
+  .maito-perched-permission[data-phase] .maito-perched-permission-check,
+  .maito-perched-permission[data-phase] .maito-perched-permission-sheet{transition:none}
+  .maito-perched-permission-sheet{transform:translate(-50%,0)}
+}

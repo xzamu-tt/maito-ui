@@ -1,0 +1,196 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-valve-router {
+  --vr-bg: var(--maito-surface, #ffffff);
+  --vr-mist: var(--maito-mist, #fbfaff);
+  --vr-ink: var(--maito-ink, #121016);
+  --vr-ink-2: var(--maito-ink-2, #6e6880);
+  --vr-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --vr-haze: var(--maito-haze, #dccbf8);
+  --vr-accent: var(--maito-accent, #8f3df2);
+  --vr-indigo: var(--maito-indigo, #6b4cf6);
+  --vr-orchid: var(--maito-orchid, #b25cf0);
+  --vr-knob: 48px;
+  --vr-drop: 30px;
+  --vr-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --vr-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 384px);
+  margin: 0 auto;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--vr-ink);
+}
+
+.maito-valve-router[data-size="compact"] {
+  --vr-knob: 36px;
+  --vr-drop: 18px;
+  width: min(100%, 264px);
+}
+
+.maito-valve-router-pipe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--vr-knob) / 2 - 5px);
+  height: 10px;
+  border-radius: 999px;
+  background: var(--vr-mist);
+  box-shadow: inset 0 0 0 1px var(--vr-line);
+}
+
+.maito-valve-router-valve {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 6px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.maito-valve-router-valve:focus-visible {
+  outline: 2px solid var(--vr-accent);
+  outline-offset: 4px;
+}
+
+.maito-valve-router-knob {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--vr-knob);
+  height: var(--vr-knob);
+  border-radius: 999px;
+  background: var(--vr-bg);
+  box-shadow: inset 0 0 0 1px var(--vr-line), 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: transform 420ms var(--vr-spring), box-shadow 160ms var(--vr-snap);
+}
+
+.maito-valve-router-valve:hover .maito-valve-router-knob {
+  transform: translateY(-1px);
+}
+
+.maito-valve-router-valve:active .maito-valve-router-knob {
+  transform: scale(0.97);
+  box-shadow: inset 0 0 0 1px var(--vr-line), 0 1px 2px rgba(59, 36, 102, 0.12), 0 3px 8px -4px rgba(59, 36, 102, 0.22);
+  transition-duration: 140ms;
+  transition-timing-function: var(--vr-snap);
+}
+
+/* The handle lies along the pipe when shut and turns down the branch when open. */
+.maito-valve-router-stripe {
+  width: 54%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--vr-ink-2);
+  opacity: 0.45;
+  transition: transform 480ms var(--vr-spring), opacity 160ms var(--vr-snap);
+}
+
+.maito-valve-router-valve:active .maito-valve-router-stripe {
+  transform: rotate(-12deg);
+  transition: transform 140ms var(--vr-snap);
+}
+
+.maito-valve-router-valve[aria-checked="true"] .maito-valve-router-stripe {
+  transform: rotate(90deg);
+  background: linear-gradient(90deg, var(--vr-haze), var(--vr-orchid), var(--vr-indigo));
+  opacity: 1;
+}
+
+.maito-valve-router-valve[aria-checked="true"]:active .maito-valve-router-stripe {
+  transform: rotate(102deg);
+}
+
+.maito-valve-router-branch {
+  width: 6px;
+  height: var(--vr-drop);
+  margin-top: -4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--vr-bg), var(--vr-haze) 30%, var(--vr-orchid) 68%, var(--vr-indigo));
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  opacity: 0;
+  transition: transform 180ms var(--vr-snap), opacity 180ms var(--vr-snap);
+}
+
+.maito-valve-router-valve[aria-checked="true"] .maito-valve-router-branch {
+  transform: scaleY(1);
+  opacity: 1;
+  transition: transform 460ms var(--vr-spring) 90ms, opacity 160ms var(--vr-snap) 90ms;
+}
+
+.maito-valve-router-read {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  margin-top: 6px;
+  color: var(--vr-ink-2);
+  opacity: 0.6;
+  transform: translateY(-4px);
+  transition: transform 420ms var(--vr-spring), opacity 180ms var(--vr-snap);
+}
+
+.maito-valve-router-valve[aria-checked="true"] .maito-valve-router-read {
+  color: var(--vr-ink);
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+.maito-valve-router-count {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-valve-router[data-size="compact"] .maito-valve-router-count {
+  font-size: 15px;
+}
+
+.maito-valve-router-label {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.maito-valve-router-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-valve-router-knob,
+  .maito-valve-router-stripe,
+  .maito-valve-router-branch,
+  .maito-valve-router-read,
+  .maito-valve-router-valve[aria-checked="true"] .maito-valve-router-branch,
+  .maito-valve-router-valve:active .maito-valve-router-knob,
+  .maito-valve-router-valve:active .maito-valve-router-stripe {
+    transition: none;
+  }
+}

@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-coin-flip-toggle-root{
+  --cft-bg:var(--maito-surface,#ffffff);
+  --cft-ink:var(--maito-ink,#121016);
+  --cft-line:var(--maito-line,rgba(18,16,22,.08));
+  --cft-haze:var(--maito-haze,#dccbf8);
+  --cft-accent:var(--maito-accent,#8f3df2);
+  --cft-indigo:var(--maito-indigo,#6b4cf6);
+  --cft-orchid:var(--maito-orchid,#b25cf0);
+  --cft-size:76px;--cft-t:calc(var(--cft-size) * .1);
+  box-sizing:border-box;position:relative;display:grid;place-items:center;padding:28px;max-width:100%;
+  color:var(--cft-ink);font:inherit;font-weight:600;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
+}
+.maito-coin-flip-toggle-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.maito-coin-flip-toggle-btn{
+  box-sizing:border-box;position:relative;display:block;width:var(--cft-size);height:var(--cft-size);padding:0;border:0;
+  background:none;color:inherit;font:inherit;letter-spacing:inherit;border-radius:999px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.maito-coin-flip-toggle-btn:focus{outline:none}
+.maito-coin-flip-toggle-btn:focus-visible{outline:2px solid var(--cft-accent);outline-offset:8px}
+
+/* soft violet shadow: it narrows while the coin is on its edge and tightens on press */
+.maito-coin-flip-toggle-shadow{
+  position:absolute;inset:0;border-radius:999px;pointer-events:none;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+}
+.maito-coin-flip-toggle-press{
+  position:absolute;inset:0;perspective:420px;
+  transition:transform 440ms cubic-bezier(.34,1.56,.64,1),filter 440ms cubic-bezier(.34,1.56,.64,1);
+}
+.maito-coin-flip-toggle-btn:hover .maito-coin-flip-toggle-press{transform:translateY(-1px)}
+.maito-coin-flip-toggle-btn:active .maito-coin-flip-toggle-press{
+  transform:scale(.97);filter:brightness(.98);
+  transition:transform 140ms cubic-bezier(.22,1,.36,1),filter 140ms cubic-bezier(.22,1,.36,1);
+}
+.maito-coin-flip-toggle-tilt,.maito-coin-flip-toggle-coin{position:absolute;inset:0;transform-style:preserve-3d}
+.maito-coin-flip-toggle-tilt{transform:rotateX(10deg) rotateY(-14deg)}
+.maito-coin-flip-toggle-slice{position:absolute;inset:0;border-radius:999px;background:var(--cft-haze)}
+.maito-coin-flip-toggle-slice:nth-child(odd){background:var(--cft-orchid)}
+.maito-coin-flip-toggle-face{
+  box-sizing:border-box;position:absolute;inset:0;display:grid;place-items:center;border-radius:999px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;user-select:none;-webkit-user-select:none;
+}
+.maito-coin-flip-toggle-front{
+  background:var(--cft-bg);border:1px solid var(--cft-line);color:var(--cft-ink);
+  transform:translateZ(calc(var(--cft-t) / 2));
+}
+/* aurora: only on the flipped face */
+.maito-coin-flip-toggle-back{
+  background:linear-gradient(135deg,var(--cft-bg) -25%,var(--cft-haze) 5%,var(--cft-orchid) 52%,var(--cft-indigo) 100%);
+  color:var(--cft-bg);transform:rotateY(180deg) translateZ(calc(var(--cft-t) / 2));
+}
+.maito-coin-flip-toggle-face::before{content:"";position:absolute;inset:5px;border-radius:inherit;border:1px solid currentColor;opacity:.16}
+.maito-coin-flip-toggle-lbl{position:relative;font-size:15px;line-height:1}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-coin-flip-toggle-press{transition:none!important;transform:none!important;filter:none!important}
+  .maito-coin-flip-toggle-tilt,.maito-coin-flip-toggle-coin,.maito-coin-flip-toggle-front,.maito-coin-flip-toggle-back,.maito-coin-flip-toggle-shadow{transform:none!important}
+  .maito-coin-flip-toggle-shadow{opacity:1!important}
+  .maito-coin-flip-toggle-slice{display:none}
+  .maito-coin-flip-toggle-face{backface-visibility:visible;-webkit-backface-visibility:visible}
+  .maito-coin-flip-toggle-root[data-side="0"] .maito-coin-flip-toggle-back,.maito-coin-flip-toggle-root[data-side="1"] .maito-coin-flip-toggle-front{opacity:0}
+}

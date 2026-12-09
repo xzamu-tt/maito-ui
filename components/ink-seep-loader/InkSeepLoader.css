@@ -1,0 +1,172 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ink-seep-loader-root {
+  --isl-bg: var(--maito-surface, #ffffff);
+  --isl-mist: var(--maito-mist, #fbfaff);
+  --isl-ink: var(--maito-ink, #121016);
+  --isl-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --isl-haze: var(--maito-haze, #dccbf8);
+  --isl-accent: var(--maito-accent, #8f3df2);
+  --isl-indigo: var(--maito-indigo, #6b4cf6);
+  --isl-orchid: var(--maito-orchid, #b25cf0);
+  --isl-u: 1;
+  --isl-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --isl-snap: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: calc(20px * var(--isl-u));
+  border-radius: 16px;
+  background: var(--isl-bg);
+  border: 1px solid var(--isl-line);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-sizing: border-box;
+}
+.maito-ink-seep-loader-inline { --isl-u: .6; border-radius: 12px; }
+.maito-ink-seep-loader-large { --isl-u: 1.6; }
+
+.maito-ink-seep-loader-grid {
+  display: grid;
+  grid-template-columns: repeat(3, calc(14px * var(--isl-u)));
+  gap: calc(8px * var(--isl-u));
+}
+
+/* a dry drop is a pale well; ink seeps in (f), then sets dark (s) */
+.maito-ink-seep-loader-drop {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: var(--isl-mist);
+  box-shadow: inset 0 0 0 1px var(--isl-line);
+  transition: transform 300ms var(--isl-spring), opacity 200ms var(--isl-snap);
+}
+.maito-ink-seep-loader-f,
+.maito-ink-seep-loader-s {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.maito-ink-seep-loader-f {
+  background: var(--isl-accent);
+  transform: scale(0);
+  transition: transform 160ms var(--isl-snap);
+}
+.maito-ink-seep-loader-wet .maito-ink-seep-loader-f {
+  transform: scale(1);
+  transition: transform 460ms var(--isl-spring);
+}
+.maito-ink-seep-loader-s {
+  background: var(--isl-ink);
+  opacity: 0;
+  transition: opacity 160ms var(--isl-snap);
+}
+.maito-ink-seep-loader-set .maito-ink-seep-loader-s {
+  opacity: 1;
+  transition: opacity 700ms ease-in-out;
+}
+
+/* the end: drops brace outward, then pull into the middle */
+.maito-ink-seep-loader-brace .maito-ink-seep-loader-drop {
+  transform:
+    translate(calc(var(--isl-mx) * -3px * var(--isl-u)), calc(var(--isl-my) * -3px * var(--isl-u)))
+    scale(1.12);
+  transition: transform 150ms var(--isl-snap);
+}
+.maito-ink-seep-loader-merged .maito-ink-seep-loader-drop {
+  transform:
+    translate(calc(var(--isl-mx) * 22px * var(--isl-u)), calc(var(--isl-my) * 22px * var(--isl-u)))
+    scale(.6);
+  opacity: 0;
+  transition: transform 260ms cubic-bezier(.5, 0, .75, .2), opacity 120ms linear 180ms;
+}
+
+/* the seal: aurora only when the job is confirmed done */
+.maito-ink-seep-loader-seal,
+.maito-ink-seep-loader-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(38px * var(--isl-u));
+  height: calc(38px * var(--isl-u));
+  margin: calc(-19px * var(--isl-u)) 0 0 calc(-19px * var(--isl-u));
+  border-radius: 999px;
+  pointer-events: none;
+}
+.maito-ink-seep-loader-seal {
+  display: grid;
+  place-items: center;
+  background: var(--isl-ink);
+  transform: scale(.3);
+  opacity: 0;
+  transition: transform 160ms var(--isl-snap), opacity 140ms var(--isl-snap);
+}
+.maito-ink-seep-loader-root[data-status="done"] .maito-ink-seep-loader-seal {
+  background: linear-gradient(140deg, var(--isl-bg) -10%, var(--isl-haze) 18%, var(--isl-orchid) 58%, var(--isl-indigo) 100%);
+}
+.maito-ink-seep-loader-seal.maito-ink-seep-loader-on {
+  transform: scale(1);
+  opacity: 1;
+  transition: transform 480ms var(--isl-spring) 200ms, opacity 140ms linear 200ms;
+}
+.maito-ink-seep-loader-glyph {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--isl-bg);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scale(.4) rotate(-18deg);
+  opacity: 0;
+  transition: transform 140ms var(--isl-snap), opacity 140ms var(--isl-snap);
+}
+.maito-ink-seep-loader-on .maito-ink-seep-loader-glyph {
+  transform: none;
+  opacity: 1;
+  transition: transform 420ms var(--isl-spring) 320ms, opacity 140ms linear 320ms;
+}
+
+/* one ripple leaves the seal as it lands */
+.maito-ink-seep-loader-ring {
+  box-shadow: 0 0 0 2px var(--isl-orchid);
+  opacity: 0;
+}
+.maito-ink-seep-loader-root[data-status="fail"] .maito-ink-seep-loader-ring {
+  box-shadow: 0 0 0 2px var(--isl-ink);
+}
+.maito-ink-seep-loader-pulse {
+  animation: maito-ink-seep-loader-ripple 720ms var(--isl-snap) 380ms 1 both;
+}
+@keyframes maito-ink-seep-loader-ripple {
+  0% { transform: scale(.9); opacity: 0; }
+  15% { opacity: .5; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.maito-ink-seep-loader-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-ink-seep-loader-drop,
+  .maito-ink-seep-loader-f,
+  .maito-ink-seep-loader-s,
+  .maito-ink-seep-loader-seal,
+  .maito-ink-seep-loader-glyph,
+  .maito-ink-seep-loader-root .maito-ink-seep-loader-drop,
+  .maito-ink-seep-loader-root .maito-ink-seep-loader-f,
+  .maito-ink-seep-loader-root .maito-ink-seep-loader-s,
+  .maito-ink-seep-loader-root .maito-ink-seep-loader-seal,
+  .maito-ink-seep-loader-root .maito-ink-seep-loader-glyph {
+    transition: none;
+  }
+  .maito-ink-seep-loader-pulse { animation: none; }
+}

@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-peek-over-profile-root{
+  --pop-bg:var(--maito-surface,#ffffff);
+  --pop-mist:var(--maito-mist,#fbfaff);
+  --pop-ink:var(--maito-ink,#121016);
+  --pop-ink-2:var(--maito-ink-2,#6e6880);
+  --pop-line:var(--maito-line,rgba(18,16,22,.08));
+  --pop-haze:var(--maito-haze,#dccbf8);
+  --pop-accent:var(--maito-accent,#8f3df2);
+  --pop-indigo:var(--maito-indigo,#6b4cf6);
+  --pop-orchid:var(--maito-orchid,#b25cf0);
+  --pop-spring:cubic-bezier(.34,1.56,.64,1);
+  --pop-ease:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box;position:relative;width:100%;display:flex;justify-content:center;
+  padding:100px 16px 32px;
+  font:inherit;font-weight:500;letter-spacing:-.01em;color:var(--pop-ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* the row of faces */
+.maito-peek-over-profile-row{position:relative;display:flex;align-items:center}
+.maito-peek-over-profile-person{
+  box-sizing:border-box;position:relative;z-index:1;flex:none;width:44px;height:44px;margin:0;padding:3px;
+  border:0;background:none;border-radius:999px;font:inherit;color:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform 380ms var(--pop-spring);
+  animation:maito-peek-over-profile-in 420ms var(--pop-spring) backwards;
+  animation-delay:var(--pop-d,0ms);
+}
+.maito-peek-over-profile-person+.maito-peek-over-profile-person{margin-left:-12px}
+/* aurora ring: only on the face that is peeking */
+.maito-peek-over-profile-person::before{
+  content:"";position:absolute;inset:-1px;border-radius:999px;
+  background:linear-gradient(135deg,var(--pop-bg),var(--pop-haze) 30%,var(--pop-orchid) 65%,var(--pop-indigo));
+  opacity:0;transform:scale(.8);
+  transition:opacity 160ms var(--pop-ease),transform 160ms var(--pop-ease);
+}
+.maito-peek-over-profile-face{
+  box-sizing:border-box;position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:999px;
+  background:var(--pop-mist);
+  border:1px solid var(--pop-line);
+  box-shadow:0 0 0 2px var(--pop-bg),0 1px 2px rgba(59,36,102,.08);
+  font-size:13px;font-weight:600;line-height:1;
+}
+/* hover whispers, press commits */
+.maito-peek-over-profile-person:hover{transform:translateY(-2px)}
+.maito-peek-over-profile-person:active{transform:scale(.97);transition-duration:140ms;transition-timing-function:var(--pop-ease)}
+/* the peek: dips first (curve starts below zero), rises, overshoots, rests */
+.maito-peek-over-profile-person.maito-peek-over-profile-active{
+  z-index:2;transform:translateY(-10px) scale(1.1);
+  transition:transform 500ms cubic-bezier(.5,-.6,.3,1.6);
+}
+.maito-peek-over-profile-person.maito-peek-over-profile-active:active{transform:translateY(-10px) scale(1.06)}
+.maito-peek-over-profile-person.maito-peek-over-profile-active::before{
+  opacity:1;transform:none;
+  transition:opacity 200ms var(--pop-ease) 120ms,transform 440ms var(--pop-spring) 120ms;
+}
+.maito-peek-over-profile-person:focus-visible{outline:2px solid var(--pop-accent);outline-offset:2px}
+.maito-peek-over-profile-person.maito-peek-over-profile-leaving{animation:maito-peek-over-profile-out 200ms var(--pop-ease) forwards;pointer-events:none}
+@keyframes maito-peek-over-profile-in{from{transform:translateY(8px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes maito-peek-over-profile-out{from{transform:none;opacity:1}to{transform:translateY(6px) scale(.9);opacity:0}}
+
+/* the single card: glides between faces */
+.maito-peek-over-profile-pos{position:absolute;left:0;top:20px;z-index:3;pointer-events:none;transition:transform 440ms var(--pop-spring)}
+.maito-peek-over-profile-pos.maito-peek-over-profile-jump{transition:none}
+.maito-peek-over-profile-card{
+  box-sizing:border-box;position:relative;height:60px;overflow:hidden;border-radius:16px;
+  background:var(--pop-bg);border:1px solid var(--pop-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  transform-origin:50% 100%;opacity:0;transform:translateY(10px) scale(.9);
+  transition:opacity 160ms var(--pop-ease),transform 160ms var(--pop-ease);
+}
+.maito-peek-over-profile-card.maito-peek-over-profile-open{
+  opacity:1;transform:none;
+  transition:opacity 200ms var(--pop-ease) 140ms,transform 460ms var(--pop-spring) 140ms;
+}
+.maito-peek-over-profile-layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 16px;opacity:0}
+.maito-peek-over-profile-name,.maito-peek-over-profile-role{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.maito-peek-over-profile-name{font-size:15px;font-weight:600}
+.maito-peek-over-profile-role{font-size:13px;color:var(--pop-ink-2)}
+
+.maito-peek-over-profile-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-peek-over-profile-person,.maito-peek-over-profile-person.maito-peek-over-profile-active,.maito-peek-over-profile-person.maito-peek-over-profile-leaving{transition:none;animation:none}
+  .maito-peek-over-profile-person::before,.maito-peek-over-profile-person.maito-peek-over-profile-active::before,.maito-peek-over-profile-pos{transition:none}
+  .maito-peek-over-profile-person:hover,.maito-peek-over-profile-person:active{transform:none}
+  .maito-peek-over-profile-person.maito-peek-over-profile-active,.maito-peek-over-profile-person.maito-peek-over-profile-active:active{transform:translateY(-10px) scale(1.1)}
+  .maito-peek-over-profile-card,.maito-peek-over-profile-card.maito-peek-over-profile-open{transition:none}
+}

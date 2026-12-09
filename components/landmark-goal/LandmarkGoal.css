@@ -1,0 +1,146 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-landmark-goal {
+  --lg-bg: var(--maito-surface, #ffffff);
+  --lg-ink: var(--maito-ink, #121016);
+  --lg-ink-2: var(--maito-ink-2, #6e6880);
+  --lg-line: var(--maito-line, rgba(18,16,22,.08));
+  --lg-haze: var(--maito-haze, #dccbf8);
+  --lg-accent: var(--maito-accent, #8f3df2);
+  --lg-indigo: var(--maito-indigo, #6b4cf6);
+  --lg-orchid: var(--maito-orchid, #b25cf0);
+  --lg-fog-o: 1;
+  --lg-sharp-o: 0;
+  --lg-blur: 7px;
+  --lg-feedback: cubic-bezier(.22, 1, .36, 1);
+  --lg-spring: cubic-bezier(.34, 1.56, .64, 1);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 220px;
+  max-width: 100%;
+  padding: 28px 16px 20px;
+  border: 1px solid var(--lg-line);
+  border-radius: 16px;
+  background: var(--lg-bg);
+  box-shadow: 0 1px 2px rgba(59,36,102,.08), 0 10px 28px -10px rgba(59,36,102,.22);
+  color: var(--lg-ink);
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.maito-landmark-goal:focus-visible {
+  outline: 2px solid var(--lg-accent);
+  outline-offset: 2px;
+}
+
+/* hover whispers, press commits, release springs back */
+.maito-landmark-goal-lift {
+  width: 150px;
+  max-width: 100%;
+  transform-origin: 50% 100%;
+  transition: transform .44s var(--lg-spring);
+}
+.maito-landmark-goal:hover .maito-landmark-goal-lift { transform: translateY(-2px); }
+.maito-landmark-goal[data-peek="true"] .maito-landmark-goal-lift {
+  transform: scale(.97);
+  transition: transform .14s var(--lg-feedback);
+}
+.maito-landmark-goal-pulse {
+  position: relative;
+  aspect-ratio: 120 / 170;
+  transform-origin: 50% 100%;
+}
+.maito-landmark-goal-shape {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* the haze thins while the silhouette sharpens, just after the dip */
+.maito-landmark-goal-fog {
+  color: var(--lg-haze);
+  filter: blur(7px);
+  opacity: var(--lg-fog-o);
+  transition: opacity .8s ease-in-out .12s;
+}
+.maito-landmark-goal-sharp {
+  color: var(--lg-ink);
+  filter: blur(var(--lg-blur));
+  opacity: var(--lg-sharp-o);
+  transition: opacity .8s ease-in-out .12s, filter .8s ease-in-out .12s;
+}
+.maito-landmark-goal[data-peek="true"] .maito-landmark-goal-fog {
+  opacity: 0;
+  transition: opacity .18s var(--lg-feedback);
+}
+.maito-landmark-goal[data-peek="true"] .maito-landmark-goal-sharp {
+  filter: blur(0);
+  opacity: 1;
+  transition: opacity .18s var(--lg-feedback), filter .18s var(--lg-feedback);
+}
+
+/* aurora only when the goal is reached */
+.maito-landmark-goal-aurora {
+  opacity: 0;
+  transition: opacity .3s var(--lg-feedback);
+}
+.maito-landmark-goal[data-done="true"] .maito-landmark-goal-aurora {
+  opacity: 1;
+  transition: opacity .7s ease-in-out .2s;
+}
+.maito-landmark-goal-a0 { stop-color: var(--lg-bg); }
+.maito-landmark-goal-a1 { stop-color: var(--lg-haze); }
+.maito-landmark-goal-a2 { stop-color: var(--lg-orchid); }
+.maito-landmark-goal-a3 { stop-color: var(--lg-indigo); }
+
+.maito-landmark-goal-read {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.maito-landmark-goal-num {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.maito-landmark-goal-of {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--lg-ink-2);
+}
+.maito-landmark-goal-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-landmark-goal-lift,
+  .maito-landmark-goal-fog,
+  .maito-landmark-goal-sharp,
+  .maito-landmark-goal-aurora,
+  .maito-landmark-goal[data-peek="true"] .maito-landmark-goal-lift,
+  .maito-landmark-goal[data-peek="true"] .maito-landmark-goal-fog,
+  .maito-landmark-goal[data-peek="true"] .maito-landmark-goal-sharp,
+  .maito-landmark-goal[data-done="true"] .maito-landmark-goal-aurora { transition: none; }
+  .maito-landmark-goal:hover .maito-landmark-goal-lift,
+  .maito-landmark-goal[data-peek="true"] .maito-landmark-goal-lift { transform: none; }
+}

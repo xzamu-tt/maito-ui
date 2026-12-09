@@ -1,0 +1,84 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-lit-swap-card{
+  --lsc-bg:var(--maito-surface,#ffffff);
+  --lsc-mist:var(--maito-mist,#fbfaff);
+  --lsc-ink:var(--maito-ink,#121016);
+  --lsc-ink-2:var(--maito-ink-2,#6e6880);
+  --lsc-line:var(--maito-line,rgba(18,16,22,.08));
+  --lsc-haze:var(--maito-haze,#dccbf8);
+  --lsc-accent:var(--maito-accent,#8f3df2);
+  --lsc-indigo:var(--maito-indigo,#6b4cf6);
+  --lsc-orchid:var(--maito-orchid,#b25cf0);
+  --lsc-row:80px;
+  position:relative;box-sizing:border-box;width:340px;max-width:100%;
+  border:1px solid var(--lsc-line);border-radius:16px;background:var(--lsc-bg);color:var(--lsc-ink);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-family:inherit;font-weight:500;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.maito-lit-swap-card-row{
+  box-sizing:border-box;height:var(--lsc-row);padding:0 116px 0 20px;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;
+}
+.maito-lit-swap-card-row + .maito-lit-swap-card-row{border-top:1px solid var(--lsc-line)}
+.maito-lit-swap-card-label{font-size:13px;line-height:16px;color:var(--lsc-ink-2)}
+
+.maito-lit-swap-card-num{
+  display:flex;font-size:26px;line-height:1.2;font-weight:600;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.maito-lit-swap-card-col{display:inline-block;height:1.2em;overflow:hidden}
+.maito-lit-swap-card-reel{
+  display:block;transform:translateY(calc(var(--d) * -10%));
+  transition:transform 700ms ease-in-out;transition-delay:calc(var(--i) * 30ms);
+}
+.maito-lit-swap-card-cell{display:block;height:1.2em}
+
+.maito-lit-swap-card-pill{
+  position:absolute;right:20px;box-sizing:border-box;width:76px;height:32px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--lsc-line);border-radius:999px;background:var(--lsc-mist);
+  font-size:13px;font-weight:600;
+  opacity:calc(1 - var(--k) * .5);will-change:transform;
+}
+.maito-lit-swap-card-pill-a{
+  top:calc(var(--lsc-row) / 2 - 16px);
+  transform:translate3d(calc(var(--k) * -10px),calc(var(--p) * (var(--lsc-row) + 1px)),0) scale(calc(1 - var(--k) * .12));
+}
+.maito-lit-swap-card-pill-b{
+  top:calc(var(--lsc-row) * 1.5 - 15px);
+  transform:translate3d(calc(var(--k) * 10px),calc(var(--p) * (var(--lsc-row) + 1px) * -1),0) scale(calc(1 - var(--k) * .12));
+}
+.maito-lit-swap-card-symbol{color:var(--lsc-accent)}
+
+.maito-lit-swap-card-glow,.maito-lit-swap-card-flip{
+  position:absolute;right:38px;top:calc(var(--lsc-row) - 20px);width:40px;height:40px;border-radius:999px;
+}
+.maito-lit-swap-card-glow{
+  background:linear-gradient(135deg,var(--lsc-bg),var(--lsc-haze) 30%,var(--lsc-orchid) 65%,var(--lsc-indigo));
+  opacity:var(--k);filter:blur(1px);
+  transform:rotate(calc(var(--p) * 180deg)) scale(calc(1 + var(--k) * .22));
+}
+.maito-lit-swap-card-flip{
+  display:grid;place-items:center;padding:0;margin:0;cursor:pointer;
+  border:1px solid var(--lsc-line);background:var(--lsc-bg);color:var(--lsc-ink);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 6px 14px -6px rgba(59,36,102,.22);
+  transition:transform 380ms cubic-bezier(.34,1.56,.64,1);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.maito-lit-swap-card-flip:hover{transform:translateY(-1px)}
+.maito-lit-swap-card-flip:active{
+  transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1);
+  box-shadow:0 1px 2px rgba(59,36,102,.12);
+}
+.maito-lit-swap-card-flip:focus-visible{outline:2px solid var(--lsc-accent);outline-offset:3px}
+.maito-lit-swap-card-icon{display:block;transform:rotate(calc(var(--p) * 180deg))}
+
+.maito-lit-swap-card-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-lit-swap-card-reel,.maito-lit-swap-card-flip,.maito-lit-swap-card-flip:active{transition:none}
+  .maito-lit-swap-card-flip:hover,.maito-lit-swap-card-flip:active{transform:none}
+}

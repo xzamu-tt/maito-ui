@@ -1,0 +1,195 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-onion-trail-root {
+  --ot-bg: var(--maito-surface, #ffffff);
+  --ot-ink: var(--maito-ink, #121016);
+  --ot-ink-2: var(--maito-ink-2, #6e6880);
+  --ot-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --ot-haze: var(--maito-haze, #dccbf8);
+  --ot-accent: var(--maito-accent, #8f3df2);
+  --ot-indigo: var(--maito-indigo, #6b4cf6);
+  --ot-orchid: var(--maito-orchid, #b25cf0);
+  --ot-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ot-feedback: cubic-bezier(.22, 1, .36, 1);
+  --ot-aurora: linear-gradient(120deg, var(--ot-bg) 0%, var(--ot-haze) 34%, var(--ot-orchid) 68%, var(--ot-indigo) 100%);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--ot-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-onion-trail-stage {
+  position: relative;
+  width: 100%;
+}
+
+/* one version: placed by an inline transform, shifted along the trail by a spring */
+.maito-onion-trail-ver {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.maito-onion-trail-live .maito-onion-trail-ver {
+  transition: transform 480ms var(--ot-spring), opacity 200ms var(--ot-feedback);
+}
+.maito-onion-trail-live .maito-onion-trail-ver.maito-onion-trail-still {
+  transition: none;
+}
+.maito-onion-trail-current {
+  cursor: default;
+}
+.maito-onion-trail-gone {
+  pointer-events: none;
+}
+
+.maito-onion-trail-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 12% 11%;
+  border: 1px solid var(--ot-line);
+  border-radius: 16px;
+  background: var(--ot-bg);
+  transition: transform 160ms var(--ot-feedback);
+}
+/* the shadow lives on a layer so that only its opacity animates */
+.maito-onion-trail-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ot-feedback);
+}
+.maito-onion-trail-current .maito-onion-trail-card::before {
+  opacity: 1;
+  transition-delay: 180ms;
+}
+
+/* hover whispers, press commits, release springs back */
+.maito-onion-trail-ver:not(.maito-onion-trail-current):hover .maito-onion-trail-card {
+  transform: translateY(-2px);
+}
+.maito-onion-trail-ver:not(.maito-onion-trail-current):hover .maito-onion-trail-card::before {
+  opacity: .7;
+}
+.maito-onion-trail-ver:not(.maito-onion-trail-current):active .maito-onion-trail-card {
+  transform: scale(.97);
+  transition-duration: 120ms;
+}
+.maito-onion-trail-ver:not(.maito-onion-trail-current):active .maito-onion-trail-card::before {
+  opacity: .25;
+}
+.maito-onion-trail-ver:not(:active) .maito-onion-trail-card {
+  transition-timing-function: var(--ot-spring);
+  transition-duration: 380ms;
+}
+.maito-onion-trail-ver:focus-visible .maito-onion-trail-card {
+  outline: 2px solid var(--ot-accent);
+  outline-offset: 3px;
+}
+
+.maito-onion-trail-label {
+  position: relative;
+  font-size: 1em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.maito-onion-trail-v {
+  margin-right: .06em;
+  font-size: .6em;
+  font-weight: 500;
+  color: var(--ot-ink-2);
+}
+
+/* aurora pill: marks the current version only */
+.maito-onion-trail-mark {
+  position: relative;
+  width: 22%;
+  height: .3em;
+  margin-bottom: .1em;
+  border-radius: 999px;
+  background: var(--ot-aurora);
+  opacity: 0;
+  transform: scaleX(.3);
+  transform-origin: 100% 50%;
+  transition: opacity 200ms var(--ot-feedback), transform 200ms var(--ot-feedback);
+}
+.maito-onion-trail-current .maito-onion-trail-mark {
+  opacity: 1;
+  transform: none;
+  transition: opacity 200ms var(--ot-feedback) 320ms, transform 420ms var(--ot-spring) 320ms;
+}
+
+/* aurora wash: the confirmed moment, fades to plain white once the card has landed */
+.maito-onion-trail-wash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ot-aurora);
+  opacity: 0;
+  pointer-events: none;
+  animation: maito-onion-trail-wash 900ms ease-in-out both;
+}
+@keyframes maito-onion-trail-wash {
+  0% { opacity: 0; }
+  22% { opacity: .9; }
+  100% { opacity: 0; }
+}
+
+/* wind-up: the restored card leans back before it flies to the front */
+.maito-onion-trail-wind {
+  animation: maito-onion-trail-wind 420ms var(--ot-feedback) both;
+}
+@keyframes maito-onion-trail-wind {
+  0% { transform: none; }
+  24% { transform: translateX(-7%) scale(.94); }
+  100% { transform: none; }
+}
+
+.maito-onion-trail-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-onion-trail-live .maito-onion-trail-ver,
+  .maito-onion-trail-card,
+  .maito-onion-trail-card::before,
+  .maito-onion-trail-mark,
+  .maito-onion-trail-current .maito-onion-trail-mark {
+    transition: none;
+  }
+  .maito-onion-trail-wash,
+  .maito-onion-trail-wind {
+    animation: none;
+  }
+  .maito-onion-trail-ver:not(.maito-onion-trail-current):hover .maito-onion-trail-card,
+  .maito-onion-trail-ver:not(.maito-onion-trail-current):active .maito-onion-trail-card {
+    transform: none;
+  }
+}

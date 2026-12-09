@@ -1,0 +1,116 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-voxel-seek{
+  --vs-bg:var(--maito-surface,#ffffff);
+  --vs-ink:var(--maito-ink,#121016);
+  --vs-ink-2:var(--maito-ink-2,#6e6880);
+  --vs-line:var(--maito-line,rgba(18,16,22,.08));
+  --vs-haze:var(--maito-haze,#dccbf8);
+  --vs-accent:var(--maito-accent,#8f3df2);
+  --vs-indigo:var(--maito-indigo,#6b4cf6);
+  --vs-orchid:var(--maito-orchid,#b25cf0);
+  --vs-h:48px;
+  --vs-w:0px;
+  --vs-pad:48px;
+  --vs-d:0ms;
+  --vs-spring:cubic-bezier(.34,1.56,.64,1);
+  --vs-feedback:cubic-bezier(.22,1,.36,1);
+  --vs-windup:cubic-bezier(.6,-.28,.4,1);
+  position:relative;
+  width:min(100%,480px);
+  height:var(--vs-h);
+  color:var(--vs-ink);
+  font:inherit;font-weight:500;font-size:15px;line-height:1.25;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.maito-voxel-seek-lens,.maito-voxel-seek-pill,.maito-voxel-seek-cap,.maito-voxel-seek-mid,
+.maito-voxel-seek-layer,.maito-voxel-seek-piece,.maito-voxel-seek-cube,.maito-voxel-seek-input{box-sizing:border-box}
+
+/* the button: a round target under the magnifier */
+.maito-voxel-seek-lens{
+  position:absolute;z-index:2;left:0;top:0;width:var(--vs-h);height:var(--vs-h);
+  border:0;padding:0;border-radius:999px;background:transparent;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.maito-voxel-seek-lens:focus-visible{outline:2px solid var(--vs-accent);outline-offset:3px}
+.maito-voxel-seek[data-open] .maito-voxel-seek-lens{pointer-events:none}
+
+/* the surface: two caps and a stretch, so the pill grows with transforms only */
+.maito-voxel-seek-pill,.maito-voxel-seek-layer{
+  position:absolute;inset:0;pointer-events:none;
+  transform-origin:calc(var(--vs-h) / 2) 50%;
+  transition:translate 420ms var(--vs-spring),scale 420ms var(--vs-spring),filter 420ms var(--vs-feedback);
+}
+.maito-voxel-seek-pill{
+  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 8px 12px rgba(59,36,102,.14));
+}
+.maito-voxel-seek-cap{
+  position:absolute;left:0;top:0;width:var(--vs-h);height:var(--vs-h);
+  border:1px solid var(--vs-line);border-radius:999px;background:var(--vs-bg);
+}
+.maito-voxel-seek-cap-end,.maito-voxel-seek-mid{transition:transform 440ms var(--vs-feedback) 220ms}
+.maito-voxel-seek-mid{
+  position:absolute;left:calc(var(--vs-h) / 2);top:0;
+  width:max(0px,calc(var(--vs-w) - var(--vs-h)));height:var(--vs-h);
+  border:solid var(--vs-line);border-width:1px 0;background:var(--vs-bg);
+  transform-origin:0 50%;transform:scaleX(0);
+}
+.maito-voxel-seek[data-open] .maito-voxel-seek-cap-end{transform:translateX(max(0px,calc(var(--vs-w) - var(--vs-h))));transition-delay:0ms}
+.maito-voxel-seek[data-open] .maito-voxel-seek-mid{transform:none;transition-delay:0ms}
+
+/* hover whispers, press commits, release springs back */
+.maito-voxel-seek-lens:hover~.maito-voxel-seek-pill,
+.maito-voxel-seek-lens:hover~.maito-voxel-seek-layer{translate:0 -1px}
+.maito-voxel-seek-lens:active~.maito-voxel-seek-pill,
+.maito-voxel-seek-lens:active~.maito-voxel-seek-layer{
+  translate:0 0;scale:.97;
+  transition:translate 140ms var(--vs-feedback),scale 140ms var(--vs-feedback),filter 140ms var(--vs-feedback);
+}
+.maito-voxel-seek-lens:active~.maito-voxel-seek-pill{
+  filter:drop-shadow(0 1px 1px rgba(59,36,102,.08)) drop-shadow(0 2px 4px rgba(59,36,102,.14));
+}
+
+/* cubes: wind up, travel, pop past full size, rest */
+.maito-voxel-seek-piece{
+  position:absolute;left:0;top:0;width:8px;height:8px;
+  transform-origin:0 0;scale:.5;
+  transition:translate 480ms var(--vs-windup) var(--vs-d),scale 480ms var(--vs-spring) var(--vs-d);
+}
+.maito-voxel-seek[data-open] .maito-voxel-seek-piece{scale:1}
+.maito-voxel-seek-cube{
+  --vs-t:var(--vs-ink);--vs-l:var(--vs-ink-2);--vs-r:var(--vs-ink-2);
+  position:absolute;inset:0;
+  background:var(--vs-r);
+  clip-path:polygon(0 0,75% 0,100% 25%,100% 100%,25% 100%,0 75%);
+}
+.maito-voxel-seek-cube::before,.maito-voxel-seek-cube::after{content:"";position:absolute}
+.maito-voxel-seek-cube::before{inset:0;background:var(--vs-l);clip-path:polygon(0 75%,75% 75%,100% 100%,25% 100%)}
+.maito-voxel-seek-cube::after{left:0;top:0;width:75%;height:75%;background:var(--vs-t)}
+.maito-voxel-seek-cube-lit{
+  --vs-t:linear-gradient(135deg,var(--vs-haze),var(--vs-orchid) 55%,var(--vs-indigo));
+  --vs-l:var(--vs-indigo);--vs-r:var(--vs-accent);
+  opacity:0;transition:opacity 320ms ease-in-out var(--vs-d);
+}
+.maito-voxel-seek[data-open] .maito-voxel-seek-cube-lit{opacity:1}
+
+.maito-voxel-seek-input{
+  position:absolute;z-index:1;inset:0;width:100%;height:100%;
+  padding:0 var(--vs-pad);border:0;border-radius:999px;outline:0;background:transparent;
+  color:var(--vs-ink);caret-color:var(--vs-accent);
+  font:inherit;letter-spacing:inherit;
+  opacity:0;pointer-events:none;transition:opacity 120ms var(--vs-feedback);
+}
+.maito-voxel-seek-input::placeholder{color:var(--vs-ink-2);opacity:1}
+.maito-voxel-seek[data-open] .maito-voxel-seek-input{opacity:1;pointer-events:auto;transition:opacity 200ms var(--vs-feedback) 300ms}
+.maito-voxel-seek-input:focus-visible{outline:2px solid var(--vs-accent);outline-offset:3px}
+
+.maito-voxel-seek-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-voxel-seek-pill,.maito-voxel-seek-layer,.maito-voxel-seek-cap-end,.maito-voxel-seek-mid,
+  .maito-voxel-seek-piece,.maito-voxel-seek-cube-lit,.maito-voxel-seek-input,
+  .maito-voxel-seek[data-open] .maito-voxel-seek-cap-end,.maito-voxel-seek[data-open] .maito-voxel-seek-mid,
+  .maito-voxel-seek[data-open] .maito-voxel-seek-input,
+  .maito-voxel-seek-lens:active~.maito-voxel-seek-pill,.maito-voxel-seek-lens:active~.maito-voxel-seek-layer{transition:none}
+}

@@ -1,0 +1,186 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-peel-stack {
+  --ps-bg: var(--maito-surface, #ffffff);
+  --ps-mist: var(--maito-mist, #fbfaff);
+  --ps-ink: var(--maito-ink, #121016);
+  --ps-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ps-haze: var(--maito-haze, #dccbf8);
+  --ps-accent: var(--maito-accent, #8f3df2);
+  --ps-indigo: var(--maito-indigo, #6b4cf6);
+  --ps-orchid: var(--maito-orchid, #b25cf0);
+  --ps-dir: 1;
+  --ps-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ps-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: 16px;
+  color: var(--ps-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-peel-stack-slot,
+.maito-peel-stack-disc {
+  position: absolute;
+  left: 19%;
+  top: 13%;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.maito-peel-stack-slot {
+  background: var(--ps-mist);
+  border: 1px solid var(--ps-line);
+  transform: translateY(18px) scale(0.86);
+}
+
+/* rest: each disc sits one step lower and smaller; the fifth waits unseen */
+.maito-peel-stack-disc {
+  transition: transform 460ms var(--ps-spring), opacity 200ms var(--ps-snap);
+  will-change: transform;
+}
+.maito-peel-stack-disc[data-d="0"] { cursor: grab; touch-action: pan-y; }
+.maito-peel-stack-disc[data-d="1"] { transform: translateY(14px) scale(0.94); transition-delay: 30ms; }
+.maito-peel-stack-disc[data-d="2"] { transform: translateY(27px) scale(0.88); transition-delay: 60ms; }
+.maito-peel-stack-disc[data-d="3"] { transform: translateY(39px) scale(0.82); transition-delay: 90ms; }
+.maito-peel-stack-disc[data-d="4"] { transform: translateY(39px) scale(0.82); opacity: 0; transition-delay: 90ms; }
+
+/* anticipation: while the top disc is held, the stack below draws in */
+.maito-peel-stack[data-press] .maito-peel-stack-disc[data-d="1"] { transform: translateY(10px) scale(0.94); }
+.maito-peel-stack[data-press] .maito-peel-stack-disc[data-d="2"] { transform: translateY(20px) scale(0.88); }
+.maito-peel-stack[data-press] .maito-peel-stack-disc[data-d="3"] { transform: translateY(30px) scale(0.82); }
+.maito-peel-stack[data-press] .maito-peel-stack-disc {
+  transition: transform 180ms var(--ps-snap), opacity 200ms var(--ps-snap);
+  transition-delay: 0ms;
+}
+
+/* the held disc follows the pointer with no easing */
+.maito-peel-stack .maito-peel-stack-disc[data-drag] { transition: none; cursor: grabbing; }
+
+/* flung by pointer: keeps the release speed (duration set inline) */
+.maito-peel-stack-disc[data-state="out"] {
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 320ms var(--ps-snap), opacity 260ms ease-in 60ms;
+}
+/* sent by key or prop: small counter-move, then away */
+.maito-peel-stack-disc[data-state="key"] {
+  pointer-events: none;
+  animation: maito-peel-stack-out 520ms var(--ps-snap) both;
+}
+/* coming back: placed at the side, then released to spring home */
+.maito-peel-stack-disc[data-state="in"] {
+  opacity: 0;
+  transition: none;
+  transform: translate(calc(var(--ps-dir) * 210px), -10px) rotate(calc(var(--ps-dir) * 13deg)) scale(0.9);
+}
+
+.maito-peel-stack-body,
+.maito-peel-stack-shadow,
+.maito-peel-stack-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.maito-peel-stack-body { transition: transform 420ms var(--ps-spring); }
+.maito-peel-stack-disc[data-drag] .maito-peel-stack-body {
+  transform: scale(0.97);
+  transition: transform 140ms var(--ps-snap);
+}
+
+.maito-peel-stack-shadow {
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  opacity: 0.4;
+  transition: opacity 180ms var(--ps-snap), transform 180ms var(--ps-snap);
+}
+.maito-peel-stack-disc[data-d="0"] .maito-peel-stack-shadow { opacity: 1; }
+.maito-peel-stack-disc[data-drag] .maito-peel-stack-shadow { opacity: 0.55; transform: scale(0.96); }
+
+/* aurora rim: only on the disc that is about to leave or leaving */
+.maito-peel-stack-aurora {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--ps-bg), var(--ps-haze), var(--ps-orchid), var(--ps-indigo), var(--ps-orchid), var(--ps-haze), var(--ps-bg));
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 180ms var(--ps-snap), transform 380ms var(--ps-spring);
+}
+.maito-peel-stack-disc[data-armed] .maito-peel-stack-aurora,
+.maito-peel-stack-disc[data-state="out"] .maito-peel-stack-aurora,
+.maito-peel-stack-disc[data-state="key"] .maito-peel-stack-aurora {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.maito-peel-stack-face {
+  display: grid;
+  place-items: center;
+  background: var(--ps-bg);
+  border: 1px solid var(--ps-line);
+  font-size: clamp(34px, 15vw, 52px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.maito-peel-stack-disc[data-d="1"] .maito-peel-stack-face,
+.maito-peel-stack-disc[data-d="2"] .maito-peel-stack-face,
+.maito-peel-stack-disc[data-d="3"] .maito-peel-stack-face,
+.maito-peel-stack-disc[data-d="4"] .maito-peel-stack-face {
+  background: var(--ps-mist);
+}
+
+.maito-peel-stack:focus-visible .maito-peel-stack-disc[data-d="0"] .maito-peel-stack-face {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 4px;
+}
+.maito-peel-stack:focus-visible .maito-peel-stack-slot {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 4px;
+}
+
+.maito-peel-stack-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .maito-peel-stack-disc[data-d="0"]:hover:not([data-drag]) {
+    transform: translateY(-2px);
+    transition: transform 160ms var(--ps-snap);
+  }
+}
+
+@keyframes maito-peel-stack-out {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  24% { transform: translate(calc(var(--ps-dir) * -12px), 2px) rotate(calc(var(--ps-dir) * -3deg)) scale(0.97); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(calc(var(--ps-dir) * 210px), -10px) rotate(calc(var(--ps-dir) * 13deg)) scale(0.9); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-peel-stack .maito-peel-stack-disc,
+  .maito-peel-stack .maito-peel-stack-body,
+  .maito-peel-stack .maito-peel-stack-shadow,
+  .maito-peel-stack .maito-peel-stack-aurora {
+    transition: none;
+    animation: none;
+  }
+  .maito-peel-stack .maito-peel-stack-disc[data-state="key"] { opacity: 0; }
+}

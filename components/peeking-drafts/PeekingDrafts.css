@@ -1,0 +1,264 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-peeking-drafts-root {
+  --pd-bg: var(--maito-surface, #ffffff);
+  --pd-ink: var(--maito-ink, #121016);
+  --pd-ink-2: var(--maito-ink-2, #6e6880);
+  --pd-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --pd-haze: var(--maito-haze, #dccbf8);
+  --pd-accent: var(--maito-accent, #8f3df2);
+  --pd-indigo: var(--maito-indigo, #6b4cf6);
+  --pd-orchid: var(--maito-orchid, #b25cf0);
+  --pd-strip: 14px;
+  --pd-tail: 56px;
+  --pd-reach: 14px;
+  --pd-d: 0ms;
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  padding: 24px 16px;
+  color: var(--pd-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-peeking-drafts-deck {
+  position: relative;
+  width: min(280px, calc(100% - var(--pd-tail)));
+  height: 184px;
+  margin-right: var(--pd-tail);
+}
+
+/* slot position: the stack re-shuffles with a spring, one sheet after another */
+.maito-peeking-drafts-sheet {
+  position: absolute;
+  inset: 0;
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--pd-d);
+}
+
+.maito-peeking-drafts-instant {
+  transition: none;
+}
+
+.maito-peeking-drafts-paper {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  overflow: hidden;
+  background: var(--pd-bg);
+  border: 1px solid var(--pd-line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* hover is a whisper, press pushes the edge out before the pull */
+.maito-peeking-drafts-hover > .maito-peeking-drafts-paper {
+  transform: translate3d(2px, 0, 0);
+}
+
+.maito-peeking-drafts-press > .maito-peeking-drafts-paper {
+  transform: translate3d(5px, 0, 0);
+}
+
+/* static shadow of the current card, cast on the edges behind it */
+.maito-peeking-drafts-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgba(59, 36, 102, 0.08),
+    0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  pointer-events: none;
+}
+
+.maito-peeking-drafts-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.maito-peeking-drafts-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.maito-peeking-drafts-when {
+  flex: 1;
+  color: var(--pd-ink-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-peeking-drafts-badge {
+  position: relative;
+  flex: none;
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid var(--pd-line);
+  border-radius: 999px;
+  color: var(--pd-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+}
+
+/* aurora dot: only the current version carries it */
+.maito-peeking-drafts-dot {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 7px 0 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--pd-bg),
+    var(--pd-haze) 30%,
+    var(--pd-orchid) 65%,
+    var(--pd-indigo)
+  );
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1) 140ms,
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+}
+
+.maito-peeking-drafts-current .maito-peeking-drafts-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.maito-peeking-drafts-line {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.75;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* confirmed moment: one aurora sheen follows the pull across the landed card */
+.maito-peeking-drafts-fresh > .maito-peeking-drafts-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 22%,
+    var(--pd-bg) 36%,
+    var(--pd-haze) 46%,
+    var(--pd-orchid) 56%,
+    var(--pd-indigo) 66%,
+    transparent 80%
+  );
+  opacity: 0;
+  pointer-events: none;
+  animation: maito-peeking-drafts-sheen 820ms ease-in-out both;
+}
+
+@keyframes maito-peeking-drafts-sheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(90%, 0, 0);
+  }
+  35% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-90%, 0, 0);
+  }
+}
+
+/* the pulled sheet: slides over the card, clipped where its own edge ends */
+.maito-peeking-drafts-pull {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -24px;
+  right: calc(-1 * var(--pd-reach));
+  z-index: 35;
+  overflow: hidden;
+  border-radius: 0 16px 16px 0;
+  pointer-events: none;
+}
+
+.maito-peeking-drafts-pull > .maito-peeking-drafts-paper {
+  right: auto;
+  left: 24px;
+  width: calc(100% - 24px - var(--pd-reach));
+  box-shadow:
+    0 1px 2px rgba(59, 36, 102, 0.08),
+    -12px 0 24px -12px rgba(59, 36, 102, 0.22);
+  cursor: grabbing;
+  pointer-events: auto;
+  touch-action: pan-y;
+  transition: none;
+  will-change: transform;
+}
+
+.maito-peeking-drafts-edges {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.maito-peeking-drafts-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--pd-strip);
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0 16px 16px 0;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
+.maito-peeking-drafts-edge:focus-visible {
+  outline: 2px solid var(--pd-accent);
+  outline-offset: 1px;
+}
+
+.maito-peeking-drafts-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-peeking-drafts-sheet,
+  .maito-peeking-drafts-paper,
+  .maito-peeking-drafts-dot {
+    transition: none;
+  }
+
+  .maito-peeking-drafts-fresh > .maito-peeking-drafts-paper::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,104 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-sparkle-fan-menu-root{
+  --sfm-bg:var(--maito-surface,#ffffff);
+  --sfm-ink:var(--maito-ink,#121016);
+  --sfm-ink-2:var(--maito-ink-2,#6e6880);
+  --sfm-line:var(--maito-line,rgba(18,16,22,.08));
+  --sfm-haze:var(--maito-haze,#dccbf8);
+  --sfm-accent:var(--maito-accent,#8f3df2);
+  --sfm-indigo:var(--maito-indigo,#6b4cf6);
+  --sfm-orchid:var(--maito-orchid,#b25cf0);
+  --sfm-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  --sfm-shadow-press:0 1px 2px rgba(59,36,102,.12),0 4px 10px -6px rgba(59,36,102,.22);
+  --sfm-spring:cubic-bezier(.34,1.56,.64,1);
+  --sfm-quick:cubic-bezier(.22,1,.36,1);
+  --sfm-size:56px;--sfm-tool:48px;--sfm-plus:20px;--sfm-a0:-90deg;
+  position:relative;display:inline-block;width:var(--sfm-size);height:var(--sfm-size);vertical-align:middle;
+  font:inherit;font-weight:500;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;
+}
+.maito-sparkle-fan-menu-compact{--sfm-size:40px;--sfm-tool:40px;--sfm-plus:16px}
+.maito-sparkle-fan-menu-corner{--sfm-a0:-135deg}
+.maito-sparkle-fan-menu-open{z-index:40}
+.maito-sparkle-fan-menu-root *,.maito-sparkle-fan-menu-root *::before,.maito-sparkle-fan-menu-root *::after{box-sizing:border-box}
+.maito-sparkle-fan-menu-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+/* center button: hover whispers, press commits, release springs back */
+.maito-sparkle-fan-menu-center{
+  position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:0;
+  border:1px solid var(--sfm-line);border-radius:999px;background:var(--sfm-bg);color:var(--sfm-ink);
+  box-shadow:var(--sfm-shadow);cursor:pointer;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  transition:transform 420ms var(--sfm-spring);
+}
+.maito-sparkle-fan-menu-center:hover{transform:translateY(-1px)}
+.maito-sparkle-fan-menu-center:active{transform:scale(.97);box-shadow:var(--sfm-shadow-press);transition:transform 140ms var(--sfm-quick)}
+.maito-sparkle-fan-menu-open .maito-sparkle-fan-menu-center{color:var(--sfm-accent)}
+
+/* the plus leans back on press, then swings round to a cross */
+.maito-sparkle-fan-menu-plus{position:relative;width:var(--sfm-plus);height:var(--sfm-plus);transition:transform 480ms var(--sfm-spring)}
+.maito-sparkle-fan-menu-plus::before,.maito-sparkle-fan-menu-plus::after{
+  content:"";position:absolute;left:0;top:50%;width:100%;height:2px;margin-top:-1px;border-radius:999px;background:currentColor;
+}
+.maito-sparkle-fan-menu-plus::after{transform:rotate(90deg)}
+.maito-sparkle-fan-menu-center:active .maito-sparkle-fan-menu-plus{transform:rotate(-14deg);transition:transform 140ms var(--sfm-quick)}
+.maito-sparkle-fan-menu-open .maito-sparkle-fan-menu-plus{transform:rotate(45deg)}
+.maito-sparkle-fan-menu-open .maito-sparkle-fan-menu-center:active .maito-sparkle-fan-menu-plus{transform:rotate(59deg)}
+
+/* the fan: each tool travels along the arc from the center */
+.maito-sparkle-fan-menu-menu{
+  position:absolute;left:50%;top:50%;width:0;height:0;margin:0;padding:0;list-style:none;z-index:2;
+  visibility:hidden;transition:visibility 0s 420ms;
+}
+.maito-sparkle-fan-menu-open .maito-sparkle-fan-menu-menu{visibility:visible;transition:none}
+.maito-sparkle-fan-menu-tool{
+  position:absolute;left:calc(var(--sfm-tool) / -2);top:calc(var(--sfm-tool) / -2);width:var(--sfm-tool);height:var(--sfm-tool);
+  padding:0;border:0;border-radius:999px;background:none;cursor:pointer;opacity:0;
+  transform:rotate(var(--sfm-a0)) translateX(0px) rotate(calc(var(--sfm-a0) * -1)) scale(.5);
+  transition:transform 260ms var(--sfm-quick) calc((var(--sfm-n) - 1 - var(--sfm-i)) * 25ms),opacity 180ms var(--sfm-quick) calc((var(--sfm-n) - 1 - var(--sfm-i)) * 25ms);
+}
+.maito-sparkle-fan-menu-open .maito-sparkle-fan-menu-tool{
+  opacity:1;transform:rotate(var(--sfm-a)) translateX(var(--sfm-r)) rotate(calc(var(--sfm-a) * -1)) scale(1);
+  transition:transform 500ms var(--sfm-spring) calc(var(--sfm-i) * 40ms),opacity 160ms var(--sfm-quick) calc(var(--sfm-i) * 40ms);
+}
+.maito-sparkle-fan-menu-face{
+  position:absolute;inset:0;display:grid;place-items:center;border-radius:999px;
+  border:1px solid var(--sfm-line);background:var(--sfm-bg);color:var(--sfm-ink-2);box-shadow:var(--sfm-shadow);
+  transition:transform 420ms var(--sfm-spring);
+}
+.maito-sparkle-fan-menu-icon{
+  position:relative;display:block;width:20px;height:20px;
+  fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+.maito-sparkle-fan-menu-focus .maito-sparkle-fan-menu-face{transform:translateY(-2px) scale(1.04);color:var(--sfm-accent)}
+.maito-sparkle-fan-menu-tool:active .maito-sparkle-fan-menu-face{transform:scale(.97);box-shadow:var(--sfm-shadow-press);transition:transform 140ms var(--sfm-quick)}
+
+/* the chosen tool: aurora floods in, the face dips then pops, one ring leaves */
+.maito-sparkle-fan-menu-aurora{
+  position:absolute;inset:-1px;border-radius:999px;opacity:0;
+  background:linear-gradient(140deg,var(--sfm-bg) 0%,var(--sfm-haze) 20%,var(--sfm-orchid) 60%,var(--sfm-indigo) 100%);
+  transition:opacity 160ms var(--sfm-quick);
+}
+.maito-sparkle-fan-menu-face::after{
+  content:"";position:absolute;inset:-2px;border-radius:999px;border:2px solid var(--sfm-orchid);opacity:0;pointer-events:none;
+}
+.maito-sparkle-fan-menu-picked .maito-sparkle-fan-menu-face{color:var(--sfm-bg);animation:maito-sparkle-fan-menu-pop 380ms var(--sfm-quick)}
+.maito-sparkle-fan-menu-picked .maito-sparkle-fan-menu-aurora{opacity:1}
+.maito-sparkle-fan-menu-picked .maito-sparkle-fan-menu-face::after{animation:maito-sparkle-fan-menu-ring 380ms var(--sfm-quick)}
+@keyframes maito-sparkle-fan-menu-pop{
+  0%{transform:translateY(-2px) scale(1.04)}
+  28%{transform:translateY(0) scale(.93)}
+  66%{transform:translateY(-2px) scale(1.16)}
+  100%{transform:translateY(-2px) scale(1.04)}
+}
+@keyframes maito-sparkle-fan-menu-ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+
+.maito-sparkle-fan-menu-center:focus-visible{outline:2px solid var(--sfm-accent);outline-offset:3px}
+.maito-sparkle-fan-menu-tool:focus-visible{outline:none}
+.maito-sparkle-fan-menu-tool:focus-visible .maito-sparkle-fan-menu-face{outline:2px solid var(--sfm-accent);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-sparkle-fan-menu-root *,.maito-sparkle-fan-menu-root *::after,
+  .maito-sparkle-fan-menu-open .maito-sparkle-fan-menu-tool,.maito-sparkle-fan-menu-open .maito-sparkle-fan-menu-menu{animation:none!important;transition:none!important}
+}

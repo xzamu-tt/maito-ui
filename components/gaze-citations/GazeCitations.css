@@ -1,0 +1,231 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-gaze-citations {
+  --gzc-bg: var(--maito-surface, #ffffff);
+  --gzc-mist: var(--maito-mist, #fbfaff);
+  --gzc-ink: var(--maito-ink, #121016);
+  --gzc-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --gzc-haze: var(--maito-haze, #dccbf8);
+  --gzc-accent: var(--maito-accent, #8f3df2);
+  --gzc-indigo: var(--maito-indigo, #6b4cf6);
+  --gzc-orchid: var(--maito-orchid, #b25cf0);
+  --gzc-w: 76px;
+  --gzc-h: 48px;
+  --gzc-pad: 6px;
+  --gzc-pupil: 28px;
+  --gzc-type: 13px;
+  --gzc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --gzc-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: inline-flex;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}
+
+.maito-gaze-citations[data-size="compact"] {
+  --gzc-w: 56px;
+  --gzc-h: 36px;
+  --gzc-pad: 5px;
+  --gzc-pupil: 20px;
+  --gzc-type: 11px;
+}
+
+/* the socket */
+.maito-gaze-citations-eye {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: var(--gzc-w);
+  height: var(--gzc-h);
+  margin: 0;
+  padding: var(--gzc-pad);
+  border: 1px solid var(--gzc-line);
+  border-radius: 999px;
+  background: var(--gzc-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  color: var(--gzc-bg);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 460ms var(--gzc-spring);
+}
+
+/* the deep shadow lives on its own layer so a press can tighten it */
+.maito-gaze-citations-eye::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  pointer-events: none;
+  transition: opacity 160ms var(--gzc-snap);
+}
+
+@media (hover: hover) {
+  .maito-gaze-citations-eye:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-gaze-citations-eye:active {
+  transform: scale(0.97);
+  transition-duration: 140ms;
+  transition-timing-function: var(--gzc-snap);
+}
+
+.maito-gaze-citations-eye:active::before {
+  opacity: 0.35;
+}
+
+.maito-gaze-citations-eye:focus-visible {
+  outline: 2px solid var(--gzc-accent);
+  outline-offset: 3px;
+}
+
+/* the opening: scales as the lid */
+.maito-gaze-citations-hole {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--gzc-line);
+  border-radius: 999px;
+  background: var(--gzc-mist);
+  overflow: hidden;
+  transition: transform 480ms var(--gzc-spring);
+}
+
+/* ink that fills the slit while the lid is shut */
+.maito-gaze-citations-hole::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gzc-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--gzc-snap);
+}
+
+.maito-gaze-citations-eye[data-lid="closed"] .maito-gaze-citations-hole {
+  transform: scale(0.94, 0.1);
+  transition: transform 180ms var(--gzc-snap);
+}
+
+.maito-gaze-citations-eye[data-lid="squint"] .maito-gaze-citations-hole {
+  transform: scale(1.04, 0.05);
+  transition: transform 140ms var(--gzc-snap);
+}
+
+.maito-gaze-citations-eye[data-lid="closed"] .maito-gaze-citations-hole::after,
+.maito-gaze-citations-eye[data-lid="squint"] .maito-gaze-citations-hole::after {
+  opacity: 1;
+  transition-duration: 120ms;
+}
+
+/* moved by the gaze spring */
+.maito-gaze-citations-gaze {
+  display: block;
+  will-change: transform;
+}
+
+.maito-gaze-citations-pupil {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gzc-pupil);
+  height: var(--gzc-pupil);
+  border-radius: 999px;
+  background: var(--gzc-ink);
+  overflow: hidden;
+  transition:
+    transform 440ms var(--gzc-spring) 45ms,
+    opacity 160ms var(--gzc-snap) 45ms;
+}
+
+.maito-gaze-citations-eye[data-lid="closed"] .maito-gaze-citations-pupil,
+.maito-gaze-citations-eye[data-lid="squint"] .maito-gaze-citations-pupil {
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    transform 140ms var(--gzc-snap),
+    opacity 100ms var(--gzc-snap);
+}
+
+/* aurora: only while the citation is selected */
+.maito-gaze-citations-pupil::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 28% 22%,
+    var(--gzc-bg) 0%,
+    var(--gzc-haze) 14%,
+    var(--gzc-orchid) 40%,
+    var(--gzc-indigo) 82%
+  );
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 200ms var(--gzc-snap),
+    opacity 200ms var(--gzc-snap);
+}
+
+.maito-gaze-citations-eye[aria-pressed="true"] .maito-gaze-citations-pupil::before {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    transform 480ms var(--gzc-spring) 120ms,
+    opacity 180ms var(--gzc-snap) 120ms;
+}
+
+.maito-gaze-citations-num {
+  position: relative;
+  font-size: var(--gzc-type);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: maito-gaze-citations-roll 320ms var(--gzc-snap) both;
+}
+
+@keyframes maito-gaze-citations-roll {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+
+.maito-gaze-citations-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-gaze-citations-eye,
+  .maito-gaze-citations-eye::before,
+  .maito-gaze-citations-hole,
+  .maito-gaze-citations-hole::after,
+  .maito-gaze-citations-pupil,
+  .maito-gaze-citations-pupil::before {
+    transition: none !important;
+  }
+
+  .maito-gaze-citations-eye:hover,
+  .maito-gaze-citations-eye:active {
+    transform: none;
+  }
+
+  .maito-gaze-citations-num {
+    animation: none;
+  }
+}

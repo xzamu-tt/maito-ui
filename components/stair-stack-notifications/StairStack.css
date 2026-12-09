@@ -1,0 +1,268 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-stair-stack-notifications {
+  --ssn-bg: var(--maito-surface, #ffffff);
+  --ssn-mist: var(--maito-mist, #fbfaff);
+  --ssn-ink: var(--maito-ink, #121016);
+  --ssn-ink-2: var(--maito-ink-2, #6e6880);
+  --ssn-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ssn-haze: var(--maito-haze, #dccbf8);
+  --ssn-accent: var(--maito-accent, #8f3df2);
+  --ssn-indigo: var(--maito-indigo, #6b4cf6);
+  --ssn-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 376px);
+  padding: 20px 16px 40px;
+  overflow: hidden;
+  color: var(--ssn-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.maito-stair-stack-notifications-stack {
+  display: grid;
+  padding: 24px 24px 0 0;
+}
+
+/* Each card sits one 8px stair up and right of the one in front of it. */
+.maito-stair-stack-notifications-card {
+  --ssn-k: 0;
+  --ssn-dx: 0px;
+  --ssn-ms: 320ms;
+  grid-area: 1 / 1;
+  min-width: 0;
+  border-radius: 16px;
+  outline: none;
+  pointer-events: none;
+  transform: translate(calc(var(--ssn-k) * 8px), calc(var(--ssn-k) * -8px));
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--ssn-k) * 40ms);
+}
+
+.maito-stair-stack-notifications-card[data-k="0"] {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.maito-stair-stack-notifications-card:focus-visible {
+  outline: 2px solid var(--ssn-accent);
+  outline-offset: 3px;
+}
+
+.maito-stair-stack-notifications-inner {
+  position: relative;
+  isolation: isolate;
+  border-radius: 16px;
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Shadow layer: only the front card casts it. */
+.maito-stair-stack-notifications-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-stair-stack-notifications-card[data-k="0"] .maito-stair-stack-notifications-inner::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .maito-stair-stack-notifications-card[data-k="0"]:hover .maito-stair-stack-notifications-inner {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-stair-stack-notifications-card[data-k="0"]:active .maito-stair-stack-notifications-inner {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-stair-stack-notifications-card[data-k="0"]:active .maito-stair-stack-notifications-inner::before {
+  opacity: 0.45;
+}
+
+.maito-stair-stack-notifications-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px 14px 16px;
+  border: 1px solid var(--ssn-line);
+  border-radius: 16px;
+  background: var(--ssn-bg);
+  background-clip: padding-box;
+}
+
+/* Aurora ring: shows only once the swipe is committed. */
+.maito-stair-stack-notifications-content::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: 18px;
+  background: linear-gradient(120deg, var(--ssn-bg), var(--ssn-haze) 30%, var(--ssn-orchid) 68%, var(--ssn-indigo));
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-stair-stack-notifications-inner[data-armed] .maito-stair-stack-notifications-content::before {
+  opacity: 1;
+}
+
+.maito-stair-stack-notifications-text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.maito-stair-stack-notifications-title,
+.maito-stair-stack-notifications-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.maito-stair-stack-notifications-title {
+  font-weight: 600;
+}
+
+.maito-stair-stack-notifications-detail {
+  color: var(--ssn-ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-stair-stack-notifications-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ssn-ink-2);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-stair-stack-notifications-close:hover {
+  background: var(--ssn-mist);
+  color: var(--ssn-ink);
+}
+
+.maito-stair-stack-notifications-close:active {
+  transform: scale(0.9);
+}
+
+.maito-stair-stack-notifications-close:focus-visible {
+  outline: 2px solid var(--ssn-accent);
+  outline-offset: 1px;
+}
+
+.maito-stair-stack-notifications-cross {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* A card that steps onto the last stair. */
+.maito-stair-stack-notifications-inner[data-enter] {
+  animation: maito-stair-stack-notifications-in 440ms cubic-bezier(0.34, 1.56, 0.64, 1) 140ms backwards;
+}
+
+/* The dismissed card: thrown from where the pointer let go, or wound up and sent off. */
+.maito-stair-stack-notifications-card[data-leave] {
+  pointer-events: none;
+  cursor: default;
+  transition: none;
+}
+
+.maito-stair-stack-notifications-card[data-leave="throw"] .maito-stair-stack-notifications-inner {
+  animation: maito-stair-stack-notifications-throw var(--ssn-ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.maito-stair-stack-notifications-card[data-leave="key"] .maito-stair-stack-notifications-inner {
+  animation: maito-stair-stack-notifications-key 440ms linear forwards;
+}
+
+.maito-stair-stack-notifications-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes maito-stair-stack-notifications-in {
+  from {
+    opacity: 0;
+    transform: translate(8px, -8px);
+  }
+}
+
+@keyframes maito-stair-stack-notifications-throw {
+  from {
+    opacity: 1;
+    transform: translateX(var(--ssn-dx)) scale(0.97);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--ssn-dx) + 70%)) scale(0.97);
+  }
+}
+
+@keyframes maito-stair-stack-notifications-key {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  26% {
+    opacity: 1;
+    transform: translateX(-8px) scale(0.98);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(70%) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-stair-stack-notifications-card,
+  .maito-stair-stack-notifications-inner,
+  .maito-stair-stack-notifications-inner::before,
+  .maito-stair-stack-notifications-content::before,
+  .maito-stair-stack-notifications-close {
+    transition: none;
+    animation: none;
+  }
+
+  .maito-stair-stack-notifications-card[data-leave] {
+    visibility: hidden;
+  }
+
+  .maito-stair-stack-notifications-card[data-leave] .maito-stair-stack-notifications-inner,
+  .maito-stair-stack-notifications-inner[data-enter] {
+    animation: none;
+  }
+}

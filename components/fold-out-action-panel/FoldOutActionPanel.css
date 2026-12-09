@@ -1,0 +1,114 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-fold-out-action-panel{
+  --foap-bg:var(--maito-surface, #ffffff);
+  --foap-ink:var(--maito-ink, #121016);
+  --foap-ink-2:var(--maito-ink-2, #6e6880);
+  --foap-line:var(--maito-line, rgba(18,16,22,.08));
+  --foap-haze:var(--maito-haze, #dccbf8);
+  --foap-accent:var(--maito-accent, #8f3df2);
+  --foap-indigo:var(--maito-indigo, #6b4cf6);
+  --foap-orchid:var(--maito-orchid, #b25cf0);
+  --foap-spring:cubic-bezier(.34,1.56,.64,1);
+  --foap-snap:cubic-bezier(.22,1,.36,1);
+  --foap-row:40px;
+  position:relative;display:inline-block;
+  color:var(--foap-ink);
+  font-size:14px;line-height:1.2;font-weight:500;letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* the trigger: hover whispers, press commits, release springs back */
+.maito-fold-out-action-panel-trigger{
+  display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 18px;margin:0;box-sizing:border-box;
+  border:1px solid var(--foap-line);border-radius:999px;background:var(--foap-bg);color:inherit;
+  font:inherit;font-weight:600;letter-spacing:inherit;cursor:pointer;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .44s var(--foap-spring);
+}
+.maito-fold-out-action-panel-trigger:hover{transform:translateY(-1px)}
+.maito-fold-out-action-panel-trigger:active{
+  transform:scale(.97);box-shadow:0 1px 2px rgba(59,36,102,.12);
+  transition:transform .14s var(--foap-snap);
+}
+.maito-fold-out-action-panel-trigger:focus-visible{outline:2px solid var(--foap-accent);outline-offset:3px}
+.maito-fold-out-action-panel-chevron{
+  width:12px;height:12px;flex:none;fill:none;stroke:var(--foap-ink-2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .44s var(--foap-spring);
+}
+.maito-fold-out-action-panel-open .maito-fold-out-action-panel-chevron{transform:rotate(180deg);stroke:var(--foap-accent)}
+
+/* the panel: hinged on its top edge, folded away when closed */
+.maito-fold-out-action-panel-panel{
+  position:absolute;z-index:10;top:calc(100% + 8px);left:50%;width:220px;margin-left:-110px;padding:6px;box-sizing:border-box;
+  border:1px solid var(--foap-line);border-radius:16px;background:var(--foap-bg);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  transform-origin:50% 0;transform:perspective(700px) rotateX(-32deg) scale(.94);
+  opacity:0;visibility:hidden;
+  transition:transform .2s var(--foap-snap) .1s,opacity .14s linear .12s,visibility 0s linear .3s;
+}
+.maito-fold-out-action-panel-open .maito-fold-out-action-panel-panel{
+  transform:perspective(700px) rotateX(0deg) scale(1);opacity:1;visibility:visible;
+  transition:transform .46s var(--foap-spring),opacity .12s linear,visibility 0s;
+}
+
+/* each row flips down from its own top edge; the last one in is the first one out */
+.maito-fold-out-action-panel-item{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;height:var(--foap-row);margin:0;padding:0 12px 0 14px;box-sizing:border-box;
+  border:0;border-radius:999px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transform-origin:50% 0;transform:perspective(600px) rotateX(-90deg);opacity:0;
+  transition:transform .16s var(--foap-snap),opacity .1s linear;
+  transition-delay:calc((var(--foap-n) - 1 - var(--foap-i)) * 25ms);
+}
+.maito-fold-out-action-panel-open .maito-fold-out-action-panel-item{
+  transform:perspective(600px) rotateX(0deg);opacity:1;
+  transition:transform .46s var(--foap-spring),opacity .12s linear;
+  transition-delay:calc(60ms + var(--foap-i) * 35ms);
+}
+.maito-fold-out-action-panel-item:focus-visible{outline:2px solid var(--foap-accent);outline-offset:-2px}
+.maito-fold-out-action-panel-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* one highlight glides between the rows; it turns aurora when a row is chosen */
+.maito-fold-out-action-panel-glide{
+  position:absolute;left:6px;right:6px;top:6px;height:var(--foap-row);border-radius:999px;overflow:hidden;pointer-events:none;
+  transform:translateY(calc(var(--foap-at) * var(--foap-row)));opacity:0;
+  transition:transform .18s var(--foap-snap),opacity .16s linear;
+}
+.maito-fold-out-action-panel-glide::before,.maito-fold-out-action-panel-glide::after{content:"";position:absolute;inset:0}
+.maito-fold-out-action-panel-glide::before{background:var(--foap-haze);opacity:.38}
+.maito-fold-out-action-panel-glide::after{
+  background:linear-gradient(100deg,var(--foap-bg) 0%,var(--foap-haze) 34%,var(--foap-orchid) 72%,var(--foap-indigo) 100%);
+  opacity:0;transition:opacity .18s var(--foap-snap);
+}
+.maito-fold-out-action-panel-open .maito-fold-out-action-panel-glide-on{opacity:1}
+.maito-fold-out-action-panel-glide-done::after{opacity:1}
+
+.maito-fold-out-action-panel-check{
+  width:16px;height:16px;flex:none;fill:none;stroke:var(--foap-bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  transform:scale(.4) rotate(-20deg);opacity:0;
+  transition:transform .14s var(--foap-snap),opacity .1s linear;
+}
+.maito-fold-out-action-panel-item-done .maito-fold-out-action-panel-check{
+  transform:none;opacity:1;transition:transform .4s var(--foap-spring) .04s,opacity .1s linear .04s;
+}
+
+.maito-fold-out-action-panel-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-fold-out-action-panel-trigger,
+  .maito-fold-out-action-panel-chevron,
+  .maito-fold-out-action-panel-panel,
+  .maito-fold-out-action-panel-item,
+  .maito-fold-out-action-panel-glide,
+  .maito-fold-out-action-panel-glide::after,
+  .maito-fold-out-action-panel-check,
+  .maito-fold-out-action-panel-open .maito-fold-out-action-panel-panel,
+  .maito-fold-out-action-panel-open .maito-fold-out-action-panel-item,
+  .maito-fold-out-action-panel-item-done .maito-fold-out-action-panel-check{transition:none}
+  .maito-fold-out-action-panel-trigger:hover,.maito-fold-out-action-panel-trigger:active{transform:none}
+  .maito-fold-out-action-panel-panel,.maito-fold-out-action-panel-item{transform:none}
+}

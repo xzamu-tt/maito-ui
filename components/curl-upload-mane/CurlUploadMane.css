@@ -1,0 +1,149 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-curl-upload-mane {
+  --cum-bg: var(--maito-surface, #ffffff);
+  --cum-ink: var(--maito-ink, #121016);
+  --cum-ink-2: var(--maito-ink-2, #6e6880);
+  --cum-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --cum-haze: var(--maito-haze, #dccbf8);
+  --cum-accent: var(--maito-accent, #8f3df2);
+  --cum-indigo: var(--maito-indigo, #6b4cf6);
+  --cum-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  font: inherit;
+  letter-spacing: -0.01em;
+}
+
+.maito-curl-upload-mane-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  height: 64px;
+  margin: 0;
+  padding: 0 24px 0 14px;
+  border: 1px solid var(--cum-line);
+  border-radius: 999px;
+  background: var(--cum-bg);
+  color: var(--cum-ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* the shadow lives on its own layer, so pressing only changes opacity and transform */
+.maito-curl-upload-mane-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 160ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .maito-curl-upload-mane-btn:hover { transform: translateY(-1px); }
+}
+
+.maito-curl-upload-mane-btn:active {
+  transform: scale(.97);
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-curl-upload-mane-btn:active::before {
+  opacity: .45;
+  transform: translateY(-3px) scale(.96);
+}
+
+.maito-curl-upload-mane-btn:focus-visible {
+  outline: 2px solid var(--cum-accent);
+  outline-offset: 3px;
+}
+
+.maito-curl-upload-mane-svg {
+  flex: none;
+  width: 40px;
+  height: 44px;
+  overflow: visible;
+}
+
+/* both layers swing from the root of the stem */
+.maito-curl-upload-mane-sway,
+.maito-curl-upload-mane-roll {
+  transform-origin: 0px 16px;
+}
+
+.maito-curl-upload-mane-track,
+.maito-curl-upload-mane-seg,
+.maito-curl-upload-mane-aurora {
+  fill: none;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.maito-curl-upload-mane-track { stroke: var(--cum-line); }
+.maito-curl-upload-mane-seg { stroke: var(--cum-ink); }
+
+.maito-curl-upload-mane-aurora {
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-curl-upload-mane-btn[data-s="done"] .maito-curl-upload-mane-aurora {
+  opacity: 1;
+  transition: opacity 700ms ease-in-out;
+}
+
+.maito-curl-upload-mane-g0 { stop-color: var(--cum-bg); }
+.maito-curl-upload-mane-g1 { stop-color: var(--cum-haze); }
+.maito-curl-upload-mane-g2 { stop-color: var(--cum-orchid); }
+.maito-curl-upload-mane-g3 { stop-color: var(--cum-indigo); }
+
+.maito-curl-upload-mane-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.maito-curl-upload-mane-value {
+  flex: none;
+  min-width: 4ch;
+  color: var(--cum-ink-2);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.maito-curl-upload-mane-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-curl-upload-mane-btn,
+  .maito-curl-upload-mane-btn::before,
+  .maito-curl-upload-mane-aurora,
+  .maito-curl-upload-mane-btn[data-s="done"] .maito-curl-upload-mane-aurora {
+    transition: none;
+  }
+}

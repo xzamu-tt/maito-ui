@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-mascot-stage-root{
+  --ms-bg:var(--maito-surface,#ffffff);
+  --ms-ink:var(--maito-ink,#121016);
+  --ms-haze:var(--maito-haze,#dccbf8);
+  --ms-accent:var(--maito-accent,#8f3df2);
+  --ms-indigo:var(--maito-indigo,#6b4cf6);
+  --ms-orchid:var(--maito-orchid,#b25cf0);
+  --ms-size:120px;
+  display:flex;align-items:center;justify-content:center;width:100%;
+  padding-top:calc(var(--ms-size) * .5);
+}
+
+/* the button keeps its place; the body inside does the moving */
+.maito-mascot-stage-m{
+  position:relative;display:block;box-sizing:border-box;
+  width:var(--ms-size);height:calc(var(--ms-size) * 1.12);max-width:100%;
+  padding:0;border:0;background:none;cursor:pointer;
+  border-radius:999px 999px 16px 16px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-mascot-stage-m:hover{transform:translateY(-1px)}
+.maito-mascot-stage-m:focus-visible{outline:2px solid var(--ms-accent);outline-offset:6px}
+
+.maito-mascot-stage-shadow{
+  position:absolute;left:8%;right:8%;bottom:calc(var(--ms-size) * -.05);height:calc(var(--ms-size) * .1);
+  border-radius:50%;background:rgba(59,36,102,.22);filter:blur(6px);
+  pointer-events:none;
+}
+
+.maito-mascot-stage-body{
+  position:absolute;inset:0;overflow:hidden;
+  border-radius:999px 999px 16px 16px;background:var(--ms-ink);
+  transform-origin:50% 100%;will-change:transform;
+}
+/* aurora: shown only while the mascot is in the air */
+.maito-mascot-stage-aurora{
+  position:absolute;inset:0;opacity:0;
+  background:linear-gradient(0deg,var(--ms-bg) 0%,var(--ms-haze) 22%,var(--ms-orchid) 58%,var(--ms-indigo) 100%);
+}
+
+.maito-mascot-stage-eyes{
+  position:absolute;left:50%;top:36%;display:flex;gap:calc(var(--ms-size) * .085);
+  height:calc(var(--ms-size) * .24);margin:calc(var(--ms-size) * -.12) 0 0 calc(var(--ms-size) * -.2825);
+}
+.maito-mascot-stage-eye{
+  position:relative;width:calc(var(--ms-size) * .24);height:calc(var(--ms-size) * .24);
+  border-radius:50%;background:var(--ms-bg);
+  transition:transform 120ms cubic-bezier(.22,1,.36,1);
+}
+.maito-mascot-stage-pupil{
+  position:absolute;left:24%;top:24%;width:52%;height:52%;
+  border-radius:50%;background:var(--ms-ink);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-mascot-stage-m,.maito-mascot-stage-eye{transition:none}
+  .maito-mascot-stage-m:hover{transform:none}
+}

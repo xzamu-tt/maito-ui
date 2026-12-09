@@ -1,0 +1,88 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-curl-scale-root {
+  --cs-bg: var(--maito-surface, #ffffff);
+  --cs-ink: var(--maito-ink, #121016);
+  --cs-ink-2: var(--maito-ink-2, #6e6880);
+  --cs-haze: var(--maito-haze, #dccbf8);
+  --cs-accent: var(--maito-accent, #8f3df2);
+  --cs-indigo: var(--maito-indigo, #6b4cf6);
+  --cs-orchid: var(--maito-orchid, #b25cf0);
+  --cs-n: 50;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 480px);
+  padding: 8px 12px 10px;
+  color: var(--cs-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+.maito-curl-scale-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.maito-curl-scale-arm { fill: var(--cs-ink); }
+.maito-curl-scale-stop-bg { stop-color: var(--cs-bg); }
+.maito-curl-scale-stop-haze { stop-color: var(--cs-haze); }
+.maito-curl-scale-stop-orchid { stop-color: var(--cs-orchid); }
+.maito-curl-scale-stop-indigo { stop-color: var(--cs-indigo); }
+/* the aurora lies over the voted curl and only its opacity moves */
+.maito-curl-scale-glow { opacity: 0; transition: opacity 0.7s ease-in-out; }
+.maito-curl-scale-glow.maito-curl-scale-lit { opacity: 1; transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.maito-curl-scale-legend { display: flex; justify-content: space-between; margin-top: 6px; }
+.maito-curl-scale-side { position: relative; display: flex; flex-direction: column; padding-bottom: 8px; }
+.maito-curl-scale-side.maito-curl-scale-b { align-items: flex-end; text-align: right; }
+.maito-curl-scale-pct { font-size: 28px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.maito-curl-scale-unit { margin-left: 1px; font-size: 15px; color: var(--cs-ink-2); }
+.maito-curl-scale-name { font-size: 13px; line-height: 1.4; color: var(--cs-ink-2); }
+.maito-curl-scale-mark {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cs-haze), var(--cs-orchid), var(--cs-indigo));
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-curl-scale-b .maito-curl-scale-mark {
+  left: auto;
+  right: 0;
+  transform-origin: 100% 50%;
+  background: linear-gradient(270deg, var(--cs-haze), var(--cs-orchid), var(--cs-indigo));
+}
+.maito-curl-scale-voted .maito-curl-scale-mark {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s, opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.maito-curl-scale-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-curl-scale-half.maito-curl-scale-a { left: 0; width: calc(var(--cs-n) * 1%); }
+.maito-curl-scale-half.maito-curl-scale-b { right: 0; width: calc(100% - var(--cs-n) * 1%); }
+.maito-curl-scale-half:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: -2px; }
+.maito-curl-scale-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-curl-scale-glow,
+  .maito-curl-scale-glow.maito-curl-scale-lit,
+  .maito-curl-scale-mark,
+  .maito-curl-scale-voted .maito-curl-scale-mark { transition: none; }
+}

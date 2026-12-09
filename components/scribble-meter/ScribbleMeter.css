@@ -1,0 +1,191 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-scribble-meter {
+  --sm-bg: var(--maito-surface, #ffffff);
+  --sm-ink: var(--maito-ink, #121016);
+  --sm-ink-2: var(--maito-ink-2, #6e6880);
+  --sm-haze: var(--maito-haze, #dccbf8);
+  --sm-accent: var(--maito-accent, #8f3df2);
+  --sm-indigo: var(--maito-indigo, #6b4cf6);
+  --sm-orchid: var(--maito-orchid, #b25cf0);
+  --sm-d: 0ms;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--sm-ink);
+}
+
+.maito-scribble-meter-pad {
+  width: min(220px, 100%);
+  border-radius: 16px;
+  outline: none;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-scribble-meter-pad:hover {
+  transform: translateY(-1px);
+}
+
+.maito-scribble-meter-pad:active {
+  transform: translateY(0);
+}
+
+.maito-scribble-meter-pad:focus-visible {
+  box-shadow: 0 0 0 2px var(--sm-bg), 0 0 0 4px var(--sm-accent);
+}
+
+.maito-scribble-meter-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.maito-scribble-meter-paper {
+  fill: var(--sm-bg);
+  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 10px 14px rgba(59, 36, 102, .14));
+}
+
+.maito-scribble-meter-layer {
+  fill: none;
+  stroke: var(--sm-orchid);
+  stroke-opacity: .5;
+  stroke-linecap: round;
+  opacity: 0;
+  transform: translate(-5px, 5px);
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 200ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-scribble-meter-layer[data-tone="strong"] {
+  stroke: var(--sm-accent);
+  stroke-opacity: .8;
+}
+
+.maito-scribble-meter-layer[data-tone="deep"] {
+  stroke: var(--sm-indigo);
+  stroke-opacity: 1;
+}
+
+.maito-scribble-meter-layer[data-on] {
+  opacity: 1;
+  transform: translate(0, 0);
+  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1), transform 440ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.maito-scribble-meter[data-erasing] .maito-scribble-meter-layer {
+  transition-delay: var(--sm-d);
+}
+
+.maito-scribble-meter-outline,
+.maito-scribble-meter-aurora {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.maito-scribble-meter-outline {
+  stroke: var(--sm-ink);
+  stroke-width: 2;
+}
+
+.maito-scribble-meter-aurora {
+  stroke-width: 3.5;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-scribble-meter-aurora[data-on] {
+  opacity: 1;
+  transition: opacity 700ms ease-in-out;
+}
+
+.maito-scribble-meter-stop-a {
+  stop-color: var(--sm-bg);
+}
+
+.maito-scribble-meter-stop-b {
+  stop-color: var(--sm-haze);
+}
+
+.maito-scribble-meter-stop-c {
+  stop-color: var(--sm-orchid);
+}
+
+.maito-scribble-meter-stop-d {
+  stop-color: var(--sm-indigo);
+}
+
+.maito-scribble-meter-num {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-scribble-meter-window {
+  display: inline-block;
+  height: 1.25em;
+  min-width: 2ch;
+  overflow: hidden;
+  text-align: right;
+}
+
+.maito-scribble-meter-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.maito-scribble-meter-digit {
+  display: block;
+  height: 1.25em;
+}
+
+.maito-scribble-meter-max {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sm-ink-2);
+}
+
+.maito-scribble-meter-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-scribble-meter-pad,
+  .maito-scribble-meter-layer,
+  .maito-scribble-meter-layer[data-on],
+  .maito-scribble-meter-aurora,
+  .maito-scribble-meter-aurora[data-on],
+  .maito-scribble-meter-strip {
+    transition: none;
+  }
+
+  .maito-scribble-meter-pad:hover {
+    transform: none;
+  }
+}

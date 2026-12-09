@@ -1,0 +1,175 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-endpaper-balance {
+  --eb-bg: var(--maito-surface, #ffffff);
+  --eb-ink: var(--maito-ink, #121016);
+  --eb-ink-2: var(--maito-ink-2, #6e6880);
+  --eb-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --eb-haze: var(--maito-haze, #dccbf8);
+  --eb-accent: var(--maito-accent, #8f3df2);
+  --eb-indigo: var(--maito-indigo, #6b4cf6);
+  --eb-orchid: var(--maito-orchid, #b25cf0);
+  --eb-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --eb-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+  --eb-d: 0;
+  --eb-i: 0;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.5em 0.55em;
+  border: 1px solid var(--eb-line);
+  border-radius: 16px;
+  background: var(--eb-bg);
+  color: var(--eb-ink);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  font: inherit;
+  font-size: clamp(30px, 9vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 440ms var(--eb-spring), box-shadow 200ms var(--eb-feedback);
+}
+
+.maito-endpaper-balance:hover {
+  transform: translateY(-1px);
+}
+
+.maito-endpaper-balance:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 3px 8px -4px rgba(59, 36, 102, 0.22);
+  transition: transform 140ms var(--eb-feedback), box-shadow 140ms var(--eb-feedback);
+}
+
+.maito-endpaper-balance:focus-visible {
+  outline: 2px solid var(--eb-accent);
+  outline-offset: 3px;
+}
+
+.maito-endpaper-balance-number {
+  display: inline-flex;
+  align-items: center;
+}
+
+.maito-endpaper-balance-glyph {
+  display: inline-block;
+  height: 1.3em;
+  line-height: 1.3em;
+  color: var(--eb-ink-2);
+  font-weight: 500;
+}
+
+.maito-endpaper-balance-slot {
+  position: relative;
+  display: inline-block;
+  width: 0.66em;
+  height: 1.3em;
+}
+
+.maito-endpaper-balance-window {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  transition: opacity 160ms var(--eb-feedback), filter 160ms var(--eb-feedback);
+  transition-delay: calc(var(--eb-i) * 35ms);
+}
+
+/* Numbers roll: each reel slides to its digit, left to right. */
+.maito-endpaper-balance-reel {
+  display: block;
+  transform: translateY(calc(var(--eb-d) * -10%));
+  transition: transform 700ms ease-in-out;
+  transition-delay: calc(var(--eb-i) * 40ms);
+}
+
+.maito-endpaper-balance-cell {
+  display: block;
+  height: 1.3em;
+  line-height: 1.3em;
+  text-align: center;
+}
+
+/* Signature: one aurora cover per digit drops, overshoots and rests. */
+.maito-endpaper-balance-cover {
+  position: absolute;
+  inset: 0.08em 0.05em;
+  border-radius: 999px;
+  background: linear-gradient(165deg, var(--eb-bg) 0%, var(--eb-haze) 28%, var(--eb-orchid) 66%, var(--eb-indigo) 100%);
+  box-shadow: inset 0 0 0 1px var(--eb-line);
+  opacity: 0;
+  transform: translateY(-72%) scale(0.6);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  transition: transform 200ms var(--eb-feedback), opacity 160ms var(--eb-feedback);
+  transition-delay: calc(var(--eb-i) * 30ms);
+}
+
+.maito-endpaper-balance[data-hidden] .maito-endpaper-balance-cover {
+  opacity: 1;
+  transform: none;
+  transition: transform 480ms var(--eb-spring), opacity 140ms var(--eb-feedback);
+  transition-delay: calc(var(--eb-i) * 40ms);
+}
+
+.maito-endpaper-balance[data-hidden] .maito-endpaper-balance-window {
+  opacity: 0;
+  filter: blur(4px);
+  transition-delay: calc(var(--eb-i) * 40ms + 90ms);
+}
+
+/* Hold to peek: covers lift and tilt, digits show underneath. */
+.maito-endpaper-balance[data-hidden][data-peek] .maito-endpaper-balance-cover {
+  transform: translateY(-66%) rotate(-9deg) scale(0.86);
+  transition: transform 440ms var(--eb-spring);
+  transition-delay: calc(var(--eb-i) * 25ms);
+}
+
+.maito-endpaper-balance[data-hidden][data-peek] .maito-endpaper-balance-window {
+  opacity: 1;
+  filter: none;
+  transition-delay: calc(var(--eb-i) * 25ms);
+}
+
+.maito-endpaper-balance[data-hidden][data-settling] .maito-endpaper-balance-cover {
+  transition: transform 700ms ease-in-out;
+  transition-delay: calc(var(--eb-i) * 25ms);
+}
+
+.maito-endpaper-balance[data-hidden][data-settling] .maito-endpaper-balance-window {
+  transition-duration: 300ms;
+  transition-delay: calc(var(--eb-i) * 25ms + 300ms);
+}
+
+.maito-endpaper-balance-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-endpaper-balance,
+  .maito-endpaper-balance:active,
+  .maito-endpaper-balance .maito-endpaper-balance-window,
+  .maito-endpaper-balance .maito-endpaper-balance-reel,
+  .maito-endpaper-balance .maito-endpaper-balance-cover {
+    transition: none;
+  }
+
+  .maito-endpaper-balance:hover,
+  .maito-endpaper-balance:active {
+    transform: none;
+  }
+}

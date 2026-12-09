@@ -1,0 +1,187 @@
+// SPDX-License-Identifier: MIT
+// Generated from the Maito source. To change it, read CONTRIBUTING.md
+
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import "./CornerDoor.css";
+import "../../tokens.css";
+
+type Phase = "enter" | "in" | "leave";
+type Person = { id: number; name: string; phase: Phase; fresh: boolean };
+
+const NAMES = ["Mara", "Otis", "Juno", "Kai", "Lena", "Remy", "Sol", "Vera", "Nico", "Ada", "Hugo", "Iris"];
+const START: Person[] = [
+  { id: 2, name: "Juno", phase: "in", fresh: false },
+  { id: 1, name: "Otis", phase: "in", fresh: false },
+  { id: 0, name: "Mara", phase: "in", fresh: false },
+];
+const MAX = 5;
+const SIZE = 40;
+const STEP = 30;
+const GAP = 10;
+const WIDTH = SIZE + GAP + SIZE + (MAX - 1) * STEP + STEP + 14;
+
+export type CornerDoorProps = {
+  /** Increase to let one more person in. */
+  join?: number;
+  /** Increase to let the newest person out. */
+  leave?: number;
+  className?: string;
+};
+
+export function CornerDoor({ join = 0, leave = 0, className }: CornerDoorProps) {
+  // Newest first: index 0 stands next to the door.
+  const [people, setPeople] = useState<Person[]>(START);
+  const [said, setSaid] = useState("");
+  const [knock, setKnock] = useState(0);
+  const nextId = useRef(START.length);
+  const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const frames = useRef<Set<number>>(new Set());
+  const door = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const t = timers.current;
+    const f = frames.current;
+    return () => {
+      t.forEach(clearTimeout);
+      f.forEach(cancelAnimationFrame);
+    };
+  }, []);
+
+  const add = useCallback(() => {
+    const id = nextId.current++;
+    const name = NAMES[id % NAMES.length];
+    setPeople((list) => [{ id, name, phase: "enter", fresh: true }, ...list]);
+    setKnock((k) => k + 1);
+    setSaid(`${name} joined`);
+    // Two frames so the start pose paints before the move begins.
+    const a = requestAnimationFrame(() => {
+      frames.current.delete(a);
+      const b = requestAnimationFrame(() => {
+        frames.current.delete(b);
+        setPeople((list) => list.map((p) => (p.id === id && p.phase === "enter" ? { ...p, phase: "in" } : p)));
+      });
+      frames.current.add(b);
+    });
+    frames.current.add(a);
+  }, []);
+
+  const remove = useCallback((id: number, name: string) => {
+    setPeople((list) => list.map((p) => (p.id === id ? { ...p, phase: "leave" } : p)));
+    setSaid(`${name} left`);
+    const t = setTimeout(() => {
+      timers.current.delete(t);
+      setPeople((list) => list.filter((p) => p.id !== id));
+    }, 280);
+    timers.current.add(t);
+  }, []);
+
+  const peopleRef = useRef(people);
+  peopleRef.current = people;
+
+  const seenJoin = useRef(join);
+  useEffect(() => {
+    if (join === seenJoin.current) return;
+    seenJoin.current = join;
+    add();
+  }, [join, add]);
+
+  const seenLeave = useRef(leave);
+  useEffect(() => {
+    if (leave === seenLeave.current) return;
+    seenLeave.current = leave;
+    const newest = peopleRef.current.find((p) => p.phase !== "leave");
+    if (newest) remove(newest.id, newest.name);
+  }, [leave, remove]);
+
+  const here = people.filter((p) => p.phase !== "leave").length;
+  const shown = Math.min(here, MAX);
+  const over = here - shown;
+  const used = SIZE + (shown > 0 ? GAP + SIZE + (shown - 1) * STEP : 0) + (over > 0 ? STEP + 14 : 0);
+  const counterX = SIZE + GAP + MAX * STEP;
+
+  let slot = 0;
+  return (
+    <div className={["maito-corner-door", className].filter(Boolean).join(" ")}>
+      <div className="maito-corner-door-frame" style={{ width: WIDTH }}>
+        <div
+          className="maito-corner-door-track"
+          role="group"
+          aria-label="People here"
+          style={{ transform: `translateX(${-(WIDTH - used) / 2}px)` }}
+        >
+          <span
+            className="maito-corner-door-count"
+            aria-hidden={over === 0}
+            style={{
+              transform: `translateX(${-counterX}px) scale(${over > 0 ? 1 : 0.6})`,
+              opacity: over > 0 ? 1 : 0,
+            }}
+          >
+            +
+            <span key={over} className="maito-corner-door-digit">
+              {Math.max(over, 1)}
+            </span>
+          </span>
+
+          {people.map((p) => {
+            const leaving = p.phase === "leave";
+            const i = leaving ? -1 : slot++;
+            if (i > MAX) return null;
+            const tucked = i === MAX;
+            const atDoor = leaving || p.phase === "enter";
+            const x = atDoor ? 0 : tucked ? counterX : SIZE + GAP + i * STEP;
+            const hidden = atDoor || tucked;
+            return (
+              <span
+                key={p.id}
+                className={`maito-corner-door-seat${leaving ? " maito-corner-door-is-leaving" : ""}${
+                  p.fresh ? " maito-corner-door-is-new" : ""
+                }`}
+                style={{
+                  transform: `translateX(${-x}px) scale(${atDoor ? 0.3 : tucked ? 0.6 : 1})`,
+                  opacity: hidden ? 0 : 1,
+                  zIndex: leaving ? 0 : MAX + 1 - i,
+                  transitionDelay: leaving ? "0ms" : `${p.fresh && i === 0 ? 90 : i * 30}ms`,
+                }}
+              >
+                <span className="maito-corner-door-ring" aria-hidden="true" />
+                <button
+                  type="button"
+                  className="maito-corner-door-face"
+                  aria-label={`Remove ${p.name}`}
+                  tabIndex={hidden ? -1 : 0}
+                  disabled={leaving}
+                  onClick={() => {
+                    door.current?.focus();
+                    remove(p.id, p.name);
+                  }}
+                >
+                  {p.name[0]}
+                </button>
+              </span>
+            );
+          })}
+
+          <button
+            ref={door}
+            type="button"
+            className={`maito-corner-door-door${
+              knock === 0 ? "" : knock % 2 ? " maito-corner-door-is-knock-a" : " maito-corner-door-is-knock-b"
+            }`}
+            aria-label="Add person"
+            onClick={add}
+          >
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <span className="maito-corner-door-live" aria-live="polite">
+        {said}
+      </span>
+    </div>
+  );
+}

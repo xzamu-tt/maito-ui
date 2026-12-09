@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-syllable-progress-root{
+  --sp-bg:var(--maito-surface,#ffffff);--sp-ink:var(--maito-ink,#121016);--sp-ink-2:var(--maito-ink-2,#6e6880);
+  --sp-line:var(--maito-line,rgba(18,16,22,.08));--sp-haze:var(--maito-haze,#dccbf8);--sp-accent:var(--maito-accent,#8f3df2);
+  --sp-indigo:var(--maito-indigo,#6b4cf6);--sp-orchid:var(--maito-orchid,#b25cf0);
+  --sp-dur:1400ms;--sp-spring:cubic-bezier(.34,1.56,.64,1);--sp-feedback:cubic-bezier(.22,1,.36,1);
+  position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;padding:24px 16px;container-type:inline-size;
+  color:var(--sp-ink);font-family:inherit;-webkit-font-smoothing:antialiased;
+}
+.maito-syllable-progress-root *,.maito-syllable-progress-root *::before,.maito-syllable-progress-root *::after{box-sizing:border-box}
+
+/* the element: one word on a white surface */
+.maito-syllable-progress-button{
+  position:relative;appearance:none;margin:0;max-width:100%;padding:.42em .62em .46em;border:1px solid var(--sp-line);border-radius:16px;
+  background:var(--sp-bg);color:inherit;font:inherit;font-size:clamp(28px,11.5cqi,72px);font-weight:600;letter-spacing:-.035em;line-height:1.25;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  transition:transform 420ms var(--sp-spring);
+}
+.maito-syllable-progress-button::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);transition:opacity 160ms var(--sp-feedback);
+}
+.maito-syllable-progress-button:hover{transform:translateY(-1px)}
+.maito-syllable-progress-button:active{transform:scale(.97);transition:transform 140ms var(--sp-feedback)}
+.maito-syllable-progress-button:active::before{opacity:.35}
+.maito-syllable-progress-button:focus-visible{outline:2px solid var(--sp-accent);outline-offset:3px}
+
+.maito-syllable-progress-word{position:relative;display:inline-flex;align-items:baseline;white-space:nowrap}
+.maito-syllable-progress-syl,.maito-syllable-progress-tail{position:relative;display:inline-block}
+.maito-syllable-progress-ghost{display:block;color:var(--sp-ink-2);opacity:.28}
+
+/* ink pours left to right: the clip slides in while the ink inside it slides back by the same amount, so the letters stay still */
+.maito-syllable-progress-clip{position:absolute;inset:0;overflow:hidden;transform:translateX(-101%);transition:transform 260ms var(--sp-feedback)}
+.maito-syllable-progress-ink{display:block;transform:translateX(101%);transition:transform 260ms var(--sp-feedback)}
+.maito-syllable-progress-syl[data-state="now"] .maito-syllable-progress-clip,
+.maito-syllable-progress-syl[data-state="now"] .maito-syllable-progress-ink{transform:translateX(0);transition:transform var(--sp-dur) linear}
+.maito-syllable-progress-syl[data-state="done"] .maito-syllable-progress-clip,
+.maito-syllable-progress-syl[data-state="done"] .maito-syllable-progress-ink{transform:translateX(0);transition:transform 160ms var(--sp-feedback)}
+
+/* a failed step drains from wherever the ink had reached, then a rule strikes the syllable */
+.maito-syllable-progress-syl[data-state="fail"] .maito-syllable-progress-clip,
+.maito-syllable-progress-syl[data-state="fail"] .maito-syllable-progress-ink{transition:transform 700ms ease-in-out}
+.maito-syllable-progress-syl::after{
+  content:"";position:absolute;left:-.04em;right:-.04em;top:56%;height:.06em;border-radius:999px;background:var(--sp-ink);
+  transform:scaleX(0);transform-origin:left;opacity:0;transition:transform 200ms var(--sp-feedback),opacity 200ms var(--sp-feedback);
+}
+.maito-syllable-progress-syl[data-state="fail"]::after{transform:scaleX(1);opacity:1;transition:transform 480ms var(--sp-spring) 520ms,opacity 120ms linear 520ms}
+
+/* signature: the word draws in, "ing" falls away, "ed" springs into its place in aurora, the word settles */
+.maito-syllable-progress-tail .maito-syllable-progress-syl{transition:transform 200ms var(--sp-feedback),opacity 200ms var(--sp-feedback),filter 200ms var(--sp-feedback)}
+.maito-syllable-progress-past{
+  position:absolute;left:0;top:0;padding-right:.08em;
+  background:linear-gradient(105deg,var(--sp-bg) -60%,var(--sp-haze) -25%,var(--sp-orchid) 40%,var(--sp-indigo) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  opacity:0;transform:translateY(-.34em) scale(.86);transform-origin:left bottom;
+  transition:transform 180ms var(--sp-feedback),opacity 140ms var(--sp-feedback);
+}
+.maito-syllable-progress-root[data-phase="done"] .maito-syllable-progress-word{animation:maito-syllable-progress-settle 760ms ease-in-out both}
+.maito-syllable-progress-root[data-phase="done"] .maito-syllable-progress-tail .maito-syllable-progress-syl{
+  opacity:0;transform:translateY(.2em);filter:blur(4px);transition-delay:140ms;
+}
+.maito-syllable-progress-root[data-phase="done"] .maito-syllable-progress-past{
+  opacity:1;transform:translateY(0) scale(1);
+  transition:transform 500ms var(--sp-spring) 220ms,opacity 160ms var(--sp-feedback) 220ms;
+}
+@keyframes maito-syllable-progress-settle{
+  0%{transform:scale(1)}
+  20%{transform:scale(.965)}
+  58%{transform:scale(1.025)}
+  100%{transform:scale(1)}
+}
+
+.maito-syllable-progress-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-syllable-progress-root .maito-syllable-progress-button,
+  .maito-syllable-progress-root .maito-syllable-progress-button::before,
+  .maito-syllable-progress-root .maito-syllable-progress-word,
+  .maito-syllable-progress-root .maito-syllable-progress-syl,
+  .maito-syllable-progress-root .maito-syllable-progress-syl::after,
+  .maito-syllable-progress-root .maito-syllable-progress-clip,
+  .maito-syllable-progress-root .maito-syllable-progress-ink,
+  .maito-syllable-progress-root .maito-syllable-progress-past{transition:none;animation:none}
+  .maito-syllable-progress-root .maito-syllable-progress-button:hover,
+  .maito-syllable-progress-root .maito-syllable-progress-button:active{transform:none}
+  .maito-syllable-progress-root .maito-syllable-progress-syl[data-state="now"] .maito-syllable-progress-clip{transform:translateX(-101%)}
+  .maito-syllable-progress-root .maito-syllable-progress-syl[data-state="now"] .maito-syllable-progress-ink{transform:translateX(101%)}
+  .maito-syllable-progress-root[data-phase="done"] .maito-syllable-progress-tail .maito-syllable-progress-syl{filter:none}
+}

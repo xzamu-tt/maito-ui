@@ -1,0 +1,189 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-vine-form {
+  --vf-bg: var(--maito-surface, #ffffff);
+  --vf-ink: var(--maito-ink, #121016);
+  --vf-ink-2: var(--maito-ink-2, #6e6880);
+  --vf-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --vf-haze: var(--maito-haze, #dccbf8);
+  --vf-accent: var(--maito-accent, #8f3df2);
+  --vf-indigo: var(--maito-indigo, #6b4cf6);
+  --vf-orchid: var(--maito-orchid, #b25cf0);
+  --vf-d: 0ms;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  box-sizing: border-box;
+  padding: 24px 16px;
+  overflow: hidden;
+  background: var(--vf-bg);
+  color: var(--vf-ink);
+  font: inherit;
+  letter-spacing: -0.01em;
+}
+.maito-vine-form-wrap {
+  position: relative;
+  width: min(300px, 100%);
+  margin-top: 56px;
+}
+
+/* the vine: a transform-only wipe (clip slides in, drawing slides back) */
+.maito-vine-form-clip,
+.maito-vine-form-tipbox {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 6px);
+  width: 100%;
+  pointer-events: none;
+}
+.maito-vine-form-clip {
+  overflow: hidden;
+  transform: translateX(-101%);
+  transition: transform 260ms cubic-bezier(.22, 1, .36, 1) 80ms;
+}
+.maito-vine-form-vine {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateX(101%);
+  transition: transform 260ms cubic-bezier(.22, 1, .36, 1) 80ms;
+}
+.maito-vine-form-tipbox {
+  height: auto;
+  overflow: visible;
+}
+.maito-vine-form-on .maito-vine-form-clip,
+.maito-vine-form-on .maito-vine-form-vine {
+  transform: translateX(0);
+  transition: transform 640ms ease-in-out 110ms;
+}
+.maito-vine-form-stem {
+  fill: none;
+  stroke: var(--vf-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.maito-vine-form-leaf {
+  fill: var(--vf-haze);
+  stroke: var(--vf-accent);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  transform-origin: 0 0;
+  transform: scale(0) rotate(-28deg);
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-vine-form-on .maito-vine-form-leaf {
+  transform: scale(1) rotate(0deg);
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1) var(--vf-d);
+}
+.maito-vine-form-tip {
+  stroke: var(--vf-orchid);
+  stroke-width: 1;
+}
+.maito-vine-form-on .maito-vine-form-tip {
+  transition-duration: 520ms;
+}
+.maito-vine-form-bold .maito-vine-form-stem { stroke-width: 2.75; }
+.maito-vine-form-bold .maito-vine-form-leaf { stroke-width: 2; }
+.maito-vine-form-s0 { stop-color: var(--vf-bg); }
+.maito-vine-form-s1 { stop-color: var(--vf-haze); }
+.maito-vine-form-s2 { stop-color: var(--vf-orchid); }
+.maito-vine-form-s3 { stop-color: var(--vf-indigo); }
+
+/* the field */
+.maito-vine-form-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border: 1px solid var(--vf-line);
+  border-radius: 999px;
+  background: var(--vf-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-vine-form-field::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid var(--vf-accent);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-vine-form-on .maito-vine-form-field::after {
+  opacity: 1;
+  transition-delay: 110ms;
+}
+.maito-vine-form-field:hover { transform: translateY(-1px); }
+.maito-vine-form-field:active {
+  transform: scale(.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .12), 0 4px 10px -6px rgba(59, 36, 102, .22);
+}
+.maito-vine-form-on .maito-vine-form-field {
+  animation: maito-vine-form-nod 480ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-vine-form-field:has(.maito-vine-form-input:focus-visible) {
+  outline: 2px solid var(--vf-accent);
+  outline-offset: 3px;
+}
+.maito-vine-form-label {
+  flex: none;
+  color: var(--vf-ink-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+.maito-vine-form-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--vf-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.maito-vine-form-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* anticipation: the field dips before the vine leaves it */
+@keyframes maito-vine-form-nod {
+  0% { transform: scale(1); }
+  24% { transform: scale(.972); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-vine-form-clip,
+  .maito-vine-form-vine,
+  .maito-vine-form-leaf,
+  .maito-vine-form-field,
+  .maito-vine-form-field::after,
+  .maito-vine-form-on .maito-vine-form-clip,
+  .maito-vine-form-on .maito-vine-form-vine,
+  .maito-vine-form-on .maito-vine-form-leaf,
+  .maito-vine-form-on .maito-vine-form-field,
+  .maito-vine-form-on .maito-vine-form-field::after {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,178 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-journey-ribbon-root {
+  --jr-bg: var(--maito-surface, #ffffff);
+  --jr-ink: var(--maito-ink, #121016);
+  --jr-ink-2: var(--maito-ink-2, #6e6880);
+  --jr-haze: var(--maito-haze, #dccbf8);
+  --jr-accent: var(--maito-accent, #8f3df2);
+  --jr-indigo: var(--maito-indigo, #6b4cf6);
+  --jr-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--jr-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-journey-ribbon-svg {
+  display: block;
+  overflow: visible;
+}
+
+/* aurora stops: only the newest move and the current station use them */
+.maito-journey-ribbon-s0 { stop-color: var(--jr-haze); }
+.maito-journey-ribbon-s1 { stop-color: var(--jr-orchid); }
+.maito-journey-ribbon-s2 { stop-color: var(--jr-indigo); }
+
+/* moves */
+.maito-journey-ribbon-ribbon {
+  fill: none;
+  stroke: var(--jr-haze);
+  stroke-linecap: round;
+}
+.maito-journey-ribbon-arrow {
+  fill: var(--jr-haze);
+  stroke: var(--jr-haze);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  transform: scale(.3);
+  opacity: 0;
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-journey-ribbon-tip {
+  fill: var(--jr-indigo);
+  stroke: var(--jr-indigo);
+}
+.maito-journey-ribbon-arrived .maito-journey-ribbon-arrow {
+  transform: scale(1);
+  opacity: 1;
+  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1), opacity 140ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-journey-ribbon-aurora {
+  opacity: 0;
+  transition: opacity 760ms ease-in-out;
+}
+.maito-journey-ribbon-newest .maito-journey-ribbon-aurora {
+  opacity: 1;
+  transition-duration: 160ms;
+}
+
+/* stations */
+.maito-journey-ribbon-st {
+  cursor: pointer;
+  outline: none;
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-journey-ribbon-hit {
+  fill: transparent;
+}
+.maito-journey-ribbon-dot,
+.maito-journey-ribbon-core,
+.maito-journey-ribbon-glow {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.maito-journey-ribbon-dot {
+  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .14));
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), filter 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-journey-ribbon-base {
+  fill: var(--jr-bg);
+  stroke: var(--jr-haze);
+  stroke-width: 1.5;
+}
+.maito-journey-ribbon-core {
+  fill: var(--jr-haze);
+  opacity: 0;
+  transform: scale(.4);
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), opacity 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-journey-ribbon-visited .maito-journey-ribbon-core {
+  opacity: 1;
+  transform: scale(1);
+}
+.maito-journey-ribbon-glow {
+  opacity: 0;
+  transform: scale(.5);
+  transition: transform 700ms ease-in-out, opacity 700ms ease-in-out;
+}
+.maito-journey-ribbon-current .maito-journey-ribbon-glow {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 480ms cubic-bezier(.34, 1.56, .64, 1), opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-journey-ribbon-label {
+  fill: var(--jr-ink-2);
+  font-weight: 500;
+  text-anchor: middle;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);
+  opacity: .8;
+}
+.maito-journey-ribbon-current .maito-journey-ribbon-label {
+  fill: var(--jr-ink);
+  font-weight: 600;
+  opacity: 1;
+}
+.maito-journey-ribbon-focus {
+  fill: none;
+  stroke: var(--jr-accent);
+  stroke-width: 2;
+  opacity: 0;
+}
+.maito-journey-ribbon-st:focus-visible .maito-journey-ribbon-focus {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .maito-journey-ribbon-st:hover {
+    transform: translateY(-1.5px);
+  }
+  .maito-journey-ribbon-st:hover .maito-journey-ribbon-label {
+    opacity: 1;
+  }
+}
+.maito-journey-ribbon-st:active .maito-journey-ribbon-dot {
+  transform: scale(.86);
+  filter: drop-shadow(0 0 1px rgba(59, 36, 102, .2));
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-journey-ribbon-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-journey-ribbon-st,
+  .maito-journey-ribbon-dot,
+  .maito-journey-ribbon-core,
+  .maito-journey-ribbon-glow,
+  .maito-journey-ribbon-arrow,
+  .maito-journey-ribbon-arrived .maito-journey-ribbon-arrow,
+  .maito-journey-ribbon-aurora,
+  .maito-journey-ribbon-newest .maito-journey-ribbon-aurora,
+  .maito-journey-ribbon-current .maito-journey-ribbon-glow,
+  .maito-journey-ribbon-label {
+    transition: none;
+  }
+  .maito-journey-ribbon-st:hover,
+  .maito-journey-ribbon-st:active .maito-journey-ribbon-dot {
+    transform: none;
+  }
+}

@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-wheatpaste-feed-root{
+  --wpf-bg:var(--maito-surface, #ffffff); --wpf-mist:var(--maito-mist, #fbfaff);
+  --wpf-ink:var(--maito-ink, #121016); --wpf-ink-2:var(--maito-ink-2, #6e6880);
+  --wpf-line:var(--maito-line, rgba(18,16,22,.08)); --wpf-haze:var(--maito-haze, #dccbf8);
+  --wpf-accent:var(--maito-accent, #8f3df2); --wpf-indigo:var(--maito-indigo, #6b4cf6);
+  --wpf-orchid:var(--maito-orchid, #b25cf0);
+  position:relative;width:100%;min-height:260px;display:grid;place-items:center;
+  padding:16px;box-sizing:border-box;overflow:hidden;
+  font-family:inherit;color:var(--wpf-ink);letter-spacing:-0.01em;
+  user-select:none;-webkit-user-select:none;
+}
+.maito-wheatpaste-feed-stack{position:relative;width:100%;max-width:320px;height:148px}
+
+.maito-wheatpaste-feed-card{
+  position:absolute;inset:0;z-index:2;border-radius:16px;outline:none;touch-action:none;
+  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 14px rgba(59,36,102,.14));
+  transition:transform 460ms cubic-bezier(.34,1.56,.64,1),filter 300ms ease-in-out;
+}
+.maito-wheatpaste-feed-card:focus-visible{outline:2px solid var(--wpf-accent);outline-offset:4px}
+/* the next card waits underneath, a little smaller, and springs up when it becomes the top one */
+.maito-wheatpaste-feed-under{
+  z-index:1;transform:scale(.96);pointer-events:none;
+  filter:drop-shadow(0 1px 2px rgba(59,36,102,0)) drop-shadow(0 10px 14px rgba(59,36,102,0));
+}
+.maito-wheatpaste-feed-fly{
+  z-index:3;opacity:0;pointer-events:none;
+  transition:transform 560ms cubic-bezier(.22,1,.36,1),opacity 420ms ease-out;
+}
+
+.maito-wheatpaste-feed-sheet{
+  position:absolute;inset:0;box-sizing:border-box;padding:20px;border-radius:16px;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+  background:var(--wpf-bg);box-shadow:inset 0 0 0 1px var(--wpf-line);
+}
+.maito-wheatpaste-feed-detail{
+  padding:4px 10px;border-radius:999px;background:var(--wpf-mist);box-shadow:inset 0 0 0 1px var(--wpf-line);
+  font-size:12px;font-weight:500;line-height:16px;color:var(--wpf-ink-2);font-variant-numeric:tabular-nums;
+}
+.maito-wheatpaste-feed-title{font-size:20px;font-weight:600;line-height:1.2;text-wrap:balance}
+
+/* the folded-back corner: paper at rest, aurora while it is held */
+.maito-wheatpaste-feed-lift{
+  position:absolute;inset:0;opacity:0;pointer-events:none;
+  filter:drop-shadow(0 2px 5px rgba(59,36,102,.22));
+}
+.maito-wheatpaste-feed-lift-on{opacity:1}
+.maito-wheatpaste-feed-flap{
+  position:absolute;inset:0;border-radius:16px;transform-origin:0 0;
+  background:var(--wpf-mist);box-shadow:inset 0 0 0 1px var(--wpf-line);
+}
+.maito-wheatpaste-feed-aurora{
+  position:absolute;inset:0;border-radius:16px;opacity:0;
+  background:linear-gradient(135deg,var(--wpf-bg),var(--wpf-haze) 30%,var(--wpf-orchid) 65%,var(--wpf-indigo));
+  transition:opacity 420ms ease-in-out;
+}
+.maito-wheatpaste-feed-lift-hot .maito-wheatpaste-feed-aurora{opacity:1;transition:opacity 160ms cubic-bezier(.22,1,.36,1)}
+
+.maito-wheatpaste-feed-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-wheatpaste-feed-card,.maito-wheatpaste-feed-fly,.maito-wheatpaste-feed-aurora,
+  .maito-wheatpaste-feed-lift-hot .maito-wheatpaste-feed-aurora{transition:none}
+}

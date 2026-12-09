@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-marbled-book-stack{
+  --mbs-bg:var(--maito-surface,#ffffff);
+  --mbs-mist:var(--maito-mist,#fbfaff);
+  --mbs-ink:var(--maito-ink,#121016);
+  --mbs-ink-2:var(--maito-ink-2,#6e6880);
+  --mbs-line:var(--maito-line,rgba(18,16,22,.08));
+  --mbs-haze:var(--maito-haze,#dccbf8);
+  --mbs-accent:var(--maito-accent,#8f3df2);
+  --mbs-indigo:var(--maito-indigo,#6b4cf6);
+  --mbs-orchid:var(--maito-orchid,#b25cf0);
+  --mbs-spring:cubic-bezier(.34,1.56,.64,1);
+  --mbs-snap:cubic-bezier(.22,1,.36,1);
+  position:relative;width:100%;max-width:420px;margin:0 auto;container-type:inline-size;
+  font-family:inherit;font-weight:500;letter-spacing:-.01em;color:var(--mbs-ink);
+  -webkit-tap-highlight-color:transparent;user-select:none;
+}
+.maito-marbled-book-stack-scene{
+  --mbs-w:min(260px,64cqw);
+  --mbs-d:calc(var(--mbs-w) * .66);
+  position:relative;
+}
+.maito-marbled-book-stack-world{position:absolute;inset:0;margin:0;padding:0;list-style:none;perspective:1400px;perspective-origin:50% 40%;transform-style:preserve-3d;outline:none}
+
+/* outer layer: where the book is (stack slot or lifted, cover to the viewer) */
+.maito-marbled-book-stack-book{
+  position:absolute;left:50%;top:0;width:var(--mbs-w);height:var(--mbs-t);
+  margin-left:calc(var(--mbs-w) / -2);margin-top:calc(var(--mbs-t) / -2);
+  transform-style:preserve-3d;cursor:pointer;
+  transition:transform 460ms var(--mbs-spring),opacity 200ms var(--mbs-snap);
+}
+.maito-marbled-book-stack-up{transition-duration:520ms,200ms}
+.maito-marbled-book-stack-out{opacity:0;pointer-events:none}
+
+/* inner layer: hover whisper and the press-down before the lift */
+.maito-marbled-book-stack-body{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 420ms var(--mbs-spring)}
+@media (hover:hover){
+  .maito-marbled-book-stack-book:hover .maito-marbled-book-stack-body{transform:translate3d(0,-1px,6px);transition:transform 160ms var(--mbs-snap)}
+}
+.maito-marbled-book-stack-book:active .maito-marbled-book-stack-body,
+.maito-marbled-book-stack-prep .maito-marbled-book-stack-body{transform:translate3d(0,3px,-6px) scale(.97);transition:transform 120ms var(--mbs-snap)}
+
+.maito-marbled-book-stack-face{position:absolute;left:50%;top:50%;box-sizing:border-box;backface-visibility:hidden;background:var(--mbs-bg);border:1px solid var(--mbs-line)}
+.maito-marbled-book-stack-spine,.maito-marbled-book-stack-edge{width:var(--mbs-w);height:var(--mbs-t);margin:calc(var(--mbs-t) / -2) 0 0 calc(var(--mbs-w) / -2)}
+.maito-marbled-book-stack-spine{
+  transform:translateZ(calc(var(--mbs-d) / 2));border-radius:3px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;overflow:hidden;
+}
+.maito-marbled-book-stack-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maito-marbled-book-stack-pages{font-size:11px;font-variant-numeric:tabular-nums;color:var(--mbs-ink-2);white-space:nowrap}
+.maito-marbled-book-stack-edge{transform:rotateY(180deg) translateZ(calc(var(--mbs-d) / 2));background:var(--mbs-mist)}
+.maito-marbled-book-stack-cover,.maito-marbled-book-stack-base,.maito-marbled-book-stack-shadow{width:var(--mbs-w);height:var(--mbs-d);margin:calc(var(--mbs-d) / -2) 0 0 calc(var(--mbs-w) / -2)}
+.maito-marbled-book-stack-cover{
+  transform:rotateX(90deg) translateZ(calc(var(--mbs-t) / 2));border-radius:3px;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px 16px;
+}
+/* the aurora belongs to the lifted moment only */
+.maito-marbled-book-stack-cover::before{
+  content:"";position:absolute;inset:0;opacity:0;
+  background:linear-gradient(168deg,var(--mbs-bg) 4%,var(--mbs-haze) 30%,var(--mbs-orchid) 64%,var(--mbs-indigo) 100%);
+  transition:opacity 180ms var(--mbs-snap);
+}
+.maito-marbled-book-stack-cover .maito-marbled-book-stack-name,
+.maito-marbled-book-stack-cover .maito-marbled-book-stack-pages{position:relative;color:var(--mbs-bg);opacity:0;transform:translateY(6px);transition:opacity 160ms var(--mbs-snap),transform 160ms var(--mbs-snap)}
+.maito-marbled-book-stack-cover .maito-marbled-book-stack-name{font-size:16px;white-space:normal;line-height:1.1}
+.maito-marbled-book-stack-cover .maito-marbled-book-stack-pages{font-size:13px}
+.maito-marbled-book-stack-up .maito-marbled-book-stack-cover::before{opacity:1;transition:opacity 700ms ease-in-out 120ms}
+.maito-marbled-book-stack-up .maito-marbled-book-stack-cover .maito-marbled-book-stack-name,
+.maito-marbled-book-stack-up .maito-marbled-book-stack-cover .maito-marbled-book-stack-pages{opacity:1;transform:none;transition:opacity 200ms var(--mbs-snap) 260ms,transform 420ms var(--mbs-spring) 260ms}
+.maito-marbled-book-stack-up .maito-marbled-book-stack-cover .maito-marbled-book-stack-pages{transition-delay:300ms}
+.maito-marbled-book-stack-base{transform:rotateX(-90deg) translateZ(calc(var(--mbs-t) / 2));background:var(--mbs-mist)}
+.maito-marbled-book-stack-head,.maito-marbled-book-stack-foot{width:var(--mbs-d);height:var(--mbs-t);margin:calc(var(--mbs-t) / -2) 0 0 calc(var(--mbs-d) / -2);background:var(--mbs-mist)}
+.maito-marbled-book-stack-head{transform:rotateY(90deg) translateZ(calc(var(--mbs-w) / 2))}
+.maito-marbled-book-stack-foot{transform:rotateY(-90deg) translateZ(calc(var(--mbs-w) / 2))}
+.maito-marbled-book-stack-shadow{
+  transform:rotateX(90deg) translateZ(calc(var(--mbs-t) / -2 - 36px));border:0;
+  background:radial-gradient(closest-side,rgba(59,36,102,.22),rgba(59,36,102,0));opacity:0;transition:opacity 200ms var(--mbs-snap);
+}
+.maito-marbled-book-stack-up .maito-marbled-book-stack-shadow{opacity:1;transition:opacity 700ms ease-in-out 100ms}
+
+.maito-marbled-book-stack-world:focus-visible .maito-marbled-book-stack-active .maito-marbled-book-stack-spine,
+.maito-marbled-book-stack-world:focus-visible .maito-marbled-book-stack-active .maito-marbled-book-stack-cover{border-color:var(--mbs-accent);box-shadow:0 0 0 2px var(--mbs-accent)}
+
+.maito-marbled-book-stack-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-marbled-book-stack-book,.maito-marbled-book-stack-body,.maito-marbled-book-stack-face,.maito-marbled-book-stack-cover::before,
+  .maito-marbled-book-stack-cover .maito-marbled-book-stack-name,.maito-marbled-book-stack-cover .maito-marbled-book-stack-pages{transition:none!important}
+  .maito-marbled-book-stack-book .maito-marbled-book-stack-body{transform:none!important}
+}

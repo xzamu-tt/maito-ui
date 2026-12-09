@@ -1,0 +1,665 @@
+# Changelog
+
+Every version below stays installable at its own URL, `https://maito.dev/r/v/<version>/<name>.json`.
+
+## 2026-12-09
+
+- archimedes-estimate 2.0.0 (added): Reduced to the two-polygon estimate meter in the light purple base style, with the corner-cut motion, a rolling number and an aurora fill when the range closes.
+- coloring-progress 2.0.0 (added): Reduced to one segmented progress row in the light purple base style, with a pull-back-and-land fill and an aurora finish.
+- crayon-correction 2.0.0 (added): Reduced to one pressable figure: the old value is struck in aurora and the corrected value springs in.
+- crayon-fill-loader 2.0.0 (added): Reduced to a single white sheet that fills with crayon rows as it loads, restyled to the light purple base with an aurora finish.
+- darkroom-skeleton 2.0.0 (added): Reduced to one white skeleton card that develops into focus, with the op-art fields, grain, aging, corners and progress rule removed.
+- depth-field-list 2.0.0 (added): Reduced to the draggable depth rows in the light purple base style, with a spring landing and an aurora edge on the held row.
+- dig-history 2.0.0 (added): Reduced to a single version list with a drag knob, restyled in the light purple base style with a spring restore.
+- evaporating-trial 2.0.0 (added): Reduced to the evaporating word alone, restyled in the light purple base style, with a hold-to-condense spring.
+- focus-pull-filter 2.0.0 (added): Reduced to a search field over chips that pull into focus, in the light base style.
+- glass-word-field 2.0.0 (added): Reduced to the typed word alone on a light field, with an aurora fill for strength and a wave at full strength.
+- graph-paper-planner 2.0.0 (added): Reduced to one stretchable block on a cell grid with a spring snap, in the light purple base style.
+- hanging-weight-grid 2.0.0 (added): Reduced to one hanging weight on an elastic thread that works as a slider and swings to rest when released.
+- in-flight-undo 2.0.0 (added): Reduced to a single send pill whose ball flies the undo window and can be caught mid-air, restyled to the light purple base.
+- light-drift-inbox 2.0.0 (added): Reduced to a single notification stack on the light base style: new cards land on top with a spring and the top card is thrown off by drag, click or keys.
+- light-frame-lens 2.0.0 (added): Reduced to the draggable focus frame alone, restyled light with a spring release.
+- load-bearing-tide 2.0.0 (added): Reduced to a single vertical tide slider with a spring release, a surface that ripples with speed and a rolling value.
+- momentum-number 2.0.0 (added): Reduced to the number alone in the shared light purple style, with digits that roll and a spring hop on each new reading.
+- peeking-drafts 2.0.0 (added): Reduced to one white card with peeking edges that you pull over to restore, in the light purple base style.
+- peel-forward-stepper 2.0.0 (added): Reduced to a single sticker stepper in the shared light purple style, with a spring-driven peel, fly and land motion.
+- redaction-veil 2.0.1 (patch): Reduced to a single veiled pill: the eye and copy buttons, timer bar and red card are gone, and the pill itself now reveals on press.
+- relay-grid-loader 2.0.0 (major): Reduced to the wired node grid alone, restyled light and purple, with a pulse that now travels both ways and rests when it arrives.
+- ridgeline-stepper 2.0.0 (added): Reduced to the ridge itself: a light step indicator where a marker springs along the crest to the current peak.
+- scribble-meter 2.0.0 (added): Reduced to the single rub-to-fill shape with a rolling value, in the light purple base style with a spring landing.
+- signal-pane 2.0.0 (added): Reduced to a single row of status lights with a spring that brings trouble to the front, in the light purple style.
+- silk-loom-uploader 2.0.0 (added): Reduced to the woven cloth of file threads in the light purple base style, with a beat-and-aurora finish.
+- stepped-curtain-timeout 2.0.0 (added): Reduced to one countdown pill with stepped violet bands, in the light purple base style.
+- sticker-undo-sheet 2.0.0 (added): Reduced to a single sticker that peels off to undo and slaps back to redo, in the light purple base style.
+- thermal-print 2.0.0 (added): Reduced to a single press-and-hold fingerprint pad in the light purple base style.
+- tower-stepper 2.0.0 (added): Reduced to the tower alone: a stack of tapering pill floors in the light purple base style, with a new landing motion for each built floor.
+- viewfinder-select 2.0.0 (added): Reduced to the viewfinder grid alone: light purple style, the film strip, total and product art are gone, and release now fires a corner-pinch shutter.
+- vogue-frame-tour 2.0.0 (added): Reduced to the travelling bracket frame on a plain toolbar, in the light purple base style.
+
+## 2026-12-08
+
+- activity-thread 2.0.0 (added): Reduced to the thread alone: one stitch per event, a lens that spreads them, and a time pill.
+- activity-tunnel 2.0.0 (added): Reduced to the tunnel alone in the light purple base style, with a spring fly-through, a tile pop and a rolling count.
+- amber-budget 2.0.0 (major): Reduced to one white priority list where two aurora lights are shared: lighting a third row pulls the oldest light across with a wind-up, a stretch and a soft landing.
+- amber-budget 1.0.0 (added): First version.
+- annotated-line-chart 2.0.0 (major): Reduced to a single line with a spring-driven scrub marker in the shared light purple style; the title, total, hatch, peak and low notes and the color and notes props are gone.
+- annotated-line-chart 1.0.0 (added): First version.
+- annotated-setup-ring 2.0.0 (major): Reduced to the segmented ring alone: one segment per step that you press to mark done, with a rolling count in the centre.
+- annotated-setup-ring 1.0.0 (added): First version.
+- answering-wall 2.0.0 (major): Reduced to a search field over a wall of white tiles with one crafted pick motion in the light purple base style.
+- answering-wall 1.0.0 (added): First version.
+- arch-odometer 2.0.0 (major): Reduced to a single light stepper whose digits roll on a spring like a real odometer.
+- arch-odometer 1.0.0 (added): First version.
+- arrival-headlight 2.0.0 (major): Reduced to one element: a light on a hairline rail with a rolling minute count and an aurora arrival.
+- arrival-headlight 1.0.0 (added): First version.
+- asterisk-permissions 2.0.0 (major): Reduced to a single access-level button whose seal grows arms as it turns, in the light purple base style.
+- asterisk-permissions 1.0.0 (added): First version.
+- attention-ember 2.0.0 (major): Reduced to a single light queue list whose purple marker springs to the next most urgent row.
+- attention-ember 1.0.0 (added): First version.
+- attentive-drop 2.0.0 (major): Rebuilt as a single white drop with one ink pupil that springs toward the pointer; the pair, status text, extra states and cobalt look are gone.
+- attentive-drop 1.0.0 (added): First version.
+- audiobook-player 2.0.0 (major): Reduced to the draggable chapter strip, restyled light and purple, with spring motion.
+- audiobook-player 1.0.0 (added): First version.
+- backtrack-board 2.0.0 (major): Reduced to a single history track with a hopping marker in the light purple base style.
+- backtrack-board 1.0.0 (added): First version.
+- balance-carousel 2.0.0 (major): Reduced to one swipeable balance card in the light purple base style with spring paging and rolling digits.
+- balance-carousel 1.0.0 (added): First version.
+- ball-in-court 2.0.0 (major): Reduced to a single pill where the ball leaps to the side whose turn it is, in the light purple base style.
+- ball-in-court 1.0.0 (added): First version.
+- baseline-line 2.0.0 (major): Reduced to the chart line with one draggable marker and a rolling value pill, in the light purple base style.
+- basket-chart 2.0.0 (major): Reduced to the stacked bars alone, in the light purple base style, with a dip-and-spring aurora pick as the signature motion.
+- basket-chart 1.0.0 (added): First version.
+- basket-replies 2.0.0 (major): Reduced to the reply chips alone, restyled in the light purple base style with a dip-and-spring pick motion.
+- basket-replies 1.0.0 (added): First version.
+- bell-bloom 2.0.0 (major): Reduced to a single notification stack in the light purple base style with a crafted arrival motion.
+- bell-bloom 1.0.0 (added): First version.
+- bend-path 2.0.0 (major): Reduced to the folding ribbon alone, restyled light and purple, with a scrubbable drag and a sprung fold.
+- bend-path 1.0.0 (added): First version.
+- billow-headline 2.0.0 (major): Reduced to the cut-out wedge alone, restyled to the light purple base, with a spring word swap and an aurora flash.
+- billow-headline 1.0.0 (added): First version.
+- blink-copy-field 2.0.0 (major): Reduced to a single white copy field with the blinking eye button; the blue panel, label, mouth, tooltip, idle blink and the code and hero variants are gone.
+- blink-copy-field 1.0.0 (added): First version.
+- blob-mixer 2.0.0 (major): Reduced to the blobs alone in the light purple style: drag a blob edge to resize it while the others give way with a spring.
+- blob-mixer 1.0.0 (added): First version.
+- breakaway-ticket 2.0.0 (major): Reduced to a single light ticket whose stub tears off with a spring; the textures, details, code square and layout options are gone.
+- breakaway-ticket 1.0.0 (added): First version.
+- breathing-folder 2.0.0 (major): Reduced to a single folder button that swallows one photo per press, restyled in the light purple base style.
+- breathing-folder 1.0.0 (added): First version.
+- brim-shade 2.0.0 (major): Reduced to a single balance card with one pill brim that springs up to reveal the value, in the light purple base style.
+- brim-shade 1.0.0 (added): First version.
+- brow-verdict 2.0.0 (major): Reduced to one element: a plain face dial with spring brows and a rolling score, in the light purple base style.
+- brow-verdict 1.0.0 (added): First version.
+- burst-check 2.0.0 (major): Reduced to a single check box pill in the light purple base style, with the list, title and count removed.
+- burst-check 1.0.0 (added): First version.
+- calm-bubble 2.0.0 (major): Reduced to the single bubble toggle with falling drops and a rolling count, in the light purple base style.
+- calm-bubble 1.0.0 (added): First version.
+- canopy-focus-text 2.0.0 (major): Reduced to one headline that springs into focus piece by piece with an aurora landing, in the light purple base style.
+- canopy-focus-text 1.0.0 (added): First version.
+- capacity-pillars 2.0.0 (major): Reduced to a single draggable pillar of seats in the light purple base style, with staggered spring fills and a rolling count.
+- capacity-pillars 1.0.0 (added): First version.
+- card-fan 2.0.0 (major): Reduced to a single fan of white plan cards with a spring lift and an aurora ring on the chosen card.
+- card-fan 1.0.0 (added): First version.
+- card-toss-toasts 2.0.0 (major): Reduced to the pile of tossed toast cards in the light purple base style, with a spring landing and a flick to dismiss.
+- card-toss-toasts 1.0.0 (added): First version.
+- catalog-slip-pile 2.0.0 (major): Reduced to the pile of tag pills alone, with a spring settle and an aurora ring on the featured tag, in the light purple base style.
+- catalog-slip-pile 1.0.0 (added): First version.
+- chalk-lasso 2.0.0 (major): Reduced to a plain tile grid with a freehand lasso that springs into a neat loop, in the light purple base style.
+- chalk-lasso 1.0.0 (added): First version.
+- chalk-roll-call 2.0.0 (major): Reduced to the sign-in field and its rolling count in the shared light purple style; the board, portrait, name ring, title and the title, chalk and board props are gone.
+- chalk-roll-call 1.0.0 (added): First version.
+- chalk-witness 2.0.0 (added): Reduced to a single light text surface you rub to see earlier versions, with a gliding lens and patches that heal on release.
+- chip-bunch 2.0.0 (major): Reduced to a single filter pill whose chips fan into a bunch or spring open into a list, in the light purple base style.
+- chip-bunch 1.0.0 (added): First version.
+- chrysalis-beacon 2.0.0 (major): Reduced to a single beacon that hatches one hint card, restyled to the light purple base.
+- chrysalis-beacon 1.0.0 (added): First version.
+- circuit-filter 2.0.0 (major): Reduced to one element: a row of filter chips on a wire that ends in a live count, restyled light and purple.
+- circuit-filter 1.0.0 (added): First version.
+- clean-record-badge 2.0.0 (major): Reduced to one pill badge with a spring shield and a rolling day count, in the light purple base style.
+- clean-record-badge 1.0.0 (added): First version.
+- clearing-glass 2.0.0 (major): Reduced to a single fogged pane in the light purple base style, with a crafted clearing and confirm motion.
+- clearing-glass 1.0.0 (added): First version.
+- clearing-search 2.0.0 (major): Reduced to a single pill search field whose matching options spring into a ring around it, in the shared light purple style.
+- clearing-search 1.0.0 (added): First version.
+- clock-dial-picker 2.0.0 (major): Reduced to a single clock dial with one draggable knob, restyled light and purple, with a spring settle on release.
+- clock-dial-picker 1.0.0 (added): First version.
+- clone-trail-undo 2.0.0 (major): Reduced to the draggable trail of cube clones in the light purple base style, with a hop when the present moves.
+- clone-trail-undo 1.0.0 (added): First version.
+- cloud-search 2.0.0 (major): Reduced to the cloud field alone with inline completion, in the light purple base style.
+- cloud-search 1.0.0 (added): First version.
+- cloud-veil-stack 2.0.0 (major): Reduced to the card stack alone in the light purple base style, with a wind-up, fling and staggered spring step-forward.
+- cloud-veil-stack 1.0.0 (added): First version.
+- coin-flip-toggle 2.0.0 (major): Reduced the piece to the coin alone, restyled it in the light purple base style and rebuilt the flip on a spring with a wind-back and an overshoot.
+- coin-flip-toggle 1.0.0 (added): First version.
+- collision-converter 2.0.0 (major): Reduced to a single split slider handle on the light purple base style, with the ring fields, canvas and headline removed.
+- collision-converter 1.0.0 (added): First version.
+- color-loupe 2.0.0 (major): Reduced to the lens alone on a light surface: the marbled rim, glass bend, readout and seal are gone, and the lens now moves on a spring and pins with an aurora rim.
+- color-loupe 1.0.0 (added): First version.
+- condensation-countdown 2.0.0 (added): Reduced to one white countdown tile: a drop that swells as time runs out and falls onto the rolling digits at zero.
+- condense-form 2.0.0 (major): Reduced to a single number stepper whose digit rolls on a spring.
+- condense-form 1.0.0 (added): First version.
+- confidence-halo 2.0.0 (major): Reduced to the pill and its tilted confidence arc, restyled light and purple, with one spring driving the arc and the number.
+- confidence-halo 1.0.0 (added): First version.
+- connector-grid-meter 2.0.0 (major): Reduced to the connector grid alone, in the light purple base style, with a wind-back turn as pieces switch.
+- connector-grid-meter 1.0.0 (added): First version.
+- constellation-search 2.0.0 (major): Reduced to one light star field with a search pill: matching stars ignite in aurora and their lines draw.
+- constellation-search 1.0.0 (added): First version.
+- cooling-embers 2.0.0 (major): Reduced to a single message row with a cooling ember edge and a press-and-hold rekindle, restyled to the light purple base.
+- cooling-embers 1.0.0 (added): First version.
+- corner-door 2.0.0 (major): Reduced to a single presence stack with a door button and a crafted join motion.
+- corner-door 1.0.0 (added): First version.
+- cradle-dropzone 2.0.0 (major): Reduced to a single white dropzone whose round core reaches for the file, catches it, fills and confirms; the character, file list and title were removed.
+- cradle-dropzone 1.0.0 (added): First version.
+- credit-tag 2.0.0 (major): Reduced to the credit pill and its spring-out sheet in the light purple base style; the image frame, counter, title and tone were removed.
+- credit-tag 1.0.0 (added): First version.
+- crescent-quota-moon 2.0.0 (major): Reduced to the moon meter alone, restyled light and purple, with a draggable spring-driven shadow.
+- crescent-quota-moon 1.0.0 (added): First version.
+- curl-scale 2.0.0 (major): Reduced to the two-curl vote in the light purple base style, with a slack-then-wind spring when you vote.
+- curl-scale 1.0.0 (added): First version.
+- curl-upload-mane 2.0.0 (major): Reduced to one upload button whose curl rolls up with the progress, in the light purple base style.
+- curl-upload-mane 1.0.0 (added): First version.
+- cutout-diff 2.0.0 (major): Reduced to a single tracked change: two slips with accept and reject, where the dropped slip falls away and the kept one glides to center.
+- cutout-diff 1.0.0 (added): First version.
+- cutout-picker 2.0.0 (major): Reduced to a single grid of tiles that are cut out and lifted when picked; the tray, heading, scissors and drag were removed.
+- cutout-picker 1.0.0 (added): First version.
+- cycle-coil 2.0.0 (major): Reduced to one coil slider with a marker that rolls through the loops, in the light purple base style.
+- day-budget-ribbon 2.0.0 (major): Reduced to the ribbon alone in the light purple style, with a staggered spring lift on the run under the pointer.
+- day-budget-ribbon 1.0.0 (added): First version.
+- deadline-runway 2.0.0 (major): Reduced to the runway of deadline stripes alone, in the light purple base style, with a take-off motion when a task is completed.
+- deadline-runway 1.0.0 (added): First version.
+- density-switch 2.0.0 (major): Reduced to the three-position switch alone, restyled light and purple, with a thumb that leans back, springs over and settles.
+- density-switch 1.0.0 (added): First version.
+- depth-skyline 2.0.0 (added): Reduced to the perspective bar row alone, in the light purple base style, with one spring driving every move.
+- diagonal-compare 2.0.0 (major): Reduced to the draggable diagonal cut alone, restyled in the light purple base and given a spring release that keeps the drag velocity.
+- diagonal-compare 1.0.0 (added): First version.
+- die-cut-sticker 2.0.0 (major): Reduced to the sticker alone in the light purple base style, with a crafted press-on and peel-off motion.
+- die-cut-sticker 1.0.0 (added): First version.
+- discard-trail 2.0.0 (major): Reduced to the list and its restore trail in the light purple style, with one crafted drop-and-land motion.
+- discard-trail 1.0.0 (added): First version.
+- discard-well 2.0.0 (major): Reduced to a single round well that swallows one file pill at a time, restyled in the light purple base style.
+- discard-well 1.0.0 (added): First version.
+- dive-line-tree 2.0.0 (major): Reduced to the tree of pills on lines, in the light base style, with a fold that reels each subtree up into its node.
+- dive-line-tree 1.0.0 (added): First version.
+- dog-ear-step-node 2.0.0 (major): Reduced to one step card whose folded corner you peel to mark it, restyled in the light purple base.
+- dog-ear-step-node 1.0.0 (added): First version.
+- dog-ear-version-peel 2.0.0 (major): Reduced to one white page with a dog-eared corner in the light purple style; the header, diff lines, dots and half peel are gone.
+- dog-ear-version-peel 1.0.0 (added): First version.
+- dot-rail-progress 2.0.0 (major): Reduced to the dot rail alone, in the light purple base style, with a staggered fill and a spring landing on the head step.
+- dot-rail-progress 1.0.0 (added): First version.
+- draft-sky 2.0.0 (added): Reduced to the message field and its draft pills: a pill lifts, drops into the field and types itself back in.
+- drift-countdown 2.0.0 (major): Reduced to the rolling number alone on a light card, with drag and a spring roll.
+- drift-countdown 1.0.0 (added): First version.
+- drip-queue 2.0.0 (added): Reduced to a single counter drop on the light purple base style, with a falling bead that merges into it.
+- droplet-tab-bar 2.0.0 (major): Reduced to the tab bar and its droplet indicator, restyled in the light purple base, with a spring-driven droplet; scroll collapse, tints and news marks removed.
+- droplet-tab-bar 1.0.0 (added): First version.
+- drum-picker 2.0.0 (major): Reduced to the drum alone in the light purple base style, with an aurora marker that folds while the drum turns and springs open on the chosen value.
+- drum-picker 1.0.0 (added): First version.
+- dye-roll-picker 2.0.0 (major): Reduced to the hue roll alone, restyled to the light purple base, with a flick that coasts and springs into a 5 degree detent.
+- dye-roll-picker 1.0.0 (added): First version.
+- echo-history 2.0.0 (major): Reduced to a single ring stack with a centre save button, in the light purple base style with a fold-back rollback motion.
+- echo-history 1.0.0 (added): First version.
+- eclipse-tour 2.0.0 (major): Reduced to one element: a row of numbered steps with an aurora ring that rolls to the current one.
+- eclipse-tour 1.0.0 (added): First version.
+- effector-lens-calendar 2.0.0 (major): Reduced to the isometric day grid with its lens, restyled light with a purple aurora pick and spring motion.
+- effector-lens-calendar 1.0.0 (added): First version.
+- endpaper-balance 2.0.0 (major): Reduced to a single balance button whose digits hide under aurora covers, in the light base style.
+- endpaper-balance 1.0.0 (added): First version.
+- escape-desk 2.0.0 (major): Reduced to a single light status pill whose dot hops out when the service goes down.
+- escape-desk 1.0.0 (added): First version.
+- etymology-versions 2.0.0 (major): Reduced to one element: a name that re-sets its letters as a slider knob moves through its versions.
+- etymology-versions 1.0.0 (added): First version.
+- event-horizon-bin 2.0.0 (added): Reduced to the well and its items in the light purple base style, with one crafted drop motion.
+- exhale-progress 2.0.0 (major): Rebuilt as one segmented step bar in the light purple base style; the sax bell, piano keys, tooltip, sound, inline layout and background color are gone.
+- exhale-progress 1.0.0 (added): First version.
+- fabric-roll-slider 2.0.0 (major): Reduced to one slider with a swinging value tag, in the light purple base style.
+- fabric-roll-slider 1.0.0 (added): First version.
+- facet-heatmap 2.0.0 (major): Reduced to the tile wall alone in the light purple base style, with a dip-and-spring lift on the active tile.
+- facet-heatmap 1.0.0 (added): First version.
+- facet-memory-wall 2.0.0 (major): Reduced to the wall of facet cells alone, restyled light and purple, with a facet pop as the one signature motion.
+- facet-memory-wall 1.0.0 (added): First version.
+- fan-out-picker 2.0.0 (major): Reduced to the fan of destination tiles alone, restyled to the light purple base, with one crafted line-draw selection motion.
+- fan-out-picker 1.0.0 (added): First version.
+- fingering-filter 2.0.0 (major): Reduced to the filter keys and their rolling count, in the light purple base style.
+- fingering-filter 1.0.0 (added): First version.
+- flash-freeze-dropzone 2.0.0 (major): Reduced to a single upload tile whose liquid blob firms up and flash-freezes into an aurora square.
+- flash-freeze-dropzone 1.0.0 (added): First version.
+- flashcard-deck 2.0.0 (major): Reduced to a single flashcard that flips and is thrown sideways, restyled in the light purple base.
+- flashcard-deck 1.0.0 (added): First version.
+- floor-glow 2.0.0 (major): Reduced to a single card with a floor glow, in the light purple base style, with a crafted read motion.
+- floor-glow 1.0.0 (added): First version.
+- fold-out-action-panel 2.0.0 (major): Reduced to one menu button whose panel folds out row by row, in the light purple base style.
+- fold-out-action-panel 1.0.0 (added): First version.
+- folio-prompt 2.0.0 (major): Reduced to the effort slider alone, restyled light and purple, with columns that rise in a staggered spring.
+- folio-prompt 1.0.0 (added): First version.
+- follow-along-text 2.0.0 (major): Reduced to one passage with an aurora marker that springs from word to word; the card, clock, track, speakers, tooltip and sizes are gone.
+- follow-along-text 1.0.1 (patch): The reading loop now stops while the card is off-screen and resumes when it returns.
+- follow-along-text 1.0.0 (added): First version.
+- frame-break-chart 2.0.0 (major): Reduced to the bars and one draggable goal line on the light purple base, with a press-and-punch break through the line.
+- frame-break-chart 1.0.0 (added): First version.
+- game-track-format-bar 2.0.0 (major): Reduced to one white format toolbar whose applied formats fill with a spring-loaded aurora disc; the link field, pawns, shortcut tags and anchoring are gone.
+- game-track-format-bar 1.0.0 (added): First version.
+- gang-run-grid 2.0.0 (major): Reduced to the blob huddle alone in the light purple base style: the header, count, captain face and tooltip are gone, and a selected run now springs up in aurora while its neighbors step aside.
+- gang-run-grid 1.0.0 (added): First version.
+- gaze-citations 2.0.0 (major): Reduced to a single citation eye that blinks open when verified, follows the pointer and lights up when selected.
+- gaze-citations 1.0.0 (added): First version.
+- gel-window-lens 2.0.0 (major): Reduced to a single draggable lens over a plain list in the light purple base style, with spring physics and a rolling count.
+- gel-window-lens 1.0.0 (added): First version.
+- ghost-add-row 2.0.0 (major): Reduced to the ghost row and the rows it adds, in the light purple base style, with a spring slide and an aurora sweep on save.
+- ghost-add-row 1.0.0 (added): First version.
+- ghost-frame-loader 2.0.0 (major): Reduced to the single progress frame in the light purple base style, with a spring-driven fill and an aurora landing at 100.
+- ghost-frame-loader 1.0.0 (added): First version.
+- ghost-toasts 2.0.0 (major): Reduced to the toast stack alone in the light base style, with a spring arrival and swipe to dismiss.
+- ghost-toasts 1.0.0 (added): First version.
+- gilded-heir 2.0.0 (major): Reduced to the draggable cover frame alone, restyled light and purple, with a spring-driven fetch and swap.
+- gilded-heir 1.0.0 (added): First version.
+- grain-horizon-progress 2.0.0 (major): Reduced to one white card whose purple horizon springs to each value; removed the grain, stars, moon, ink blot, tooltip and size prop.
+- grain-horizon-progress 1.0.0 (added): First version.
+- graphite-date-sheet 2.0.0 (major): Reduced to a white month grid with a single aurora asterisk marker that springs to the chosen day.
+- graphite-date-sheet 1.0.0 (added): First version.
+- groove-scrubber 2.0.0 (major): Reduced to a single spiral dial in the light purple base style, with inertia, rubber-band limits and a spring settle.
+- groove-scrubber 1.0.0 (added): First version.
+- gulp-pipeline 2.0.0 (major): Reduced to one straight pipe whose round counter gulps each finished job, in the light purple base style.
+- gulp-pipeline 1.0.0 (added): First version.
+- halftone-breath-loader 2.0.0 (major): Reduced to the dot plate alone in the light purple base style, with one breath per progress change and an aurora finish.
+- halftone-breath-loader 1.0.0 (added): First version.
+- halftone-ledger 2.0.0 (major): Reduced to a single halftone step slider in the light purple base style with a roller sweep and an aurora finish.
+- halftone-ledger 1.0.0 (added): First version.
+- handle-gauge-calendar 2.0.0 (major): Reduced to the drawer grid with one selected day, in the light purple base style, with a press-dip and spring-open selection.
+- handle-gauge-calendar 1.0.0 (added): First version.
+- handshake-loader 2.0.0 (major): Reduced to the three-stage line alone, in the light purple style, with dots that spring in as the line reaches them.
+- handshake-loader 1.0.0 (added): First version.
+- hatch-loader 2.0.0 (major): Reduced to a single hatched progress plate in the light purple base style with a spring confirmation.
+- hatch-loader 1.0.0 (added): First version.
+- heat-gauge 2.0.0 (major): Reduced to the dot field and its number in the light purple base style, with drag to set the value and a spring ripple on change.
+- heat-gauge 1.0.0 (added): First version.
+- heat-ring-phone-field 2.0.0 (major): Reduced to the dot-ring phone field alone in the light purple style, with an aurora sweep when the number is complete.
+- heat-ring-phone-field 1.0.0 (added): First version.
+- heat-share-pill 2.0.0 (major): Reduced to a single copy-link pill in the light purple base style, with a dot wave on copy.
+- heat-share-pill 1.0.0 (added): First version.
+- homeward-globe 2.0.0 (major): Reduced to the dot globe alone in the light purple base style; clicking a city now makes it home directly.
+- homeward-globe 1.0.0 (added): First version.
+- hoop-filters 2.0.0 (major): Reduced to the filter chips with their hanging hoops in the light purple base style, with a spring swing and drag to remove.
+- hoop-filters 1.0.0 (added): First version.
+- hotspot-pin 2.0.0 (major): Reduced to a single pin that opens one label, restyled in the light purple base style.
+- hotspot-pin 1.0.0 (added): First version.
+- huddle-presence 2.0.0 (major): Reduced to a single avatar huddle in the light purple base style, with a spring fan-out as its one signature motion.
+- huddle-presence 1.0.0 (added): First version.
+- hug-carousel 2.0.0 (major): Reduced to the hugging card row alone, in the light purple base style, driven by one spring you can drag, flick and interrupt.
+- hug-carousel 1.0.0 (added): First version.
+- hug-filter 2.0.0 (major): Reduced to a single row of filter chips that hug when picked, in the shared light purple style.
+- hug-filter 1.0.0 (added): First version.
+- ice-core-breadcrumb 2.0.0 (major): Reduced to a single breadcrumb trail in the light purple base style, with an aurora pill that travels to the level you pick.
+- ice-core-breadcrumb 1.0.0 (added): First version.
+- index-rearranger 2.0.0 (major): Reduced to the grid of isometric rank blocks alone, restyled light and purple, with a lift, throw and spring-settle drag.
+- index-rearranger 1.0.0 (added): First version.
+- ink-promise-empty-state 2.0.0 (major): Reduced to one dashed slot that closes into a solid row when pressed, in the light purple base style.
+- ink-promise-empty-state 1.0.0 (added): First version.
+- ink-seal-confirm 2.0.0 (major): Reduced to the seal alone: a light round hold-to-confirm button whose ink wells up as you hold and stamps when full.
+- ink-seal-confirm 1.0.0 (added): First version.
+- ink-seep-loader 2.0.0 (major): Reduced to the drop grid and its seal on a white tile, with the new light purple style and a crafted merge motion.
+- ink-seep-loader 1.0.0 (added): First version.
+- ink-weight-calendar 2.0.0 (major): Reduced to the month grid alone: day numbers weighted by busy time and one aurora ring that travels to the picked day.
+- ink-weight-calendar 1.0.0 (added): First version.
+- iso-heatmap 2.0.0 (major): Reduced to the isometric field alone in the light purple style, with a lift on the chosen day and a tooltip whose count rolls.
+- iso-heatmap 1.0.0 (added): First version.
+- jargon-tip 2.0.0 (major): Reduced to a single term pill with a spring-open explainer tip in the shared light purple style; the loan card, amount, readings and scale are gone.
+- jargon-tip 1.0.0 (added): First version.
+- jelly-lens 2.0.0 (major): Reduced to the lens alone over one price, in the light purple base style, with a dip, swell and wobble on drag.
+- jelly-lens 1.0.0 (added): First version.
+- journey-ribbon 2.0.0 (major): Reduced to the ribbon and its four stations in the light purple style, with a dip, draw and spring arrival for each move.
+- journey-ribbon 1.0.0 (added): First version.
+- keycap-legend 2.0.0 (major): Reduced to a single row of white keycaps with an aurora flash, removing the sheet and inline layouts, sequences and the action caption.
+- keycap-legend 1.0.0 (added): First version.
+- kickoff-checklist 2.0.0 (major): Reduced to the checklist alone in the light purple base style, with a crafted tick motion; the scoreboard, progress bar, title and the title prop are gone.
+- kickoff-checklist 1.0.0 (added): First version.
+- landmark-goal 2.0.0 (major): Reduced to the landmark silhouette and its amount, restyled light and purple, with one dip-and-spring motion on each change.
+- landmark-goal 1.0.0 (added): First version.
+- lava-queue 2.0.0 (major): Reduced to the lamp alone in the light purple base style, with a pressable serve motion and a rolling count.
+- lava-queue 1.0.0 (added): First version.
+- legible-halo 2.0.0 (major): Reduced to the headline and its measured halo on a light dot field, with a spring bloom when the halo returns.
+- legible-halo 1.0.0 (added): First version.
+- length-whisker 2.0.0 (major): Reduced to one white text field with a whisker length meter in the light purple base style; the title, tooltip, prism colors and overflow highlight are gone.
+- length-whisker 1.0.0 (added): First version.
+- lens-plan-ribbon 2.0.0 (major): Reduced to the plan-name ribbon and its lens on a light surface, with spring motion and a thrown drag.
+- lens-plan-ribbon 1.0.0 (added): First version.
+- lenticular-compare 2.0.0 (major): Reduced to the pleated sheet alone in the light purple base style: no scenes, badges, readout, gloss, entry breeze or hold fold.
+- lenticular-compare 1.0.0 (added): First version.
+- lettered-level-meter 2.0.0 (added): Reduced to the word alone: a white button whose letters fill with an aurora level and spring to the take's peaks on stop.
+- light-pillar-qr 2.0.0 (major): Reduced to a single light QR tile that grows to scan size while its blinds open.
+- light-pillar-qr 1.0.0 (added): First version.
+- light-trail-signature 2.0.0 (major): Reduced to the signature pad alone on a light surface: strokes arrive as a purple light trail that settles into ink, and undo flies the last stroke into its button.
+- light-trail-signature 1.0.0 (added): First version.
+- lightbar-dialog 2.0.0 (major): Reduced to the trigger and its travelling light bar on a light surface, with one spring driving the whole opening.
+- lightbar-dialog 1.0.0 (added): First version.
+- liquid-metric-mosaic 2.0.0 (major): Reduced to the four metric tiles and one aurora pool that springs behind the picked tile; the title, hero layout, tooltip and butterfly are gone.
+- liquid-metric-mosaic 1.0.0 (added): First version.
+- listen-tile 2.0.0 (major): Reduced to a single play pill with a seekable waveform, restyled in the light purple base and given a press-and-rise wave motion.
+- listen-tile 1.0.0 (added): First version.
+- lit-swap-card 2.0.0 (major): Reduced to one white exchange card whose two currency pills trade places on a spring when you invert it.
+- lit-swap-card 1.0.0 (added): First version.
+- living-digits 2.0.0 (major): Reduced to one number: the character bodies, card, title, delta and tooltip are gone, and each changed digit now winds back, rolls on a spring and settles.
+- living-digits 1.0.0 (added): First version.
+- loop-track-dial 2.0.0 (major): Reduced to a single arc slider in the light purple base style, with a spring-driven thumb.
+- loop-track-dial 1.0.0 (added): First version.
+- loose-plate-trial 2.0.0 (major): Reduced to one tilted plate button that springs flat with an aurora edge when you sign up, in the light purple base style.
+- loose-plate-trial 1.0.0 (added): First version.
+- low-tide-sidebar 2.0.0 (major): Reduced to a white collapsible navigation rail with an aurora active pill and one crafted fold motion; the sea, foam, counters and tooltips are gone.
+- low-tide-sidebar 1.0.0 (added): First version.
+- lucky-pick 2.0.0 (major): Reduced to the token board alone, restyled to the light purple base, with the ring hop and winner landing as the one motion moment.
+- lucky-pick 1.0.0 (added): First version.
+- marbled-book-stack 2.0.0 (major): Reduced to the book stack alone in the light purple base style, with a press-down, spring lift and staggered pile settle.
+- marbled-book-stack 1.0.0 (added): First version.
+- margin-proof 2.0.0 (added): Reduced to a single margin number that shows its formula when pressed, in the light purple base style.
+- melt-merge 2.0.0 (major): Reduced to the two blobs that melt into one; the record names, field chips, tooltip, title and count are gone.
+- melt-merge 1.0.0 (added): First version.
+- mirrorball-picker 2.0.0 (added): Reduced to one element, a row of options with a pull cord, in the light purple base style with a spring pull and a hunting light.
+- misregister 2.0.0 (major): Reduced to a single number whose earlier value you drag out from under it, restyled to the light purple base.
+- misregister 1.0.0 (added): First version.
+- mode-dock 2.0.0 (major): Reduced to the dock alone, restyled light and purple, with a spring pill that pours out of the pressed mode.
+- mode-dock 1.0.0 (added): First version.
+- moire-filter 2.0.0 (added): Reduced to the filter pills alone, in the light purple style, with a moire sweep inside each pill when it turns on.
+- money-figure 2.0.0 (major): Reduced to the rolling balance alone, in the light purple base style, with a dip-and-overshoot digit roll.
+- money-figure 1.0.0 (added): First version.
+- monogram-tile 2.0.0 (major): Reduced to one white tile whose letter fills with purple liquid on a spring; the tooltip, badges, states and color options are gone.
+- mural-brush 2.0.0 (major): Reduced to the brush trail alone, restyled to the light purple base, with a blooming head, a coasting release and a swell-then-dry tail.
+- mural-brush 1.0.0 (added): First version.
+- nap-guard 2.0.0 (major): Reduced to a single session countdown pill in the light purple base style, with rolling digits and a spring refill.
+- nap-guard 1.0.0 (added): First version.
+- napkin-map 2.0.0 (major): Reduced to one element: place dots that gather into a count bubble and burst apart when you tap it, in the light purple base style.
+- napkin-map 1.0.0 (added): First version.
+- neon-arch-gauge 2.0.0 (major): Reduced to the arch slider alone, restyled light and purple, with a spring that winds up, climbs and settles.
+- neon-arch-gauge 1.0.0 (added): First version.
+- neon-turn-sign 2.0.0 (major): Reduced to a single white turn counter whose digits roll, with the light Maito style and one aurora line on each new turn.
+- neon-turn-sign 1.0.0 (added): First version.
+- nigiri-tray 2.0.0 (major): Reduced to a single segmented seat meter in the light purple base style, with pieces that drop in on a spring and a rolling count.
+- nigiri-tray 1.0.0 (added): First version.
+- odds-grid 2.0.0 (major): Reduced to the grid of pieces alone, now light and violet, set by drag, tap or keyboard with a staggered spring fill.
+- odds-grid 1.0.0 (added): First version.
+- omakase-branch-tree 2.0.0 (major): Reduced to the branch tree itself in the light purple base style, with one crafted choose motion.
+- omakase-branch-tree 1.0.0 (added): First version.
+- onion-trail 2.0.0 (major): Reduced to the version trail alone: white cards in the light purple base style, with a wind-up and spring flight when a version is restored.
+- onion-trail 1.0.0 (added): First version.
+- open-chest-kpi 2.0.0 (major): Reduced to a single heart pill with a rolling number and a three-beat pulse in the light purple style.
+- open-chest-kpi 1.0.0 (added): First version.
+- orbit-brackets 2.0.0 (major): Reduced to the orbiting brackets around one white disc with a rolling percentage, restyled light and purple, with a closing aurora ring at 100.
+- orbit-brackets 1.0.0 (added): First version.
+- pace-slider 2.0.0 (major): Reduced to the slider alone, in the light purple style, with a spring release, a leaning value chip and rolling digits.
+- pace-slider 1.0.0 (added): First version.
+- pace-streaks 2.0.0 (major): Reduced to one light rate meter: speed streaks behind a dot with a rolling number; the train, blue band, history, tooltip and mini size are gone.
+- pace-streaks 1.0.0 (added): First version.
+- paper-gauge-skeleton 2.0.0 (major): Reduced to a single gauge card on the light purple base: the list, title, rows variant and retry are gone, and loading now resolves with a staggered spring of the segments and a rolling figure.
+- paper-gauge-skeleton 1.0.0 (added): First version.
+- paper-overlap-filter 2.0.0 (major): Reduced to the draggable filter discs with an aurora overlap and rolling counts in the light purple base style.
+- paper-overlap-filter 1.0.0 (added): First version.
+- peach-splitter 2.0.0 (major): Reduced to a single split pill in the light purple base style, with the peach drawing, juice, pit copy and caption removed.
+- peach-splitter 1.0.0 (added): First version.
+- peak-callout-chart 2.0.0 (major): Reduced to the line and one callout that rests on the peak, follows the pointer along the line and springs back, in the light purple base style.
+- peak-callout-chart 1.0.0 (added): First version.
+- peek-over-profile 2.0.0 (major): Reduced to one row of faces with a single gliding name card, restyled in the light purple base style.
+- peek-over-profile 1.0.0 (added): First version.
+- peek-period-switcher 2.0.0 (major): Reduced to the period switcher alone, restyled light with a spring thumb and an aurora trend line.
+- peek-period-switcher 1.0.0 (added): First version.
+- peeker-alerts 2.0.0 (major): Reduced to the peeking alert tabs with a light purple style and a crafted read motion.
+- peeker-alerts 1.0.0 (added): First version.
+- peel-stack 2.0.0 (major): Reduced to a single stack of numbered discs with a crafted fling, in the light purple base style.
+- peel-stack 1.0.0 (added): First version.
+- peel-sticker-card 2.0.0 (major): Reduced to a single sticker that peels from its corner, in the light purple base style.
+- peel-sticker-card 1.0.0 (added): First version.
+- pending-puddle 2.0.0 (major): Reduced to a single pending pill that sags into a puddle as it ages and springs back when pressed, in the light purple base style.
+- pending-puddle 1.0.0 (added): First version.
+- perched-permission 2.0.0 (major): Rebuilt as one permission pill with a sheet that perches under it and folds back into it; the wrapped control, vertical title, paper strip and size option are gone.
+- perched-permission 1.0.0 (added): First version.
+- pile-counter 2.0.0 (major): Reduced to one button that stacks layers with a spring drop, a rolling count and an aurora goal layer.
+- pile-counter 1.0.0 (added): First version.
+- pixel-tide-caption 2.0.0 (major): Reduced to the photo and its pixel tide caption on the light base style, with a spring rise and a click to pin.
+- pixel-tide-caption 1.0.0 (added): First version.
+- pixel-upload-queue 2.0.0 (major): Reduced to the segmented upload list alone, restyled light and purple, with a staggered wave into an aurora track when a file finishes.
+- pixel-upload-queue 1.0.0 (added): First version.
+- pleat-history 2.0.0 (major): Reduced to the pleated ring dial alone, restyled light and purple, with a spring snap and an aurora pop on the chosen pleat.
+- pleat-history 1.0.0 (added): First version.
+- plump-sheet 2.0.0 (major): Reduced to the bare sheet and its handle in the light purple base style, with a wind-up before each move.
+- plump-sheet 1.0.0 (added): First version.
+- plush-segmented-control 2.0.0 (major): Reduced to the segmented control alone in the light purple base style, with a press, inflate and neighbour-nudge motion.
+- plush-segmented-control 1.0.0 (added): First version.
+- ponder-button 2.0.0 (major): Reduced to a single hold-to-confirm button in the light purple base style, with the card, dot grid, consequence panel and undo removed.
+- ponder-button 1.0.0 (added): First version.
+- postmark-progress 2.0.0 (major): Reduced to a single strip of date tiles with a postmark stamp motion in the shared light purple style.
+- postmark-progress 1.0.0 (added): First version.
+- presence-bowl 2.0.0 (major): Reduced to the bowl of swimming avatars alone, in the light purple style, with a spring hold on hover and focus.
+- presence-bowl 1.0.1 (patch): The swim loop now stops once the avatars settle or the bowl is off-screen, and wakes on joins, hovers and shape changes.
+- presence-penumbra 2.0.0 (major): Reduced to a single presence avatar with a dithered halo that springs out in aurora when pressed and settles back to quiet.
+- presence-penumbra 1.0.0 (added): First version.
+- press-proof-image 2.0.0 (major): Reduced to a single white image plate that prints its halftone passes and presses the photo in, with the frame, tilt, sparkle and stipple removed.
+- press-proof-image 1.0.0 (added): First version.
+- print-stack 2.0.0 (major): Reduced to a single pile of four numbered cards with a crafted send-to-back motion; illustrations, index number, tooltip, buttons and the number color prop were removed.
+- print-stack 1.0.0 (added): First version.
+- prism-lens 2.0.0 (major): Reduced to one element: a total that splits into a fan of rays, in the light purple base style.
+- prism-lens 1.0.0 (added): First version.
+- projection-cursor 2.0.0 (major): Reduced to one element: an agent cursor that projects an outline around a single button before it presses it, in the light purple base style.
+- projection-cursor 1.0.0 (added): First version.
+- quadrant-bloom 2.0.0 (major): Reduced to the matrix itself in the light purple style, with thrown dots that spring to rest and a petal that blooms when it receives one.
+- quadrant-bloom 1.0.0 (added): First version.
+- quest-card 2.0.0 (major): Reduced to a single quest card in the light purple style with one claim motion.
+- quest-card 1.0.0 (added): First version.
+- quota-mouth 2.0.0 (major): Reduced to the mouth meter alone in the light purple base style, with a spring-driven chew and swallow.
+- quota-mouth 1.0.0 (added): First version.
+- rail-loop 2.0.0 (major): Reduced to a single ring selector with a spring bead, in the light purple base style.
+- rail-loop 1.0.0 (added): First version.
+- range-capsule 2.0.0 (major): Reduced to one pill-shaped two-thumb price slider with thrown, springy thumbs; the calendar, histogram, shortcuts, total, mode switch and tooltip are gone.
+- range-capsule 1.0.0 (added): First version.
+- redaction-veil 2.0.0 (major): Reduced to a single veiled pill: the eye and copy buttons, timer bar and red card are gone, and the pill itself now reveals on press.
+- redaction-veil 1.0.0 (added): First version.
+- refraction-beam 2.0.0 (major): Reduced to one white pill whose beam fans into share-sized violet bands, restyled light and purple with a crafted refraction motion.
+- refraction-beam 1.0.0 (added): First version.
+- relay-grid-loader 1.0.0 (added): First version.
+- relay-hairlines 2.0.0 (major): Reduced to the hairline lanes and one bead that hops between them, restyled light and purple with a spring handoff.
+- relay-hairlines 1.0.0 (added): First version.
+- relay-pillars 2.0.0 (major): Reduced to three plain pillars and one baton that hops between them on a spring; the dark room, mosaics, trails, tooltip and context list are gone.
+- relay-pillars 1.0.0 (added): First version.
+- relay-river 2.0.0 (added): Reduced to a single baton that slides along a wavy track of stops, restyled in the light purple base.
+- relevance-iris 2.0.0 (added): Reduced to one light search iris: dots orbit a pupil by relevance and a clear best match falls in; the canvas tiles, icons, tooltip, drag and dark card are gone.
+- rewind-roll-toast 2.0.0 (major): Reduced to one white undo toast with a time line that rewinds on undo; the roll, cloth, seal, drag and ink tone are gone.
+- rewind-roll-toast 1.0.0 (added): First version.
+- ribbon-typed-headline 2.0.0 (major): Reduced to the typed headline alone: the ribbon, card, label, dots and buttons are gone, and the headline itself is now the button.
+- ribbon-typed-headline 1.0.0 (added): First version.
+- ripeness-dial 2.0.0 (major): Reduced to a single white dial with one tick per day, in the shared light purple style, with a staggered refill on renewal.
+- ripeness-dial 1.0.0 (added): First version.
+- riso-crop-picker 2.0.0 (major): Reduced to a single light crop region with a spring release, edge resistance and a rolling size.
+- riso-crop-picker 1.0.0 (added): First version.
+- riso-ink-meter 2.0.0 (major): Reduced to the halftone ink tank alone, restyled light and purple, with drag to set the level and a spring settle.
+- riso-ink-meter 1.0.0 (added): First version.
+- rotating-triptych-stepper 2.0.0 (major): Reduced to a single rotating dial stepper in the light purple base style, with a wind-back spring turn.
+- rotating-triptych-stepper 1.0.0 (added): First version.
+- rotation-ring 2.0.0 (major): Reduced to the ring of name tiles alone, in the light purple style, with a wind-up spring turn and drag with momentum.
+- rotation-ring 1.0.0 (added): First version.
+- route-choice 2.0.0 (major): Reduced to the route picker alone, in the light purple style, with a line that draws along the chosen route.
+- route-choice 1.0.0 (added): First version.
+- rule-callout 2.0.0 (major): Reduced to a single tick slider that springs back to its rule limit, restyled light and purple.
+- rule-callout 1.0.0 (added): First version.
+- satin-wrap-button 2.0.0 (major): Reduced to a single white pill whose aurora ribbon wraps its outline while the action runs and cinches shut when it finishes.
+- satin-wrap-button 1.0.0 (added): First version.
+- scissor-cutout-tour 2.0.0 (major): Reduced to a single button that scissors cut out and lift, in the light purple base style.
+- scissor-cutout-tour 1.0.0 (added): First version.
+- scratch-history 2.0.0 (major): Reduced to the disc alone in the light purple style, with a flick, rubber-band and spring settle.
+- scratch-history 1.0.0 (added): First version.
+- scribble-select 2.0.0 (major): Reduced to the option row alone, in the light purple base style, with a pen stroke that taps, sweeps and settles around the choice.
+- scribble-select 1.0.0 (added): First version.
+- scribble-todo 2.0.0 (major): Reduced to a single hand-drawn task checkbox in the light purple base style, with a drawn tick and strike-through.
+- scribble-todo 1.0.0 (added): First version.
+- section-rail 2.0.0 (major): Reduced to a single segmented slider with a spring thumb in the light purple base style; the card, title, minutes counter, ruler, checks and tooltip are gone.
+- section-rail 1.0.0 (added): First version.
+- senses-search 2.0.0 (major): Reduced to the inked search word alone on the light purple base style, with a commit spring and an aurora sweep on an exact match.
+- senses-search 1.0.0 (added): First version.
+- serve-select 2.0.0 (major): Reduced to a row of pill options with one draggable ball that hops to the chosen one, in the light purple base style.
+- serve-select 1.0.0 (added): First version.
+- setup-checklist 2.0.0 (major): Reduced to the segmented step strip alone, restyled light and purple, with a bar-by-bar spring fill.
+- setup-checklist 1.0.0 (added): First version.
+- share-splitter 2.0.0 (major): Reduced to one ring of four shares with spring-driven dividers, in the light purple base style.
+- share-splitter 1.0.0 (added): First version.
+- share-trail 2.0.0 (major): Reduced to one control: the You node that fans its reach count out into people, in the light purple base style.
+- share-trail 1.0.0 (added): First version.
+- shore-inbox 2.0.0 (major): Reduced to a single notification stack in the light purple base style, with a crafted arrival motion and swipe to dismiss.
+- shore-inbox 1.0.0 (added): First version.
+- signal-tab-carousel 2.0.0 (major): Reduced to a light card row with a segment bar: the image, price line, size option and position line are gone, and each tab now leans back before it flies into its segment.
+- signal-tab-carousel 1.0.0 (added): First version.
+- signal-text 2.0.0 (major): Reduced to one light surface: press it and the next phrase lights up inside the weave of words.
+- signal-text 1.0.0 (added): First version.
+- silk-merge 2.0.0 (major): Reduced to a single pair of ribbons in the light purple style, with a spring-driven pull that keeps one branch.
+- silk-merge 1.0.0 (added): First version.
+- single-stroke-hub 2.0.0 (major): Reduced to the hub drawing alone: picking a node runs an aurora stroke along its petal and rolls its rate.
+- single-stroke-hub 1.0.0 (added): First version.
+- slat-reveal 2.0.0 (major): Reduced to one white surface whose slats swing open from the middle to show a balance, in the light purple base style.
+- slat-reveal 1.0.0 (added): First version.
+- snap-fit-kanban 2.0.0 (major): Reduced to a single rail of cards that reorder by drag and snap onto their sockets, in the light purple base style.
+- snap-fit-kanban 1.0.0 (added): First version.
+- sparkle-fan-menu 2.0.0 (major): Reduced to the add button and its fan of tools, restyled light, with a crafted fan-out and an aurora confirm.
+- sparkle-fan-menu 1.0.0 (added): First version.
+- sparrow-day-sheet 2.0.0 (major): Reduced to the tear-off day sheet alone in the light purple base style, with a crafted tear and lay-back motion.
+- sparrow-day-sheet 1.0.0 (added): First version.
+- specimen-app-frame 2.0.0 (major): Reduced to a single access switch: one thread you cut or tie again, in the light purple base style.
+- specimen-app-frame 1.0.0 (added): First version.
+- spotlight-bars 2.0.0 (major): Reduced to the bar chart slider alone, on a light surface, with an aurora bar and a value pill that springs to the chosen day.
+- spotlight-bars 1.0.0 (added): First version.
+- spotlight-handoff 2.0.0 (major): Reduced to a single light pill switch between agent and person, restyled light with a spring handoff.
+- spotlight-handoff 1.0.0 (added): First version.
+- stage-circuit 2.0.0 (major): Reduced to a single light stepper with one crafted stage-complete motion; the title, counter, icons and neubrutalist blocks are gone.
+- stage-circuit 1.0.0 (added): First version.
+- staged-price 2.0.0 (major): Reduced to a single price pill whose changed digits roll on reels, in the light purple base style.
+- staged-price 1.0.0 (added): First version.
+- stair-stack-notifications 2.0.0 (major): Reduced to the staircase of notice cards with a swipe-to-dismiss throw, in the light purple base style.
+- stair-stack-notifications 1.0.0 (added): First version.
+- stale-ghost-loader 2.0.0 (added): Reduced to a single stat button whose number ghosts into bars while it refreshes and lands digit by digit.
+- stamp-streak 2.0.0 (major): Reduced to the grid of stamp day buttons in the light purple base style, with a crafted stamp landing.
+- stamp-streak 1.0.0 (added): First version.
+- star-rating 2.0.0 (major): Reduced to the five-star row alone, in the light purple base style, with a staggered aurora fill and a hop on the star that lands.
+- star-rating 1.0.0 (added): First version.
+- star-wave-path 2.0.0 (major): Reduced to the wave stepper alone: a purple star rolls along the wave to the step you press, in the light Maito style.
+- star-wave-path 1.0.0 (added): First version.
+- status-face 2.0.0 (major): Reduced to a single draggable face with a rolling percentage, restyled in the light purple base style.
+- status-face 1.0.0 (added): First version.
+- sticker-reactions 2.0.0 (major): Reduced to one heart sticker reaction pill with a peel-and-slap press and a rolling count.
+- sticker-reactions 1.0.0 (added): First version.
+- stilt-chart 2.0.0 (major): Reduced to the five stilts alone, in the light purple base style, with a hop on the selected cap.
+- stilt-chart 1.0.0 (added): First version.
+- stride-stepper 2.0.0 (major): Reduced to the hopping step pill and its numbered dots on the light purple base style; removed the heading, counter, finished-steps pile and menu, invalid state and compact size.
+- stride-stepper 1.0.0 (added): First version.
+- sunray-availability 2.0.0 (major): Reduced to the ring of hour rays with a spring pull, an aurora fill on free hours and a rolling hour count.
+- sunray-availability 1.0.0 (added): First version.
+- suspended-quota 2.0.0 (major): Rebuilt as one light storage meter: files are pills you pull out of the bar, and the coral jelly, icons, tooltip, title and drop variant are gone.
+- suspended-quota 1.0.0 (added): First version.
+- sustained-note 2.0.0 (major): Reduced to one hold-to-confirm pill in the light purple style; the piano ribbon, vibration lines, sound and background color are gone.
+- sustained-note 1.0.0 (added): First version.
+- syllable-progress 2.0.0 (major): Reduced to a single word button that fills with ink one syllable per step and turns into its past form, in the light purple base style.
+- syllable-progress 1.0.0 (added): First version.
+- task-tray 2.0.0 (major): Reduced to a single pill of task progress rings that pull in and spring into an aurora check when they finish.
+- task-tray 1.0.0 (added): First version.
+- tenure-rings 2.0.0 (major): Reduced to the ring emblem alone on a light surface: the picked ring lifts in aurora while its neighbors make room and the value rolls.
+- tenure-rings 1.0.0 (added): First version.
+- tether-select 2.0.0 (major): Reduced to the tethered multi-select alone, restyled light and purple, and removed the lasso, folders, menu, tags, grid layout and color control.
+- tether-select 1.0.0 (added): First version.
+- thermal-map 2.0.0 (major): Reduced to the dotted heat map alone on a light surface, with a ripple and a springing bead when a region is selected.
+- thermal-map 1.0.0 (added): First version.
+- thought-hand 2.0.0 (major): Reduced to one element: a pill that deals its steps as a fan of white cards and gathers them back.
+- thought-hand 1.0.0 (added): First version.
+- thread-connect 2.0.0 (major): Reduced to a grid of round tool buttons joined by one aurora thread, with the card, heading, counter, confirm dialog and finish button removed.
+- thread-connect 1.0.0 (added): First version.
+- tick-outline 2.0.0 (major): Reduced to the tick rail alone on a light surface, with an aurora thumb that travels between ticks.
+- tick-outline 1.0.0 (added): First version.
+- tide-gauge 2.0.0 (major): Reduced to a single tank with a floating percentage, restyled light and purple, with a spring rise that dips first and settles to full rest.
+- tide-gauge 1.0.0 (added): First version.
+- tide-inbox 2.0.0 (major): Reduced to a single unread counter button with one ring per unread item, restyled light and purple.
+- tide-inbox 1.0.0 (added): First version.
+- tile-avatar 2.0.0 (major): Reduced to the mosaic avatar alone: one press swaps the tiles with a staggered quarter turn, in the light purple base style.
+- tile-avatar 1.0.0 (added): First version.
+- tile-fold-accordion 2.0.0 (major): Rebuilt as one element in the light purple base style: a plain accordion whose open section unfolds a strip of aurora tiles; the figure, meta line, zigzag patterns and closing arrow are gone.
+- tile-fold-accordion 1.0.0 (added): First version.
+- tilted-card-wall 2.0.0 (major): Reduced to one tilted grid of plain cards where the chosen card stands up; the drift, artwork, tooltip, counter and dark stage are gone.
+- tilted-card-wall 1.0.0 (added): First version.
+- time-scrub-headline 2.0.0 (major): Reduced to the draggable period number and its tick rail, restyled in the light purple base with a spring thumb and rolling digits.
+- time-scrub-headline 1.0.0 (added): First version.
+- tip-deck 2.0.0 (major): Reduced to a single white card stack with one Got it button, a drag-to-throw gesture and the new light purple style.
+- tip-deck 1.0.0 (added): First version.
+- title-bar-field 2.0.0 (major): Reduced to the field and its rising title bar, restyled in the light purple base with a spring rise, label dip and one sheen.
+- title-bar-field 1.0.0 (added): First version.
+- track-switch-visibility 2.0.0 (major): Reduced to a single four-stop visibility slider in the light purple base style, with a spring thumb and track pieces that hook on in sequence.
+- track-switch-visibility 1.0.0 (added): First version.
+- tractor-beam-select 2.0.0 (major): Reduced to a single multi-select tile grid whose chosen icons are pulled into a rolling counter, in the light purple base style.
+- tractor-beam-select 1.0.0 (added): First version.
+- trail-number 2.0.0 (major): Reduced to the bare number and its trail of faded copies, restyled in the light purple base, with a spring move that winds up, overshoots and rests.
+- trail-number 1.0.0 (added): First version.
+- train-track-chart 2.0.0 (major): Reduced to the oval track alone: a bead rides to the chosen segment, which lights up in the aurora gradient.
+- train-track-chart 1.0.0 (added): First version.
+- tube-rewind 2.0.0 (major): Reduced to the tube track and its playhead in the light purple style; the title, big number, restore button, tooltip and the size and title props are gone.
+- tube-rewind 1.0.0 (added): First version.
+- tunnel-render 2.0.0 (major): Reduced to the image window alone, restyled light with purple accents, and the voxel passes now land with a spring.
+- tunnel-render 1.0.0 (added): First version.
+- unboxing-progress 2.0.0 (major): Reduced to a single three-segment progress tile in the light purple style, with a landing motion when the job is done.
+- unboxing-progress 1.0.0 (added): First version.
+- unplugged-fragment 2.0.0 (major): Reduced to the single pressable fragment that plugs into and out of its sentence, in the light purple base style.
+- unplugged-fragment 1.0.0 (added): First version.
+- unraveling-stripes-countdown 2.0.0 (major): Reduced to a single striped countdown button in the light purple style, with the yarn ball, thread, needle, title and color prop removed.
+- unraveling-stripes-countdown 1.0.0 (added): First version.
+- valve-router 2.0.0 (major): Reduced to the three pipe valves with rolling counts in the light purple base style; creatures, pills, popover and title removed.
+- valve-router 1.0.0 (added): First version.
+- variant-tile-picker 2.0.0 (major): Reduced to the tile grid alone, in the light purple base style, with one selection ring that springs between tiles.
+- variant-tile-picker 1.0.0 (added): First version.
+- vein-map 2.0.0 (major): Reduced to the dependency tree alone in the light purple style, with a vein that fills toward the completed task.
+- vein-map 1.0.0 (added): First version.
+- vine-form 2.0.0 (major): Reduced to a single handle field that grows a vine when the value is valid, restyled in the light purple base.
+- vine-form 1.0.0 (added): First version.
+- vine-thread 2.0.0 (major): Reduced to the vine alone as a leaf picker with a spring trace, in the light purple base style.
+- vine-thread 1.0.0 (added): First version.
+- voice-iris 2.0.0 (major): Reduced to the iris button alone in the light purple base style, with a staggered blade motion that winds back before each move.
+- voice-iris 1.0.0 (added): First version.
+- voice-ring-recorder 2.0.0 (major): Reduced to one white record button inside a ring: the voice draws a purple line around it, and stopping pulls the line back, stretches it shut and turns it aurora.
+- voice-ring-recorder 1.0.0 (added): First version.
+- void-lens 2.0.0 (major): Reduced to the lens over the dot field, restyled light and purple, with a spring drag and snap.
+- void-lens 1.0.0 (added): First version.
+- voxel-seek 2.0.0 (major): Reduced to the cube magnifier that rebuilds itself as the brackets of a light pill search field; results list, counter, cube caret and slash shortcut removed.
+- voxel-seek 1.0.0 (added): First version.
+- wake-track 2.0.0 (major): Reduced to the paintable 24-hour strip in the light purple base style, with bars that spring up as you paint.
+- wake-track 1.0.0 (added): First version.
+- warm-up-frame 2.0.0 (major): Rebuilt as a single light image frame: four border sides fill with the download, a rolling percentage, and an aurora reveal when the photo arrives.
+- warm-up-frame 1.0.0 (added): First version.
+- warp-breadcrumb 2.0.0 (major): Reduced to the ring tunnel alone in the light purple base style, with one spring warp between levels.
+- warp-breadcrumb 1.0.0 (added): First version.
+- warp-metric 2.0.0 (major): Reduced to a single light metric readout whose digits roll to each new value; the voxel tunnel, alert light, peak tooltip and compact size are gone.
+- warp-metric 1.0.0 (added): First version.
+- watcher-creatures 2.0.0 (major): Reduced to one pill of creatures in the light purple style; the card, tooltip, gaze line, bush and drag are gone, and pressing a creature now makes it crouch, hop and fall asleep in an aurora fill.
+- watcher-creatures 1.0.0 (added): First version.
+- watchful-login 2.0.0 (major): Reduced to a single password field whose eyes close while you type and open to follow the caret when the password is shown.
+- watchful-login 1.0.0 (added): First version.
+- water-drop-dial 2.0.0 (major): Reduced to the number tape and its drop on a light surface, with drag momentum, a rubber band at the ends and an aurora rim while the value moves.
+- water-drop-dial 1.0.0 (added): First version.
+- water-level-meter 2.0.0 (major): Reduced to the liquid level slider alone, restyled light and purple, with a spring and slosh on every level change.
+- water-level-meter 1.0.0 (added): First version.
+- wedge-slider 2.0.0 (major): Reduced to the wedge and its track in the light purple base style, with a thrown release that springs to the value.
+- wedge-slider 1.0.0 (added): First version.
+- week-strip 2.0.0 (major): Reduced to a single week strip: a light rail of seven days with one aurora pill that springs, or is dragged, to the selected day.
+- week-strip 1.0.0 (added): First version.
+- wheatpaste-feed 2.0.0 (major): Reduced to one white announcement card that you peel off by a corner, in the light purple base style.
+- wheatpaste-feed 1.0.0 (added): First version.
+- wind-up-ring 2.0.0 (major): Reduced to the ring alone: one round button that winds a loop per press, in the light purple base style.
+- wind-up-ring 1.0.0 (added): First version.
+- wingspan-comparator 2.0.0 (added): Reduced to the two wings of feather bars in the light purple base style, with a tilt that dips back before it swings.
+- wireframe-lanes 2.0.0 (major): Reduced to the merge joint and its wire lanes, restyled in the light purple base with spring motion.
+- wireframe-lanes 1.0.0 (added): First version.
+- word-search-picker 2.0.0 (major): Reduced to the letter grid alone: the search field, match counter and chosen plates are gone, and tracing a word now draws a spring-loaded aurora ring around it.
+- word-search-picker 1.0.0 (added): First version.
+- wrench-ring 2.0.0 (major): Reduced to the segmented step ring alone, restyled in the light purple base with a spring fill and a rolling percentage.
+- wrench-ring 1.0.0 (added): First version.
+- zero-g-slide 2.0.0 (major): Reduced to the rail and knob alone in the light purple base style, with a spring-driven drift and an aurora fill on confirm.
+- zero-g-slide 1.0.0 (added): First version.
+
+## 2026-12-07
+
+- baseline-line 1.0.0 (added): First version.
+- cycle-coil 1.0.0 (added): First version.
+- iso-meter 2.0.0 (major): Reduced to the cube grid alone, restyled in the light purple base style with a spring drop and an aurora top cube.
+- iso-meter 1.0.0 (added): First version.
+- mascot-stage 2.0.0 (major): Reduced to a single mascot button with pointer-following eyes and a physical hop; the title, scenes, tips and toggle are gone.
+- mascot-stage 1.0.0 (added): First version.
+- monogram-tile 1.0.1 (patch): The liquid loop now stops once the slosh settles or the tile is off-screen; reduced motion draws a still level.
+- monogram-tile 1.0.0 (added): First version.
+- presence-bowl 1.0.0 (added): First version.
+- shadowbox-card 2.0.0 (major): Reduced to the wireframe box and its pane, which now toggles: press sinks it, release springs it out of the box.
+- shadowbox-card 1.0.0 (added): First version.

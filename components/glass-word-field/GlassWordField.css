@@ -1,0 +1,219 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-glass-word-field {
+  --gwf-bg: var(--maito-surface, #ffffff);
+  --gwf-ink: var(--maito-ink, #121016);
+  --gwf-ink-2: var(--maito-ink-2, #6e6880);
+  --gwf-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --gwf-haze: var(--maito-haze, #dccbf8);
+  --gwf-accent: var(--maito-accent, #8f3df2);
+  --gwf-indigo: var(--maito-indigo, #6b4cf6);
+  --gwf-orchid: var(--maito-orchid, #b25cf0);
+  --gwf-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --gwf-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  height: 112px;
+  border-radius: 16px;
+  border: 1px solid var(--gwf-line);
+  background: var(--gwf-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  color: var(--gwf-ink);
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 180ms var(--gwf-feedback);
+}
+
+/* Soft shadow and focus ring live on their own layers so only opacity moves. */
+.maito-glass-word-field::before,
+.maito-glass-word-field::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 180ms var(--gwf-feedback);
+}
+
+.maito-glass-word-field::before {
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+}
+
+.maito-glass-word-field::after {
+  inset: -4px;
+  border-radius: 20px;
+  border: 2px solid var(--gwf-accent);
+  opacity: 0;
+}
+
+.maito-glass-word-field:hover {
+  transform: translateY(-1px);
+}
+
+.maito-glass-word-field:has(> .maito-glass-word-field-input:active) {
+  transform: scale(0.97);
+}
+
+.maito-glass-word-field:has(> .maito-glass-word-field-input:active)::before {
+  opacity: 0.35;
+}
+
+.maito-glass-word-field:has(> .maito-glass-word-field-input:focus-visible)::after {
+  opacity: 1;
+}
+
+.maito-glass-word-field-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--gwf-ink-2);
+  transition: opacity 160ms var(--gwf-feedback);
+}
+
+.maito-glass-word-field-filled .maito-glass-word-field-hint,
+.maito-glass-word-field:has(> .maito-glass-word-field-input:focus) .maito-glass-word-field-hint {
+  opacity: 0;
+}
+
+.maito-glass-word-field-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.maito-glass-word-field-s0 { stop-color: var(--gwf-bg); }
+.maito-glass-word-field-s1 { stop-color: var(--gwf-haze); }
+.maito-glass-word-field-s2 { stop-color: var(--gwf-orchid); }
+.maito-glass-word-field-s3 { stop-color: var(--gwf-indigo); }
+
+/* The word re-centres by gliding, not jumping. */
+.maito-glass-word-field-slot {
+  transition: transform 180ms var(--gwf-feedback);
+}
+
+.maito-glass-word-field-glyph,
+.maito-glass-word-field-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.maito-glass-word-field-drop {
+  animation: maito-glass-word-field-drop 440ms var(--gwf-spring) backwards;
+}
+
+.maito-glass-word-field-wave {
+  animation: maito-glass-word-field-wave 620ms linear backwards;
+}
+
+.maito-glass-word-field-ink {
+  fill: var(--gwf-ink);
+}
+
+.maito-glass-word-field-lit {
+  opacity: 0;
+  filter: drop-shadow(0 2px 4px rgba(59, 36, 102, 0.22));
+  transition: opacity 320ms var(--gwf-feedback);
+}
+
+.maito-glass-word-field-lit.maito-glass-word-field-on {
+  opacity: 1;
+}
+
+.maito-glass-word-field-caret {
+  fill: var(--gwf-accent);
+  opacity: 0;
+  transition: transform 140ms var(--gwf-feedback), opacity 140ms var(--gwf-feedback);
+}
+
+.maito-glass-word-field:has(> .maito-glass-word-field-input:focus) .maito-glass-word-field-caret {
+  opacity: 1;
+}
+
+.maito-glass-word-field-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  opacity: 0;
+  cursor: text;
+  outline: none;
+}
+
+.maito-glass-word-field-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes maito-glass-word-field-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.6);
+  }
+}
+
+/* Dip, spring up, overshoot down, rest. */
+@keyframes maito-glass-word-field-wave {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  20% {
+    transform: translateY(3px) scale(0.88);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  52% {
+    transform: translateY(-7px) scale(1.12);
+    animation-timing-function: ease-in-out;
+  }
+  78% {
+    transform: translateY(1px) scale(0.98);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-glass-word-field,
+  .maito-glass-word-field::before,
+  .maito-glass-word-field::after,
+  .maito-glass-word-field-hint,
+  .maito-glass-word-field-slot,
+  .maito-glass-word-field-lit,
+  .maito-glass-word-field-caret {
+    transition: none;
+  }
+  .maito-glass-word-field-drop,
+  .maito-glass-word-field-wave {
+    animation: none;
+  }
+  .maito-glass-word-field:hover,
+  .maito-glass-word-field:has(> .maito-glass-word-field-input:active) {
+    transform: none;
+  }
+}

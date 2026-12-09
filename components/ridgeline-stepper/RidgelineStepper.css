@@ -1,0 +1,163 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ridgeline-stepper-root {
+  --rs-bg: var(--maito-surface, #ffffff);
+  --rs-ink: var(--maito-ink, #121016);
+  --rs-ink-2: var(--maito-ink-2, #6e6880);
+  --rs-haze: var(--maito-haze, #dccbf8);
+  --rs-accent: var(--maito-accent, #8f3df2);
+  --rs-indigo: var(--maito-indigo, #6b4cf6);
+  --rs-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding-bottom: 34px;
+  box-sizing: border-box;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  color: var(--rs-ink);
+}
+
+.maito-ridgeline-stepper-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.maito-ridgeline-stepper-stop-a { stop-color: var(--rs-bg); }
+.maito-ridgeline-stepper-stop-b { stop-color: var(--rs-haze); }
+.maito-ridgeline-stepper-stop-c { stop-color: var(--rs-orchid); }
+.maito-ridgeline-stepper-stop-d { stop-color: var(--rs-indigo); }
+
+/* The aurora fills only the current peak; it rises from the base on arrival. */
+.maito-ridgeline-stepper-glow {
+  opacity: 0;
+  transform: scaleY(0.82);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-ridgeline-stepper-glow-on {
+  opacity: 1;
+  transform: scaleY(1);
+  transition: opacity 700ms ease-in-out 140ms, transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1) 140ms;
+}
+
+.maito-ridgeline-stepper-ridge {
+  fill: none;
+  stroke: var(--rs-ink-2);
+  stroke-opacity: 0.32;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.maito-ridgeline-stepper-trail {
+  stroke: var(--rs-ink);
+  stroke-opacity: 1;
+}
+
+.maito-ridgeline-stepper-dot {
+  fill: var(--rs-bg);
+  stroke: var(--rs-accent);
+  stroke-width: 3;
+  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.08)) drop-shadow(0 6px 10px rgba(59, 36, 102, 0.22));
+}
+
+.maito-ridgeline-stepper-steps {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+}
+.maito-ridgeline-stepper-item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+}
+
+.maito-ridgeline-stepper-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0;
+  padding: 0 0 6px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: inherit;
+  color: var(--rs-ink-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.maito-ridgeline-stepper-btn[aria-disabled="true"] {
+  cursor: default;
+}
+.maito-ridgeline-stepper-btn:focus {
+  outline: none;
+}
+.maito-ridgeline-stepper-btn:focus-visible {
+  outline: 2px solid var(--rs-accent);
+  outline-offset: 2px;
+}
+.maito-ridgeline-stepper-btn-done {
+  color: var(--rs-ink);
+}
+.maito-ridgeline-stepper-btn-now {
+  color: var(--rs-accent);
+  font-weight: 600;
+}
+.maito-ridgeline-stepper-btn-later[aria-disabled="true"] {
+  opacity: 0.6;
+}
+
+.maito-ridgeline-stepper-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-ridgeline-stepper-btn:not([aria-disabled="true"]):hover .maito-ridgeline-stepper-label {
+  transform: translateY(-1px);
+}
+.maito-ridgeline-stepper-btn:not([aria-disabled="true"]):active .maito-ridgeline-stepper-label {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-ridgeline-stepper-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .maito-ridgeline-stepper-btn {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-ridgeline-stepper-glow,
+  .maito-ridgeline-stepper-glow-on,
+  .maito-ridgeline-stepper-label {
+    transition: none;
+  }
+}

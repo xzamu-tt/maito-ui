@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ghost-frame-loader{
+  --gfl-ink:var(--maito-ink, #121016);
+  --gfl-ink-2:var(--maito-ink-2, #6e6880);
+  --gfl-line:var(--maito-line, rgba(18,16,22,.08));
+  --gfl-haze:var(--maito-haze, #dccbf8);
+  --gfl-accent:var(--maito-accent, #8f3df2);
+  --gfl-indigo:var(--maito-indigo, #6b4cf6);
+  --gfl-orchid:var(--maito-orchid, #b25cf0);
+  --gfl-spring:cubic-bezier(.34,1.56,.64,1);
+  position:relative;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:10px;vertical-align:middle;
+  font-family:inherit;font-weight:600;font-size:12px;line-height:1;letter-spacing:-.01em;
+  color:var(--gfl-ink-2);font-variant-numeric:tabular-nums;
+}
+.maito-ghost-frame-loader[data-size="inline"],.maito-ghost-frame-loader[data-size="button"]{gap:8px}
+.maito-ghost-frame-loader[data-size="page"]{flex-direction:column;gap:14px;font-size:15px}
+
+.maito-ghost-frame-loader-frame{position:relative;flex:none;display:block}
+.maito-ghost-frame-loader-svg{display:block;overflow:visible}
+.maito-ghost-frame-loader-track,.maito-ghost-frame-loader-fill,.maito-ghost-frame-loader-aurora{fill:none}
+.maito-ghost-frame-loader-track{stroke:var(--gfl-line);stroke-width:1.5}
+.maito-ghost-frame-loader-fill,.maito-ghost-frame-loader-aurora{stroke-linecap:round}
+.maito-ghost-frame-loader-fill{stroke:var(--gfl-accent)}
+.maito-ghost-frame-loader-aurora{opacity:0;transition:opacity 160ms cubic-bezier(.22,1,.36,1)}
+.maito-ghost-frame-loader-stop-a{stop-color:var(--gfl-haze)}
+.maito-ghost-frame-loader-stop-b{stop-color:var(--gfl-orchid)}
+.maito-ghost-frame-loader-stop-c{stop-color:var(--gfl-indigo)}
+
+.maito-ghost-frame-loader-pct{min-width:4ch;transition:color 160ms cubic-bezier(.22,1,.36,1)}
+.maito-ghost-frame-loader[data-size="page"] .maito-ghost-frame-loader-pct{min-width:0;text-align:center}
+
+/* Confirmed: the ribbon closes, turns aurora and the frame lands with a spring. */
+.maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-aurora{opacity:1}
+.maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-pct{color:var(--gfl-ink)}
+.maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-frame{
+  animation:maito-ghost-frame-loader-land 480ms var(--gfl-spring) both;
+}
+@keyframes maito-ghost-frame-loader-land{
+  0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(59,36,102,0))}
+  22%{transform:scale(.92)}
+  100%{transform:scale(1);filter:drop-shadow(0 6px 10px rgba(59,36,102,.22))}
+}
+
+.maito-ghost-frame-loader-sr{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-ghost-frame-loader-aurora,.maito-ghost-frame-loader-pct{transition:none}
+  .maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-frame{
+    animation:none;filter:drop-shadow(0 6px 10px rgba(59,36,102,.22));
+  }
+}

@@ -1,0 +1,75 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-facet-heatmap-root{
+  --fh-bg:var(--maito-surface,#ffffff); --fh-ink:var(--maito-ink,#121016); --fh-ink-2:var(--maito-ink-2,#6e6880);
+  --fh-line:var(--maito-line,rgba(18,16,22,.08)); --fh-haze:var(--maito-haze,#dccbf8);
+  --fh-accent:var(--maito-accent,#8f3df2); --fh-indigo:var(--maito-indigo,#6b4cf6); --fh-orchid:var(--maito-orchid,#b25cf0);
+  --fh-spring:cubic-bezier(.34,1.56,.64,1); --fh-feedback:cubic-bezier(.22,1,.36,1);
+  position:relative;width:min(100%,560px);margin:0 auto;padding:16px;
+  color:var(--fh-ink);font-family:inherit;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+}
+.maito-facet-heatmap-root *,.maito-facet-heatmap-root *::before,.maito-facet-heatmap-root *::after{box-sizing:border-box}
+
+.maito-facet-heatmap-scene{perspective:900px}
+.maito-facet-heatmap-wall{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:1fr;gap:2px;transform-style:preserve-3d}
+
+/* a tile: flat level color, an aurora layer for the active moment, four lit faces on top */
+.maito-facet-heatmap-cell{
+  position:relative;aspect-ratio:1;border-radius:2px;outline:none;cursor:default;
+  background:var(--fh-level);
+  transition:transform 180ms var(--fh-feedback);
+}
+.maito-facet-heatmap-cell[data-n="0"]{--fh-level:color-mix(in srgb,var(--fh-haze) 34%,var(--fh-bg))}
+.maito-facet-heatmap-cell[data-n="1"]{--fh-level:var(--fh-haze)}
+.maito-facet-heatmap-cell[data-n="2"]{--fh-level:var(--fh-orchid)}
+.maito-facet-heatmap-cell[data-n="3"]{--fh-level:var(--fh-accent)}
+.maito-facet-heatmap-cell[data-n="4"]{--fh-level:var(--fh-indigo)}
+.maito-facet-heatmap-void{visibility:hidden}
+.maito-facet-heatmap-cell::before,.maito-facet-heatmap-cell::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.maito-facet-heatmap-cell::before{
+  background:linear-gradient(135deg,var(--fh-bg),var(--fh-haze) 30%,var(--fh-orchid) 62%,var(--fh-indigo));
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  opacity:0;transition:opacity 180ms var(--fh-feedback);
+}
+.maito-facet-heatmap-cell::after{
+  background:conic-gradient(from -45deg,
+    color-mix(in srgb,var(--fh-bg) 42%,transparent) 0 90deg,
+    color-mix(in srgb,var(--fh-bg) 16%,transparent) 0 180deg,
+    color-mix(in srgb,var(--fh-ink) 16%,transparent) 0 270deg,
+    transparent 0);
+}
+
+/* signature: the tile dips, springs out of the wall past its mark, then rests */
+.maito-facet-heatmap-cell.maito-facet-heatmap-active{
+  z-index:3;transform:translateZ(22px) scale(1.34);
+  transition:transform 480ms var(--fh-spring);
+  transition:transform 520ms linear(0,-.1 13%,.42 32%,1.15 56%,.96 76%,1.01 90%,1);
+}
+.maito-facet-heatmap-active::before{opacity:1;transition-duration:320ms}
+.maito-facet-heatmap-cell.maito-facet-heatmap-active:active{transform:translateZ(8px) scale(1.14);transition:transform 140ms var(--fh-feedback)}
+.maito-facet-heatmap-cell:focus-visible{box-shadow:0 0 0 2px var(--fh-bg),0 0 0 4px var(--fh-accent)}
+
+.maito-facet-heatmap-enter{animation:maito-facet-heatmap-flip 480ms var(--fh-spring) backwards;animation-delay:calc(var(--i) * 25ms)}
+@keyframes maito-facet-heatmap-flip{from{transform:rotateY(-90deg) rotateX(40deg);opacity:0}to{transform:none;opacity:1}}
+
+.maito-facet-heatmap-tip{position:absolute;left:0;top:0;z-index:10;pointer-events:none;transition:transform 180ms var(--fh-feedback)}
+.maito-facet-heatmap-pill{
+  display:flex;align-items:baseline;gap:8px;padding:6px 12px;border-radius:999px;overflow:hidden;
+  background:var(--fh-bg);border:1px solid var(--fh-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-size:13px;line-height:18px;white-space:nowrap;
+  opacity:0;transform:translateY(4px) scale(.92);
+  transition:opacity 140ms var(--fh-feedback),transform 140ms var(--fh-feedback);
+}
+.maito-facet-heatmap-show .maito-facet-heatmap-pill{opacity:1;transform:none;transition:opacity 160ms var(--fh-feedback),transform 420ms var(--fh-spring)}
+.maito-facet-heatmap-val{display:inline-block;font-weight:600;color:var(--fh-accent);animation:maito-facet-heatmap-roll 200ms var(--fh-feedback) backwards}
+@keyframes maito-facet-heatmap-roll{from{transform:translateY(70%);opacity:0}to{transform:none;opacity:1}}
+.maito-facet-heatmap-date{color:var(--fh-ink-2)}
+.maito-facet-heatmap-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+@media (max-width:420px){.maito-facet-heatmap-root{padding:12px}}
+@media (prefers-reduced-motion:reduce){
+  .maito-facet-heatmap-enter,.maito-facet-heatmap-val{animation:none}
+  .maito-facet-heatmap-cell,.maito-facet-heatmap-cell.maito-facet-heatmap-active,.maito-facet-heatmap-cell::before,.maito-facet-heatmap-tip,.maito-facet-heatmap-pill,.maito-facet-heatmap-show .maito-facet-heatmap-pill{transition:none}
+}

@@ -1,0 +1,157 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-open-chest-kpi {
+  --ock-bg: var(--maito-surface, #ffffff);
+  --ock-mist: var(--maito-mist, #fbfaff);
+  --ock-ink: var(--maito-ink, #121016);
+  --ock-ink-2: var(--maito-ink-2, #6e6880);
+  --ock-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ock-haze: var(--maito-haze, #dccbf8);
+  --ock-accent: var(--maito-accent, #8f3df2);
+  --ock-indigo: var(--maito-indigo, #6b4cf6);
+  --ock-orchid: var(--maito-orchid, #b25cf0);
+  --ock-well: 56px;
+  --ock-num: 30px;
+  --ock-small: 13px;
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  color: var(--ock-ink);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.maito-open-chest-kpi[data-size="compact"] {
+  --ock-well: 40px;
+  --ock-num: 20px;
+  --ock-small: 12px;
+}
+
+.maito-open-chest-kpi-hit {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--ock-well) * 0.25);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: calc(var(--ock-well) * 0.2) calc(var(--ock-well) * 0.5) calc(var(--ock-well) * 0.2) calc(var(--ock-well) * 0.2);
+  border: 1px solid var(--ock-line);
+  border-radius: 999px;
+  background: var(--ock-bg);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .maito-open-chest-kpi-hit:hover {
+    transform: translateY(-1px);
+  }
+}
+.maito-open-chest-kpi-hit:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 3px 8px -4px rgba(59, 36, 102, 0.2);
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-open-chest-kpi-hit:focus-visible {
+  outline: 2px solid var(--ock-accent);
+  outline-offset: 3px;
+}
+
+.maito-open-chest-kpi-well {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--ock-well);
+  height: var(--ock-well);
+  border: 1px solid var(--ock-line);
+  border-radius: 999px;
+  background: var(--ock-mist);
+}
+.maito-open-chest-kpi-heart {
+  display: block;
+  width: 52%;
+  transform-origin: 50% 58%;
+  will-change: transform;
+}
+.maito-open-chest-kpi-heart > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.maito-open-chest-kpi-rest {
+  fill: var(--ock-accent);
+}
+.maito-open-chest-kpi[data-flat="true"] .maito-open-chest-kpi-rest {
+  fill: var(--ock-ink-2);
+  opacity: 0.35;
+}
+.maito-open-chest-kpi-aurora {
+  opacity: 0;
+  transition: opacity 760ms ease-in-out;
+}
+.maito-open-chest-kpi-heart[data-beat="true"] .maito-open-chest-kpi-aurora {
+  opacity: 1;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-open-chest-kpi-s1 { stop-color: var(--ock-bg); }
+.maito-open-chest-kpi-s2 { stop-color: var(--ock-haze); }
+.maito-open-chest-kpi-s3 { stop-color: var(--ock-orchid); }
+.maito-open-chest-kpi-s4 { stop-color: var(--ock-indigo); }
+
+.maito-open-chest-kpi-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+.maito-open-chest-kpi-title {
+  overflow: hidden;
+  font-size: var(--ock-small);
+  font-weight: 500;
+  color: var(--ock-ink-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.maito-open-chest-kpi-num {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25em;
+  font-size: var(--ock-num);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.maito-open-chest-kpi-unit {
+  font-size: var(--ock-small);
+  font-weight: 500;
+  color: var(--ock-ink-2);
+}
+
+.maito-open-chest-kpi-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-open-chest-kpi-hit,
+  .maito-open-chest-kpi-aurora,
+  .maito-open-chest-kpi-heart[data-beat="true"] .maito-open-chest-kpi-aurora {
+    transition: none;
+  }
+  .maito-open-chest-kpi-hit:hover,
+  .maito-open-chest-kpi-hit:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,200 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-margin-proof {
+  --mp-bg: var(--maito-surface, #ffffff);
+  --mp-ink: var(--maito-ink, #121016);
+  --mp-ink-2: var(--maito-ink-2, #6e6880);
+  --mp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --mp-haze: var(--maito-haze, #dccbf8);
+  --mp-accent: var(--maito-accent, #8f3df2);
+  --mp-indigo: var(--maito-indigo, #6b4cf6);
+  --mp-orchid: var(--maito-orchid, #b25cf0);
+  --mp-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mp-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  color: var(--mp-ink);
+  letter-spacing: -0.01em;
+}
+
+/* the one element: a number you press to see where it comes from */
+.maito-margin-proof-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: min(100%, 340px);
+  margin: 0;
+  padding: 24px 16px 22px;
+  border: 1px solid var(--mp-line);
+  border-radius: 16px;
+  background: var(--mp-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 440ms var(--mp-spring);
+}
+.maito-margin-proof-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  pointer-events: none;
+  transition: opacity 160ms var(--mp-snap);
+}
+.maito-margin-proof-card:hover {
+  transform: translateY(-1px);
+}
+.maito-margin-proof-card:active {
+  transform: scale(0.97);
+  transition-duration: 140ms;
+  transition-timing-function: var(--mp-snap);
+}
+.maito-margin-proof-card:active::after {
+  opacity: 0.35;
+}
+.maito-margin-proof-card:focus-visible {
+  outline: 2px solid var(--mp-accent);
+  outline-offset: 3px;
+}
+
+/* label + number: rests centered, lifts to make room for the formula */
+.maito-margin-proof-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(30px);
+  transition: transform 700ms ease-in-out;
+}
+.maito-margin-proof-card[data-open] .maito-margin-proof-head {
+  transform: none;
+  transition: transform 480ms var(--mp-spring);
+}
+.maito-margin-proof-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--mp-ink-2);
+}
+.maito-margin-proof-num {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 64px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* aurora rule: drawn only while the number is proven */
+.maito-margin-proof-rule {
+  width: 100%;
+  min-width: 96px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--mp-bg),
+    var(--mp-haze) 22%,
+    var(--mp-orchid) 62%,
+    var(--mp-indigo)
+  );
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition:
+    transform 180ms var(--mp-snap),
+    opacity 180ms var(--mp-snap);
+}
+.maito-margin-proof-card[data-open] .maito-margin-proof-rule {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 640ms ease-in-out 120ms,
+    opacity 200ms var(--mp-snap) 120ms;
+}
+
+/* the formula, one term after another */
+.maito-margin-proof-proof {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  height: 40px;
+  margin-top: 20px;
+  white-space: nowrap;
+}
+.maito-margin-proof-term,
+.maito-margin-proof-op {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.86);
+  transition:
+    transform 160ms var(--mp-snap),
+    opacity 140ms var(--mp-snap);
+}
+.maito-margin-proof-card[data-open] .maito-margin-proof-term,
+.maito-margin-proof-card[data-open] .maito-margin-proof-op {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 460ms var(--mp-spring),
+    opacity 180ms var(--mp-snap);
+  transition-delay: calc(140ms + var(--mp-i, 0) * 35ms);
+}
+.maito-margin-proof-term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 34px;
+}
+.maito-margin-proof-value {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.maito-margin-proof-name {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--mp-ink-2);
+}
+.maito-margin-proof-op {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--mp-ink-2);
+}
+
+.maito-margin-proof-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-margin-proof-card,
+  .maito-margin-proof-card::after,
+  .maito-margin-proof-head,
+  .maito-margin-proof-rule,
+  .maito-margin-proof-term,
+  .maito-margin-proof-op,
+  .maito-margin-proof-card[data-open] .maito-margin-proof-head,
+  .maito-margin-proof-card[data-open] .maito-margin-proof-rule,
+  .maito-margin-proof-card[data-open] .maito-margin-proof-term,
+  .maito-margin-proof-card[data-open] .maito-margin-proof-op {
+    transition: none;
+  }
+}

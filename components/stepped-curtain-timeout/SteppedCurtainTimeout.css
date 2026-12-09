@@ -1,0 +1,219 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-stepped-curtain-timeout {
+  --sct-bg: var(--maito-surface, #ffffff);
+  --sct-ink: var(--maito-ink, #121016);
+  --sct-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --sct-haze: var(--maito-haze, #dccbf8);
+  --sct-accent: var(--maito-accent, #8f3df2);
+  --sct-indigo: var(--maito-indigo, #6b4cf6);
+  --sct-orchid: var(--maito-orchid, #b25cf0);
+  --sct-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+  --sct-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  font-family: inherit;
+}
+
+.maito-stepped-curtain-timeout-pill {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 264px);
+  height: 72px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--sct-ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 460ms var(--sct-spring);
+}
+
+.maito-stepped-curtain-timeout-pill:hover {
+  transform: translateY(-1px);
+}
+
+/* press commits: the pill sinks and the curtain pinches in before it lets go */
+.maito-stepped-curtain-timeout-pill:active {
+  transform: scale(0.97);
+  transition: transform 140ms var(--sct-feedback);
+}
+
+.maito-stepped-curtain-timeout-pill:focus-visible {
+  outline: 2px solid var(--sct-accent);
+  outline-offset: 4px;
+}
+
+.maito-stepped-curtain-timeout-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: opacity 180ms var(--sct-feedback);
+}
+
+.maito-stepped-curtain-timeout-pill:active .maito-stepped-curtain-timeout-shade {
+  opacity: 0.35;
+}
+
+.maito-stepped-curtain-timeout-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--sct-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--sct-line),
+    0 1px 2px rgba(59, 36, 102, 0.08);
+}
+
+.maito-stepped-curtain-timeout-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transition: transform 460ms var(--sct-spring);
+}
+
+.maito-stepped-curtain-timeout-side-l {
+  left: 0;
+  transform-origin: 0 50%;
+}
+
+.maito-stepped-curtain-timeout-side-r {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+
+.maito-stepped-curtain-timeout-pill:active .maito-stepped-curtain-timeout-side {
+  transform: scaleX(1.06);
+  transition: transform 140ms var(--sct-feedback);
+}
+
+/* every band has the same tint; where they overlap the tint stacks into steps */
+.maito-stepped-curtain-timeout-band {
+  position: absolute;
+  inset: 0;
+  background: var(--sct-accent);
+  opacity: 0.13;
+  transform-origin: inherit;
+  transition: transform 180ms var(--sct-feedback);
+}
+
+.maito-stepped-curtain-timeout-pill[data-opening] .maito-stepped-curtain-timeout-band {
+  transition: transform 480ms var(--sct-spring);
+}
+
+/* aurora: one sweep on the moment the time is extended */
+.maito-stepped-curtain-timeout-flash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    var(--sct-bg) 0%,
+    var(--sct-haze) 30%,
+    var(--sct-orchid) 62%,
+    var(--sct-indigo) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  animation: maito-stepped-curtain-timeout-flash 760ms ease-in-out both;
+}
+
+@keyframes maito-stepped-curtain-timeout-flash {
+  0% {
+    opacity: 0;
+    transform: translateX(-30%);
+  }
+  28% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(30%);
+  }
+}
+
+.maito-stepped-curtain-timeout-time {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-stepped-curtain-timeout-pill[data-urgent] .maito-stepped-curtain-timeout-time {
+  color: var(--sct-accent);
+}
+
+.maito-stepped-curtain-timeout-colon {
+  padding: 0 1px;
+  transform: translateY(-0.06em);
+}
+
+.maito-stepped-curtain-timeout-digit {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.maito-stepped-curtain-timeout-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 200ms var(--sct-feedback);
+}
+
+.maito-stepped-curtain-timeout-pill[data-opening] .maito-stepped-curtain-timeout-strip {
+  transition: transform 480ms var(--sct-spring);
+}
+
+.maito-stepped-curtain-timeout-num {
+  display: block;
+  height: 1em;
+}
+
+.maito-stepped-curtain-timeout-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-stepped-curtain-timeout-pill,
+  .maito-stepped-curtain-timeout-pill:active,
+  .maito-stepped-curtain-timeout-shade,
+  .maito-stepped-curtain-timeout-side,
+  .maito-stepped-curtain-timeout-pill:active .maito-stepped-curtain-timeout-side,
+  .maito-stepped-curtain-timeout-band,
+  .maito-stepped-curtain-timeout-pill[data-opening] .maito-stepped-curtain-timeout-band,
+  .maito-stepped-curtain-timeout-strip,
+  .maito-stepped-curtain-timeout-pill[data-opening] .maito-stepped-curtain-timeout-strip {
+    transition: none;
+  }
+
+  .maito-stepped-curtain-timeout-pill:hover,
+  .maito-stepped-curtain-timeout-pill:active,
+  .maito-stepped-curtain-timeout-pill:active .maito-stepped-curtain-timeout-side {
+    transform: none;
+  }
+
+  .maito-stepped-curtain-timeout-flash {
+    animation: none;
+  }
+}

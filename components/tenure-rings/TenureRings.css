@@ -1,0 +1,82 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-tenure-rings-root{
+  --tr-bg:var(--maito-surface,#ffffff);
+  --tr-ink:var(--maito-ink,#121016);
+  --tr-ink-2:var(--maito-ink-2,#6e6880);
+  --tr-line:var(--maito-line,rgba(18,16,22,.08));
+  --tr-haze:var(--maito-haze,#dccbf8);
+  --tr-accent:var(--maito-accent,#8f3df2);
+  --tr-indigo:var(--maito-indigo,#6b4cf6);
+  --tr-orchid:var(--maito-orchid,#b25cf0);
+  --tr-spring:cubic-bezier(.34,1.56,.64,1);
+  --tr-snap:cubic-bezier(.22,1,.36,1);
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;
+  width:min(264px,100%);box-sizing:border-box;color:var(--tr-ink);
+  font-family:inherit;font-weight:500;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
+}
+
+/* the trunk: press commits, release springs back */
+.maito-tenure-rings-emb{
+  position:relative;width:100%;aspect-ratio:1;box-sizing:border-box;border-radius:50%;
+  cursor:pointer;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent;
+  transition:transform 460ms var(--tr-spring);
+}
+.maito-tenure-rings-emb:active{transform:scale(.97);transition:transform 140ms var(--tr-snap)}
+.maito-tenure-rings-emb:focus-visible{outline:2px solid var(--tr-accent);outline-offset:4px}
+.maito-tenure-rings-svg{display:block;width:100%;height:100%;overflow:visible}
+.maito-tenure-rings-rings,.maito-tenure-rings-ring,.maito-tenure-rings-lift,.maito-tenure-rings-core{transform-origin:100px 100px}
+.maito-tenure-rings-rings{transform:scale(var(--s,1));transition:transform 700ms ease-in-out}
+
+/* arrival: rings grow out from the core, one after another */
+.maito-tenure-rings-ring{animation:maito-tenure-rings-enter 460ms var(--tr-spring) both;animation-delay:var(--d,0ms)}
+.maito-tenure-rings-core{fill:var(--tr-ink);animation:maito-tenure-rings-enter 460ms var(--tr-spring) both}
+@keyframes maito-tenure-rings-enter{from{transform:scale(.86);opacity:0}}
+
+/* signature: the picked ring lifts off the trunk and its neighbors make room */
+.maito-tenure-rings-lift{transition:transform 480ms var(--tr-spring)}
+
+.maito-tenure-rings-face,.maito-tenure-rings-glow,.maito-tenure-rings-dots{fill:none}
+.maito-tenure-rings-arc,.maito-tenure-rings-full{fill:none;stroke:var(--tr-ink)}
+.maito-tenure-rings-dots{stroke:var(--tr-ink);stroke-linecap:round;stroke-width:2.2;stroke-dasharray:.01 6.5}
+.maito-tenure-rings-full{stroke-linejoin:round}
+.maito-tenure-rings-full,.maito-tenure-rings-arc,.maito-tenure-rings-dots{opacity:0;transition:opacity 450ms var(--tr-snap)}
+.maito-tenure-rings-done .maito-tenure-rings-full{opacity:1}
+.maito-tenure-rings-current .maito-tenure-rings-arc{opacity:1}
+.maito-tenure-rings-current .maito-tenure-rings-dots{opacity:1}
+.maito-tenure-rings-nat,.maito-tenure-rings-ex{transition:opacity 350ms var(--tr-snap)}
+.maito-tenure-rings-natural .maito-tenure-rings-ex,.maito-tenure-rings-exact .maito-tenure-rings-nat{opacity:0}
+
+.maito-tenure-rings-face{opacity:.16;transition:opacity 180ms var(--tr-snap)}
+.maito-tenure-rings-focus .maito-tenure-rings-face{opacity:.09}
+.maito-tenure-rings-svg .maito-tenure-rings-merged .maito-tenure-rings-face{opacity:0}
+.maito-tenure-rings-fill{fill:var(--tr-ink);opacity:0;transition:opacity 450ms var(--tr-snap)}
+.maito-tenure-rings-mass .maito-tenure-rings-fill{opacity:.12}
+
+/* aurora, only on the picked ring */
+.maito-tenure-rings-stop-a{stop-color:var(--tr-haze)}
+.maito-tenure-rings-stop-b{stop-color:var(--tr-orchid)}
+.maito-tenure-rings-stop-c{stop-color:var(--tr-indigo)}
+.maito-tenure-rings-glow{stroke-linejoin:round;opacity:0;transition:opacity 180ms var(--tr-snap)}
+.maito-tenure-rings-active .maito-tenure-rings-glow{opacity:1}
+
+/* value */
+.maito-tenure-rings-value{
+  display:flex;align-items:baseline;justify-content:center;gap:6px;min-width:104px;padding:7px 14px;box-sizing:border-box;
+  border:1px solid var(--tr-line);border-radius:999px;background:var(--tr-bg);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-size:14px;line-height:18px;font-variant-numeric:tabular-nums;white-space:nowrap;
+  transition:transform 460ms var(--tr-spring);
+}
+.maito-tenure-rings-value.maito-tenure-rings-on{transform:translateY(-2px)}
+.maito-tenure-rings-num{font-weight:600}
+.maito-tenure-rings-unit{color:var(--tr-ink-2)}
+.maito-tenure-rings-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-tenure-rings-emb,.maito-tenure-rings-rings,.maito-tenure-rings-ring,.maito-tenure-rings-core,
+  .maito-tenure-rings-lift,.maito-tenure-rings-face,.maito-tenure-rings-glow,.maito-tenure-rings-fill,
+  .maito-tenure-rings-full,.maito-tenure-rings-arc,.maito-tenure-rings-dots,.maito-tenure-rings-nat,
+  .maito-tenure-rings-ex,.maito-tenure-rings-value{animation:none;transition:none}
+}

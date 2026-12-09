@@ -1,0 +1,135 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-voice-ring-recorder-root {
+  --vrr-bg: var(--maito-surface, #ffffff);
+  --vrr-ink: var(--maito-ink, #121016);
+  --vrr-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --vrr-haze: var(--maito-haze, #dccbf8);
+  --vrr-accent: var(--maito-accent, #8f3df2);
+  --vrr-indigo: var(--maito-indigo, #6b4cf6);
+  --vrr-orchid: var(--maito-orchid, #b25cf0);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  color: var(--vrr-ink);
+}
+.maito-voice-ring-recorder-stage {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: grid;
+  place-items: center;
+}
+.maito-voice-ring-recorder-track {
+  position: absolute;
+  inset: 20px;
+  border-radius: 999px;
+  border: 1px solid var(--vrr-line);
+  box-sizing: border-box;
+}
+.maito-voice-ring-recorder-wave {
+  position: absolute;
+  inset: 0;
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+}
+.maito-voice-ring-recorder-pulse {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  border-radius: 999px;
+  background: var(--vrr-haze);
+  opacity: 0;
+  pointer-events: none;
+}
+.maito-voice-ring-recorder-core {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: 1px solid var(--vrr-line);
+  border-radius: 999px;
+  background: var(--vrr-bg);
+  color: var(--vrr-ink);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-voice-ring-recorder-core:hover { transform: translateY(-1px); }
+.maito-voice-ring-recorder-core:active {
+  transform: scale(.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .1), 0 4px 10px -6px rgba(59, 36, 102, .22);
+  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-voice-ring-recorder-core:focus-visible { outline: 2px solid var(--vrr-accent); outline-offset: 4px; }
+
+.maito-voice-ring-recorder-aurora {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 22% 18%, var(--vrr-bg) 0%, var(--vrr-haze) 10%, var(--vrr-orchid) 34%, var(--vrr-indigo) 100%);
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-voice-ring-recorder-ic {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity 140ms cubic-bezier(.22, 1, .36, 1), transform 140ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-voice-ring-recorder-ic-stop {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 6px;
+  background: var(--vrr-accent);
+}
+.maito-voice-ring-recorder-ic-check { color: var(--vrr-bg); }
+
+.maito-voice-ring-recorder-root[data-status="idle"] .maito-voice-ring-recorder-ic-mic,
+.maito-voice-ring-recorder-root[data-status="recording"] .maito-voice-ring-recorder-ic-stop,
+.maito-voice-ring-recorder-root[data-status="done"] .maito-voice-ring-recorder-ic-check {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1) 60ms, transform 440ms cubic-bezier(.34, 1.56, .64, 1) 60ms;
+}
+/* the check and the aurora land as the ring closes */
+.maito-voice-ring-recorder-root[data-status="done"] .maito-voice-ring-recorder-ic-check { transition-delay: 340ms; }
+.maito-voice-ring-recorder-root[data-status="done"] .maito-voice-ring-recorder-aurora {
+  opacity: 1;
+  transition: opacity 420ms ease-in-out 240ms;
+}
+
+.maito-voice-ring-recorder-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-voice-ring-recorder-core,
+  .maito-voice-ring-recorder-core:active,
+  .maito-voice-ring-recorder-aurora,
+  .maito-voice-ring-recorder-root .maito-voice-ring-recorder-ic,
+  .maito-voice-ring-recorder-root[data-status="done"] .maito-voice-ring-recorder-aurora {
+    transition: none;
+  }
+  .maito-voice-ring-recorder-core:hover,
+  .maito-voice-ring-recorder-core:active { transform: none; }
+}

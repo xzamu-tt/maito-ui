@@ -1,0 +1,98 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-length-whisker-root {
+  --lw-bg: var(--maito-surface, #ffffff);
+  --lw-ink: var(--maito-ink, #121016);
+  --lw-ink-2: var(--maito-ink-2, #6e6880);
+  --lw-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --lw-haze: var(--maito-haze, #dccbf8);
+  --lw-accent: var(--maito-accent, #8f3df2);
+  --lw-indigo: var(--maito-indigo, #6b4cf6);
+  --lw-orchid: var(--maito-orchid, #b25cf0);
+  --lw-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+  --lw-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 420px);
+  padding: 16px 16px 8px;
+  background: var(--lw-bg);
+  color: var(--lw-ink);
+  border: 1px solid var(--lw-line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  transition: transform 160ms var(--lw-feedback);
+}
+.maito-length-whisker-root:hover { transform: translateY(-1px); }
+.maito-length-whisker-root:focus-within { outline: 2px solid var(--lw-accent); outline-offset: 2px; transform: none; }
+
+.maito-length-whisker-input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 68px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  resize: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  caret-color: var(--lw-accent);
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.maito-length-whisker-input:focus { outline: none; }
+.maito-length-whisker-input::placeholder { color: var(--lw-ink-2); opacity: 1; }
+
+.maito-length-whisker-meter { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.maito-length-whisker-svg { display: block; flex: 1 1 0; width: 0; min-width: 0; height: 38px; overflow: visible; }
+.maito-length-whisker-wink { transform-box: view-box; }
+.maito-length-whisker-ghost { fill: var(--lw-line); }
+.maito-length-whisker-fill { fill: var(--lw-accent); }
+.maito-length-whisker-stop-a { stop-color: var(--lw-bg); }
+.maito-length-whisker-stop-b { stop-color: var(--lw-haze); }
+.maito-length-whisker-stop-c { stop-color: var(--lw-orchid); }
+.maito-length-whisker-stop-d { stop-color: var(--lw-indigo); }
+/* the aurora shows only at the ideal length */
+.maito-length-whisker-aurora { opacity: 0; transition: opacity 700ms ease-in-out; }
+.maito-length-whisker-is-right .maito-length-whisker-aurora { opacity: 1; }
+.maito-length-whisker-over { fill: var(--lw-ink); opacity: 0; transition: opacity 180ms var(--lw-feedback); }
+.maito-length-whisker-is-over .maito-length-whisker-over { opacity: 1; }
+
+.maito-length-whisker-word {
+  flex: none;
+  width: 68px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--lw-ink-2);
+}
+.maito-length-whisker-is-good .maito-length-whisker-word,
+.maito-length-whisker-is-right .maito-length-whisker-word { color: var(--lw-accent); }
+.maito-length-whisker-is-over .maito-length-whisker-word { color: var(--lw-ink); }
+.maito-length-whisker-word-in { animation: maito-length-whisker-word-in 420ms var(--lw-spring) both; }
+@keyframes maito-length-whisker-word-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.maito-length-whisker-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-length-whisker-root,
+  .maito-length-whisker-aurora,
+  .maito-length-whisker-over { transition: none; }
+  .maito-length-whisker-root:hover { transform: none; }
+  .maito-length-whisker-word-in { animation: none; }
+}

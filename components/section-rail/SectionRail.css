@@ -1,0 +1,95 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-section-rail{
+  --sr-bg:var(--maito-surface,#ffffff);
+  --sr-ink:var(--maito-ink,#121016);
+  --sr-line:var(--maito-line,rgba(18,16,22,.08));
+  --sr-haze:var(--maito-haze,#dccbf8);
+  --sr-accent:var(--maito-accent,#8f3df2);
+  --sr-indigo:var(--maito-indigo,#6b4cf6);
+  --sr-orchid:var(--maito-orchid,#b25cf0);
+  --sr-spring:cubic-bezier(.34,1.56,.64,1);
+  --sr-snap:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box;
+  position:relative;width:420px;max-width:100%;
+  padding:8px 30px 12px;overflow:hidden;
+  font:inherit;font-weight:600;font-size:14px;line-height:20px;letter-spacing:-.01em;
+  color:var(--sr-ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* the whole rail is one slider */
+.maito-section-rail-rail{
+  position:relative;height:44px;
+  cursor:grab;touch-action:pan-y;outline:none;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.maito-section-rail-drag{cursor:grabbing}
+
+/* sections: each one as wide as its minutes */
+.maito-section-rail-segs{position:absolute;inset:0;display:flex;align-items:center}
+.maito-section-rail-seg{flex:1 1 0;min-width:0;padding:0 2px}
+.maito-section-rail-seg:first-child{padding-left:0}
+.maito-section-rail-seg:last-child{padding-right:0}
+.maito-section-rail-bar{
+  position:relative;display:block;height:8px;border-radius:999px;overflow:hidden;
+  background:var(--sr-line);
+  transition:transform 460ms var(--sr-spring);
+}
+/* the section under the thumb swells */
+.maito-section-rail-cur .maito-section-rail-bar{transform:scaleY(1.75)}
+.maito-section-rail-fill,.maito-section-rail-glow{
+  position:absolute;inset:0;transform-origin:0 50%;
+}
+.maito-section-rail-fill{background:var(--sr-accent)}
+/* aurora only on the section in progress */
+.maito-section-rail-glow{
+  background:linear-gradient(90deg,var(--sr-bg) -30%,var(--sr-haze) 12%,var(--sr-orchid) 62%,var(--sr-indigo) 100%);
+  opacity:0;transition:opacity 700ms ease-in-out;
+}
+.maito-section-rail-cur .maito-section-rail-glow{opacity:1;transition-duration:160ms;transition-timing-function:var(--sr-snap)}
+
+/* thumb: the carrier takes the position, the knob takes the touch feedback */
+.maito-section-rail-carry{position:absolute;left:0;top:50%;width:100%;height:0;pointer-events:none}
+.maito-section-rail-thumb{
+  position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:999px;
+  background:var(--sr-bg);border:1px solid var(--sr-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  transition:transform 460ms var(--sr-spring);
+}
+.maito-section-rail-thumb::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;
+  box-shadow:0 10px 28px -10px rgba(59,36,102,.22),0 4px 10px -4px rgba(59,36,102,.22);
+  transition:opacity 180ms var(--sr-snap);
+}
+.maito-section-rail-thumb::after{
+  content:"";position:absolute;inset:7px;border-radius:inherit;background:var(--sr-accent);
+  transition:transform 460ms var(--sr-spring);
+}
+.maito-section-rail-rail:hover .maito-section-rail-thumb{transform:translateY(-1px)}
+/* press commits: the knob sinks and its dot gathers, release springs both back */
+.maito-section-rail-drag .maito-section-rail-thumb,
+.maito-section-rail-rail.maito-section-rail-drag:hover .maito-section-rail-thumb{
+  transform:scale(.92);transition:transform 140ms var(--sr-snap);
+}
+.maito-section-rail-drag .maito-section-rail-thumb::before{opacity:.35}
+.maito-section-rail-drag .maito-section-rail-thumb::after{transform:scale(1.5);transition:transform 140ms var(--sr-snap)}
+.maito-section-rail-rail:focus-visible .maito-section-rail-thumb{outline:2px solid var(--sr-accent);outline-offset:3px}
+
+/* current section name */
+.maito-section-rail-label{height:20px;text-align:center;white-space:nowrap}
+.maito-section-rail-name{display:inline-block;animation:maito-section-rail-name 180ms var(--sr-snap) both}
+@keyframes maito-section-rail-name{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:none}
+}
+
+.maito-section-rail-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-section-rail-bar,.maito-section-rail-glow,.maito-section-rail-cur .maito-section-rail-glow,
+  .maito-section-rail-thumb,.maito-section-rail-thumb::before,.maito-section-rail-thumb::after,
+  .maito-section-rail-drag .maito-section-rail-thumb,.maito-section-rail-drag .maito-section-rail-thumb::after{transition:none}
+  .maito-section-rail-name{animation:none}
+}

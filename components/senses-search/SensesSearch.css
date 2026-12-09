@@ -1,0 +1,28 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-senses-search-root{
+  --ss-bg:var(--maito-surface,#ffffff);
+  --ss-ink:var(--maito-ink,#121016);
+  --ss-line:var(--maito-line,rgba(18,16,22,.08));
+  --ss-haze:var(--maito-haze,#dccbf8);
+  --ss-accent:var(--maito-accent,#8f3df2);
+  --ss-indigo:var(--maito-indigo,#6b4cf6);
+  --ss-orchid:var(--maito-orchid,#b25cf0);
+  position:relative;box-sizing:border-box;width:100%;max-width:640px;margin:0 auto;padding:20px 24px;
+  background:var(--ss-bg);color:var(--ss-ink);
+  border:1px solid var(--ss-line);border-radius:16px;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-family:inherit;font-weight:600;letter-spacing:-0.01em;cursor:text;
+  transition:transform 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-senses-search-root:hover{transform:translateY(-1px)}
+.maito-senses-search-lemma{display:block;width:100%;transform-origin:0 70%;pointer-events:none}
+.maito-senses-search-input{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:16px;background:none;color:transparent;caret-color:transparent;font:inherit;font-size:16px;cursor:text;outline:none}
+.maito-senses-search-input::selection{background:transparent}
+.maito-senses-search-input:focus-visible{outline:2px solid var(--ss-accent);outline-offset:2px}
+.maito-senses-search-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .maito-senses-search-root{transition:none}
+  .maito-senses-search-root:hover{transform:none}
+}

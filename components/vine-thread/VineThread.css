@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-vine-thread {
+  --vt-bg: var(--maito-surface, #ffffff);
+  --vt-ink: var(--maito-ink, #121016);
+  --vt-ink-2: var(--maito-ink-2, #6e6880);
+  --vt-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --vt-haze: var(--maito-haze, #dccbf8);
+  --vt-accent: var(--maito-accent, #8f3df2);
+  --vt-indigo: var(--maito-indigo, #6b4cf6);
+  --vt-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  width: 240px;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: visible;
+  color: var(--vt-ink);
+}
+
+.maito-vine-thread-svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; pointer-events: none; }
+.maito-vine-thread-stem { fill: none; stroke: var(--vt-ink-2); stroke-opacity: .28; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.maito-vine-thread-trace { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.maito-vine-thread-stop-a { stop-color: var(--vt-haze); }
+.maito-vine-thread-stop-b { stop-color: var(--vt-orchid); }
+.maito-vine-thread-stop-c { stop-color: var(--vt-indigo); }
+
+/* the lit part of the stem: a window that slides up, its content slides back */
+.maito-vine-thread-clip { position: absolute; left: -8px; right: -8px; top: 0; height: 100%; overflow: hidden; pointer-events: none; will-change: transform; }
+.maito-vine-thread-clip .maito-vine-thread-svg { left: 8px; will-change: transform; }
+
+.maito-vine-thread-leaves { position: absolute; inset: 0; }
+.maito-vine-thread-node { position: absolute; width: 0; height: 0; }
+.maito-vine-thread-nod { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+
+.maito-vine-thread-leaf {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--vt-line);
+  border-radius: 100% 0 100% 0;
+  background: var(--vt-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  cursor: pointer;
+  transform-origin: 0 100%;
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+/* the soft far shadow lives on its own layer so a press can tighten it */
+.maito-vine-thread-leaf::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+.maito-vine-thread-aurora {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(45deg, var(--vt-bg) 0%, var(--vt-haze) 28%, var(--vt-orchid) 66%, var(--vt-indigo) 100%);
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .maito-vine-thread-leaf:hover { transform: translate(1px, -1px); }
+  .maito-vine-thread-leaf.maito-vine-thread-lit:hover { transform: translate(1px, -1px) rotate(-6deg) scale(1.14); }
+}
+.maito-vine-thread-leaf.maito-vine-thread-lit { transform: rotate(-6deg) scale(1.14); }
+.maito-vine-thread-lit .maito-vine-thread-aurora { opacity: 1; }
+.maito-vine-thread-leaf:active { transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
+.maito-vine-thread-leaf.maito-vine-thread-lit:active { transform: rotate(-6deg) scale(1.1); }
+.maito-vine-thread-leaf:active::before { opacity: 0; }
+.maito-vine-thread-leaf:focus-visible { outline: 2px solid var(--vt-accent); outline-offset: 3px; }
+
+.maito-vine-thread-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-vine-thread-leaf,
+  .maito-vine-thread-leaf::before,
+  .maito-vine-thread-aurora { transition: none; }
+}

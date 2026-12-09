@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-sustained-note{
+  --sn-bg:var(--maito-surface, #ffffff); --sn-mist:var(--maito-mist, #fbfaff); --sn-ink:var(--maito-ink, #121016);
+  --sn-line:var(--maito-line, rgba(18,16,22,.08)); --sn-haze:var(--maito-haze, #dccbf8); --sn-accent:var(--maito-accent, #8f3df2);
+  --sn-indigo:var(--maito-indigo, #6b4cf6); --sn-orchid:var(--maito-orchid, #b25cf0);
+  --sn-spring:cubic-bezier(.34,1.56,.64,1); --sn-snap:cubic-bezier(.22,1,.36,1);
+  position:relative;box-sizing:border-box;width:100%;padding:32px 16px;display:grid;place-items:center;
+  color:var(--sn-ink);font-family:inherit;-webkit-font-smoothing:antialiased;
+}
+.maito-sustained-note-panel{
+  position:relative;box-sizing:border-box;width:232px;max-width:100%;height:52px;margin:0;padding:0 20px 0 10px;border:0;border-radius:999px;
+  background:none;color:inherit;font:inherit;display:flex;align-items:center;gap:12px;cursor:pointer;
+  user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;
+  transition:transform .46s var(--sn-spring);
+}
+.maito-sustained-note-panel:focus-visible{outline:2px solid var(--sn-accent);outline-offset:3px}
+@media (hover:hover){.maito-sustained-note-panel:hover{transform:translateY(-1px)}}
+.maito-sustained-note-panel.maito-sustained-note-held{transform:scale(.97);transition:transform .16s var(--sn-snap)}
+
+.maito-sustained-note-shadow{position:absolute;inset:0;border-radius:999px;box-shadow:0 10px 28px -10px rgba(59,36,102,.22);transition:opacity .46s var(--sn-snap)}
+.maito-sustained-note-held .maito-sustained-note-shadow{opacity:.25;transition-duration:.16s}
+.maito-sustained-note-track{position:absolute;inset:0;overflow:hidden;border-radius:999px;background:var(--sn-bg);border:1px solid var(--sn-line);box-shadow:0 1px 2px rgba(59,36,102,.08)}
+.maito-sustained-note-fill{position:absolute;inset:0;border-radius:999px;transform:translateX(-101%);
+  background:linear-gradient(90deg,var(--sn-bg) 0%,var(--sn-haze) 52%,var(--sn-orchid) 84%,var(--sn-indigo) 100%)}
+.maito-sustained-note-back .maito-sustained-note-fill{opacity:0;transition:opacity .7s ease-in-out}
+
+.maito-sustained-note-knob{position:relative;width:32px;height:32px;border-radius:999px;background:var(--sn-mist);border:1px solid var(--sn-line);display:grid;place-items:center;flex:none;transition:transform .46s var(--sn-spring)}
+.maito-sustained-note-knob svg{width:18px;height:18px;display:block}
+.maito-sustained-note-solid{fill:var(--sn-ink)}
+.maito-sustained-note-stroke{fill:none;stroke:var(--sn-ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.maito-sustained-note-held .maito-sustained-note-knob{transform:scale(.88);transition:transform .16s var(--sn-snap)}
+.maito-sustained-note-word{position:relative;font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+
+.maito-sustained-note-panel[data-state=done] .maito-sustained-note-knob{background:var(--sn-accent);border-color:var(--sn-accent);animation:maito-sustained-note-land .48s var(--sn-spring) backwards}
+.maito-sustained-note-panel[data-state=done] .maito-sustained-note-stroke{stroke:var(--sn-bg)}
+.maito-sustained-note-panel[data-state=done] .maito-sustained-note-word{animation:maito-sustained-note-rise .44s var(--sn-spring) .04s backwards}
+.maito-sustained-note-back .maito-sustained-note-knob,.maito-sustained-note-back .maito-sustained-note-word{animation:maito-sustained-note-fade .2s var(--sn-snap) backwards}
+@keyframes maito-sustained-note-land{from{transform:scale(.5) rotate(-24deg);opacity:0}}
+@keyframes maito-sustained-note-rise{from{transform:translateY(7px);opacity:0}}
+@keyframes maito-sustained-note-fade{from{opacity:0}}
+
+.maito-sustained-note-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-sustained-note-panel,.maito-sustained-note-shadow,.maito-sustained-note-knob,.maito-sustained-note-word,.maito-sustained-note-fill{animation:none!important;transition:none!important}
+  .maito-sustained-note-panel,.maito-sustained-note-knob{transform:none!important}
+  .maito-sustained-note-fill{transform:none!important;opacity:0}
+  .maito-sustained-note-panel[data-state=done] .maito-sustained-note-fill{opacity:1}
+}

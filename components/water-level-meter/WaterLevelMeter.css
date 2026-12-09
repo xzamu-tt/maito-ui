@@ -1,0 +1,107 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-water-level-meter {
+  --wlm-bg: var(--maito-surface, #ffffff);
+  --wlm-ink: var(--maito-ink, #121016);
+  --wlm-ink-2: var(--maito-ink-2, #6e6880);
+  --wlm-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --wlm-haze: var(--maito-haze, #dccbf8);
+  --wlm-accent: var(--maito-accent, #8f3df2);
+  --wlm-indigo: var(--maito-indigo, #6b4cf6);
+  --wlm-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  width: min(340px, 100%);
+  height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--wlm-line);
+  border-radius: 16px;
+  background: var(--wlm-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  color: var(--wlm-ink);
+  font: inherit;
+  letter-spacing: -0.01em;
+  cursor: ns-resize;
+  touch-action: none;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  /* release springs back */
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 420ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-water-level-meter-short {
+  height: 180px;
+}
+
+@media (hover: hover) {
+  .maito-water-level-meter:hover {
+    transform: translateY(-1px);
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+.maito-water-level-meter.maito-water-level-meter-press {
+  transform: scale(.985);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .10), 0 4px 10px -6px rgba(59, 36, 102, .22);
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-water-level-meter:focus-visible {
+  outline: 2px solid var(--wlm-accent);
+  outline-offset: 3px;
+}
+
+.maito-water-level-meter-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.maito-water-level-meter-stop-a { stop-color: var(--wlm-indigo); }
+.maito-water-level-meter-stop-b { stop-color: var(--wlm-orchid); }
+.maito-water-level-meter-stop-c { stop-color: var(--wlm-haze); }
+.maito-water-level-meter-stop-d { stop-color: var(--wlm-bg); }
+
+.maito-water-level-meter-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.maito-water-level-meter-figure {
+  font-size: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-water-level-meter-unit {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.maito-water-level-meter-above .maito-water-level-meter-figure {
+  fill: var(--wlm-ink);
+}
+
+.maito-water-level-meter-above .maito-water-level-meter-title,
+.maito-water-level-meter-above .maito-water-level-meter-unit {
+  fill: var(--wlm-ink-2);
+}
+
+.maito-water-level-meter-below {
+  fill: var(--wlm-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-water-level-meter,
+  .maito-water-level-meter:hover,
+  .maito-water-level-meter.maito-water-level-meter-press {
+    transform: none;
+    transition: none;
+  }
+}

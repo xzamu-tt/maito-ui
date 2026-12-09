@@ -1,0 +1,93 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-balance-carousel-root {
+  --bc-bg: var(--maito-surface, #ffffff);
+  --bc-ink: var(--maito-ink, #121016);
+  --bc-ink-2: var(--maito-ink-2, #6e6880);
+  --bc-line: var(--maito-line, rgba(18,16,22,.08));
+  --bc-haze: var(--maito-haze, #dccbf8);
+  --bc-accent: var(--maito-accent, #8f3df2);
+  --bc-indigo: var(--maito-indigo, #6b4cf6);
+  --bc-orchid: var(--maito-orchid, #b25cf0);
+  --bc-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --bc-feedback: cubic-bezier(.22, 1, .36, 1);
+  box-sizing: border-box;
+  width: 320px;
+  max-width: 100%;
+  color: var(--bc-ink);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+}
+.maito-balance-carousel-root *, .maito-balance-carousel-root *::before, .maito-balance-carousel-root *::after { box-sizing: border-box; }
+
+.maito-balance-carousel-card {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0 22px;
+  border: 1px solid var(--bc-line);
+  border-radius: 16px;
+  background: var(--bc-bg);
+  box-shadow: 0 1px 2px rgba(59,36,102,.08), 0 10px 28px -10px rgba(59,36,102,.22);
+  transition: transform 450ms var(--bc-spring), box-shadow 450ms var(--bc-feedback);
+  outline: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .maito-balance-carousel-card:hover { transform: translateY(-1px); }
+}
+.maito-balance-carousel-card:active {
+  transform: scale(.97);
+  box-shadow: 0 1px 2px rgba(59,36,102,.08), 0 4px 10px -6px rgba(59,36,102,.22);
+  transition-duration: 140ms;
+  transition-timing-function: var(--bc-feedback);
+  cursor: grabbing;
+}
+.maito-balance-carousel-card:focus-visible { outline: 2px solid var(--bc-accent); outline-offset: 3px; }
+
+.maito-balance-carousel-clip {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+.maito-balance-carousel-track { display: flex; }
+.maito-balance-carousel-face { flex: 0 0 100%; min-width: 0; text-align: center; }
+.maito-balance-carousel-label { margin: 0; font-size: 13px; line-height: 16px; color: var(--bc-ink-2); }
+.maito-balance-carousel-amount {
+  position: relative; margin: 8px 0 0;
+  font-size: 34px; font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.maito-balance-carousel-digits { display: flex; justify-content: center; align-items: flex-start; }
+.maito-balance-carousel-slot { display: block; height: 1em; overflow: hidden; }
+.maito-balance-carousel-slot.maito-balance-carousel-digit { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.maito-balance-carousel-slot.maito-balance-carousel-currency { font-weight: 500; margin-right: .03em; }
+.maito-balance-carousel-slot.maito-balance-carousel-small { font-size: .58em; margin-top: .1em; color: var(--bc-ink-2); }
+.maito-balance-carousel-col { display: block; white-space: pre; transition: transform 520ms var(--bc-spring); }
+
+.maito-balance-carousel-pager { position: relative; height: 4px; margin: 22px auto 0; cursor: pointer; }
+.maito-balance-carousel-dot, .maito-balance-carousel-pill {
+  position: absolute; top: 0; left: 0;
+  width: 4px; height: 4px; border-radius: 999px;
+}
+.maito-balance-carousel-dot { background: var(--bc-haze); }
+.maito-balance-carousel-dot::after { content: ""; position: absolute; inset: -12px -4px; }
+.maito-balance-carousel-pill {
+  left: -6px; width: 16px; pointer-events: none;
+  background: linear-gradient(90deg, var(--bc-bg), var(--bc-haze) 22%, var(--bc-orchid) 62%, var(--bc-indigo));
+  box-shadow: 0 0 0 2px var(--bc-bg);
+}
+
+.maito-balance-carousel-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-balance-carousel-card, .maito-balance-carousel-col { transition: none; }
+  .maito-balance-carousel-card:hover, .maito-balance-carousel-card:active { transform: none; }
+}

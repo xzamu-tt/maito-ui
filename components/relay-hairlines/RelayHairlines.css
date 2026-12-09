@@ -1,0 +1,106 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-relay-hairlines{
+  --rh-bg:var(--maito-surface,#ffffff);
+  --rh-ink:var(--maito-ink,#121016);
+  --rh-ink-2:var(--maito-ink-2,#6e6880);
+  --rh-line:var(--maito-line,rgba(18,16,22,.08));
+  --rh-haze:var(--maito-haze,#dccbf8);
+  --rh-accent:var(--maito-accent,#8f3df2);
+  --rh-indigo:var(--maito-indigo,#6b4cf6);
+  --rh-orchid:var(--maito-orchid,#b25cf0);
+  --rh-feedback:cubic-bezier(.22,1,.36,1);
+  --rh-spring:cubic-bezier(.34,1.56,.64,1);
+  --rh-lane:56px;
+  --rh-word:17px;
+  --rh-bead:18px;
+  --rh-name-w:112px;
+  position:relative;isolation:isolate;box-sizing:border-box;
+  width:100%;max-width:720px;padding:16px 16px 28px;
+  color:var(--rh-ink);
+  -webkit-font-smoothing:antialiased;
+  container-type:inline-size;
+}
+.maito-relay-hairlines[data-size="compact"]{--rh-lane:40px;--rh-word:14px;--rh-bead:14px;--rh-name-w:92px}
+.maito-relay-hairlines[data-size="large"]{--rh-lane:76px;--rh-word:22px;--rh-bead:22px;--rh-name-w:140px}
+.maito-relay-hairlines-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.maito-relay-hairlines-list{list-style:none;margin:0;padding:0}
+.maito-relay-hairlines-lane{
+  position:relative;box-sizing:border-box;display:grid;align-items:end;
+  grid-template-columns:var(--rh-name-w) minmax(0,1fr);
+  height:var(--rh-lane);padding-right:calc(var(--rh-bead) / 2 + 2px);
+  border-bottom:1px solid var(--rh-line);
+}
+
+.maito-relay-hairlines-name{
+  justify-self:start;box-sizing:border-box;min-width:0;max-width:100%;
+  margin:0 0 6px -10px;padding:6px 10px;border:0;border-radius:999px;background:none;cursor:pointer;
+  font:inherit;font-size:var(--rh-word);font-weight:500;line-height:1;letter-spacing:-.01em;color:var(--rh-ink-2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .18s var(--rh-feedback),transform .18s var(--rh-feedback);
+}
+.maito-relay-hairlines-name:hover{transform:translateY(-1px);color:var(--rh-ink)}
+.maito-relay-hairlines-name:active{transform:scale(.97);transition-duration:.12s}
+.maito-relay-hairlines-name:focus-visible{outline:2px solid var(--rh-accent);outline-offset:0}
+.maito-relay-hairlines-lane[data-on] .maito-relay-hairlines-name{color:var(--rh-ink);font-weight:600}
+
+.maito-relay-hairlines-track{position:relative;align-self:stretch}
+.maito-relay-hairlines-trail{
+  position:absolute;bottom:-2px;height:2px;border-radius:999px;background:var(--rh-accent);
+  transform-origin:0 50%;transition:transform .52s var(--rh-feedback);
+}
+
+/* the task rides the hairlines */
+.maito-relay-hairlines-layer{
+  position:absolute;top:16px;bottom:28px;pointer-events:none;
+  left:calc(16px + var(--rh-name-w));right:calc(18px + var(--rh-bead) / 2);
+}
+.maito-relay-hairlines-mover{position:absolute;left:0;top:0;width:100%;height:var(--rh-lane);will-change:transform}
+.maito-relay-hairlines-bead{
+  position:absolute;left:calc(var(--rh-bead) / -2);bottom:calc(var(--rh-bead) / -2);
+  width:var(--rh-bead);height:var(--rh-bead);border-radius:999px;
+  transform-origin:50% 100%;
+}
+.maito-relay-hairlines-core{
+  position:absolute;inset:0;box-sizing:border-box;border-radius:999px;
+  background:var(--rh-bg);border:1px solid var(--rh-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+}
+.maito-relay-hairlines-core::after{
+  content:"";position:absolute;inset:28%;border-radius:999px;background:var(--rh-accent);
+  transition:transform .18s var(--rh-feedback);
+}
+.maito-relay-hairlines-aurora{
+  position:absolute;inset:0;border-radius:999px;
+  background:linear-gradient(135deg,var(--rh-bg),var(--rh-haze) 30%,var(--rh-orchid) 62%,var(--rh-indigo));
+  opacity:0;transform:scale(.6);
+  transition:opacity .2s var(--rh-feedback),transform .2s var(--rh-feedback);
+}
+.maito-relay-hairlines-ring{
+  position:absolute;inset:0;box-sizing:border-box;border-radius:999px;border:1.5px solid var(--rh-orchid);opacity:0;
+}
+.maito-relay-hairlines-bead[data-done] .maito-relay-hairlines-core::after{transform:scale(0)}
+.maito-relay-hairlines-bead[data-done] .maito-relay-hairlines-aurora{
+  opacity:1;transform:none;
+  transition:opacity .2s var(--rh-feedback) .28s,transform .46s var(--rh-spring) .28s;
+}
+.maito-relay-hairlines-bead[data-done] .maito-relay-hairlines-ring{animation:maito-relay-hairlines-ring .8s ease-in-out .34s}
+@keyframes maito-relay-hairlines-ring{
+  0%{opacity:.7;transform:scale(1)}
+  100%{opacity:0;transform:scale(2.6)}
+}
+
+@container (max-width:460px){
+  .maito-relay-hairlines-list,.maito-relay-hairlines-layer{--rh-name-w:84px}
+  .maito-relay-hairlines-name{font-size:min(var(--rh-word),17px)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .maito-relay-hairlines-name,.maito-relay-hairlines-trail,.maito-relay-hairlines-core::after,
+  .maito-relay-hairlines-bead[data-done] .maito-relay-hairlines-aurora,.maito-relay-hairlines-aurora{transition:none}
+  .maito-relay-hairlines-name:hover,.maito-relay-hairlines-name:active{transform:none}
+  .maito-relay-hairlines-bead[data-done] .maito-relay-hairlines-ring{animation:none}
+}

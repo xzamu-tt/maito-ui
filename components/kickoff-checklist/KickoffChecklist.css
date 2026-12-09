@@ -1,0 +1,166 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-kickoff-checklist-root {
+  --kc-bg: var(--maito-surface, #ffffff);
+  --kc-ink: var(--maito-ink, #121016);
+  --kc-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --kc-haze: var(--maito-haze, #dccbf8);
+  --kc-accent: var(--maito-accent, #8f3df2);
+  --kc-indigo: var(--maito-indigo, #6b4cf6);
+  --kc-orchid: var(--maito-orchid, #b25cf0);
+  --kc-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --kc-feedback: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 320px;
+  max-width: 100%;
+  color: var(--kc-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.maito-kickoff-checklist-steps {
+  box-sizing: border-box;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--kc-line);
+  border-radius: 16px;
+  background: var(--kc-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+}
+.maito-kickoff-checklist-item { margin: 0; padding: 0; }
+.maito-kickoff-checklist-item[hidden] { display: none; }
+
+.maito-kickoff-checklist-step {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* release: springs back */
+  transition: transform 420ms var(--kc-spring);
+}
+.maito-kickoff-checklist-step:active { transform: scale(.97); transition: transform 140ms var(--kc-feedback); }
+.maito-kickoff-checklist-step:focus-visible { outline: 2px solid var(--kc-accent); outline-offset: -2px; }
+
+/* the circle: hairline ring at rest, aurora when ticked */
+.maito-kickoff-checklist-circ {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--kc-haze);
+  color: var(--kc-bg);
+  transition: transform 460ms var(--kc-spring);
+}
+.maito-kickoff-checklist-step:hover .maito-kickoff-checklist-circ { transform: translateY(-1px); }
+/* anticipation: the ring dips in before the fill blooms */
+.maito-kickoff-checklist-step:active .maito-kickoff-checklist-circ { transform: scale(.84); transition: transform 140ms var(--kc-feedback); }
+
+.maito-kickoff-checklist-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 28% 22%, var(--kc-bg) 0%, var(--kc-haze) 26%, var(--kc-orchid) 62%, var(--kc-indigo) 100%);
+  box-shadow: 0 2px 6px -1px rgba(59, 36, 102, .35);
+  opacity: 0;
+  transform: scale(.3);
+  transition: transform 180ms var(--kc-feedback), opacity 160ms var(--kc-feedback);
+}
+.maito-kickoff-checklist-tick {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+  transform: scale(.3) rotate(-28deg);
+  transition: transform 160ms var(--kc-feedback), opacity 120ms var(--kc-feedback);
+}
+.maito-kickoff-checklist-step[aria-checked="true"] .maito-kickoff-checklist-fill {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 460ms var(--kc-spring), opacity 160ms var(--kc-feedback);
+}
+/* follow-through: the tick lands a beat after the fill */
+.maito-kickoff-checklist-step[aria-checked="true"] .maito-kickoff-checklist-tick {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition: transform 420ms var(--kc-spring) 50ms, opacity 140ms var(--kc-feedback) 50ms;
+}
+
+/* the label eases back and a line strikes through it */
+.maito-kickoff-checklist-txt {
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: opacity 600ms ease-in-out;
+}
+.maito-kickoff-checklist-txt::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 180ms var(--kc-feedback);
+}
+.maito-kickoff-checklist-step[aria-checked="true"] .maito-kickoff-checklist-txt { opacity: .45; }
+.maito-kickoff-checklist-step[aria-checked="true"] .maito-kickoff-checklist-txt::after {
+  transform: scaleX(1);
+  transition: transform 520ms var(--kc-feedback) 90ms;
+}
+
+/* next view: the single step arrives */
+.maito-kickoff-checklist-compact .maito-kickoff-checklist-step { animation: maito-kickoff-checklist-in 460ms var(--kc-spring) both; }
+@keyframes maito-kickoff-checklist-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.maito-kickoff-checklist-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-kickoff-checklist-step,
+  .maito-kickoff-checklist-circ,
+  .maito-kickoff-checklist-fill,
+  .maito-kickoff-checklist-tick,
+  .maito-kickoff-checklist-txt,
+  .maito-kickoff-checklist-txt::after { transition: none !important; animation: none !important; }
+  .maito-kickoff-checklist-step:active,
+  .maito-kickoff-checklist-step:active .maito-kickoff-checklist-circ,
+  .maito-kickoff-checklist-step:hover .maito-kickoff-checklist-circ { transform: none; }
+}

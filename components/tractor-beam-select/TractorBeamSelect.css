@@ -1,0 +1,231 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-tractor-beam-select-root {
+  --tbs-bg: var(--maito-surface, #ffffff);
+  --tbs-ink: var(--maito-ink, #121016);
+  --tbs-ink-2: var(--maito-ink-2, #6e6880);
+  --tbs-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --tbs-haze: var(--maito-haze, #dccbf8);
+  --tbs-accent: var(--maito-accent, #8f3df2);
+  --tbs-indigo: var(--maito-indigo, #6b4cf6);
+  --tbs-orchid: var(--maito-orchid, #b25cf0);
+  --tbs-aurora: linear-gradient(135deg, var(--tbs-bg) -25%, var(--tbs-haze) 15%, var(--tbs-orchid) 60%, var(--tbs-indigo) 100%);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 4px;
+  color: var(--tbs-ink);
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the counter the files are pulled into */
+.maito-tractor-beam-select-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin: 0;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--tbs-line);
+  border-radius: 999px;
+  background: var(--tbs-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  color: var(--tbs-ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-tractor-beam-select-pill:hover {
+  transform: translateY(-1px);
+}
+.maito-tractor-beam-select-pill:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.14);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-tractor-beam-select-pill:focus-visible,
+.maito-tractor-beam-select-tile:focus-visible {
+  outline: 2px solid var(--tbs-accent);
+  outline-offset: 3px;
+}
+.maito-tractor-beam-select-orb {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--tbs-haze);
+}
+.maito-tractor-beam-select-orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tbs-aurora);
+  opacity: 0;
+  transition: opacity 700ms ease-in-out;
+}
+.maito-tractor-beam-select-loaded .maito-tractor-beam-select-orb::before {
+  opacity: 1;
+}
+.maito-tractor-beam-select-count {
+  display: block;
+  height: 1.25em;
+  overflow: hidden;
+  color: var(--tbs-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.maito-tractor-beam-select-strip {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-tractor-beam-select-strip > span {
+  height: 1.25em;
+}
+
+.maito-tractor-beam-select-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.maito-tractor-beam-select-dense .maito-tractor-beam-select-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.maito-tractor-beam-select-tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-tractor-beam-select-dense .maito-tractor-beam-select-tile {
+  border-radius: 12px;
+}
+/* aurora ring: sits behind the white face and grows out when the tile is chosen */
+.maito-tractor-beam-select-tile::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--tbs-aurora);
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-tractor-beam-select-tile::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: 15px;
+  background: var(--tbs-bg);
+  box-shadow: 0 0 0 1px var(--tbs-line);
+}
+.maito-tractor-beam-select-dense .maito-tractor-beam-select-tile::after {
+  border-radius: 11px;
+}
+.maito-tractor-beam-select-on::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.maito-tractor-beam-select-tile:hover {
+  transform: translateY(-1px);
+}
+.maito-tractor-beam-select-tile:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.14);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-tractor-beam-select-ico {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+.maito-tractor-beam-select-dense .maito-tractor-beam-select-ico {
+  width: 22px;
+  height: 22px;
+}
+.maito-tractor-beam-select-ico svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.maito-tractor-beam-select-name {
+  max-width: 100%;
+  padding: 0 6px;
+  overflow: hidden;
+  color: var(--tbs-ink-2);
+  font-size: 11.5px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.maito-tractor-beam-select-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.maito-tractor-beam-select-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--tbs-accent);
+  opacity: 0;
+}
+.maito-tractor-beam-select-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-tractor-beam-select-pill,
+  .maito-tractor-beam-select-tile,
+  .maito-tractor-beam-select-tile::before,
+  .maito-tractor-beam-select-orb::before,
+  .maito-tractor-beam-select-strip {
+    transition: none;
+  }
+}

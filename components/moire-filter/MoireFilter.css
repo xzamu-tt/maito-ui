@@ -1,0 +1,190 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-moire-filter-root {
+  --mf-bg: var(--maito-surface, #ffffff);
+  --mf-ink: var(--maito-ink, #121016);
+  --mf-ink-2: var(--maito-ink-2, #6e6880);
+  --mf-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --mf-haze: var(--maito-haze, #dccbf8);
+  --mf-accent: var(--maito-accent, #8f3df2);
+  --mf-indigo: var(--maito-indigo, #6b4cf6);
+  --mf-orchid: var(--maito-orchid, #b25cf0);
+  --mf-p: 6px;
+  --mf-d: 0ms;
+  --mf-half: calc(var(--mf-p) / 2);
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--mf-ink);
+}
+
+.maito-moire-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+/* ---- pill ---- */
+.maito-moire-filter-pill {
+  position: relative;
+  box-sizing: border-box;
+  height: 44px;
+  min-width: 96px;
+  padding: 0 46px 0 18px;
+  border: 1px solid var(--mf-line);
+  border-radius: 999px;
+  background: var(--mf-bg);
+  color: var(--mf-ink-2);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  /* release: springs back */
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-moire-filter-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-moire-filter-pill:hover {
+  transform: translateY(-1px);
+}
+.maito-moire-filter-pill:active {
+  transform: scale(0.97);
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-moire-filter-pill:active::before {
+  opacity: 0.25;
+}
+.maito-moire-filter-pill:focus-visible {
+  outline: 2px solid var(--mf-accent);
+  outline-offset: 3px;
+}
+.maito-moire-filter-on {
+  color: var(--mf-ink);
+  font-weight: 600;
+}
+
+.maito-moire-filter-label {
+  position: relative;
+}
+
+/* ---- aurora + moire, only while the pill is on ---- */
+.maito-moire-filter-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.maito-moire-filter-aurora {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, var(--mf-bg) 0%, var(--mf-haze) 46%, var(--mf-orchid) 80%, var(--mf-indigo) 100%);
+  opacity: 0;
+  transform: translate3d(34%, 0, 0);
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-moire-filter-on .maito-moire-filter-aurora {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1) var(--mf-d),
+    transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--mf-d);
+}
+
+/* Two copies of one pattern. The second one turns over the first: the
+   interference fringes sweep across the pill, overshoot and come to rest. */
+.maito-moire-filter-weave {
+  position: absolute;
+  left: 30%;
+  top: 50%;
+  width: 90%;
+  aspect-ratio: 1;
+  margin-top: -45%;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 62%);
+  mask-image: linear-gradient(90deg, transparent 8%, #000 62%);
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-moire-filter-slide {
+  -webkit-mask-image: none;
+  mask-image: none;
+  transform: translate3d(-9px, 0, 0) rotate(-16deg);
+  transition:
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-moire-filter-on .maito-moire-filter-weave {
+  opacity: 0.6;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1) var(--mf-d);
+}
+.maito-moire-filter-on .maito-moire-filter-slide {
+  transform: translate3d(2px, 0, 0) rotate(6deg);
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1) var(--mf-d),
+    transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--mf-d);
+}
+/* The stagger belongs to the first sweep only. */
+.maito-moire-filter-root:not(.maito-moire-filter-intro) .maito-moire-filter-pill {
+  --mf-d: 0ms;
+}
+
+.maito-moire-filter-pat-rings {
+  background: repeating-radial-gradient(circle at 50% 50%, var(--mf-bg) 0 var(--mf-half), transparent var(--mf-half) var(--mf-p));
+}
+.maito-moire-filter-pat-dots {
+  background: radial-gradient(circle, var(--mf-bg) 0 calc(var(--mf-p) * 0.32), transparent calc(var(--mf-p) * 0.32 + 0.5px)) 0 0 / var(--mf-p) var(--mf-p);
+}
+.maito-moire-filter-pat-stripes {
+  background: repeating-linear-gradient(60deg, var(--mf-bg) 0 var(--mf-half), transparent var(--mf-half) var(--mf-p));
+}
+.maito-moire-filter-pat-bars {
+  background: repeating-linear-gradient(90deg, var(--mf-bg) 0 var(--mf-half), transparent var(--mf-half) var(--mf-p));
+}
+
+.maito-moire-filter-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-moire-filter-pill,
+  .maito-moire-filter-pill::before,
+  .maito-moire-filter-aurora,
+  .maito-moire-filter-weave,
+  .maito-moire-filter-on .maito-moire-filter-aurora,
+  .maito-moire-filter-on .maito-moire-filter-weave,
+  .maito-moire-filter-on .maito-moire-filter-slide {
+    transition: none;
+  }
+  .maito-moire-filter-pill:hover,
+  .maito-moire-filter-pill:active {
+    transform: none;
+  }
+}

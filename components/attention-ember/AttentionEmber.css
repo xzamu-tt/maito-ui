@@ -1,0 +1,88 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-attention-ember-root{
+  --ae-bg:var(--maito-surface,#ffffff);
+  --ae-ink:var(--maito-ink,#121016);
+  --ae-ink-2:var(--maito-ink-2,#6e6880);
+  --ae-line:var(--maito-line,rgba(18,16,22,.08));
+  --ae-haze:var(--maito-haze,#dccbf8);
+  --ae-accent:var(--maito-accent,#8f3df2);
+  --ae-indigo:var(--maito-indigo,#6b4cf6);
+  --ae-orchid:var(--maito-orchid,#b25cf0);
+  --ae-spring:cubic-bezier(.34,1.56,.64,1);
+  --ae-out:cubic-bezier(.22,1,.36,1);
+  position:relative;width:100%;max-width:340px;margin:0 auto;padding:8px;box-sizing:border-box;
+  border-radius:16px;background:var(--ae-bg);color:var(--ae-ink);border:1px solid var(--ae-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-family:inherit;font-size:14px;line-height:1.3;font-weight:500;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+}
+.maito-attention-ember-root *{box-sizing:border-box}
+
+.maito-attention-ember-list{position:relative;list-style:none;margin:0;padding:0}
+.maito-attention-ember-row{
+  position:absolute;left:0;right:0;top:0;height:48px;
+  display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;align-items:center;gap:10px;
+  padding-right:8px;border-radius:12px;color:var(--ae-ink-2);
+  transition:transform .44s var(--ae-spring),opacity .18s var(--ae-out);
+  animation:maito-attention-ember-enter .4s var(--ae-out) backwards;
+}
+@keyframes maito-attention-ember-enter{from{opacity:0}}
+.maito-attention-ember-row:focus{outline:none}
+.maito-attention-ember-row:focus-visible{outline:2px solid var(--ae-accent);outline-offset:-2px}
+.maito-attention-ember-gone{opacity:0;pointer-events:none;transition:transform .18s var(--ae-out),opacity .18s var(--ae-out)}
+.maito-attention-ember-seat{justify-self:center;width:8px;height:8px;border-radius:50%;border:1px solid var(--ae-line)}
+.maito-attention-ember-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maito-attention-ember-hot,.maito-attention-ember-target{color:var(--ae-ink)}
+.maito-attention-ember-hot .maito-attention-ember-title,.maito-attention-ember-target .maito-attention-ember-title{font-weight:600}
+.maito-attention-ember-timer{font-size:13px}
+.maito-attention-ember-hot .maito-attention-ember-timer{color:var(--ae-accent);font-weight:600}
+
+.maito-attention-ember-done{
+  appearance:none;cursor:pointer;height:28px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--ae-line);background:var(--ae-bg);color:var(--ae-ink);
+  font:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 6px 14px -8px rgba(59,36,102,.22);
+  opacity:0;transform:scale(.92);
+  transition:opacity .16s var(--ae-out),transform .42s var(--ae-spring);
+}
+.maito-attention-ember-hot .maito-attention-ember-done{background:var(--ae-ink);color:var(--ae-bg);border-color:var(--ae-ink)}
+.maito-attention-ember-hot .maito-attention-ember-done,.maito-attention-ember-row:hover .maito-attention-ember-done,.maito-attention-ember-row:focus-within .maito-attention-ember-done{opacity:1;transform:none}
+.maito-attention-ember-row .maito-attention-ember-done:hover{transform:translateY(-1px)}
+.maito-attention-ember-row .maito-attention-ember-done:active{transform:scale(.97);box-shadow:0 1px 1px rgba(59,36,102,.08);transition:opacity .16s var(--ae-out),transform .12s var(--ae-out)}
+.maito-attention-ember-done:focus-visible{outline:2px solid var(--ae-accent);outline-offset:2px}
+
+.maito-attention-ember-ember{position:absolute;left:0;top:0;width:0;height:0;z-index:2;cursor:grab;touch-action:none}
+.maito-attention-ember-ember:active{cursor:grabbing}
+.maito-attention-ember-ember>span{position:absolute;border-radius:50%;pointer-events:none}
+.maito-attention-ember-hit{left:-20px;top:-20px;width:40px;height:40px}
+.maito-attention-ember-ember .maito-attention-ember-hit{pointer-events:auto}
+.maito-attention-ember-halo{
+  left:-18px;top:-18px;width:36px;height:36px;
+  background:radial-gradient(circle,color-mix(in srgb,var(--ae-accent) 26%,transparent) 0 22%,color-mix(in srgb,var(--ae-accent) 9%,transparent) 48%,transparent 72%);
+  transition:opacity .2s var(--ae-out),transform .46s var(--ae-spring);
+}
+.maito-attention-ember-ember:active .maito-attention-ember-halo{transform:scale(1.35)}
+.maito-attention-ember-core{
+  left:-7px;top:-7px;width:14px;height:14px;
+  background:radial-gradient(circle at 34% 28%,var(--ae-bg) 0,var(--ae-haze) 26%,var(--ae-orchid) 60%,var(--ae-indigo) 100%);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 4px 10px -3px rgba(59,36,102,.22);
+  transition:opacity .2s var(--ae-out),transform .2s var(--ae-out);
+}
+.maito-attention-ember-out{cursor:default;pointer-events:none}
+.maito-attention-ember-out .maito-attention-ember-hit{pointer-events:none}
+.maito-attention-ember-out .maito-attention-ember-halo{opacity:0}
+.maito-attention-ember-out .maito-attention-ember-core{opacity:0;transform:scale(.4)}
+
+.maito-attention-ember-clear{
+  position:absolute;inset:0;margin:0;display:grid;place-items:center;pointer-events:none;
+  color:var(--ae-ink-2);opacity:0;transform:translateY(4px);
+  transition:opacity .2s var(--ae-out),transform .46s var(--ae-spring);
+}
+.maito-attention-ember-shown{opacity:1;transform:none;transition-delay:.12s}
+.maito-attention-ember-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-attention-ember-root *{animation:none!important;transition:none!important}
+}

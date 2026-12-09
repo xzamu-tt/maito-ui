@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-scribble-todo-root{
+  --st-bg:var(--maito-surface, #ffffff);
+  --st-ink:var(--maito-ink, #121016);
+  --st-line:var(--maito-line, rgba(18,16,22,.08));
+  --st-haze:var(--maito-haze, #dccbf8);
+  --st-accent:var(--maito-accent, #8f3df2);
+  --st-indigo:var(--maito-indigo, #6b4cf6);
+  --st-orchid:var(--maito-orchid, #b25cf0);
+  --st-spring:cubic-bezier(.34,1.56,.64,1);
+  --st-soft:cubic-bezier(.22,1,.36,1);
+  display:flex;justify-content:center;max-width:100%;
+  font-family:inherit;font-weight:500;letter-spacing:-.01em;color:var(--st-ink);
+}
+
+/* the task: one white surface that is the whole checkbox */
+.maito-scribble-todo-task{
+  box-sizing:border-box;display:flex;align-items:center;gap:6px;max-width:100%;min-height:64px;
+  margin:0;padding:8px 26px 8px 10px;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer;
+  background:var(--st-bg);border:1px solid var(--st-line);border-radius:16px;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .44s var(--st-spring),filter .18s var(--st-soft);
+}
+.maito-scribble-todo-task:hover{transform:translateY(-1px)}
+.maito-scribble-todo-task:active{transform:scale(.97);filter:brightness(.985);transition-duration:.14s,.14s;transition-timing-function:var(--st-soft)}
+.maito-scribble-todo-task:focus-visible{outline:2px solid var(--st-accent);outline-offset:3px}
+
+.maito-scribble-todo-ink{fill:none;stroke:var(--st-ink);stroke-width:1.8px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.maito-scribble-todo-s1{stop-color:var(--st-haze)}
+.maito-scribble-todo-s2{stop-color:var(--st-orchid)}
+.maito-scribble-todo-s3{stop-color:var(--st-indigo)}
+
+/* box: dips and tilts under the press, springs back on release */
+.maito-scribble-todo-box{position:relative;flex:none;width:48px;height:48px;transition:transform .48s var(--st-spring)}
+.maito-scribble-todo-task:active .maito-scribble-todo-box{transform:scale(.86) rotate(-7deg);transition:transform .14s var(--st-soft)}
+.maito-scribble-todo-frame{position:absolute;left:9px;top:9px;width:30px;height:30px;overflow:visible}
+
+/* wipe: the clip slides in while its content slides back, so the stroke stays put and gets drawn */
+.maito-scribble-todo-wipe{display:block;width:100%;height:100%;overflow:hidden;transform:translateX(-101%);transition:transform .2s var(--st-soft)}
+.maito-scribble-todo-wipe-in{display:block;width:100%;height:100%;transform:translateX(101%);transition:transform .2s var(--st-soft)}
+.maito-scribble-todo-wipe-in svg{display:block;width:100%;height:100%;overflow:visible}
+.maito-scribble-todo-done .maito-scribble-todo-wipe,.maito-scribble-todo-done .maito-scribble-todo-wipe-in{transform:none}
+
+/* tick: drawn left to right, lands with a small overshoot */
+.maito-scribble-todo-tick{position:absolute;left:1px;top:1px;width:46px;height:46px;transform:scale(.7) rotate(-8deg);transform-origin:45% 68%;transition:transform .2s var(--st-soft)}
+.maito-scribble-todo-done .maito-scribble-todo-tick{transform:none;transition:transform .5s var(--st-spring)}
+.maito-scribble-todo-tick .maito-scribble-todo-ink{stroke-width:2.4px}
+.maito-scribble-todo-done .maito-scribble-todo-tick .maito-scribble-todo-wipe,.maito-scribble-todo-done .maito-scribble-todo-tick .maito-scribble-todo-wipe-in{transition-duration:.26s}
+
+/* text: the pen stroke follows the tick, then the words settle back */
+.maito-scribble-todo-text{position:relative;min-width:0;font-size:21px;line-height:1.25}
+.maito-scribble-todo-label{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:opacity .3s var(--st-soft)}
+.maito-scribble-todo-done .maito-scribble-todo-label{opacity:.45;transition:opacity .7s ease-in-out .2s}
+.maito-scribble-todo-strike{position:absolute;left:-7px;right:-9px;top:50%;height:14px;margin-top:-6px;pointer-events:none}
+.maito-scribble-todo-strike .maito-scribble-todo-ink{stroke-width:2.2px}
+.maito-scribble-todo-done .maito-scribble-todo-strike .maito-scribble-todo-wipe,.maito-scribble-todo-done .maito-scribble-todo-strike .maito-scribble-todo-wipe-in{transition:transform .42s var(--st-soft) .16s}
+
+.maito-scribble-todo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-scribble-todo-task,.maito-scribble-todo-box,.maito-scribble-todo-tick,.maito-scribble-todo-wipe,.maito-scribble-todo-wipe-in,.maito-scribble-todo-label{transition:none!important}
+  .maito-scribble-todo-task:hover,.maito-scribble-todo-task:active,.maito-scribble-todo-task:active .maito-scribble-todo-box{transform:none}
+}

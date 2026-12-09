@@ -1,0 +1,75 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-pile-counter-root{
+  --pc-bg:var(--maito-surface,#ffffff);
+  --pc-ink:var(--maito-ink,#121016);
+  --pc-ink-2:var(--maito-ink-2,#6e6880);
+  --pc-line:var(--maito-line,rgba(18,16,22,.08));
+  --pc-haze:var(--maito-haze,#dccbf8);
+  --pc-accent:var(--maito-accent,#8f3df2);
+  --pc-indigo:var(--maito-indigo,#6b4cf6);
+  --pc-orchid:var(--maito-orchid,#b25cf0);
+  --pc-x:0px;--pc-d:0ms;
+  --pc-spring:cubic-bezier(.34,1.56,.64,1);
+  --pc-out:cubic-bezier(.22,1,.36,1);
+  position:relative;display:flex;justify-content:center;max-width:100%;
+}
+.maito-pile-counter-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the one element: a button that holds the pile and its count */
+.maito-pile-counter-button{
+  box-sizing:border-box;display:flex;align-items:flex-end;gap:24px;max-width:100%;margin:0;padding:20px 24px 20px 20px;
+  border:1px solid var(--pc-line);border-radius:16px;background:var(--pc-bg);color:var(--pc-ink);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font:inherit;font-weight:600;letter-spacing:-.01em;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  transition:transform .42s var(--pc-spring),filter .18s var(--pc-out);
+}
+@media (hover:hover){
+  .maito-pile-counter-button:hover{transform:translateY(-1px)}
+}
+.maito-pile-counter-button:active{transform:scale(.97);filter:brightness(.985);transition-duration:.14s;transition-timing-function:var(--pc-out)}
+.maito-pile-counter-button:focus-visible{outline:2px solid var(--pc-accent);outline-offset:3px}
+
+/* pile */
+.maito-pile-counter-pile{position:relative;flex:none;display:block;width:112px;height:192px;transform-origin:50% 100%}
+.maito-pile-counter-layer{
+  position:absolute;left:4px;right:4px;height:6px;border-radius:999px;background:var(--pc-haze);
+  opacity:0;transform:translate(var(--pc-x),-30px);
+  transition:transform .2s var(--pc-out) var(--pc-d),opacity .16s var(--pc-out) var(--pc-d);
+}
+.maito-pile-counter-layer[data-on]{
+  opacity:1;transform:translate(var(--pc-x),0);
+  transition:transform .46s var(--pc-spring) var(--pc-d),opacity .12s var(--pc-out) var(--pc-d);
+}
+.maito-pile-counter-layer::before,.maito-pile-counter-layer::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .2s var(--pc-out);
+}
+.maito-pile-counter-layer::before{background:var(--pc-accent)}
+.maito-pile-counter-layer[data-top]::before{opacity:1}
+.maito-pile-counter-layer::after{
+  background:linear-gradient(90deg,var(--pc-bg),var(--pc-haze) 22%,var(--pc-orchid) 62%,var(--pc-indigo));
+  box-shadow:0 0 0 1px var(--pc-line),0 4px 12px -2px rgba(59,36,102,.35);
+  transition:opacity .7s ease-in-out;
+}
+.maito-pile-counter-layer[data-goal]::after{opacity:1}
+.maito-pile-counter-goal{
+  position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:repeating-linear-gradient(90deg,var(--pc-ink-2) 0 3px,transparent 3px 7px);opacity:.45;
+  transition:transform .46s var(--pc-out);
+}
+
+/* count */
+.maito-pile-counter-readout{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:52px;font-variant-numeric:tabular-nums}
+.maito-pile-counter-digits{display:flex;font-size:44px;line-height:48px}
+.maito-pile-counter-digit{display:block;height:48px;overflow:hidden;transition:opacity .2s var(--pc-out)}
+.maito-pile-counter-digit[data-hidden]{opacity:0}
+.maito-pile-counter-reel{display:flex;flex-direction:column;transition:transform .5s var(--pc-out)}
+.maito-pile-counter-reel > span{display:block;height:48px}
+.maito-pile-counter-of{font-size:13px;line-height:18px;font-weight:500;color:var(--pc-ink-2);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-pile-counter-button,.maito-pile-counter-layer,.maito-pile-counter-layer::before,.maito-pile-counter-layer::after,
+  .maito-pile-counter-goal,.maito-pile-counter-digit,.maito-pile-counter-reel{transition:none}
+}

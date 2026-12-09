@@ -1,0 +1,136 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-tide-gauge-stage {
+  --tg-bg: var(--maito-surface, #ffffff);
+  --tg-ink: var(--maito-ink, #121016);
+  --tg-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --tg-haze: var(--maito-haze, #dccbf8);
+  --tg-accent: var(--maito-accent, #8f3df2);
+  --tg-indigo: var(--maito-indigo, #6b4cf6);
+  --tg-orchid: var(--maito-orchid, #b25cf0);
+  --tg-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --tg-feedback: cubic-bezier(.22, 1, .36, 1);
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 24px 16px;
+  color: var(--tg-ink);
+  font-family: inherit;
+  -webkit-font-smoothing: antialiased;
+}
+.maito-tide-gauge-stage *, .maito-tide-gauge-stage *::before, .maito-tide-gauge-stage *::after { box-sizing: border-box; }
+
+.maito-tide-gauge-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Tank ---------- */
+.maito-tide-gauge-tank {
+  position: relative;
+  isolation: isolate;
+  width: 132px;
+  height: 208px;
+  border-radius: 16px;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  transition: transform 440ms var(--tg-spring);
+}
+.maito-tide-gauge-tank::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: opacity 180ms var(--tg-feedback);
+}
+.maito-tide-gauge-tank::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 20px;
+  border: 2px solid var(--tg-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--tg-feedback);
+}
+.maito-tide-gauge-tank:focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  .maito-tide-gauge-tank:hover { transform: translateY(-1px); }
+}
+.maito-tide-gauge-tank.maito-tide-gauge-pressed {
+  transform: scale(.97);
+  transition: transform 140ms var(--tg-feedback);
+}
+.maito-tide-gauge-tank.maito-tide-gauge-pressed::before { opacity: .35; }
+
+.maito-tide-gauge-well {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  border: 1px solid var(--tg-line);
+  background: var(--tg-bg);
+}
+.maito-tide-gauge-liquid { position: absolute; inset: 0; }
+.maito-tide-gauge-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 198px;
+  height: 10px;
+  will-change: transform;
+}
+.maito-tide-gauge-fill { position: absolute; inset: 0; }
+.maito-tide-gauge-fill svg { display: block; position: absolute; top: 0; left: 0; transform-origin: 50% 50%; }
+.maito-tide-gauge-body { position: absolute; left: 0; top: 5px; width: 100%; height: 228px; background: currentColor; }
+.maito-tide-gauge-back { color: var(--tg-haze); }
+.maito-tide-gauge-front { color: var(--tg-accent); }
+
+/* aurora: only while the water is moving */
+.maito-tide-gauge-aurora { color: var(--tg-haze); }
+.maito-tide-gauge-aurora .maito-tide-gauge-body {
+  background: linear-gradient(180deg, var(--tg-haze) 0, var(--tg-orchid) 34px, var(--tg-indigo) 120px);
+}
+
+/* ---------- Floating value ---------- */
+.maito-tide-gauge-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--tg-line);
+  background: var(--tg-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 6px 14px -6px rgba(59, 36, 102, .22);
+  pointer-events: none;
+  will-change: transform;
+}
+.maito-tide-gauge-pct {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tg-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-tide-gauge-tank,
+  .maito-tide-gauge-tank::before,
+  .maito-tide-gauge-tank::after { transition: none; }
+  .maito-tide-gauge-tank:hover,
+  .maito-tide-gauge-tank.maito-tide-gauge-pressed { transform: none; }
+}

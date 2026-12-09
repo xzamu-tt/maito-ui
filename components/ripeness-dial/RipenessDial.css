@@ -1,0 +1,200 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ripeness-dial {
+  --rd-bg: var(--maito-surface, #ffffff);
+  --rd-ink: var(--maito-ink, #121016);
+  --rd-ink-2: var(--maito-ink-2, #6e6880);
+  --rd-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --rd-haze: var(--maito-haze, #dccbf8);
+  --rd-accent: var(--maito-accent, #8f3df2);
+  --rd-indigo: var(--maito-indigo, #6b4cf6);
+  --rd-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: min(220px, 100%);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 1px solid var(--rd-line);
+  background: var(--rd-bg);
+  color: var(--rd-ink);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* release springs back */
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-ripeness-dial:hover {
+  transform: translateY(-1px);
+}
+.maito-ripeness-dial[data-press="true"] {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 4px 12px -6px rgba(59, 36, 102, 0.22);
+  cursor: grabbing;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-ripeness-dial:focus-visible {
+  outline: 2px solid var(--rd-accent);
+  outline-offset: 3px;
+}
+
+.maito-ripeness-dial-face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+/* renewal: dip, swell past rest, settle */
+.maito-ripeness-dial[data-wave="true"] .maito-ripeness-dial-face {
+  animation: maito-ripeness-dial-renew 900ms ease-in-out both;
+}
+@keyframes maito-ripeness-dial-renew {
+  0% { transform: scale(1); }
+  14% { transform: scale(0.95) rotate(-5deg); }
+  58% { transform: scale(1.035) rotate(1.5deg); }
+  100% { transform: scale(1); }
+}
+
+/* aurora: only while the renewal is being confirmed */
+.maito-ripeness-dial-aurora {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, var(--rd-bg), var(--rd-haze), var(--rd-orchid), var(--rd-indigo), var(--rd-bg));
+  -webkit-mask: radial-gradient(closest-side, transparent 66%, #000 74%, #000 90%, transparent 98%);
+  mask: radial-gradient(closest-side, transparent 66%, #000 74%, #000 90%, transparent 98%);
+  opacity: 0;
+  pointer-events: none;
+}
+.maito-ripeness-dial[data-wave="true"] .maito-ripeness-dial-aurora {
+  animation: maito-ripeness-dial-aurora 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes maito-ripeness-dial-aurora {
+  0% { opacity: 0; transform: rotate(-90deg); }
+  30% { opacity: 0.55; }
+  100% { opacity: 0; transform: rotate(270deg); }
+}
+
+.maito-ripeness-dial-ticks,
+.maito-ripeness-dial-slot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.maito-ripeness-dial-tick {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  width: 4px;
+  height: 10%;
+  margin-left: -2px;
+  border-radius: 999px;
+  background: var(--rd-line);
+}
+.maito-ripeness-dial-lit {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--rd-accent);
+  opacity: 0;
+  transform: scaleY(0.3);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-ripeness-dial-lit[data-state="ghost"] {
+  opacity: 0.22;
+  transform: scaleY(0.7);
+}
+.maito-ripeness-dial-lit[data-state="on"] {
+  opacity: 1;
+  transform: scaleY(1);
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-ripeness-dial-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.maito-ripeness-dial-digits {
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  font-size: 56px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.maito-ripeness-dial-digits > span {
+  grid-area: 1 / 1;
+}
+.maito-ripeness-dial-unit {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--rd-ink-2);
+}
+.maito-ripeness-dial-enter-up { animation: maito-ripeness-dial-enter-up 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.maito-ripeness-dial-enter-down { animation: maito-ripeness-dial-enter-down 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.maito-ripeness-dial-exit-up { animation: maito-ripeness-dial-exit-up 200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.maito-ripeness-dial-exit-down { animation: maito-ripeness-dial-exit-down 200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes maito-ripeness-dial-enter-up {
+  from { opacity: 0; transform: translateY(55%); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes maito-ripeness-dial-enter-down {
+  from { opacity: 0; transform: translateY(-55%); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes maito-ripeness-dial-exit-up {
+  from { opacity: 1; transform: translateY(0); filter: blur(0); }
+  to { opacity: 0; transform: translateY(-55%); filter: blur(3px); }
+}
+@keyframes maito-ripeness-dial-exit-down {
+  from { opacity: 1; transform: translateY(0); filter: blur(0); }
+  to { opacity: 0; transform: translateY(55%); filter: blur(3px); }
+}
+
+.maito-ripeness-dial-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-ripeness-dial,
+  .maito-ripeness-dial[data-press="true"],
+  .maito-ripeness-dial-lit,
+  .maito-ripeness-dial-lit[data-state="on"] {
+    transition: none;
+  }
+  .maito-ripeness-dial:hover,
+  .maito-ripeness-dial[data-press="true"] {
+    transform: none;
+  }
+  .maito-ripeness-dial[data-wave="true"] .maito-ripeness-dial-face,
+  .maito-ripeness-dial[data-wave="true"] .maito-ripeness-dial-aurora,
+  .maito-ripeness-dial-enter-up,
+  .maito-ripeness-dial-enter-down,
+  .maito-ripeness-dial-exit-up,
+  .maito-ripeness-dial-exit-down {
+    animation: none;
+  }
+  .maito-ripeness-dial-out {
+    display: none;
+  }
+}

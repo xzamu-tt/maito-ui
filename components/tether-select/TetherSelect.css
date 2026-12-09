@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-tether-select-root{
+  --ts-bg:var(--maito-surface,#ffffff);--ts-ink:var(--maito-ink,#121016);--ts-line:var(--maito-line,rgba(18,16,22,.08));
+  --ts-haze:var(--maito-haze,#dccbf8);--ts-accent:var(--maito-accent,#8f3df2);--ts-indigo:var(--maito-indigo,#6b4cf6);--ts-orchid:var(--maito-orchid,#b25cf0);
+  --ts-spring:cubic-bezier(.34,1.56,.64,1);--ts-feedback:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box;position:relative;width:100%;max-width:440px;aspect-ratio:4/3;margin:0 auto;
+  color:var(--ts-ink);font:inherit;font-weight:600;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;
+}
+
+.maito-tether-select-thread{position:absolute;left:0;top:-.75px;width:1px;height:1.5px;background:var(--ts-accent);transform-origin:0 50%;opacity:0;pointer-events:none;will-change:transform}
+
+.maito-tether-select-tile{position:absolute;z-index:1;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;outline:0}
+.maito-tether-select-face{position:absolute;inset:0;box-sizing:border-box;background:var(--ts-bg);border:1px solid var(--ts-line);box-shadow:0 1px 2px rgba(59,36,102,.08);transition:transform 160ms var(--ts-feedback)}
+.maito-tether-select-face::before,.maito-tether-select-face::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none}
+.maito-tether-select-face::before{box-shadow:0 10px 28px -10px rgba(59,36,102,.22);transition:opacity 160ms var(--ts-feedback)}
+.maito-tether-select-face::after{box-sizing:border-box;background:var(--ts-haze);border:1.5px solid var(--ts-accent);opacity:0;transform:scale(.9);transition:opacity 160ms var(--ts-feedback),transform 160ms var(--ts-feedback)}
+.maito-tether-select-on .maito-tether-select-face::after{opacity:1;transform:scale(1);transition:opacity 160ms var(--ts-feedback),transform 420ms var(--ts-spring)}
+.maito-tether-select-tile:hover .maito-tether-select-face{transform:translateY(-1px)}
+.maito-tether-select-tile:active .maito-tether-select-face{transform:scale(.97)}
+.maito-tether-select-tile:active .maito-tether-select-face::before{opacity:.35}
+.maito-tether-select-tile:focus-visible .maito-tether-select-face{outline:2px solid var(--ts-accent);outline-offset:3px}
+
+.maito-tether-select-knot{position:absolute;z-index:2;left:-22px;top:-22px;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:none;font:inherit;color:inherit;cursor:grab;touch-action:none;outline:0;opacity:0;will-change:transform}
+.maito-tether-select-knot:disabled{pointer-events:none}
+.maito-tether-select-knot:active{cursor:grabbing}
+.maito-tether-select-disc{position:absolute;inset:0;border-radius:999px;background:linear-gradient(135deg,var(--ts-bg),var(--ts-haze) 26%,var(--ts-orchid) 62%,var(--ts-indigo));box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);transition:transform 160ms var(--ts-feedback)}
+.maito-tether-select-knot:hover .maito-tether-select-disc{transform:translateY(-1px)}
+.maito-tether-select-knot:active .maito-tether-select-disc{transform:none}
+.maito-tether-select-knot:focus-visible .maito-tether-select-disc{outline:2px solid var(--ts-accent);outline-offset:3px}
+.maito-tether-select-core{position:absolute;inset:3px;border-radius:999px;background:var(--ts-bg);display:grid;place-items:center}
+.maito-tether-select-count{display:block;height:20px;overflow:hidden;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}
+.maito-tether-select-strip{display:block;transition:transform 440ms var(--ts-spring)}
+.maito-tether-select-digit{display:block;height:20px;text-align:center}
+
+.maito-tether-select-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-tether-select-face,.maito-tether-select-face::before,.maito-tether-select-face::after,.maito-tether-select-on .maito-tether-select-face::after,.maito-tether-select-disc,.maito-tether-select-strip{transition:none}
+}

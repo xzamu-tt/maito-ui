@@ -1,0 +1,218 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-corner-door {
+  --cd-bg: var(--maito-surface, #ffffff);
+  --cd-ink: var(--maito-ink, #121016);
+  --cd-ink-2: var(--maito-ink-2, #6e6880);
+  --cd-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --cd-haze: var(--maito-haze, #dccbf8);
+  --cd-accent: var(--maito-accent, #8f3df2);
+  --cd-indigo: var(--maito-indigo, #6b4cf6);
+  --cd-orchid: var(--maito-orchid, #b25cf0);
+  --cd-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cd-quick: cubic-bezier(0.22, 1, 0.36, 1);
+  --cd-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 120px;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cd-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-corner-door-frame {
+  max-width: 100%;
+  height: 40px;
+}
+
+/* The whole row re-centres as people come and go. */
+.maito-corner-door-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 700ms ease-in-out;
+}
+
+.maito-corner-door-seat,
+.maito-corner-door-count,
+.maito-corner-door-door {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 40px;
+  box-sizing: border-box;
+}
+
+/* A seat carries the position; the face inside carries hover, press and the arc. */
+.maito-corner-door-seat {
+  width: 40px;
+  transition: transform 480ms var(--cd-spring), opacity 180ms var(--cd-quick);
+}
+
+.maito-corner-door-seat.maito-corner-door-is-leaving {
+  pointer-events: none;
+  transition: transform 260ms var(--cd-quick), opacity 200ms var(--cd-quick);
+}
+
+.maito-corner-door-face,
+.maito-corner-door-door {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--cd-line);
+  border-radius: 999px;
+  background: var(--cd-bg);
+  box-shadow: 0 0 0 2px var(--cd-bg), var(--cd-shadow);
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 160ms var(--cd-quick), filter 160ms var(--cd-quick);
+}
+
+.maito-corner-door-face {
+  position: relative;
+}
+
+.maito-corner-door-door {
+  z-index: 8;
+  color: var(--cd-ink-2);
+}
+
+.maito-corner-door-face:hover,
+.maito-corner-door-door:hover {
+  transform: translateY(-1px);
+}
+
+.maito-corner-door-face:active,
+.maito-corner-door-door:active {
+  transform: scale(0.97);
+  filter: brightness(0.97);
+  transition-duration: 120ms;
+}
+
+.maito-corner-door-face:focus-visible,
+.maito-corner-door-door:focus-visible {
+  outline: 2px solid var(--cd-accent);
+  outline-offset: 3px;
+}
+
+/* Aurora halo: only on the moment someone arrives. */
+.maito-corner-door-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--cd-bg), var(--cd-haze) 30%, var(--cd-orchid) 65%, var(--cd-indigo));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.maito-corner-door-is-new .maito-corner-door-ring {
+  animation: maito-corner-door-halo 1100ms ease-in-out 90ms both;
+}
+
+.maito-corner-door-is-new .maito-corner-door-face {
+  animation: maito-corner-door-arc 520ms var(--cd-quick) 90ms both;
+}
+
+/* The door dips before the newcomer comes through. */
+.maito-corner-door-is-knock-a {
+  animation: maito-corner-door-knock-a 460ms var(--cd-spring);
+}
+
+.maito-corner-door-is-knock-b {
+  animation: maito-corner-door-knock-b 460ms var(--cd-spring);
+}
+
+.maito-corner-door-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 1px solid var(--cd-line);
+  border-radius: 999px;
+  background: var(--cd-bg);
+  box-shadow: var(--cd-shadow);
+  color: var(--cd-ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  transform-origin: 100% 50%;
+  transition: transform 480ms var(--cd-spring), opacity 180ms var(--cd-quick);
+}
+
+.maito-corner-door-digit {
+  display: inline-block;
+  animation: maito-corner-door-roll 320ms var(--cd-quick) both;
+}
+
+.maito-corner-door-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes maito-corner-door-arc {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-16px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes maito-corner-door-halo {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  55% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes maito-corner-door-knock-a {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.86); }
+  100% { transform: scale(1); }
+}
+
+@keyframes maito-corner-door-knock-b {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.86); }
+  100% { transform: scale(1); }
+}
+
+@keyframes maito-corner-door-roll {
+  0% { transform: translateY(70%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-corner-door-track,
+  .maito-corner-door-seat,
+  .maito-corner-door-seat.maito-corner-door-is-leaving,
+  .maito-corner-door-count,
+  .maito-corner-door-face,
+  .maito-corner-door-door {
+    transition: none;
+  }
+
+  .maito-corner-door-is-new .maito-corner-door-ring,
+  .maito-corner-door-is-new .maito-corner-door-face,
+  .maito-corner-door-is-knock-a,
+  .maito-corner-door-is-knock-b,
+  .maito-corner-door-digit {
+    animation: none;
+  }
+}

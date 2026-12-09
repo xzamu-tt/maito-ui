@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-water-drop-dial-root{
+  --wdd-bg:var(--maito-surface,#ffffff);
+  --wdd-ink:var(--maito-ink,#121016);
+  --wdd-ink-2:var(--maito-ink-2,#6e6880);
+  --wdd-line:var(--maito-line,rgba(18,16,22,.08));
+  --wdd-haze:var(--maito-haze,#dccbf8);
+  --wdd-accent:var(--maito-accent,#8f3df2);
+  --wdd-indigo:var(--maito-indigo,#6b4cf6);
+  --wdd-orchid:var(--maito-orchid,#b25cf0);
+  --wdd-fs:64px;
+  position:relative;box-sizing:border-box;width:100%;max-width:520px;margin:0 auto;height:calc(var(--wdd-fs) * 3.2);overflow:hidden;
+  border-radius:16px;color:var(--wdd-ink);font-family:inherit;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
+}
+.maito-water-drop-dial-dragging{cursor:grabbing}
+.maito-water-drop-dial-root:focus-visible .maito-water-drop-dial-drop{outline:2px solid var(--wdd-accent);outline-offset:4px}
+
+/* the drop: hover lifts it, press commits, release springs back */
+.maito-water-drop-dial-box{position:absolute;left:50%;top:50%;width:calc(var(--wdd-fs) * 2.5);aspect-ratio:1;transform:translate(-50%,-50%);z-index:1}
+.maito-water-drop-dial-lift{width:100%;height:100%;transition:transform 440ms cubic-bezier(.34,1.56,.64,1)}
+.maito-water-drop-dial-root:hover .maito-water-drop-dial-lift{transform:translateY(-1px)}
+.maito-water-drop-dial-dragging .maito-water-drop-dial-lift,
+.maito-water-drop-dial-root.maito-water-drop-dial-dragging:hover .maito-water-drop-dial-lift{transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1)}
+.maito-water-drop-dial-drop{position:relative;width:100%;height:100%;border-radius:52% 48% 56% 44% / 46% 54% 46% 54%;
+  background:var(--wdd-bg);box-shadow:0 0 0 1px var(--wdd-line),0 1px 2px rgba(59,36,102,.08)}
+.maito-water-drop-dial-drop::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  transition:opacity 440ms cubic-bezier(.34,1.56,.64,1)}
+.maito-water-drop-dial-dragging .maito-water-drop-dial-drop::before{opacity:.35;transition:opacity 140ms cubic-bezier(.22,1,.36,1)}
+
+/* aurora rim: only while the value is moving, then it settles away */
+.maito-water-drop-dial-aurora{position:absolute;inset:0;border-radius:inherit;opacity:0;
+  background:linear-gradient(135deg,var(--wdd-bg) 0%,var(--wdd-haze) 30%,var(--wdd-orchid) 65%,var(--wdd-indigo) 100%);
+  transition:opacity 760ms ease-in-out}
+.maito-water-drop-dial-live .maito-water-drop-dial-aurora{opacity:1;transition:opacity 160ms cubic-bezier(.22,1,.36,1)}
+.maito-water-drop-dial-core{position:absolute;inset:3px;border-radius:inherit;background:var(--wdd-bg)}
+.maito-water-drop-dial-unit{position:absolute;left:0;right:0;bottom:17%;text-align:center;font-size:12px;line-height:1;font-weight:500;color:var(--wdd-ink-2)}
+
+.maito-water-drop-dial-tape{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 180ms cubic-bezier(.22,1,.36,1)}
+.maito-water-drop-dial-ready .maito-water-drop-dial-tape{opacity:1}
+.maito-water-drop-dial-n{position:absolute;left:50%;top:50%;font-size:var(--wdd-fs);line-height:1;white-space:nowrap;transform:translate(-50%,-50%)}
+.maito-water-drop-dial-ghost{display:block;color:var(--wdd-ink-2);opacity:.38}
+.maito-water-drop-dial-bright{display:block;position:absolute;inset:0;color:var(--wdd-ink);opacity:0}
+.maito-water-drop-dial-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-water-drop-dial-lift,.maito-water-drop-dial-drop::before,.maito-water-drop-dial-aurora,.maito-water-drop-dial-tape{transition:none}
+  .maito-water-drop-dial-root:hover .maito-water-drop-dial-lift,.maito-water-drop-dial-dragging .maito-water-drop-dial-lift{transform:none}
+  .maito-water-drop-dial-live .maito-water-drop-dial-aurora{opacity:0}
+}

@@ -1,0 +1,85 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ink-weight-calendar{
+  --iwc-bg:var(--maito-surface,#ffffff);
+  --iwc-ink:var(--maito-ink,#121016);
+  --iwc-ink-2:var(--maito-ink-2,#6e6880);
+  --iwc-line:var(--maito-line,rgba(18,16,22,.08));
+  --iwc-haze:var(--maito-haze,#dccbf8);
+  --iwc-accent:var(--maito-accent,#8f3df2);
+  --iwc-indigo:var(--maito-indigo,#6b4cf6);
+  --iwc-orchid:var(--maito-orchid,#b25cf0);
+  --iwc-spring:cubic-bezier(.34,1.56,.64,1);
+  --iwc-ease:cubic-bezier(.22,1,.36,1);
+  --iwc-gap:4px;
+  --iwc-w:500;--iwc-i:0;--iwc-c:0;--iwc-r:0;
+  position:relative;box-sizing:border-box;width:100%;max-width:372px;padding:20px;
+  background:var(--iwc-bg);border:1px solid var(--iwc-line);border-radius:16px;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-family:inherit;font-size:14px;line-height:1.2;font-weight:500;letter-spacing:-.01em;
+  color:var(--iwc-ink);-webkit-font-smoothing:antialiased;
+}
+.maito-ink-weight-calendar-title{padding:0 0 14px 6px;font-weight:600;font-variant-numeric:tabular-nums}
+
+.maito-ink-weight-calendar-head,
+.maito-ink-weight-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--iwc-gap)}
+.maito-ink-weight-calendar-head{padding-bottom:6px;text-align:center;font-size:11px;font-weight:600;color:var(--iwc-ink-2)}
+.maito-ink-weight-calendar-days{position:relative}
+.maito-ink-weight-calendar-row{display:contents}
+
+.maito-ink-weight-calendar-day{
+  position:relative;aspect-ratio:1;min-width:0;display:grid;place-items:center;border-radius:999px;
+  cursor:pointer;outline:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  animation:maito-ink-weight-calendar-rise .44s var(--iwc-spring) calc(var(--iwc-i) * 28ms) backwards;
+}
+@keyframes maito-ink-weight-calendar-rise{from{opacity:0;transform:translateY(6px)}}
+.maito-ink-weight-calendar-day:focus-visible{box-shadow:0 0 0 2px var(--iwc-bg),0 0 0 4px var(--iwc-accent)}
+.maito-ink-weight-calendar-day[data-outside]{color:var(--iwc-ink-2);opacity:.45}
+
+.maito-ink-weight-calendar-num{
+  position:relative;font-size:clamp(15px,4.6vw,19px);line-height:1;
+  font-weight:var(--iwc-w);font-variant-numeric:tabular-nums;
+  transition:transform .42s var(--iwc-spring);
+}
+.maito-ink-weight-calendar-day:hover .maito-ink-weight-calendar-num{transform:translateY(-1px)}
+.maito-ink-weight-calendar-day:active .maito-ink-weight-calendar-num{transform:scale(.9);transition:transform .14s var(--iwc-ease)}
+.maito-ink-weight-calendar-day[data-picked] .maito-ink-weight-calendar-num{
+  animation:maito-ink-weight-calendar-land .5s var(--iwc-ease) .16s backwards;
+}
+@keyframes maito-ink-weight-calendar-land{0%{transform:scale(.9)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+.maito-ink-weight-calendar-day[data-today] .maito-ink-weight-calendar-num::after{
+  content:"";position:absolute;left:50%;top:calc(100% + 4px);width:4px;height:4px;margin-left:-2px;
+  border-radius:999px;background:var(--iwc-accent);
+}
+
+/* The pick: one aurora ring that travels between days. */
+.maito-ink-weight-calendar-pick{
+  position:absolute;top:0;left:0;width:calc((100% - 6 * var(--iwc-gap)) / 7);aspect-ratio:1;pointer-events:none;
+  transform:translate(calc(var(--iwc-c) * (100% + var(--iwc-gap))),calc(var(--iwc-r) * (100% + var(--iwc-gap))));
+  transition:transform .48s var(--iwc-spring);
+  animation:maito-ink-weight-calendar-show .18s var(--iwc-ease) backwards;
+}
+@keyframes maito-ink-weight-calendar-show{from{opacity:0}}
+.maito-ink-weight-calendar-ring{
+  position:absolute;inset:0;border-radius:999px;
+  background:linear-gradient(135deg,var(--iwc-bg),var(--iwc-haze) 28%,var(--iwc-orchid) 64%,var(--iwc-indigo));
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 8px 18px -8px rgba(59,36,102,.34);
+  animation:maito-ink-weight-calendar-squeeze .52s var(--iwc-ease) backwards;
+}
+.maito-ink-weight-calendar-ring::after{content:"";position:absolute;inset:2px;border-radius:999px;background:var(--iwc-bg)}
+@keyframes maito-ink-weight-calendar-squeeze{0%{transform:scale(1)}22%{transform:scale(.84)}62%{transform:scale(1.07)}100%{transform:scale(1)}}
+
+.maito-ink-weight-calendar-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:420px){
+  .maito-ink-weight-calendar{--iwc-gap:2px;padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .maito-ink-weight-calendar-day,
+  .maito-ink-weight-calendar-pick,
+  .maito-ink-weight-calendar-ring,
+  .maito-ink-weight-calendar-day[data-picked] .maito-ink-weight-calendar-num{animation:none}
+  .maito-ink-weight-calendar-num,
+  .maito-ink-weight-calendar-pick{transition:none}
+}

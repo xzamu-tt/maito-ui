@@ -1,0 +1,189 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-warm-up-frame {
+  --wf-bg: var(--maito-surface, #ffffff);
+  --wf-mist: var(--maito-mist, #fbfaff);
+  --wf-ink: var(--maito-ink, #121016);
+  --wf-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --wf-haze: var(--maito-haze, #dccbf8);
+  --wf-accent: var(--maito-accent, #8f3df2);
+  --wf-indigo: var(--maito-indigo, #6b4cf6);
+  --wf-orchid: var(--maito-orchid, #b25cf0);
+  --wf-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --wf-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  border-radius: 16px;
+  background: var(--wf-mist);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  color: var(--wf-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.maito-warm-up-frame[data-ratio="16-9"] { aspect-ratio: 16 / 9; }
+.maito-warm-up-frame[data-ratio="1-1"] { aspect-ratio: 1 / 1; }
+.maito-warm-up-frame[data-ratio="3-4"] { aspect-ratio: 3 / 4; width: min(100%, 330px); }
+
+/* Signature moment: the frame dips, then springs back as the photo develops. */
+.maito-warm-up-frame[data-status="loaded"] {
+  animation: maito-warm-up-frame-arrive 560ms both;
+}
+@keyframes maito-warm-up-frame-arrive {
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  24% { transform: scale(0.985); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  100% { transform: scale(1); }
+}
+
+.maito-warm-up-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  filter: blur(14px);
+  transition: opacity 180ms var(--wf-feedback), transform 180ms var(--wf-feedback), filter 180ms var(--wf-feedback);
+}
+.maito-warm-up-frame[data-status="loaded"] .maito-warm-up-frame-img {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+  transition: opacity 200ms var(--wf-feedback) 130ms, transform 520ms var(--wf-feedback) 130ms, filter 700ms ease-in-out 130ms;
+}
+
+/* Aurora sheet: flashes in over the photo, then drains away. */
+.maito-warm-up-frame-sheet {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--wf-feedback);
+}
+.maito-warm-up-frame-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--wf-bg) 0%, var(--wf-haze) 34%, var(--wf-orchid) 70%, var(--wf-indigo) 100%);
+  opacity: 1;
+  transition: opacity 1ms linear 170ms;
+}
+.maito-warm-up-frame[data-status="loaded"] .maito-warm-up-frame-sheet {
+  opacity: 0.9;
+  transition: opacity 160ms var(--wf-feedback) 130ms;
+}
+.maito-warm-up-frame[data-status="loaded"] .maito-warm-up-frame-sheet::before {
+  opacity: 0;
+  transition: opacity 800ms ease-in-out 300ms;
+}
+
+/* Four sides, each filling with its quarter of the download. */
+.maito-warm-up-frame-side {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--wf-line);
+  transition: opacity 200ms var(--wf-feedback);
+}
+.maito-warm-up-frame-side[data-side="top"] { top: 12px; left: 22px; right: 22px; height: 3px; }
+.maito-warm-up-frame-side[data-side="right"] { right: 12px; top: 22px; bottom: 22px; width: 3px; }
+.maito-warm-up-frame-side[data-side="bottom"] { bottom: 12px; left: 22px; right: 22px; height: 3px; }
+.maito-warm-up-frame-side[data-side="left"] { left: 12px; top: 22px; bottom: 22px; width: 3px; }
+
+.maito-warm-up-frame-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--wf-accent);
+  transition: transform 200ms var(--wf-feedback);
+}
+.maito-warm-up-frame-side[data-side="top"] .maito-warm-up-frame-fill { transform: scaleX(var(--wf-fill, 0)); transform-origin: left center; }
+.maito-warm-up-frame-side[data-side="right"] .maito-warm-up-frame-fill { transform: scaleY(var(--wf-fill, 0)); transform-origin: center top; }
+.maito-warm-up-frame-side[data-side="bottom"] .maito-warm-up-frame-fill { transform: scaleX(var(--wf-fill, 0)); transform-origin: right center; }
+.maito-warm-up-frame-side[data-side="left"] .maito-warm-up-frame-fill { transform: scaleY(var(--wf-fill, 0)); transform-origin: center bottom; }
+
+.maito-warm-up-frame[data-status="loaded"] .maito-warm-up-frame-side {
+  opacity: 0;
+  transition: opacity 260ms var(--wf-feedback) calc(130ms + var(--wf-i, 0) * 40ms);
+}
+.maito-warm-up-frame[data-status="error"] .maito-warm-up-frame-side { opacity: 0.5; }
+.maito-warm-up-frame[data-status="error"] .maito-warm-up-frame-fill { transform: scale(0); }
+
+.maito-warm-up-frame-pct {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: opacity 180ms var(--wf-feedback), transform 180ms var(--wf-feedback);
+}
+.maito-warm-up-frame[data-status="loaded"] .maito-warm-up-frame-pct,
+.maito-warm-up-frame[data-status="error"] .maito-warm-up-frame-pct {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+}
+
+.maito-warm-up-frame-retry {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 1px solid var(--wf-line);
+  border-radius: 999px;
+  background: var(--wf-bg);
+  color: var(--wf-ink);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  cursor: pointer;
+  animation: maito-warm-up-frame-pop 440ms var(--wf-spring) both;
+  transition: transform 420ms var(--wf-spring), box-shadow 160ms var(--wf-feedback);
+}
+@keyframes maito-warm-up-frame-pop {
+  from { opacity: 0; transform: scale(0.8); }
+}
+.maito-warm-up-frame-retry:hover { transform: translateY(-1px); }
+.maito-warm-up-frame-retry:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.12);
+  transition-duration: 140ms;
+  transition-timing-function: var(--wf-feedback);
+}
+.maito-warm-up-frame-retry:focus-visible {
+  outline: 2px solid var(--wf-accent);
+  outline-offset: 3px;
+}
+
+.maito-warm-up-frame-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-warm-up-frame,
+  .maito-warm-up-frame-retry { animation: none !important; }
+  .maito-warm-up-frame-img,
+  .maito-warm-up-frame-sheet,
+  .maito-warm-up-frame-sheet::before,
+  .maito-warm-up-frame-side,
+  .maito-warm-up-frame-fill,
+  .maito-warm-up-frame-pct,
+  .maito-warm-up-frame-retry { transition: none !important; }
+  .maito-warm-up-frame[data-status="loaded"] .maito-warm-up-frame-sheet { opacity: 0; }
+}

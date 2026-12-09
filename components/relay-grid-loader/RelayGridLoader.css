@@ -1,0 +1,126 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-relay-grid-loader {
+  --rgl-bg: var(--maito-surface, #ffffff);
+  --rgl-ink: var(--maito-ink, #121016);
+  --rgl-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --rgl-haze: var(--maito-haze, #dccbf8);
+  --rgl-accent: var(--maito-accent, #8f3df2);
+  --rgl-indigo: var(--maito-indigo, #6b4cf6);
+  --rgl-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+.maito-relay-grid-loader[data-size="inline"] {
+  padding: 2px;
+}
+.maito-relay-grid-loader__grid {
+  position: relative;
+  flex: none;
+}
+.maito-relay-grid-loader__wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--rgl-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.maito-relay-grid-loader__node {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--rgl-line);
+  border-radius: 30%;
+  background: var(--rgl-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+}
+.maito-relay-grid-loader__fill,
+.maito-relay-grid-loader__aurora {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  opacity: 0;
+}
+.maito-relay-grid-loader__fill {
+  background: var(--rgl-accent);
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-relay-grid-loader__aurora {
+  background: linear-gradient(135deg, var(--rgl-bg), var(--rgl-haze) 30%, var(--rgl-orchid) 65%, var(--rgl-indigo));
+}
+.maito-relay-grid-loader__mark {
+  position: absolute;
+  inset: 22%;
+  width: 56%;
+  height: 56%;
+  fill: none;
+  stroke: var(--rgl-bg);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.maito-relay-grid-loader__check,
+.maito-relay-grid-loader__x {
+  opacity: 0;
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-relay-grid-loader__node.maito-is-lit .maito-relay-grid-loader__fill,
+.maito-relay-grid-loader__node.maito-is-error .maito-relay-grid-loader__fill {
+  opacity: 1;
+}
+.maito-relay-grid-loader__node.maito-is-error .maito-relay-grid-loader__fill {
+  background: var(--rgl-ink);
+}
+.maito-relay-grid-loader__node.maito-is-lit:not(.maito-is-error) .maito-relay-grid-loader__check,
+.maito-relay-grid-loader__node.maito-is-error .maito-relay-grid-loader__x {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 90ms;
+}
+.maito-relay-grid-loader__pulse {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.maito-relay-grid-loader__dot {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, var(--rgl-bg), var(--rgl-haze) 35%, var(--rgl-orchid) 70%, var(--rgl-indigo));
+  box-shadow: 0 0 0 3px rgba(143, 61, 242, 0.16), 0 2px 8px rgba(59, 36, 102, 0.3);
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-relay-grid-loader__pulse.maito-is-on .maito-relay-grid-loader__dot {
+  opacity: 1;
+  transform: scale(1);
+}
+.maito-relay-grid-loader__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .maito-relay-grid-loader__fill,
+  .maito-relay-grid-loader__check,
+  .maito-relay-grid-loader__x,
+  .maito-relay-grid-loader__dot {
+    transition: none;
+  }
+}

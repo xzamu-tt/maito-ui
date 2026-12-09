@@ -1,0 +1,187 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-amber-budget {
+  --ab-bg: var(--maito-surface, #ffffff);
+  --ab-mist: var(--maito-mist, #fbfaff);
+  --ab-ink: var(--maito-ink, #121016);
+  --ab-ink-2: var(--maito-ink-2, #6e6880);
+  --ab-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ab-haze: var(--maito-haze, #dccbf8);
+  --ab-accent: var(--maito-accent, #8f3df2);
+  --ab-indigo: var(--maito-indigo, #6b4cf6);
+  --ab-orchid: var(--maito-orchid, #b25cf0);
+  --ab-row: 44px;
+  --ab-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ab-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 300px);
+  margin: auto;
+  padding: 6px;
+  background: var(--ab-bg);
+  border: 1px solid var(--ab-line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ab-ink);
+}
+
+.maito-amber-budget-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.maito-amber-budget-row {
+  position: relative;
+  appearance: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: var(--ab-row);
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: inherit;
+  text-align: left;
+  color: var(--ab-ink-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 380ms var(--ab-spring), color 160ms var(--ab-feedback);
+}
+
+.maito-amber-budget-row::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  border-radius: inherit;
+  background: var(--ab-mist);
+  box-shadow: inset 0 0 0 1px var(--ab-line);
+  opacity: 0;
+  transition: opacity 160ms var(--ab-feedback);
+}
+
+.maito-amber-budget-row:hover::before {
+  opacity: 1;
+}
+
+.maito-amber-budget-row:hover .maito-amber-budget-label {
+  transform: translate3d(0, -1px, 0);
+}
+
+.maito-amber-budget-row:active {
+  transform: scale(0.97);
+  transition-duration: 140ms;
+  transition-timing-function: var(--ab-feedback);
+}
+
+.maito-amber-budget-row:focus-visible {
+  outline: 2px solid var(--ab-accent);
+  outline-offset: -2px;
+}
+
+.maito-amber-budget-row-lit {
+  color: var(--ab-ink);
+}
+
+.maito-amber-budget-knot {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--ab-ink-2);
+  border-radius: 999px;
+  opacity: 0.4;
+}
+
+.maito-amber-budget-label {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: transform 160ms var(--ab-feedback);
+}
+
+.maito-amber-budget-row-lit .maito-amber-budget-label {
+  font-weight: 600;
+}
+
+.maito-amber-budget-light {
+  position: absolute;
+  top: calc((var(--ab-row) - 18px) / 2);
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.maito-amber-budget-dot,
+.maito-amber-budget-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+}
+
+.maito-amber-budget-dot {
+  background: linear-gradient(
+    140deg,
+    var(--ab-bg) -10%,
+    var(--ab-haze) 22%,
+    var(--ab-orchid) 58%,
+    var(--ab-indigo) 100%
+  );
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 4px 10px -4px rgba(59, 36, 102, 0.22);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: transform 180ms var(--ab-feedback), opacity 160ms var(--ab-feedback);
+}
+
+.maito-amber-budget-light-on .maito-amber-budget-dot {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 440ms var(--ab-spring), opacity 140ms var(--ab-feedback);
+}
+
+.maito-amber-budget-ring {
+  box-sizing: border-box;
+  border: 1.5px solid var(--ab-accent);
+  opacity: 0;
+}
+
+.maito-amber-budget-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-amber-budget-row,
+  .maito-amber-budget-row::before,
+  .maito-amber-budget-label,
+  .maito-amber-budget-dot,
+  .maito-amber-budget-light-on .maito-amber-budget-dot {
+    transition: none;
+  }
+
+  .maito-amber-budget-row:active,
+  .maito-amber-budget-row:hover .maito-amber-budget-label {
+    transform: none;
+  }
+}

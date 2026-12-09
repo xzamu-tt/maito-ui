@@ -1,0 +1,97 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-signal-tab-carousel{
+  --stc-bg:var(--maito-surface,#ffffff);
+  --stc-ink:var(--maito-ink,#121016);
+  --stc-line:var(--maito-line,rgba(18,16,22,.08));
+  --stc-haze:var(--maito-haze,#dccbf8);
+  --stc-accent:var(--maito-accent,#8f3df2);
+  --stc-indigo:var(--maito-indigo,#6b4cf6);
+  --stc-orchid:var(--maito-orchid,#b25cf0);
+  --stc-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  --stc-spring:cubic-bezier(.34,1.56,.64,1);
+  --stc-feedback:cubic-bezier(.22,1,.36,1);
+  position:relative;box-sizing:border-box;
+  display:flex;flex-direction:column;
+  width:100%;max-width:640px;min-width:0;
+  font-family:inherit;font-size:14px;line-height:1.3;font-weight:500;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;color:var(--stc-ink);
+  -webkit-font-smoothing:antialiased;
+}
+.maito-signal-tab-carousel *,.maito-signal-tab-carousel *::before,.maito-signal-tab-carousel *::after{box-sizing:border-box}
+
+.maito-signal-tab-carousel-bar{
+  display:flex;gap:3px;margin:0 12px;padding:0 12px;list-style:none;
+  border-radius:999px;background:var(--stc-bg);border:1px solid var(--stc-line);box-shadow:var(--stc-shadow);
+}
+.maito-signal-tab-carousel-cell{flex:1 1 0;min-width:4px;display:flex}
+.maito-signal-tab-carousel-seg{
+  flex:1;display:flex;align-items:center;height:28px;padding:0;border:0;border-radius:999px;
+  background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.maito-signal-tab-carousel-seg:focus-visible{outline:2px solid var(--stc-accent);outline-offset:-2px}
+.maito-signal-tab-carousel-pip{
+  position:relative;flex:1;height:6px;border-radius:999px;background:var(--stc-line);
+  transition:transform 160ms var(--stc-feedback);
+}
+.maito-signal-tab-carousel-pip::before,.maito-signal-tab-carousel-pip::after{
+  content:"";position:absolute;inset:0;border-radius:999px;opacity:0;
+}
+.maito-signal-tab-carousel-pip::before{background:var(--stc-ink);transition:opacity 180ms var(--stc-feedback)}
+.maito-signal-tab-carousel-pip::after{
+  background:linear-gradient(90deg,var(--stc-bg) -30%,var(--stc-haze) 5%,var(--stc-orchid) 50%,var(--stc-indigo));
+  transform:scale(.5,.4);
+  transition:opacity 160ms var(--stc-feedback),transform 160ms var(--stc-feedback);
+}
+.maito-signal-tab-carousel-seg[data-here] .maito-signal-tab-carousel-pip::before{opacity:1}
+.maito-signal-tab-carousel-seg[data-lit] .maito-signal-tab-carousel-pip::after{
+  opacity:1;transform:none;
+  transition:opacity 160ms var(--stc-feedback) 380ms,transform 460ms var(--stc-spring) 380ms;
+}
+.maito-signal-tab-carousel-seg:hover .maito-signal-tab-carousel-pip{transform:translateY(-1px)}
+.maito-signal-tab-carousel-seg:active .maito-signal-tab-carousel-pip{transform:scale(.97,.7);transition-duration:120ms}
+.maito-signal-tab-carousel-seg[data-landed] .maito-signal-tab-carousel-pip{animation:maito-signal-tab-carousel-catch 460ms var(--stc-spring)}
+
+.maito-signal-tab-carousel-track{
+  display:flex;gap:16px;padding:30px 12px 30px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;
+}
+.maito-signal-tab-carousel-track::-webkit-scrollbar{display:none}
+
+.maito-signal-tab-carousel-card{
+  position:relative;flex:0 0 200px;max-width:calc(100% - 56px);
+  display:flex;align-items:flex-end;height:112px;padding:16px;
+  border-radius:16px;background:var(--stc-bg);border:1px solid var(--stc-line);box-shadow:var(--stc-shadow);
+  scroll-snap-align:center;outline:none;
+}
+.maito-signal-tab-carousel-card:focus-visible{outline:2px solid var(--stc-accent);outline-offset:2px}
+.maito-signal-tab-carousel-title{font-size:15px;font-weight:600}
+
+.maito-signal-tab-carousel-tab{
+  position:absolute;top:-13px;left:14px;
+  display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px 0 9px;
+  border-radius:999px;background:var(--stc-bg);border:1px solid var(--stc-line);box-shadow:var(--stc-shadow);
+  color:var(--stc-ink);white-space:nowrap;font-size:12px;font-weight:600;line-height:1;
+  transform-origin:0 0;
+}
+.maito-signal-tab-carousel-tab[data-docked]{opacity:0}
+.maito-signal-tab-carousel-dot{width:6px;height:6px;border-radius:50%;background:var(--stc-accent)}
+
+.maito-signal-tab-carousel-layer{position:absolute;inset:0;pointer-events:none;z-index:2}
+.maito-signal-tab-carousel-ghost{top:0;left:0;will-change:transform,opacity}
+
+.maito-signal-tab-carousel-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@keyframes maito-signal-tab-carousel-catch{
+  0%{transform:translateY(2px) scale(1,.8)}
+  100%{transform:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .maito-signal-tab-carousel-pip,.maito-signal-tab-carousel-pip::before,.maito-signal-tab-carousel-pip::after,
+  .maito-signal-tab-carousel-seg[data-lit] .maito-signal-tab-carousel-pip::after{transition:none;animation:none}
+  .maito-signal-tab-carousel-seg[data-landed] .maito-signal-tab-carousel-pip{animation:none}
+  .maito-signal-tab-carousel-seg:hover .maito-signal-tab-carousel-pip,
+  .maito-signal-tab-carousel-seg:active .maito-signal-tab-carousel-pip{transform:none}
+}

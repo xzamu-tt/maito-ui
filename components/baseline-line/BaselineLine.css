@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-baseline-line-root{
+  --bl-bg:var(--maito-surface,#ffffff);
+  --bl-ink:var(--maito-ink,#121016);
+  --bl-ink-2:var(--maito-ink-2,#6e6880);
+  --bl-line:var(--maito-line,rgba(18,16,22,.08));
+  --bl-haze:var(--maito-haze,#dccbf8);
+  --bl-accent:var(--maito-accent,#8f3df2);
+  --bl-indigo:var(--maito-indigo,#6b4cf6);
+  --bl-orchid:var(--maito-orchid,#b25cf0);
+  --bl-spring:cubic-bezier(.34,1.56,.64,1);
+  --bl-feedback:cubic-bezier(.22,1,.36,1);
+  position:relative;box-sizing:border-box;width:340px;max-width:100%;padding-top:44px;
+  color:var(--bl-ink);font-family:inherit;font-weight:600;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;
+  touch-action:pan-y;cursor:grab;border-radius:16px;outline:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.maito-baseline-line-held{cursor:grabbing}
+.maito-baseline-line-root:focus-visible{outline:2px solid var(--bl-accent);outline-offset:6px}
+
+.maito-baseline-line-svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* press commits, release springs back */
+.maito-baseline-line-dot{
+  transform-box:fill-box;transform-origin:center;
+  filter:drop-shadow(0 2px 4px rgba(59,36,102,.28));
+  transition:transform 440ms var(--bl-spring);
+}
+.maito-baseline-line-held .maito-baseline-line-dot{transform:scale(.82);transition:transform 160ms var(--bl-feedback)}
+.maito-baseline-line-halo{transform-box:fill-box;transform-origin:center;opacity:0}
+.maito-baseline-line-held .maito-baseline-line-halo{animation:maito-baseline-line-halo 480ms var(--bl-feedback)}
+@keyframes maito-baseline-line-halo{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+
+/* the anchor is as large as the chart, so its % translate puts its corner on the marker */
+.maito-baseline-line-anchor{position:absolute;left:0;right:0;bottom:0;aspect-ratio:320/150;pointer-events:none}
+.maito-baseline-line-pill{
+  position:absolute;left:0;top:0;display:inline-flex;align-items:center;box-sizing:border-box;
+  height:30px;padding:0 12px;border-radius:999px;white-space:nowrap;
+  background:var(--bl-bg);border:1px solid var(--bl-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-size:15px;line-height:20px;font-variant-numeric:tabular-nums;
+  transform:translate(-50%,calc(-100% - 14px));transform-origin:50% 100%;
+  transition:transform 440ms var(--bl-spring);
+}
+.maito-baseline-line-neg{color:var(--bl-accent)}
+@media (hover:hover){
+  .maito-baseline-line-root:hover .maito-baseline-line-pill{transform:translate(-50%,calc(-100% - 15px))}
+}
+.maito-baseline-line-root.maito-baseline-line-held .maito-baseline-line-pill{
+  transform:translate(-50%,calc(-100% - 10px)) scale(.97);
+  transition:transform 160ms var(--bl-feedback);
+}
+
+.maito-baseline-line-digit{display:inline-block;height:20px;overflow:hidden}
+.maito-baseline-line-strip{display:flex;flex-direction:column;transition:transform 420ms var(--bl-spring)}
+.maito-baseline-line-cell{display:block;height:20px}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-baseline-line-dot,.maito-baseline-line-pill,.maito-baseline-line-strip,
+  .maito-baseline-line-held .maito-baseline-line-dot,
+  .maito-baseline-line-root.maito-baseline-line-held .maito-baseline-line-pill{transition:none}
+  .maito-baseline-line-held .maito-baseline-line-halo{animation:none}
+}

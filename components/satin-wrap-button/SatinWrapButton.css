@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-satin-wrap-button{
+  --swb-bg:var(--maito-surface,#ffffff);
+  --swb-ink:var(--maito-ink,#121016);
+  --swb-line:var(--maito-line,rgba(18,16,22,.08));
+  --swb-haze:var(--maito-haze,#dccbf8);
+  --swb-accent:var(--maito-accent,#8f3df2);
+  --swb-indigo:var(--maito-indigo,#6b4cf6);
+  --swb-orchid:var(--maito-orchid,#b25cf0);
+  --swb-spring:cubic-bezier(.34,1.56,.64,1);
+  --swb-ease:cubic-bezier(.22,1,.36,1);
+  --swb-h:44px;
+  --swb-fs:14px;
+  --swb-px:24px;
+  --swb-min:140px;
+  position:relative;display:inline-flex;vertical-align:middle;
+  transition:transform .42s var(--swb-spring);
+}
+.maito-satin-wrap-button[data-size="compact"]{--swb-h:32px;--swb-fs:13px;--swb-px:16px;--swb-min:96px}
+.maito-satin-wrap-button[data-size="large"]{--swb-h:56px;--swb-fs:15px;--swb-px:32px;--swb-min:180px}
+
+.maito-satin-wrap-button-button{
+  position:relative;display:inline-grid;place-items:center;box-sizing:border-box;
+  height:var(--swb-h);min-width:var(--swb-min);padding:0 var(--swb-px);
+  border:1px solid var(--swb-line);border-radius:999px;background:var(--swb-bg);color:var(--swb-ink);
+  font:inherit;font-weight:600;font-size:var(--swb-fs);line-height:1;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.maito-satin-wrap-button-button::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 1px 2px rgba(59,36,102,.14);opacity:0;transition:opacity .16s var(--swb-ease);
+}
+.maito-satin-wrap-button[data-phase="busy"] .maito-satin-wrap-button-button,
+.maito-satin-wrap-button[data-phase="done"] .maito-satin-wrap-button-button{cursor:default}
+.maito-satin-wrap-button-button:focus-visible{outline:2px solid var(--swb-accent);outline-offset:2px}
+
+@media (hover:hover){
+  .maito-satin-wrap-button[data-phase="idle"]:hover,
+  .maito-satin-wrap-button[data-phase="error"]:hover{transform:translateY(-1px)}
+}
+.maito-satin-wrap-button[data-phase="idle"]:active,
+.maito-satin-wrap-button[data-phase="error"]:active{transform:scale(.97);transition:transform .14s var(--swb-ease)}
+.maito-satin-wrap-button[data-phase="idle"]:active .maito-satin-wrap-button-button::after,
+.maito-satin-wrap-button[data-phase="error"]:active .maito-satin-wrap-button-button::after{opacity:1}
+
+.maito-satin-wrap-button-stack{display:grid;overflow:hidden;padding:.3em 0}
+.maito-satin-wrap-button-label{
+  grid-area:1/1;text-align:center;opacity:0;transform:translateY(.7em);
+  transition:opacity .16s var(--swb-ease),transform .16s var(--swb-ease);
+}
+.maito-satin-wrap-button-label[data-past]{transform:translateY(-.7em)}
+.maito-satin-wrap-button-label[data-on]{
+  opacity:1;transform:none;
+  transition:opacity .2s var(--swb-ease) .04s,transform .44s var(--swb-spring) .04s;
+}
+.maito-satin-wrap-button-label[data-phase="done"]{color:var(--swb-accent)}
+
+.maito-satin-wrap-button-ribbon{
+  position:absolute;left:-8px;top:-8px;pointer-events:none;overflow:visible;
+  filter:drop-shadow(0 0 0 rgba(59,36,102,0));
+  transition:filter .7s ease-in-out;
+}
+.maito-satin-wrap-button-satin{fill:none;stroke-width:3px;stroke-linecap:round;stroke-dasharray:0 1;opacity:0}
+.maito-satin-wrap-button-stop-a{stop-color:var(--swb-haze)}
+.maito-satin-wrap-button-stop-b{stop-color:var(--swb-orchid)}
+.maito-satin-wrap-button-stop-c{stop-color:var(--swb-indigo)}
+
+.maito-satin-wrap-button[data-sealed] .maito-satin-wrap-button-ribbon{
+  filter:drop-shadow(0 3px 7px rgba(59,36,102,.3));
+  animation:maito-satin-wrap-button-cinch .52s var(--swb-ease) both;
+}
+
+.maito-satin-wrap-button-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@keyframes maito-satin-wrap-button-cinch{
+  0%{transform:scale(1)}
+  24%{transform:scale(.972,.94)}
+  58%{transform:scale(1.03,1.07)}
+  100%{transform:scale(1)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .maito-satin-wrap-button,
+  .maito-satin-wrap-button-label,
+  .maito-satin-wrap-button-label[data-on],
+  .maito-satin-wrap-button-button::after,
+  .maito-satin-wrap-button-ribbon{transition:none}
+  .maito-satin-wrap-button[data-sealed] .maito-satin-wrap-button-ribbon{animation:none}
+  .maito-satin-wrap-button[data-phase="idle"]:hover,
+  .maito-satin-wrap-button[data-phase="error"]:hover,
+  .maito-satin-wrap-button[data-phase="idle"]:active,
+  .maito-satin-wrap-button[data-phase="error"]:active{transform:none}
+}

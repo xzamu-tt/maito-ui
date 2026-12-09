@@ -1,0 +1,178 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-thread-connect {
+  --tc-bg: var(--maito-surface, #ffffff);
+  --tc-ink: var(--maito-ink, #121016);
+  --tc-ink-2: var(--maito-ink-2, #6e6880);
+  --tc-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --tc-haze: var(--maito-haze, #dccbf8);
+  --tc-accent: var(--maito-accent, #8f3df2);
+  --tc-indigo: var(--maito-indigo, #6b4cf6);
+  --tc-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 36px;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--tc-ink);
+}
+
+/* The thread: one aurora stroke behind the nodes. Its length is driven from script. */
+.maito-thread-connect-thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.maito-thread-connect-line {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 99999;
+}
+.maito-thread-connect-stop-a {
+  stop-color: var(--tc-haze);
+}
+.maito-thread-connect-stop-b {
+  stop-color: var(--tc-orchid);
+}
+.maito-thread-connect-stop-c {
+  stop-color: var(--tc-indigo);
+}
+
+.maito-thread-connect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  gap: 36px 44px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.maito-thread-connect-cell {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+
+.maito-thread-connect-node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--tc-line);
+  border-radius: 999px;
+  background: var(--tc-bg);
+  color: var(--tc-ink-2);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-thread-connect-node:hover {
+  transform: translateY(-1px);
+}
+/* Anticipation: the node dips while the thread is on its way, then springs back when it lands. */
+.maito-thread-connect-node[data-pending] {
+  transform: scale(0.93);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-thread-connect-node:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 4px 10px -6px rgba(59, 36, 102, 0.24);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-thread-connect-node:focus-visible {
+  outline: 2px solid var(--tc-accent);
+  outline-offset: 4px;
+}
+.maito-thread-connect-node[data-on] {
+  color: var(--tc-accent);
+}
+
+/* Aurora ring: only on a connected node. */
+.maito-thread-connect-node::before,
+.maito-thread-connect-node::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  padding: 2px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--tc-bg), var(--tc-haze) 30%, var(--tc-orchid) 65%, var(--tc-indigo));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.maito-thread-connect-node::before {
+  transform: scale(0.86);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-thread-connect-node[data-on]::before {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Follow-through: one halo leaves the node as the thread lands. */
+.maito-thread-connect[data-live] .maito-thread-connect-node[data-on]::after {
+  animation: maito-thread-connect-halo 720ms ease-in-out 60ms both;
+}
+
+.maito-thread-connect-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  opacity: 0.8;
+  transform: scale(0.94);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1) 40ms;
+}
+.maito-thread-connect-icon > svg {
+  width: 24px;
+  height: 24px;
+}
+.maito-thread-connect-node[data-on] .maito-thread-connect-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.maito-thread-connect-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes maito-thread-connect-halo {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-thread-connect-node,
+  .maito-thread-connect-node::before,
+  .maito-thread-connect-icon {
+    transition: none;
+  }
+  .maito-thread-connect[data-live] .maito-thread-connect-node[data-on]::after {
+    animation: none;
+  }
+}

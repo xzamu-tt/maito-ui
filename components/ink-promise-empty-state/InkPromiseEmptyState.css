@@ -1,0 +1,94 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ink-promise-empty-state-root{
+  --ipes-bg:var(--maito-surface,#ffffff);
+  --ipes-ink:var(--maito-ink,#121016);
+  --ipes-ink-2:var(--maito-ink-2,#6e6880);
+  --ipes-line:var(--maito-line,rgba(18,16,22,.08));
+  --ipes-haze:var(--maito-haze,#dccbf8);
+  --ipes-accent:var(--maito-accent,#8f3df2);
+  --ipes-indigo:var(--maito-indigo,#6b4cf6);
+  --ipes-orchid:var(--maito-orchid,#b25cf0);
+  --ipes-aurora:linear-gradient(120deg,var(--ipes-bg),var(--ipes-haze) 28%,var(--ipes-orchid) 62%,var(--ipes-indigo));
+  --ipes-spring:cubic-bezier(.34,1.56,.64,1);
+  --ipes-soft:cubic-bezier(.22,1,.36,1);
+  position:relative;box-sizing:border-box;width:100%;
+  display:grid;place-items:center;padding:24px 16px;
+  font-family:inherit;font-weight:500;letter-spacing:-.01em;color:var(--ipes-ink);
+}
+.maito-ink-promise-empty-state-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* The slot: one transform, driven by three numbers, so every state change continues from where it is. */
+.maito-ink-promise-empty-state-slot{
+  --ipes-y:0px;--ipes-r:-2deg;--ipes-s:1;
+  position:relative;box-sizing:border-box;display:flex;align-items:center;gap:12px;
+  width:min(100%,328px);height:60px;padding:0 20px 0 18px;margin:0;
+  border:0;border-radius:16px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;
+  cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transform:translateY(var(--ipes-y)) rotate(var(--ipes-r)) scale(var(--ipes-s));
+  transition:transform .42s var(--ipes-soft);
+}
+.maito-ink-promise-empty-state-slot:hover{--ipes-y:-1px}
+.maito-ink-promise-empty-state-slot[data-phase="wind"]{--ipes-r:-3.4deg;--ipes-s:.97;transition:transform .11s var(--ipes-soft)}
+.maito-ink-promise-empty-state-slot[data-phase="kept"]{--ipes-r:0deg;transition:transform .48s var(--ipes-spring)}
+.maito-ink-promise-empty-state-slot:active{--ipes-y:0px;--ipes-s:.97;transition:transform .14s var(--ipes-soft)}
+.maito-ink-promise-empty-state-slot:focus-visible{outline:2px solid var(--ipes-accent);outline-offset:4px}
+
+/* Outline: dashed promise, solid surface, and the aurora that lights only while the stroke closes. */
+.maito-ink-promise-empty-state-dash,
+.maito-ink-promise-empty-state-solid,
+.maito-ink-promise-empty-state-glow{position:absolute;inset:0;border-radius:16px;box-sizing:border-box;pointer-events:none}
+.maito-ink-promise-empty-state-dash{border:1.5px dashed var(--ipes-haze);background:var(--ipes-bg);transition:opacity .3s var(--ipes-soft)}
+.maito-ink-promise-empty-state-solid{
+  border:1px solid var(--ipes-line);background:var(--ipes-bg);opacity:0;
+  box-shadow:0 1px 2px rgba(59,36,102,.08);transition:opacity .3s var(--ipes-soft);
+}
+.maito-ink-promise-empty-state-solid::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);transition:opacity .14s var(--ipes-soft);
+}
+.maito-ink-promise-empty-state-slot:active .maito-ink-promise-empty-state-solid::before{opacity:.35}
+.maito-ink-promise-empty-state-glow{inset:-1px;background:var(--ipes-aurora);filter:blur(7px);opacity:0;transition:opacity .3s var(--ipes-soft)}
+.maito-ink-promise-empty-state-slot:not([data-phase="promise"]) .maito-ink-promise-empty-state-dash{opacity:0;transition-duration:.12s}
+.maito-ink-promise-empty-state-slot:not([data-phase="promise"]) .maito-ink-promise-empty-state-solid{opacity:1;transition-duration:.12s}
+.maito-ink-promise-empty-state-slot[data-phase="wind"] .maito-ink-promise-empty-state-glow{opacity:.85;transition:opacity .11s var(--ipes-soft)}
+.maito-ink-promise-empty-state-slot[data-phase="kept"] .maito-ink-promise-empty-state-glow{opacity:0;transition:opacity .8s ease-in-out}
+
+/* Mark: a dashed plus that becomes the aurora check. */
+.maito-ink-promise-empty-state-mark{position:relative;flex:none;width:22px;height:22px}
+.maito-ink-promise-empty-state-plus,
+.maito-ink-promise-empty-state-done{position:absolute;inset:0;border-radius:999px;box-sizing:border-box}
+.maito-ink-promise-empty-state-plus{border:1.5px dashed var(--ipes-ink-2);opacity:.7;transition:opacity .2s var(--ipes-soft),transform .2s var(--ipes-soft)}
+.maito-ink-promise-empty-state-plus::before,
+.maito-ink-promise-empty-state-plus::after{
+  content:"";position:absolute;left:50%;top:50%;width:8px;height:1.5px;margin:-.75px 0 0 -4px;border-radius:999px;background:var(--ipes-ink-2);
+}
+.maito-ink-promise-empty-state-plus::after{transform:rotate(90deg)}
+.maito-ink-promise-empty-state-done{background:var(--ipes-aurora);opacity:0;transform:scale(.4);transition:opacity .16s var(--ipes-soft),transform .2s var(--ipes-soft)}
+.maito-ink-promise-empty-state-check{display:block;width:100%;height:100%;fill:none;stroke:var(--ipes-bg);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round}
+.maito-ink-promise-empty-state-slot[data-phase="kept"] .maito-ink-promise-empty-state-plus{opacity:0;transform:scale(.6) rotate(90deg)}
+.maito-ink-promise-empty-state-slot[data-phase="kept"] .maito-ink-promise-empty-state-done{
+  opacity:1;transform:scale(1);
+  transition:opacity .16s var(--ipes-soft) .04s,transform .44s var(--ipes-spring) .04s;
+}
+
+/* Label: the promise rolls up and out, the item rolls in behind it. */
+.maito-ink-promise-empty-state-label{position:relative;flex:1;min-width:0;display:grid;overflow:hidden;font-size:15px;line-height:28px}
+.maito-ink-promise-empty-state-promise,
+.maito-ink-promise-empty-state-item{grid-area:1/1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maito-ink-promise-empty-state-promise{color:var(--ipes-ink-2);transition:opacity .18s var(--ipes-soft),transform .3s var(--ipes-soft)}
+.maito-ink-promise-empty-state-item{font-weight:600;opacity:0;transform:translateY(70%);transition:opacity .18s var(--ipes-soft),transform .3s var(--ipes-soft)}
+.maito-ink-promise-empty-state-slot[data-phase="kept"] .maito-ink-promise-empty-state-promise{opacity:0;transform:translateY(-70%)}
+.maito-ink-promise-empty-state-slot[data-phase="kept"] .maito-ink-promise-empty-state-item{
+  opacity:1;transform:none;
+  transition:opacity .2s var(--ipes-soft) .08s,transform .46s var(--ipes-spring) .08s;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-ink-promise-empty-state-slot,
+  .maito-ink-promise-empty-state-slot *,
+  .maito-ink-promise-empty-state-slot *::before{transition:none!important}
+  .maito-ink-promise-empty-state-slot[data-phase="wind"]{--ipes-r:-2deg;--ipes-s:1}
+  .maito-ink-promise-empty-state-slot[data-phase="wind"] .maito-ink-promise-empty-state-glow{opacity:0}
+}

@@ -1,0 +1,86 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-cycle-coil-root {
+  --cc-bg: var(--maito-surface, #ffffff);
+  --cc-haze: var(--maito-haze, #dccbf8);
+  --cc-accent: var(--maito-accent, #8f3df2);
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 16px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.maito-cycle-coil-root:focus-visible {
+  outline: 2px solid var(--cc-accent);
+  outline-offset: 4px;
+}
+.maito-cycle-coil-held { cursor: grabbing; }
+
+.maito-cycle-coil-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.maito-cycle-coil-track,
+.maito-cycle-coil-fill,
+.maito-cycle-coil-aurora {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.maito-cycle-coil-track { stroke: var(--cc-haze); }
+.maito-cycle-coil-fill { stroke: var(--cc-accent); }
+/* the aurora marks only the selected loop */
+.maito-cycle-coil-aurora {
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-cycle-coil-aurora.maito-cycle-coil-on { opacity: 1; }
+
+.maito-cycle-coil-dot {
+  fill: var(--cc-bg);
+  stroke: var(--cc-accent);
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 6px 10px rgba(59, 36, 102, .22));
+  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1), filter 440ms cubic-bezier(.34, 1.56, .64, 1);
+}
+@media (hover: hover) {
+  .maito-cycle-coil-root:hover .maito-cycle-coil-dot { transform: translateY(-1px); }
+}
+.maito-cycle-coil-root.maito-cycle-coil-held .maito-cycle-coil-dot {
+  transform: scale(.9);
+  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, .08)) drop-shadow(0 2px 3px rgba(59, 36, 102, .22));
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* one ring leaves the marker when it lands */
+.maito-cycle-coil-halo {
+  fill: var(--cc-accent);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+  animation: maito-cycle-coil-land 700ms ease-in-out 1 both;
+}
+@keyframes maito-cycle-coil-land {
+  0% { opacity: .32; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-cycle-coil-aurora,
+  .maito-cycle-coil-dot { transition: none; }
+  .maito-cycle-coil-halo { animation: none; }
+}

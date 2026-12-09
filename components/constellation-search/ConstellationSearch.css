@@ -1,0 +1,250 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-constellation-search {
+  --cs-bg: var(--maito-surface, #ffffff);
+  --cs-ink: var(--maito-ink, #121016);
+  --cs-ink-2: var(--maito-ink-2, #6e6880);
+  --cs-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --cs-haze: var(--maito-haze, #dccbf8);
+  --cs-accent: var(--maito-accent, #8f3df2);
+  --cs-indigo: var(--maito-indigo, #6b4cf6);
+  --cs-orchid: var(--maito-orchid, #b25cf0);
+  --cs-delay: 0ms;
+  --cs-size: 1;
+  --cs-rot: 0deg;
+  --cs-x: 50%;
+  --cs-y: 50%;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  padding: 12px;
+  border: 1px solid var(--cs-line);
+  border-radius: 16px;
+  background: var(--cs-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  color: var(--cs-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.maito-constellation-search-sky {
+  position: relative;
+  aspect-ratio: 9 / 5;
+}
+
+/* a line grows from its first star once both ends are lit */
+.maito-constellation-search-line {
+  position: absolute;
+  height: 1.5px;
+  margin-top: -.75px;
+  border-radius: 999px;
+  background: var(--cs-accent);
+  opacity: 0;
+  transform-origin: 0 50%;
+  transform: rotate(var(--cs-rot)) scaleX(0);
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), opacity 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-constellation-search-line.maito-constellation-search-is-on {
+  opacity: .45;
+  transform: rotate(var(--cs-rot)) scaleX(1);
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1) var(--cs-delay), opacity 200ms cubic-bezier(.22, 1, .36, 1) var(--cs-delay);
+}
+
+.maito-constellation-search-star {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-constellation-search-star.maito-constellation-search-is-lit { z-index: 1; }
+.maito-constellation-search-star:hover { transform: translateY(-1px); }
+.maito-constellation-search-star:active { transform: scale(.88); transition: transform 120ms cubic-bezier(.22, 1, .36, 1); }
+
+.maito-constellation-search-core,
+.maito-constellation-search-halo,
+.maito-constellation-search-ping {
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* resting star: a small grey dot. Leaving the lit state settles back gently. */
+.maito-constellation-search-core {
+  background: var(--cs-ink-2);
+  opacity: .7;
+  transform: scale(.65);
+  transition: transform 640ms ease-in-out, opacity 640ms ease-in-out;
+}
+.maito-constellation-search-core::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 34% 28%, var(--cs-bg) 0%, var(--cs-haze) 26%, var(--cs-orchid) 60%, var(--cs-indigo) 100%);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 4px 10px -2px rgba(59, 36, 102, .22);
+  opacity: 0;
+  transition: opacity 640ms ease-in-out;
+}
+.maito-constellation-search-is-dim .maito-constellation-search-core {
+  opacity: .4;
+  transform: scale(.45);
+}
+/* ignition: the curve dips below the start (anticipation), overshoots, then rests */
+.maito-constellation-search-is-lit .maito-constellation-search-core {
+  opacity: 1;
+  transform: scale(var(--cs-size));
+  transition: transform 520ms cubic-bezier(.6, -.9, .3, 1.6) var(--cs-delay), opacity 160ms cubic-bezier(.22, 1, .36, 1) var(--cs-delay);
+}
+.maito-constellation-search-is-lit .maito-constellation-search-core::before {
+  opacity: 1;
+  transition: opacity 200ms cubic-bezier(.22, 1, .36, 1) calc(var(--cs-delay) + 140ms);
+}
+
+/* follow-through: one ring leaves each star as it lands */
+.maito-constellation-search-ping {
+  border: 1.5px solid var(--cs-orchid);
+  opacity: 0;
+}
+.maito-constellation-search-is-lit .maito-constellation-search-ping {
+  animation: maito-constellation-search-ping 700ms cubic-bezier(.22, 1, .36, 1) calc(var(--cs-delay) + 300ms) 1 both;
+}
+@keyframes maito-constellation-search-ping {
+  0% { opacity: 0; transform: scale(1); }
+  20% { opacity: .5; }
+  100% { opacity: 0; transform: scale(3); }
+}
+
+/* the highlighted and the opened star hold a ring */
+.maito-constellation-search-halo {
+  border: 1.5px solid var(--cs-accent);
+  opacity: 0;
+  transform: scale(.7);
+  transition: transform 200ms cubic-bezier(.22, 1, .36, 1), opacity 200ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-constellation-search-is-active .maito-constellation-search-halo {
+  opacity: .5;
+  transform: scale(1.7);
+  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1), opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-constellation-search-is-open .maito-constellation-search-halo {
+  opacity: 1;
+  transform: scale(2.1);
+  transition: transform 480ms cubic-bezier(.34, 1.56, .64, 1), opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-constellation-search-is-open .maito-constellation-search-core {
+  opacity: 1;
+  transform: scale(1);
+}
+.maito-constellation-search-is-open .maito-constellation-search-core::before { opacity: 1; }
+
+.maito-constellation-search-tip {
+  position: absolute;
+  z-index: 2;
+  left: clamp(64px, var(--cs-x), calc(100% - 64px));
+  top: var(--cs-y);
+  transform: translate(-50%, calc(-100% - 13px));
+  pointer-events: none;
+}
+.maito-constellation-search-tip.maito-constellation-search-is-below { transform: translate(-50%, 13px); }
+.maito-constellation-search-tip-label {
+  display: block;
+  max-width: 128px;
+  box-sizing: border-box;
+  padding: 4px 10px;
+  border: 1px solid var(--cs-line);
+  border-radius: 999px;
+  background: var(--cs-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform-origin: 50% 100%;
+  animation: maito-constellation-search-tip 380ms cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.maito-constellation-search-is-below .maito-constellation-search-tip-label { transform-origin: 50% 0; }
+@keyframes maito-constellation-search-tip {
+  0% { opacity: 0; transform: scale(.86); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.maito-constellation-search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-top: 8px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--cs-line);
+  border-radius: 999px;
+  background: var(--cs-bg);
+  cursor: text;
+}
+.maito-constellation-search-field:focus-within {
+  border-color: var(--cs-accent);
+  box-shadow: 0 0 0 3px var(--cs-haze);
+}
+.maito-constellation-search-glass {
+  flex: none;
+  fill: none;
+  stroke: var(--cs-ink-2);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.maito-constellation-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  caret-color: var(--cs-accent);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: inherit;
+}
+.maito-constellation-search-input::placeholder { color: var(--cs-ink-2); opacity: 1; }
+.maito-constellation-search-input:focus-visible { outline: 0; }
+
+.maito-constellation-search-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-constellation-search-line,
+  .maito-constellation-search-star,
+  .maito-constellation-search-core,
+  .maito-constellation-search-core::before,
+  .maito-constellation-search-halo,
+  .maito-constellation-search-line.maito-constellation-search-is-on,
+  .maito-constellation-search-is-lit .maito-constellation-search-core,
+  .maito-constellation-search-is-lit .maito-constellation-search-core::before,
+  .maito-constellation-search-is-active .maito-constellation-search-halo,
+  .maito-constellation-search-is-open .maito-constellation-search-halo { transition: none; }
+  .maito-constellation-search-star:hover,
+  .maito-constellation-search-star:active { transform: none; }
+  .maito-constellation-search-is-lit .maito-constellation-search-ping,
+  .maito-constellation-search-tip-label { animation: none; }
+}

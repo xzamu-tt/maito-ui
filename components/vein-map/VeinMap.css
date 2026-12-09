@@ -1,0 +1,87 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-vein-map-root {
+  --vm-bg: var(--maito-surface, #ffffff);
+  --vm-ink-2: var(--maito-ink-2, #6e6880);
+  --vm-haze: var(--maito-haze, #dccbf8);
+  --vm-accent: var(--maito-accent, #8f3df2);
+  --vm-indigo: var(--maito-indigo, #6b4cf6);
+  --vm-orchid: var(--maito-orchid, #b25cf0);
+  --vm-lag: 0ms;
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+}
+.maito-vein-map-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
+
+.maito-vein-map-s-white { stop-color: var(--vm-bg); }
+.maito-vein-map-s-haze { stop-color: var(--vm-haze); }
+.maito-vein-map-s-orchid { stop-color: var(--vm-orchid); }
+.maito-vein-map-s-indigo { stop-color: var(--vm-indigo); }
+
+/* veins: a hairline track, and an aurora line revealed from the parent end */
+.maito-vein-map-base { fill: none; stroke: var(--vm-ink-2); stroke-opacity: .2; stroke-width: 1.5; stroke-linecap: round; }
+.maito-vein-map-lit { fill: none; stroke-width: 3; stroke-linecap: round; }
+.maito-vein-map-clip { transform: scale(0); transition: transform 420ms cubic-bezier(.22, 1, .36, 1); }
+.maito-vein-map-clip.maito-vein-map-on { transform: scale(1); }
+
+.maito-vein-map-node { outline: none; -webkit-tap-highlight-color: transparent; }
+.maito-vein-map-avail { cursor: pointer; }
+.maito-vein-map-hit { fill: transparent; }
+.maito-vein-map-focus { fill: none; stroke: var(--vm-accent); stroke-width: 2; opacity: 0; }
+.maito-vein-map-node:focus-visible .maito-vein-map-focus { opacity: 1; }
+
+/* hover whispers, press commits, release springs back */
+.maito-vein-map-lift, .maito-vein-map-pop, .maito-vein-map-ring, .maito-vein-map-ready, .maito-vein-map-core, .maito-vein-map-burst { transform-origin: 0 0; }
+.maito-vein-map-lift { transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), filter 380ms cubic-bezier(.22, 1, .36, 1); }
+.maito-vein-map-avail .maito-vein-map-lift { filter: drop-shadow(0 3px 5px rgba(59, 36, 102, .22)); }
+.maito-vein-map-avail:hover .maito-vein-map-lift { transform: translateY(-1.5px); }
+.maito-vein-map-avail:active .maito-vein-map-lift {
+  transform: scale(.94);
+  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .22));
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* waiting = small hairline ring; ready = full purple ring; done = aurora core */
+.maito-vein-map-ring {
+  fill: var(--vm-bg); stroke: var(--vm-ink-2); stroke-opacity: .32; stroke-width: 1.5;
+  transform: scale(.62);
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1) var(--vm-lag);
+}
+.maito-vein-map-avail .maito-vein-map-ring, .maito-vein-map-done .maito-vein-map-ring { transform: scale(1); }
+.maito-vein-map-ready {
+  fill: none; stroke: var(--vm-accent); stroke-width: 2; opacity: 0;
+  transform: scale(.62);
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1) var(--vm-lag), opacity 180ms cubic-bezier(.22, 1, .36, 1) var(--vm-lag);
+}
+.maito-vein-map-avail .maito-vein-map-ready { opacity: 1; transform: scale(1); }
+.maito-vein-map-done .maito-vein-map-ready { transform: scale(1); transition-delay: 260ms; }
+.maito-vein-map-core {
+  opacity: 0; transform: scale(.4);
+  transition: transform 200ms cubic-bezier(.22, 1, .36, 1), opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-vein-map-done .maito-vein-map-core {
+  opacity: 1; transform: scale(1);
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1) 260ms, opacity 160ms cubic-bezier(.22, 1, .36, 1) 260ms;
+}
+
+/* completion: the node dips while the vein travels to it, then pops and sheds a ring */
+.maito-vein-map-pop-a { animation: maito-vein-map-pop-a 640ms ease-in-out; }
+.maito-vein-map-pop-b { animation: maito-vein-map-pop-b 640ms ease-in-out; }
+.maito-vein-map-burst {
+  fill: none; stroke: var(--vm-orchid); stroke-width: 1.5; opacity: 0; pointer-events: none;
+  animation: maito-vein-map-burst 620ms cubic-bezier(.22, 1, .36, 1) 280ms forwards;
+}
+@keyframes maito-vein-map-pop-a { 0% { transform: scale(1); } 14%, 40% { transform: scale(.8); } 72% { transform: scale(1.16); } 100% { transform: scale(1); } }
+@keyframes maito-vein-map-pop-b { 0% { transform: scale(1); } 14%, 40% { transform: scale(.8); } 72% { transform: scale(1.16); } 100% { transform: scale(1); } }
+@keyframes maito-vein-map-burst { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+
+.maito-vein-map-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-vein-map-clip, .maito-vein-map-lift, .maito-vein-map-ring, .maito-vein-map-ready, .maito-vein-map-core { transition: none; }
+  .maito-vein-map-pop-a, .maito-vein-map-pop-b, .maito-vein-map-burst { animation: none; }
+}

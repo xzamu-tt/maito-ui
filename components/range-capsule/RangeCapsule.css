@@ -1,0 +1,214 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-range-capsule-root {
+  --rc-bg: var(--maito-surface, #ffffff);
+  --rc-ink: var(--maito-ink, #121016);
+  --rc-ink-2: var(--maito-ink-2, #6e6880);
+  --rc-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --rc-haze: var(--maito-haze, #dccbf8);
+  --rc-accent: var(--maito-accent, #8f3df2);
+  --rc-indigo: var(--maito-indigo, #6b4cf6);
+  --rc-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 360px);
+  height: 56px;
+  padding: 0 22px;
+  border: 1px solid var(--rc-line);
+  border-radius: 999px;
+  background: var(--rc-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  color: var(--rc-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* values: digits roll in the direction of the change */
+.maito-range-capsule-num {
+  display: inline-flex;
+  min-width: 6ch;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 4px 0;
+}
+.maito-range-capsule-num:last-of-type {
+  justify-content: flex-end;
+}
+.maito-range-capsule-cur {
+  color: var(--rc-ink-2);
+  font-weight: 500;
+}
+.maito-range-capsule-slot {
+  --rc-d: 1;
+  --rc-i: 0;
+  display: inline-block;
+}
+.maito-range-capsule-roll {
+  animation: maito-range-capsule-roll 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--rc-i) * 25ms);
+}
+@keyframes maito-range-capsule-roll {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--rc-d) * 70%));
+  }
+}
+
+/* slider */
+.maito-range-capsule-zone {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-range-capsule-track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+}
+.maito-range-capsule-rail {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--rc-line);
+}
+.maito-range-capsule-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  background: var(--rc-accent);
+}
+/* aurora only while a thumb is held */
+.maito-range-capsule-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--rc-bg),
+    var(--rc-haze) 22%,
+    var(--rc-orchid) 60%,
+    var(--rc-indigo)
+  );
+  opacity: 0;
+  transition: opacity 700ms ease-in-out;
+}
+.maito-range-capsule-root[data-active] .maito-range-capsule-fill::after {
+  opacity: 1;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-range-capsule-arm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.maito-range-capsule-grip {
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-range-capsule-knob {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--rc-line);
+  background: var(--rc-bg);
+  /* release springs back */
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* two stacked shadows: the wide one fades when the knob is pressed down */
+.maito-range-capsule-knob::before,
+.maito-range-capsule-knob::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.maito-range-capsule-knob::before {
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.18);
+}
+.maito-range-capsule-knob::after {
+  box-shadow: 0 6px 14px -4px rgba(59, 36, 102, 0.4);
+  transition: opacity 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@media (hover: hover) {
+  .maito-range-capsule-grip:hover .maito-range-capsule-knob {
+    transform: translateY(-1px);
+  }
+}
+.maito-range-capsule-grip[data-held] {
+  cursor: grabbing;
+}
+.maito-range-capsule-grip[data-held] .maito-range-capsule-knob {
+  transform: scale(0.88);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-range-capsule-grip[data-held] .maito-range-capsule-knob::after {
+  opacity: 0;
+  transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-range-capsule-grip:focus-visible .maito-range-capsule-knob {
+  outline: 2px solid var(--rc-accent);
+  outline-offset: 2px;
+}
+
+.maito-range-capsule-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 340px) {
+  .maito-range-capsule-root {
+    gap: 10px;
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-range-capsule-roll {
+    animation: none;
+  }
+  .maito-range-capsule-knob,
+  .maito-range-capsule-knob::after,
+  .maito-range-capsule-fill::after,
+  .maito-range-capsule-grip[data-held] .maito-range-capsule-knob,
+  .maito-range-capsule-grip[data-held] .maito-range-capsule-knob::after,
+  .maito-range-capsule-root[data-active] .maito-range-capsule-fill::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,136 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-crayon-fill-loader {
+  --cfl-bg: var(--maito-surface, #ffffff);
+  --cfl-ink: var(--maito-ink, #121016);
+  --cfl-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --cfl-haze: var(--maito-haze, #dccbf8);
+  --cfl-accent: var(--maito-accent, #8f3df2);
+  --cfl-indigo: var(--maito-indigo, #6b4cf6);
+  --cfl-orchid: var(--maito-orchid, #b25cf0);
+  --cfl-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --cfl-feedback: cubic-bezier(.22, 1, .36, 1);
+
+  position: relative;
+  width: min(100%, 320px);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cfl-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.maito-crayon-fill-loader[data-aspect="square"] { width: min(100%, 300px); }
+.maito-crayon-fill-loader[data-aspect="banner"] { width: min(100%, 560px); }
+
+.maito-crayon-fill-loader-sheet {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--cfl-bg);
+  border: 1px solid var(--cfl-line);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 420ms var(--cfl-spring);
+}
+.maito-crayon-fill-loader[data-aspect="square"] .maito-crayon-fill-loader-sheet { aspect-ratio: 1; }
+.maito-crayon-fill-loader[data-aspect="banner"] .maito-crayon-fill-loader-sheet { aspect-ratio: 8 / 3; }
+.maito-crayon-fill-loader-sheet:hover { transform: translateY(-1px); }
+.maito-crayon-fill-loader-sheet:active { transform: scale(.97); transition: transform 140ms var(--cfl-feedback); }
+.maito-crayon-fill-loader-sheet:focus-visible { box-shadow: 0 0 0 2px var(--cfl-bg), 0 0 0 4px var(--cfl-accent); }
+
+.maito-crayon-fill-loader-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.maito-crayon-fill-loader-row {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.maito-crayon-fill-loader-wax { fill: var(--cfl-haze); }
+.maito-crayon-fill-loader-stop-0 { stop-color: var(--cfl-bg); }
+.maito-crayon-fill-loader-stop-1 { stop-color: var(--cfl-haze); }
+.maito-crayon-fill-loader-stop-2 { stop-color: var(--cfl-orchid); }
+.maito-crayon-fill-loader-stop-3 { stop-color: var(--cfl-indigo); }
+
+/* aurora only on the finished sheet; fades back out if progress drops */
+.maito-crayon-fill-loader-aurora {
+  opacity: 0;
+  transition: opacity 320ms ease-in-out;
+}
+.maito-crayon-fill-loader[data-state="done"] .maito-crayon-fill-loader-aurora {
+  opacity: 1;
+  transition: opacity 760ms ease-in-out 140ms;
+}
+
+/* finish: the sheet dips, then springs back as the aurora washes in */
+.maito-crayon-fill-loader[data-state="done"] .maito-crayon-fill-loader-svg {
+  animation: maito-crayon-fill-loader-commit 640ms both;
+}
+@keyframes maito-crayon-fill-loader-commit {
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  24% { transform: scale(.965); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+  100% { transform: scale(1); }
+}
+
+/* the percentage rides the head of the stroke */
+.maito-crayon-fill-loader-label {
+  --x: 50;
+  --y: 50;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(calc(var(--x) * 1cqw - 50%), calc(var(--y) * 1cqh - 50%));
+  pointer-events: none;
+}
+.maito-crayon-fill-loader-value {
+  display: block;
+  min-width: 4ch;
+  padding: 7px 10px;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--cfl-bg);
+  border: 1px solid var(--cfl-line);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 6px 14px -6px rgba(59, 36, 102, .22);
+}
+.maito-crayon-fill-loader[data-state="done"] .maito-crayon-fill-loader-value {
+  animation: maito-crayon-fill-loader-pop 480ms var(--cfl-spring) 180ms both;
+}
+@keyframes maito-crayon-fill-loader-pop {
+  0% { transform: scale(.86); }
+  100% { transform: scale(1); }
+}
+
+.maito-crayon-fill-loader-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-crayon-fill-loader-sheet,
+  .maito-crayon-fill-loader-aurora,
+  .maito-crayon-fill-loader[data-state="done"] .maito-crayon-fill-loader-aurora { transition: none; }
+  .maito-crayon-fill-loader-sheet:hover,
+  .maito-crayon-fill-loader-sheet:active { transform: none; }
+  .maito-crayon-fill-loader[data-state="done"] .maito-crayon-fill-loader-svg,
+  .maito-crayon-fill-loader[data-state="done"] .maito-crayon-fill-loader-value { animation: none; }
+}

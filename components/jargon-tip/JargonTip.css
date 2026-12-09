@@ -1,0 +1,190 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-jargon-tip-root {
+  --jt-bg: var(--maito-surface, #ffffff);
+  --jt-ink: var(--maito-ink, #121016);
+  --jt-ink-2: var(--maito-ink-2, #6e6880);
+  --jt-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --jt-haze: var(--maito-haze, #dccbf8);
+  --jt-accent: var(--maito-accent, #8f3df2);
+  --jt-indigo: var(--maito-indigo, #6b4cf6);
+  --jt-orchid: var(--maito-orchid, #b25cf0);
+  --jt-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --jt-feedback: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--jt-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- the term: a pill that lifts away as the tip drops ---------- */
+.maito-jargon-tip-term {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  transition: transform 380ms var(--jt-spring);
+}
+/* aurora ring: only while the tip is open */
+.maito-jargon-tip-term::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -2;
+  border-radius: inherit;
+  background: linear-gradient(115deg, var(--jt-bg), var(--jt-haze) 30%, var(--jt-orchid) 65%, var(--jt-indigo));
+  opacity: 0;
+  transform: scale(.94);
+  transition: opacity 160ms var(--jt-feedback), transform 160ms var(--jt-feedback);
+}
+.maito-jargon-tip-term::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--jt-bg);
+  box-shadow: inset 0 0 0 1px var(--jt-line), 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+}
+.maito-jargon-tip-term-t {
+  display: block;
+}
+.maito-jargon-tip-term:hover,
+.maito-jargon-tip-open .maito-jargon-tip-term {
+  transform: translateY(-1px);
+}
+.maito-jargon-tip-root .maito-jargon-tip-term:active {
+  transform: scale(.97);
+  transition-duration: 140ms;
+  transition-timing-function: var(--jt-feedback);
+}
+.maito-jargon-tip-term:active::after {
+  box-shadow: inset 0 0 0 1px var(--jt-line), 0 1px 2px rgba(59, 36, 102, .14);
+}
+.maito-jargon-tip-term:focus-visible {
+  box-shadow: 0 0 0 4px var(--jt-bg), 0 0 0 6px var(--jt-accent);
+}
+.maito-jargon-tip-open .maito-jargon-tip-term::before {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 200ms var(--jt-feedback) 60ms, transform 460ms var(--jt-spring) 60ms;
+}
+
+/* ---------- the tip: tucked under the term, springs down ---------- */
+.maito-jargon-tip-tip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10;
+  width: min(272px, calc(100vw - 32px));
+  padding-top: 12px;
+  transform: translateX(-50%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 160ms;
+}
+.maito-jargon-tip-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--jt-bg);
+  box-shadow: 0 0 0 1px var(--jt-line), 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(-8px) scale(.92);
+  transform-origin: 50% -6px;
+  transition: opacity 140ms var(--jt-feedback), transform 160ms var(--jt-feedback);
+}
+.maito-jargon-tip-arrow {
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 3px 0 0 0;
+  background: var(--jt-bg);
+  box-shadow: -1px -1px 0 0 var(--jt-line);
+  transform: rotate(45deg);
+}
+.maito-jargon-tip-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 120ms var(--jt-feedback), transform 120ms var(--jt-feedback);
+}
+.maito-jargon-tip-name {
+  font-weight: 600;
+  color: var(--jt-ink);
+}
+.maito-jargon-tip-def {
+  color: var(--jt-ink-2);
+}
+.maito-jargon-tip-ex {
+  margin-top: 4px;
+  padding-top: 10px;
+  box-shadow: 0 -1px 0 0 var(--jt-line);
+  color: var(--jt-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-jargon-tip-open .maito-jargon-tip-tip {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.maito-jargon-tip-open .maito-jargon-tip-card {
+  opacity: 1;
+  transform: none;
+  transition: opacity 160ms var(--jt-feedback), transform 460ms var(--jt-spring);
+}
+.maito-jargon-tip-open .maito-jargon-tip-line {
+  opacity: 1;
+  transform: none;
+  transition: opacity 200ms var(--jt-feedback) 90ms, transform 420ms var(--jt-spring) 90ms;
+}
+.maito-jargon-tip-open .maito-jargon-tip-def { transition-delay: 130ms; }
+.maito-jargon-tip-open .maito-jargon-tip-ex { transition-delay: 170ms; }
+
+.maito-jargon-tip-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-jargon-tip-root .maito-jargon-tip-term,
+  .maito-jargon-tip-root .maito-jargon-tip-term::before,
+  .maito-jargon-tip-root .maito-jargon-tip-tip,
+  .maito-jargon-tip-root .maito-jargon-tip-card,
+  .maito-jargon-tip-root .maito-jargon-tip-line {
+    transition: none;
+    transform: none;
+  }
+  .maito-jargon-tip-root .maito-jargon-tip-tip {
+    transform: translateX(-50%);
+  }
+}

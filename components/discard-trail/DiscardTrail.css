@@ -1,0 +1,181 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-discard-trail-root {
+  --dt-bg: var(--maito-surface, #ffffff);
+  --dt-mist: var(--maito-mist, #fbfaff);
+  --dt-ink: var(--maito-ink, #121016);
+  --dt-ink-2: var(--maito-ink-2, #6e6880);
+  --dt-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --dt-haze: var(--maito-haze, #dccbf8);
+  --dt-accent: var(--maito-accent, #8f3df2);
+  --dt-indigo: var(--maito-indigo, #6b4cf6);
+  --dt-orchid: var(--maito-orchid, #b25cf0);
+  --dt-o: 1;
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: min(100%, 300px);
+  margin: 0 auto;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--dt-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-discard-trail-list,
+.maito-discard-trail-trail {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.maito-discard-trail-list {
+  display: grid;
+  gap: 8px;
+}
+.maito-discard-trail-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.maito-discard-trail-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 7px 0 16px;
+  border: 1px solid var(--dt-line);
+  border-radius: 16px;
+  background: var(--dt-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  font-size: 14px;
+  transform-origin: 0 0;
+}
+.maito-discard-trail-nm {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.maito-discard-trail-x,
+.maito-discard-trail-pill {
+  font: inherit;
+  letter-spacing: inherit;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 420ms cubic-bezier(.34, 1.56, .64, 1),
+    opacity 160ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-discard-trail-x:active,
+.maito-discard-trail-pill:active {
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.maito-discard-trail-x:focus-visible,
+.maito-discard-trail-pill:focus-visible {
+  outline: 2px solid var(--dt-accent);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.maito-discard-trail-x {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--dt-mist);
+  color: var(--dt-ink-2);
+  opacity: .7;
+}
+.maito-discard-trail-x svg,
+.maito-discard-trail-pill svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.maito-discard-trail-x:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+.maito-discard-trail-x:active {
+  opacity: 1;
+  transform: scale(.9);
+}
+
+.maito-discard-trail-chip {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  border-radius: 999px;
+  transform-origin: 0 0;
+}
+.maito-discard-trail-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    115deg,
+    var(--dt-bg),
+    var(--dt-haze) 30%,
+    var(--dt-orchid) 65%,
+    var(--dt-indigo)
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.maito-discard-trail-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 13px 0 10px;
+  border-radius: 999px;
+  background: var(--dt-bg);
+  box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 2px rgba(59, 36, 102, .08);
+  color: var(--dt-ink-2);
+  font-size: 13px;
+  opacity: var(--dt-o);
+}
+.maito-discard-trail-pill svg {
+  color: var(--dt-accent);
+}
+.maito-discard-trail-pill:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 2px rgba(59, 36, 102, .08), 0 8px 18px -10px rgba(59, 36, 102, .3);
+}
+.maito-discard-trail-pill:active {
+  opacity: 1;
+  transform: scale(.97);
+  box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 1px rgba(59, 36, 102, .06);
+}
+
+.maito-discard-trail-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-discard-trail-x,
+  .maito-discard-trail-pill {
+    transition: none;
+  }
+}

@@ -1,0 +1,261 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-prism-lens {
+  --pl-bg: var(--maito-surface, #ffffff);
+  --pl-ink: var(--maito-ink, #121016);
+  --pl-ink-2: var(--maito-ink-2, #6e6880);
+  --pl-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --pl-haze: var(--maito-haze, #dccbf8);
+  --pl-accent: var(--maito-accent, #8f3df2);
+  --pl-indigo: var(--maito-indigo, #6b4cf6);
+  --pl-orchid: var(--maito-orchid, #b25cf0);
+  --pl-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pl-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 360px;
+  height: 300px;
+  margin: 0 auto;
+  padding-top: 24px;
+  color: var(--pl-ink);
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-prism-lens-stack {
+  position: relative;
+  height: max-content;
+}
+
+/* the total: press it to split it into its parts */
+.maito-prism-lens-total {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  width: 176px;
+  margin: 0;
+  padding: 10px 24px 12px;
+  border: 1px solid var(--pl-line);
+  border-radius: 999px;
+  background: var(--pl-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 180ms var(--pl-feedback);
+}
+
+.maito-prism-lens-total::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  pointer-events: none;
+  transition: opacity 180ms var(--pl-feedback);
+}
+
+.maito-prism-lens-total:hover {
+  transform: translateY(-1px);
+}
+
+/* counter-move: the total lifts away as the rays shoot down */
+.maito-prism-lens[data-open] .maito-prism-lens-total {
+  transform: translateY(-3px);
+  transition: transform 460ms var(--pl-spring);
+}
+
+.maito-prism-lens .maito-prism-lens-total:active {
+  transform: scale(0.97);
+  transition: transform 120ms var(--pl-feedback);
+}
+
+.maito-prism-lens-total:active::after {
+  opacity: 0.35;
+}
+
+.maito-prism-lens-total:focus-visible,
+.maito-prism-lens-rib:focus-visible {
+  outline: 2px solid var(--pl-accent);
+  outline-offset: 3px;
+}
+
+.maito-prism-lens-name {
+  color: var(--pl-ink-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.maito-prism-lens-value {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+/* the fan: one ray per part, as long as its share */
+.maito-prism-lens-fan {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 0;
+  height: 0;
+}
+
+.maito-prism-lens-ray {
+  --a: 90deg;
+  --len: 60px;
+  --d: 0ms;
+  --r: 0ms;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a));
+}
+
+.maito-prism-lens-rib {
+  position: absolute;
+  left: 24px;
+  top: -12px;
+  width: var(--len);
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 180ms var(--pl-feedback) var(--r),
+    opacity 180ms var(--pl-feedback) var(--r),
+    visibility 0s linear calc(var(--r) + 180ms);
+}
+
+.maito-prism-lens[data-open] .maito-prism-lens-rib {
+  transform: scaleX(1);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 480ms var(--pl-spring) var(--d),
+    opacity 160ms var(--pl-feedback) var(--d),
+    visibility 0s;
+}
+
+.maito-prism-lens-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--pl-haze);
+  overflow: hidden;
+  transition: transform 420ms var(--pl-spring);
+}
+
+.maito-prism-lens-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--pl-bg), var(--pl-haze) 22%, var(--pl-orchid) 62%, var(--pl-indigo));
+  opacity: 0;
+  transition: opacity 200ms var(--pl-feedback);
+}
+
+.maito-prism-lens-rib:hover .maito-prism-lens-bar {
+  transform: scaleY(1.25);
+}
+
+.maito-prism-lens-ray[data-on] .maito-prism-lens-bar {
+  transform: scaleY(1.6);
+}
+
+.maito-prism-lens-ray .maito-prism-lens-rib:active .maito-prism-lens-bar {
+  transform: scaleY(0.85);
+  transition: transform 120ms var(--pl-feedback);
+}
+
+.maito-prism-lens-ray[data-on] .maito-prism-lens-bar::after {
+  opacity: 1;
+}
+
+/* value at the ray's end, kept upright */
+.maito-prism-lens-lab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(calc(var(--len) + 30px)) rotate(calc(var(--a) * -1));
+  transition:
+    transform 180ms var(--pl-feedback) var(--r),
+    opacity 120ms var(--pl-feedback) var(--r);
+}
+
+.maito-prism-lens[data-open] .maito-prism-lens-lab {
+  opacity: 1;
+  transform: translateX(calc(var(--len) + 44px)) rotate(calc(var(--a) * -1));
+  transition:
+    transform 460ms var(--pl-spring) calc(var(--d) + 90ms),
+    opacity 180ms var(--pl-feedback) calc(var(--d) + 90ms);
+}
+
+.maito-prism-lens-lab-text {
+  color: var(--pl-ink-2);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  opacity: 0.75;
+  transition: opacity 200ms var(--pl-feedback);
+}
+
+.maito-prism-lens-ray[data-on] .maito-prism-lens-lab-text {
+  color: var(--pl-ink);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.maito-prism-lens-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-prism-lens .maito-prism-lens-total,
+  .maito-prism-lens .maito-prism-lens-total::after,
+  .maito-prism-lens .maito-prism-lens-rib,
+  .maito-prism-lens .maito-prism-lens-bar,
+  .maito-prism-lens .maito-prism-lens-bar::after,
+  .maito-prism-lens .maito-prism-lens-lab,
+  .maito-prism-lens .maito-prism-lens-lab-text {
+    transition: none;
+  }
+}

@@ -1,0 +1,214 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ghost-toasts {
+  --gt-bg: var(--maito-surface, #ffffff);
+  --gt-mist: var(--maito-mist, #fbfaff);
+  --gt-ink: var(--maito-ink, #121016);
+  --gt-ink-2: var(--maito-ink-2, #6e6880);
+  --gt-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --gt-haze: var(--maito-haze, #dccbf8);
+  --gt-accent: var(--maito-accent, #8f3df2);
+  --gt-indigo: var(--maito-indigo, #6b4cf6);
+  --gt-orchid: var(--maito-orchid, #b25cf0);
+  --gt-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --gt-snap: cubic-bezier(.22, 1, .36, 1);
+  --gt-dx: 0px;
+  --gt-fade: 1;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 340px);
+  margin: 0 auto;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  color: var(--gt-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.maito-ghost-toasts-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.maito-ghost-toasts-stack {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the slot: position in the stack and the drag offset */
+.maito-ghost-toasts-toast {
+  position: absolute;
+  inset: 0 0 auto;
+  box-sizing: border-box;
+  height: 56px;
+  border-radius: 16px;
+  transform-origin: 50% 100%;
+  transition: transform 460ms var(--gt-spring), opacity 200ms var(--gt-snap);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  cursor: grab;
+}
+
+.maito-ghost-toasts-toast[data-leaving] {
+  transition: transform 300ms var(--gt-snap), opacity 240ms var(--gt-snap);
+}
+
+.maito-ghost-toasts-toast[data-drag] {
+  transition: none;
+  cursor: grabbing;
+}
+
+.maito-ghost-toasts-toast[data-leaving],
+.maito-ghost-toasts-toast[data-hidden] {
+  pointer-events: none;
+}
+
+.maito-ghost-toasts-toast:focus-visible {
+  outline: 2px solid var(--gt-accent);
+  outline-offset: 2px;
+}
+
+/* the surface: hover whispers, press commits, release springs back */
+.maito-ghost-toasts-card {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px 0 14px;
+  border: 1px solid var(--gt-line);
+  border-radius: 16px;
+  background: var(--gt-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  transition: transform 420ms var(--gt-spring);
+}
+
+/* the soft shadow is its own layer, so a press can tighten it with opacity */
+.maito-ghost-toasts-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  pointer-events: none;
+  transition: opacity 160ms var(--gt-snap);
+}
+
+@media (hover: hover) {
+  .maito-ghost-toasts-toast:hover > .maito-ghost-toasts-card {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-ghost-toasts-toast:active > .maito-ghost-toasts-card,
+.maito-ghost-toasts-toast[data-drag] > .maito-ghost-toasts-card {
+  transform: scale(.97);
+  transition-duration: 140ms;
+  transition-timing-function: var(--gt-snap);
+}
+
+.maito-ghost-toasts-toast:active > .maito-ghost-toasts-card::after,
+.maito-ghost-toasts-toast[data-drag] > .maito-ghost-toasts-card::after {
+  opacity: .3;
+}
+
+.maito-ghost-toasts-dot,
+.maito-ghost-toasts-title {
+  transition: opacity 180ms var(--gt-snap);
+}
+
+.maito-ghost-toasts-toast[data-back] .maito-ghost-toasts-dot,
+.maito-ghost-toasts-toast[data-back] .maito-ghost-toasts-title {
+  opacity: 0;
+}
+
+.maito-ghost-toasts-dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--gt-line);
+  border-radius: 999px;
+  background: var(--gt-mist);
+  color: var(--gt-ink-2);
+}
+
+.maito-ghost-toasts-dot svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.maito-ghost-toasts-toast[data-kind="neutral"] .maito-ghost-toasts-dot svg {
+  stroke-width: 7;
+}
+
+.maito-ghost-toasts-toast[data-kind="error"] .maito-ghost-toasts-dot {
+  border-color: var(--gt-ink);
+  background: var(--gt-ink);
+  color: var(--gt-bg);
+}
+
+/* aurora only on the confirmed moment */
+.maito-ghost-toasts-toast[data-kind="success"] .maito-ghost-toasts-dot {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--gt-bg) -10%, var(--gt-haze) 14%, var(--gt-orchid) 54%, var(--gt-indigo) 100%);
+  color: var(--gt-bg);
+}
+
+.maito-ghost-toasts-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* a new toast lands first, then its mark pops and its words follow */
+.maito-ghost-toasts-toast[data-born] .maito-ghost-toasts-dot {
+  animation: maito-ghost-toasts-pop 480ms var(--gt-spring) 230ms backwards;
+}
+
+.maito-ghost-toasts-toast[data-born] .maito-ghost-toasts-title {
+  animation: maito-ghost-toasts-in 200ms var(--gt-snap) 270ms backwards;
+}
+
+@keyframes maito-ghost-toasts-pop {
+  from { opacity: 0; transform: scale(.4) rotate(-30deg); }
+}
+
+@keyframes maito-ghost-toasts-in {
+  from { opacity: 0; transform: translateX(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-ghost-toasts-toast,
+  .maito-ghost-toasts-toast[data-leaving],
+  .maito-ghost-toasts-card,
+  .maito-ghost-toasts-card::after,
+  .maito-ghost-toasts-dot,
+  .maito-ghost-toasts-title { transition: none; }
+  .maito-ghost-toasts-toast[data-born] .maito-ghost-toasts-dot,
+  .maito-ghost-toasts-toast[data-born] .maito-ghost-toasts-title { animation: none; }
+}

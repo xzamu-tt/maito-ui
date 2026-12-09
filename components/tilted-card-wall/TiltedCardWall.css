@@ -1,0 +1,105 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-tilted-card-wall-stage{
+  --tcw-bg:var(--maito-surface,#ffffff);
+  --tcw-ink-2:var(--maito-ink-2,#6e6880);
+  --tcw-line:var(--maito-line,rgba(18,16,22,.08));
+  --tcw-haze:var(--maito-haze,#dccbf8);
+  --tcw-accent:var(--maito-accent,#8f3df2);
+  --tcw-indigo:var(--maito-indigo,#6b4cf6);
+  --tcw-orchid:var(--maito-orchid,#b25cf0);
+  --tcw-spring:cubic-bezier(.34,1.56,.64,1);
+  --tcw-quick:cubic-bezier(.22,1,.36,1);
+  --tcw-rz:-16deg;
+  box-sizing:border-box;position:relative;width:100%;
+  display:grid;place-items:center;padding:56px 16px 40px;
+  perspective:1400px;
+  font-family:inherit;font-weight:500;letter-spacing:-0.01em;
+}
+.maito-tilted-card-wall-plane{
+  box-sizing:border-box;width:clamp(260px,70vw,480px);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+  transform-style:preserve-3d;
+  transform:rotateX(52deg) rotateZ(var(--tcw-rz));
+}
+
+/* the cell is the still hit area; the card inside it moves */
+.maito-tilted-card-wall-cell{
+  all:unset;box-sizing:border-box;display:block;position:relative;
+  aspect-ratio:4/3;cursor:pointer;
+  transform-style:preserve-3d;-webkit-tap-highlight-color:transparent;
+  animation:maito-tilted-card-wall-arrive 460ms var(--tcw-spring) backwards;
+  animation-delay:var(--tcw-d,0ms);
+}
+@keyframes maito-tilted-card-wall-arrive{
+  from{opacity:0;transform:translate3d(0,14px,0) scale(.94)}
+}
+
+.maito-tilted-card-wall-card{
+  box-sizing:border-box;position:absolute;inset:0;display:block;
+  border-radius:16px;border:1px solid var(--tcw-line);background:var(--tcw-bg);
+  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  transform-origin:50% 100%;
+  transition:transform 460ms var(--tcw-spring);
+}
+/* aurora: only on the stood-up card */
+.maito-tilted-card-wall-card::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;opacity:0;
+  background:linear-gradient(135deg,var(--tcw-bg) 8%,var(--tcw-haze) 38%,var(--tcw-orchid) 72%,var(--tcw-indigo));
+  transition:opacity 180ms var(--tcw-quick);
+}
+/* deep shadow: fades in as the card leaves the plane */
+.maito-tilted-card-wall-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;
+  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  transition:opacity 180ms var(--tcw-quick);
+}
+.maito-tilted-card-wall-num{
+  position:absolute;left:12%;top:12%;z-index:1;
+  font-size:clamp(10px,2.6vw,13px);line-height:1;font-weight:600;
+  font-variant-numeric:tabular-nums;color:var(--tcw-ink-2);
+}
+
+/* hover: a whisper */
+@media (hover:hover){
+  .maito-tilted-card-wall-cell:hover .maito-tilted-card-wall-card{
+    transform:translateZ(5px);transition:transform 160ms var(--tcw-quick);
+  }
+  .maito-tilted-card-wall-cell:hover .maito-tilted-card-wall-card::after{opacity:.6}
+}
+/* stood up: hinge on the bottom edge and face the viewer */
+.maito-tilted-card-wall-cell.maito-tilted-card-wall-is-active .maito-tilted-card-wall-card{
+  transform:translateZ(10px) rotateZ(calc(var(--tcw-rz) * -1)) rotateX(-44deg) scale(1.06);
+  transition:transform 500ms var(--tcw-spring);
+}
+.maito-tilted-card-wall-is-active .maito-tilted-card-wall-card::before,
+.maito-tilted-card-wall-is-active .maito-tilted-card-wall-card::after{opacity:1}
+/* press: sink into the plane before the move (anticipation) */
+.maito-tilted-card-wall-cell:active .maito-tilted-card-wall-card{
+  transform:translateZ(-4px) scale(.97);transition:transform 120ms var(--tcw-quick);
+}
+.maito-tilted-card-wall-cell.maito-tilted-card-wall-is-active:active .maito-tilted-card-wall-card{
+  transform:translateZ(4px) rotateZ(calc(var(--tcw-rz) * -1)) rotateX(-36deg) scale(1.02);
+  transition:transform 120ms var(--tcw-quick);
+}
+.maito-tilted-card-wall-cell:active .maito-tilted-card-wall-card::after{opacity:0}
+
+.maito-tilted-card-wall-cell:focus-visible .maito-tilted-card-wall-card{
+  outline:2px solid var(--tcw-accent);outline-offset:3px;
+}
+.maito-tilted-card-wall-sr{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+@media (max-width:560px){
+  .maito-tilted-card-wall-plane{gap:8px}
+  .maito-tilted-card-wall-card{border-radius:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .maito-tilted-card-wall-cell{animation:none}
+  .maito-tilted-card-wall-card,
+  .maito-tilted-card-wall-card::before,
+  .maito-tilted-card-wall-card::after{transition:none}
+}

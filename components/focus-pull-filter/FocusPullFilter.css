@@ -1,0 +1,166 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-focus-pull-filter {
+  --fpf-bg: var(--maito-surface, #ffffff);
+  --fpf-ink: var(--maito-ink, #121016);
+  --fpf-ink-2: var(--maito-ink-2, #6e6880);
+  --fpf-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --fpf-haze: var(--maito-haze, #dccbf8);
+  --fpf-accent: var(--maito-accent, #8f3df2);
+  --fpf-indigo: var(--maito-indigo, #6b4cf6);
+  --fpf-orchid: var(--maito-orchid, #b25cf0);
+  --fpf-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+  --fpf-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Dips below the start before it overshoots the end: counter-move, pull, follow-through. */
+  --fpf-pull: cubic-bezier(0.5, -0.6, 0.3, 1.56);
+  --fpf-delay: 0ms;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--fpf-ink);
+}
+
+.maito-focus-pull-filter-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--fpf-line);
+  border-radius: 999px;
+  background: var(--fpf-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: inherit;
+  color: var(--fpf-ink);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.maito-focus-pull-filter-input::placeholder {
+  color: var(--fpf-ink-2);
+  opacity: 1;
+}
+
+.maito-focus-pull-filter-input:focus-visible {
+  outline: 2px solid var(--fpf-accent);
+  outline-offset: 2px;
+}
+
+.maito-focus-pull-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Out of focus: the item stays in its place, small and soft. */
+.maito-focus-pull-filter-item {
+  position: relative;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0.45;
+  filter: blur(2.5px);
+  transform: scale(0.92);
+  transition:
+    transform 480ms var(--fpf-pull) var(--fpf-delay),
+    filter 200ms var(--fpf-feedback) var(--fpf-delay),
+    opacity 200ms var(--fpf-feedback) var(--fpf-delay);
+}
+
+.maito-focus-pull-filter-on {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+.maito-focus-pull-filter-chip {
+  display: block;
+  padding: 0 14px;
+  height: 34px;
+  line-height: 32px;
+  box-sizing: border-box;
+  border: 1px solid var(--fpf-line);
+  border-radius: 999px;
+  background: var(--fpf-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  font-size: 14px;
+  white-space: nowrap;
+  transition: transform 420ms var(--fpf-spring);
+}
+
+.maito-focus-pull-filter-hit {
+  font-weight: inherit;
+  color: var(--fpf-accent);
+}
+
+@media (hover: hover) {
+  .maito-focus-pull-filter-on:hover .maito-focus-pull-filter-chip {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-focus-pull-filter-item:active .maito-focus-pull-filter-chip {
+  transform: scale(0.97);
+  box-shadow: 0 1px 1px rgba(59, 36, 102, 0.1);
+  transition: transform 140ms var(--fpf-feedback);
+}
+
+/* Keyboard position: a purple ring. */
+.maito-focus-pull-filter-active .maito-focus-pull-filter-chip {
+  outline: 2px solid var(--fpf-accent);
+  outline-offset: 2px;
+}
+
+/* Picked: an aurora rim lands on the chip. */
+.maito-focus-pull-filter-item::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(115deg, var(--fpf-bg) 0%, var(--fpf-haze) 28%, var(--fpf-orchid) 64%, var(--fpf-indigo) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transform: scale(1.14);
+  transition: opacity 160ms var(--fpf-feedback), transform 160ms var(--fpf-feedback);
+}
+
+.maito-focus-pull-filter-picked::before {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 160ms var(--fpf-feedback), transform 440ms var(--fpf-spring);
+}
+
+.maito-focus-pull-filter-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-focus-pull-filter-item,
+  .maito-focus-pull-filter-item::before,
+  .maito-focus-pull-filter-chip,
+  .maito-focus-pull-filter-item:active .maito-focus-pull-filter-chip,
+  .maito-focus-pull-filter-picked::before {
+    transition: none;
+  }
+}

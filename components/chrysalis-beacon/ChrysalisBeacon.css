@@ -1,0 +1,181 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-chrysalis-beacon-root {
+  --cb-bg: var(--maito-surface, #ffffff);
+  --cb-ink: var(--maito-ink, #121016);
+  --cb-ink-2: var(--maito-ink-2, #6e6880);
+  --cb-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --cb-haze: var(--maito-haze, #dccbf8);
+  --cb-accent: var(--maito-accent, #8f3df2);
+  --cb-indigo: var(--maito-indigo, #6b4cf6);
+  --cb-orchid: var(--maito-orchid, #b25cf0);
+  --cb-d: 32px;
+  --cb-w: 240px;
+  --cb-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --cb-out: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  display: inline-flex;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+.maito-chrysalis-beacon-root[data-size="compact"] { --cb-d: 24px; --cb-w: 208px; }
+.maito-chrysalis-beacon-root[data-size="large"] { --cb-d: 40px; --cb-w: 272px; }
+
+/* the beacon */
+.maito-chrysalis-beacon-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--cb-d);
+  height: var(--cb-d);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--cb-line);
+  border-radius: 999px;
+  background: var(--cb-bg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 420ms var(--cb-spring);
+}
+.maito-chrysalis-beacon-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  pointer-events: none;
+  transition: opacity 160ms var(--cb-out), transform 160ms var(--cb-out);
+}
+.maito-chrysalis-beacon-dot:hover { transform: translateY(-1px); }
+.maito-chrysalis-beacon-dot:active {
+  transform: scale(.97);
+  transition: transform 140ms var(--cb-out);
+}
+.maito-chrysalis-beacon-dot:active::before { opacity: .45; transform: scale(.9); }
+.maito-chrysalis-beacon-dot:focus-visible {
+  outline: 2px solid var(--cb-accent);
+  outline-offset: 3px;
+}
+
+/* resting core: full when new, small when read */
+.maito-chrysalis-beacon-core,
+.maito-chrysalis-beacon-aurora {
+  grid-area: 1 / 1;
+  border-radius: 999px;
+}
+.maito-chrysalis-beacon-core {
+  width: 37.5%;
+  height: 37.5%;
+  background: var(--cb-accent);
+  transition: transform 700ms ease-in-out, opacity 700ms ease-in-out;
+}
+.maito-chrysalis-beacon-root[data-seen] .maito-chrysalis-beacon-core {
+  transform: scale(.5);
+  opacity: .55;
+}
+.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-core {
+  transform: scale(.2);
+  opacity: 0;
+  transition: transform 160ms var(--cb-out), opacity 160ms var(--cb-out);
+}
+
+/* aurora: only while the hint is open */
+.maito-chrysalis-beacon-aurora {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(140deg, var(--cb-bg) 4%, var(--cb-haze) 30%, var(--cb-orchid) 64%, var(--cb-indigo) 96%);
+  opacity: 0;
+  transform: scale(.3);
+  transition: transform 180ms var(--cb-out), opacity 180ms var(--cb-out);
+}
+.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-aurora {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 460ms var(--cb-spring), opacity 160ms var(--cb-out);
+}
+
+/* the hint hatches out of the beacon */
+.maito-chrysalis-beacon-card {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  display: grid;
+  gap: 4px;
+  box-sizing: border-box;
+  width: min(var(--cb-w), calc(100vw - 32px));
+  margin-left: calc(min(var(--cb-w), calc(100vw - 32px)) / -2);
+  padding: 14px 16px;
+  border: 1px solid var(--cb-line);
+  border-radius: 16px;
+  background: var(--cb-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% calc(var(--cb-d) / -2 - 12px);
+  transform: translateY(-6px) scale(.2);
+  transition: transform 180ms var(--cb-out), opacity 140ms var(--cb-out);
+}
+.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-card {
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+  transition: transform 480ms var(--cb-spring) 70ms, opacity 160ms var(--cb-out) 70ms;
+}
+
+.maito-chrysalis-beacon-title,
+.maito-chrysalis-beacon-body {
+  display: block;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: transform 140ms var(--cb-out), opacity 140ms var(--cb-out);
+}
+.maito-chrysalis-beacon-title {
+  color: var(--cb-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.maito-chrysalis-beacon-body {
+  color: var(--cb-ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-title,
+.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-body {
+  opacity: 1;
+  transform: none;
+  transition: transform 420ms var(--cb-spring) 170ms, opacity 180ms var(--cb-out) 170ms;
+}
+.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-body { transition-delay: 210ms; }
+
+.maito-chrysalis-beacon-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-chrysalis-beacon-dot,
+  .maito-chrysalis-beacon-dot::before,
+  .maito-chrysalis-beacon-core,
+  .maito-chrysalis-beacon-aurora,
+  .maito-chrysalis-beacon-card,
+  .maito-chrysalis-beacon-title,
+  .maito-chrysalis-beacon-body,
+  .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-core,
+  .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-aurora,
+  .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-card,
+  .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-title,
+  .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-body { transition: none; }
+  .maito-chrysalis-beacon-dot:hover,
+  .maito-chrysalis-beacon-dot:active { transform: none; }
+}

@@ -1,0 +1,147 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-echo-history {
+  --eh-bg: var(--maito-surface, #ffffff);
+  --eh-ink: var(--maito-ink, #121016);
+  --eh-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --eh-haze: var(--maito-haze, #dccbf8);
+  --eh-accent: var(--maito-accent, #8f3df2);
+  --eh-indigo: var(--maito-indigo, #6b4cf6);
+  --eh-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  margin: auto;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--eh-ink);
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-echo-history-compact { width: min(100%, 200px); }
+
+/* rings: stacked discs, one per version, the oldest at the centre */
+.maito-echo-history-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--eh-line);
+  border-radius: 999px;
+  background: var(--eh-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  font: inherit;
+  cursor: pointer;
+  /* arrival: a ring springs out of the current one */
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-echo-history-ring:hover { border-color: var(--eh-haze); }
+.maito-echo-history-ring:active {
+  transform: scale(0.985);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-echo-history-current { cursor: default; }
+.maito-echo-history-current:hover { border-color: var(--eh-line); }
+.maito-echo-history-current:active { transform: none; }
+.maito-echo-history-dim { opacity: 0.4; }
+/* fold: swell out a little, then collapse under the restored ring */
+.maito-echo-history-off {
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 440ms cubic-bezier(0.5, -0.6, 0.7, 1), opacity 300ms ease-in 140ms;
+}
+
+/* the current version wears the aurora band */
+.maito-echo-history-aurora {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: conic-gradient(from 215deg, var(--eh-bg), var(--eh-haze), var(--eh-orchid), var(--eh-indigo), var(--eh-orchid), var(--eh-haze), var(--eh-bg));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease-in-out;
+}
+.maito-echo-history-current .maito-echo-history-aurora { opacity: 1; }
+
+.maito-echo-history-core {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 34%;
+  height: 34%;
+  margin: auto;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--eh-line);
+  border-radius: 999px;
+  background: var(--eh-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-echo-history-compact .maito-echo-history-core { font-size: 20px; }
+.maito-echo-history-core::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-echo-history-core:hover { transform: translateY(-1px); }
+.maito-echo-history-core:active {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-echo-history-core:active::before { opacity: 0.35; }
+.maito-echo-history-core[aria-disabled="true"] { cursor: default; }
+.maito-echo-history-core[aria-disabled="true"]:hover,
+.maito-echo-history-core[aria-disabled="true"]:active { transform: none; }
+
+/* the version number rolls */
+.maito-echo-history-num {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+.maito-echo-history-roll {
+  display: block;
+  transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-echo-history-digit {
+  display: block;
+  height: 1em;
+  text-align: center;
+}
+
+.maito-echo-history-ring:focus-visible,
+.maito-echo-history-core:focus-visible {
+  outline: 2px solid var(--eh-accent);
+  outline-offset: 2px;
+}
+
+.maito-echo-history-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-echo-history-ring,
+  .maito-echo-history-off,
+  .maito-echo-history-aurora,
+  .maito-echo-history-core,
+  .maito-echo-history-core::before,
+  .maito-echo-history-roll { transition: none; }
+}

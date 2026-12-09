@@ -1,0 +1,123 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-clone-trail-undo-root {
+  --ctu-bg: var(--maito-surface, #ffffff);
+  --ctu-mist: var(--maito-mist, #fbfaff);
+  --ctu-ink-2: var(--maito-ink-2, #6e6880);
+  --ctu-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ctu-haze: var(--maito-haze, #dccbf8);
+  --ctu-accent: var(--maito-accent, #8f3df2);
+  --ctu-indigo: var(--maito-indigo, #6b4cf6);
+  --ctu-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  width: min(348px, 100%);
+  padding: 10px 16px;
+  background: var(--ctu-bg);
+  border: 1px solid var(--ctu-line);
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+}
+.maito-clone-trail-undo-track {
+  position: relative;
+  display: flex;
+  height: 36px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+.maito-clone-trail-undo-slot {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(var(--s));
+  opacity: var(--o);
+  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1) var(--d), opacity 180ms cubic-bezier(.22, 1, .36, 1) var(--d);
+}
+.maito-clone-trail-undo-cube {
+  display: block;
+  width: 100%;
+  max-width: 24px;
+  overflow: visible;
+  stroke: var(--ctu-ink-2);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.maito-clone-trail-undo-face-t { fill: var(--ctu-bg); }
+.maito-clone-trail-undo-face-l { fill: var(--ctu-mist); }
+.maito-clone-trail-undo-face-r { fill: var(--ctu-line); }
+.maito-clone-trail-undo-future .maito-clone-trail-undo-cube {
+  fill: none;
+  stroke-dasharray: 2 2.4;
+}
+.maito-clone-trail-undo-future .maito-clone-trail-undo-face-t,
+.maito-clone-trail-undo-future .maito-clone-trail-undo-face-l,
+.maito-clone-trail-undo-future .maito-clone-trail-undo-face-r { fill: none; }
+
+.maito-clone-trail-undo-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / 13);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  outline: none;
+  cursor: grab;
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-clone-trail-undo-head:focus-visible {
+  outline: 2px solid var(--ctu-accent);
+  outline-offset: 3px;
+}
+.maito-clone-trail-undo-drag {
+  cursor: grabbing;
+  transition: none;
+}
+.maito-clone-trail-undo-hop {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  transform-origin: 50% 85%;
+}
+.maito-clone-trail-undo-now {
+  stroke: var(--ctu-bg);
+  stroke-width: 0.8;
+  transform-origin: 50% 85%;
+  filter: drop-shadow(0 4px 5px rgba(59, 36, 102, 0.3));
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), filter 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-clone-trail-undo-head:hover .maito-clone-trail-undo-now { transform: translateY(-1.5px); }
+.maito-clone-trail-undo-drag .maito-clone-trail-undo-now,
+.maito-clone-trail-undo-head:active .maito-clone-trail-undo-now {
+  transform: scale(.97);
+  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.34));
+  transition-duration: 140ms, 140ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.maito-clone-trail-undo-g0 { stop-color: var(--ctu-bg); }
+.maito-clone-trail-undo-g1 { stop-color: var(--ctu-haze); }
+.maito-clone-trail-undo-g2 { stop-color: var(--ctu-orchid); }
+.maito-clone-trail-undo-g3 { stop-color: var(--ctu-indigo); }
+
+.maito-clone-trail-undo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-clone-trail-undo-slot,
+  .maito-clone-trail-undo-head,
+  .maito-clone-trail-undo-now { transition: none; }
+}

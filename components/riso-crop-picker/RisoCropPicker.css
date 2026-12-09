@@ -1,0 +1,202 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-riso-crop-picker {
+  --rcp-bg: var(--maito-surface, #ffffff);
+  --rcp-mist: var(--maito-mist, #fbfaff);
+  --rcp-ink: var(--maito-ink, #121016);
+  --rcp-ink-2: var(--maito-ink-2, #6e6880);
+  --rcp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --rcp-haze: var(--maito-haze, #dccbf8);
+  --rcp-accent: var(--maito-accent, #8f3df2);
+  --rcp-indigo: var(--maito-indigo, #6b4cf6);
+  --rcp-orchid: var(--maito-orchid, #b25cf0);
+  --rcp-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+  --rcp-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--rcp-line);
+  border-radius: 16px;
+  background: var(--rcp-mist);
+  color: var(--rcp-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.maito-riso-crop-picker-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 200ms var(--rcp-feedback);
+}
+
+.maito-riso-crop-picker-frame[data-ready] {
+  opacity: 1;
+}
+
+.maito-riso-crop-picker-shadow,
+.maito-riso-crop-picker-box,
+.maito-riso-crop-picker-ring {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+
+/* The soft far shadow is its own layer, so a press can tighten it with opacity. */
+.maito-riso-crop-picker-shadow {
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  pointer-events: none;
+  transition: opacity 700ms ease-in-out;
+}
+
+.maito-riso-crop-picker-frame[data-held] .maito-riso-crop-picker-shadow {
+  opacity: 0.3;
+  transition: opacity 160ms var(--rcp-feedback);
+}
+
+.maito-riso-crop-picker-box {
+  border: 1px solid var(--rcp-ink-2);
+  background: var(--rcp-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  cursor: grab;
+  outline: none;
+}
+
+.maito-riso-crop-picker-frame[data-held] .maito-riso-crop-picker-box {
+  cursor: grabbing;
+}
+
+.maito-riso-crop-picker-box:focus-visible {
+  outline: 2px solid var(--rcp-accent);
+  outline-offset: 3px;
+}
+
+/* Aurora edge: only while the region is held, then it fades as the frame settles. */
+.maito-riso-crop-picker-ring {
+  padding: 2px;
+  background: linear-gradient(135deg, var(--rcp-bg), var(--rcp-haze) 28%, var(--rcp-orchid) 62%, var(--rcp-indigo));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 800ms ease-in-out;
+}
+
+.maito-riso-crop-picker-frame[data-held] .maito-riso-crop-picker-ring {
+  opacity: 1;
+  transition: opacity 140ms var(--rcp-feedback);
+}
+
+.maito-riso-crop-picker-handle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+}
+
+.maito-riso-crop-picker-handle::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1.5px solid var(--rcp-ink);
+  border-radius: 999px;
+  background: var(--rcp-bg);
+  transition: transform 440ms var(--rcp-spring);
+}
+
+.maito-riso-crop-picker-handle[data-corner="nw"] { top: 3px; left: 3px; cursor: nwse-resize; }
+.maito-riso-crop-picker-handle[data-corner="ne"] { top: 3px; right: 3px; cursor: nesw-resize; }
+.maito-riso-crop-picker-handle[data-corner="se"] { bottom: 3px; right: 3px; cursor: nwse-resize; }
+.maito-riso-crop-picker-handle[data-corner="sw"] { bottom: 3px; left: 3px; cursor: nesw-resize; }
+
+/* On release the corners spring back one after the other. */
+.maito-riso-crop-picker-handle[data-corner="ne"]::after { transition-delay: 35ms; }
+.maito-riso-crop-picker-handle[data-corner="se"]::after { transition-delay: 70ms; }
+.maito-riso-crop-picker-handle[data-corner="sw"]::after { transition-delay: 105ms; }
+
+.maito-riso-crop-picker-handle:hover::after {
+  transform: scale(1.15);
+}
+
+.maito-riso-crop-picker-frame[data-held] .maito-riso-crop-picker-handle::after {
+  border-color: var(--rcp-accent);
+  transform: scale(1.35);
+  transition: transform 160ms var(--rcp-feedback);
+  transition-delay: 0ms;
+}
+
+.maito-riso-crop-picker-size {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  display: flex;
+  padding: 0 9px;
+  border: 1px solid var(--rcp-line);
+  border-radius: 999px;
+  background: var(--rcp-bg);
+  color: var(--rcp-ink);
+  font-size: 12px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.maito-riso-crop-picker-size[data-inside] {
+  top: 10px;
+  bottom: auto;
+  left: 10px;
+}
+
+.maito-riso-crop-picker-times {
+  margin: 0 4px;
+  color: var(--rcp-ink-2);
+}
+
+.maito-riso-crop-picker-digit {
+  display: inline-block;
+  height: 22px;
+  overflow: hidden;
+}
+
+.maito-riso-crop-picker-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 180ms var(--rcp-feedback);
+}
+
+.maito-riso-crop-picker-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-riso-crop-picker-frame,
+  .maito-riso-crop-picker-shadow,
+  .maito-riso-crop-picker-ring,
+  .maito-riso-crop-picker-handle::after,
+  .maito-riso-crop-picker-reel,
+  .maito-riso-crop-picker-frame[data-held] .maito-riso-crop-picker-shadow,
+  .maito-riso-crop-picker-frame[data-held] .maito-riso-crop-picker-ring,
+  .maito-riso-crop-picker-frame[data-held] .maito-riso-crop-picker-handle::after {
+    transition: none;
+  }
+}

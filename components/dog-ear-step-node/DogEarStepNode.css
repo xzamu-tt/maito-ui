@@ -1,0 +1,128 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-dog-ear-step-node-root {
+  --des-bg: var(--maito-surface, #ffffff);
+  --des-mist: var(--maito-mist, #fbfaff);
+  --des-ink: var(--maito-ink, #121016);
+  --des-ink-2: var(--maito-ink-2, #6e6880);
+  --des-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --des-haze: var(--maito-haze, #dccbf8);
+  --des-accent: var(--maito-accent, #8f3df2);
+  --des-indigo: var(--maito-indigo, #6b4cf6);
+  --des-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: 24px 16px;
+  background: var(--des-mist);
+  color: var(--des-ink);
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}
+
+.maito-dog-ear-step-node-step {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  padding: 20px 64px 20px 20px;
+  border: 1px solid var(--des-line);
+  border-radius: 16px;
+  background: var(--des-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+}
+
+.maito-dog-ear-step-node-compact {
+  width: min(220px, 100%);
+  padding: 14px 60px 14px 16px;
+}
+
+.maito-dog-ear-step-node-kind {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--des-ink-2);
+}
+
+.maito-dog-ear-step-node-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.maito-dog-ear-step-node-compact .maito-dog-ear-step-node-title {
+  font-size: 14px;
+}
+
+/* the corner: a square button whose drawing scales from the card's corner */
+.maito-dog-ear-step-node-ear {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.maito-dog-ear-step-node-ear:active {
+  cursor: grabbing;
+}
+
+.maito-dog-ear-step-node-ear:focus-visible {
+  outline: 2px solid var(--des-accent);
+  outline-offset: 3px;
+}
+
+.maito-dog-ear-step-node-ear svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.maito-dog-ear-step-node-hole {
+  fill: var(--des-mist);
+}
+
+.maito-dog-ear-step-node-flap {
+  fill: var(--des-bg);
+  stroke: var(--des-line);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  filter: drop-shadow(-1px 2px 3px rgba(59, 36, 102, 0.22));
+}
+
+.maito-dog-ear-step-node-aurora {
+  pointer-events: none;
+}
+
+.maito-dog-ear-step-node-aurora-a { stop-color: var(--des-bg); }
+.maito-dog-ear-step-node-aurora-b { stop-color: var(--des-haze); }
+.maito-dog-ear-step-node-aurora-c { stop-color: var(--des-orchid); }
+.maito-dog-ear-step-node-aurora-d { stop-color: var(--des-indigo); }
+
+.maito-dog-ear-step-node-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

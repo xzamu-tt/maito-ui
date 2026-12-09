@@ -1,0 +1,238 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-thought-hand {
+  --th-bg: var(--maito-surface, #ffffff);
+  --th-mist: var(--maito-mist, #fbfaff);
+  --th-ink: var(--maito-ink, #121016);
+  --th-ink-2: var(--maito-ink-2, #6e6880);
+  --th-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --th-haze: var(--maito-haze, #dccbf8);
+  --th-accent: var(--maito-accent, #8f3df2);
+  --th-indigo: var(--maito-indigo, #6b4cf6);
+  --th-orchid: var(--maito-orchid, #b25cf0);
+  --th-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --th-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --th-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 276px;
+  overflow-x: clip;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--th-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Deck: the pill the hand is dealt from */
+.maito-thought-hand-deck {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 50;
+  height: 44px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 14px;
+  border: 1px solid var(--th-line);
+  border-radius: 999px;
+  background: var(--th-bg);
+  box-shadow: var(--th-shadow);
+  color: var(--th-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: transform 420ms var(--th-spring), filter 160ms var(--th-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-thought-hand-deck:hover {
+  transform: translateX(-50%) translateY(-1px);
+}
+.maito-thought-hand-deck:active {
+  transform: translateX(-50%) scale(0.97);
+  filter: brightness(0.98);
+  transition-duration: 140ms;
+  transition-timing-function: var(--th-ease);
+}
+.maito-thought-hand-deck:focus-visible,
+.maito-thought-hand-card:focus-visible {
+  outline: 2px solid var(--th-accent);
+  outline-offset: 3px;
+}
+
+.maito-thought-hand-pile {
+  position: relative;
+  width: 20px;
+  height: 22px;
+  flex: none;
+}
+.maito-thought-hand-pile i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 14px;
+  height: 18px;
+  border: 1px solid var(--th-line);
+  border-radius: 4px;
+  background: var(--th-mist);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  transition: transform 420ms var(--th-spring), opacity 160ms linear;
+}
+.maito-thought-hand-pile i:nth-child(2) { transform: translate(3px, -2px); }
+.maito-thought-hand-pile i:nth-child(3) { transform: translate(6px, -4px); background: var(--th-bg); }
+/* Anticipation: the pile squares up under the press before the deal. */
+.maito-thought-hand-deck:active .maito-thought-hand-pile i {
+  transform: translate(3px, -1px);
+  transition-duration: 140ms;
+  transition-timing-function: var(--th-ease);
+}
+/* Dealt: the top cards have left the pile. */
+.maito-thought-hand[data-open] .maito-thought-hand-pile i:nth-child(2) {
+  transform: translate(3px, -9px);
+  opacity: 0;
+}
+.maito-thought-hand[data-open] .maito-thought-hand-pile i:nth-child(3) {
+  transform: translate(6px, -14px);
+  opacity: 0;
+}
+
+.maito-thought-hand-chev {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--th-mist);
+  transition: transform 460ms var(--th-spring);
+}
+.maito-thought-hand-chev svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--th-ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.maito-thought-hand[data-open] .maito-thought-hand-chev {
+  transform: rotate(180deg);
+}
+
+/* Cards */
+.maito-thought-hand-list {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.maito-thought-hand-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 104px;
+  height: 146px;
+  border-radius: 16px;
+  /* gather: straight back into the deck */
+  transition: transform 420ms var(--th-ease), opacity 120ms linear;
+  will-change: transform;
+}
+.maito-thought-hand[data-open] .maito-thought-hand-card {
+  /* deal: spring out with overshoot */
+  transition: transform 500ms var(--th-spring), opacity 120ms linear;
+  pointer-events: auto;
+  cursor: default;
+}
+.maito-thought-hand-face {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px;
+  border: 1px solid var(--th-line);
+  border-radius: 16px;
+  background: var(--th-bg);
+  background-clip: padding-box;
+  box-shadow: var(--th-shadow);
+  transition: transform 420ms var(--th-spring);
+}
+/* Aurora ring: only on the card in hand. */
+.maito-thought-hand-face::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  padding: 3px;
+  border-radius: 19px;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  background: linear-gradient(135deg, var(--th-bg), var(--th-haze) 30%, var(--th-orchid) 65%, var(--th-indigo));
+  opacity: 0;
+  transition: opacity 180ms var(--th-ease);
+}
+.maito-thought-hand-card[data-active] .maito-thought-hand-face {
+  transform: translateY(-12px) scale(1.04);
+}
+.maito-thought-hand-card[data-active] .maito-thought-hand-face::before {
+  opacity: 1;
+}
+.maito-thought-hand-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--th-line);
+  border-radius: 999px;
+  background: var(--th-mist);
+  color: var(--th-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.maito-thought-hand-card[data-active] .maito-thought-hand-badge {
+  color: var(--th-accent);
+}
+.maito-thought-hand-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.maito-thought-hand-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-thought-hand-deck,
+  .maito-thought-hand-pile i,
+  .maito-thought-hand-chev,
+  .maito-thought-hand-card,
+  .maito-thought-hand[data-open] .maito-thought-hand-card,
+  .maito-thought-hand-face,
+  .maito-thought-hand-face::before {
+    transition: none !important;
+  }
+}

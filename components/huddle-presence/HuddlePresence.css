@@ -1,0 +1,122 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-huddle-presence-root {
+  --hp-bg: var(--maito-surface, #ffffff);
+  --hp-ink: var(--maito-ink, #121016);
+  --hp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --hp-haze: var(--maito-haze, #dccbf8);
+  --hp-accent: var(--maito-accent, #8f3df2);
+  --hp-indigo: var(--maito-indigo, #6b4cf6);
+  --hp-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 76px;
+  margin: 0 auto;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--hp-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-huddle-presence-av {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transform: translate3d(var(--hp-x, 0px), 0, 0);
+  will-change: transform;
+}
+
+.maito-huddle-presence-av:focus-visible {
+  outline: 2px solid var(--hp-accent);
+  outline-offset: 4px;
+}
+
+.maito-huddle-presence-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: maito-huddle-presence-in 440ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(var(--hp-i, 0) * 40ms);
+}
+
+.maito-huddle-presence-av:hover .maito-huddle-presence-body {
+  transform: translateY(-2px);
+}
+
+.maito-huddle-presence-av:active .maito-huddle-presence-body {
+  transform: scale(0.97);
+}
+
+.maito-huddle-presence-av[aria-pressed="true"] .maito-huddle-presence-body {
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-huddle-presence-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--hp-bg);
+  box-shadow: 0 0 0 1px var(--hp-line), 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  font-size: 15px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* aurora ring: only on the followed avatar */
+.maito-huddle-presence-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--hp-bg), var(--hp-haze) 30%, var(--hp-orchid) 65%, var(--hp-indigo));
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-huddle-presence-av[aria-pressed="true"] .maito-huddle-presence-ring {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-huddle-presence-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes maito-huddle-presence-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-huddle-presence-body,
+  .maito-huddle-presence-ring,
+  .maito-huddle-presence-av[aria-pressed="true"] .maito-huddle-presence-body,
+  .maito-huddle-presence-av[aria-pressed="true"] .maito-huddle-presence-ring {
+    transition: none;
+    animation: none;
+  }
+}

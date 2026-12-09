@@ -1,0 +1,102 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ponder-button {
+  --pb-bg: var(--maito-surface, #ffffff);
+  --pb-ink: var(--maito-ink, #121016);
+  --pb-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --pb-haze: var(--maito-haze, #dccbf8);
+  --pb-accent: var(--maito-accent, #8f3df2);
+  --pb-indigo: var(--maito-indigo, #6b4cf6);
+  --pb-orchid: var(--maito-orchid, #b25cf0);
+  --pb-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --pb-feedback: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.maito-ponder-button-go {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 232px;
+  max-width: 100%;
+  height: 52px;
+  padding: 0 28px;
+  border: 1px solid var(--pb-line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--pb-bg);
+  color: var(--pb-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* release springs back */
+  transition: transform 450ms var(--pb-spring);
+}
+@media (hover: hover) {
+  .maito-ponder-button-go:hover { transform: translateY(-1px); }
+}
+/* press commits */
+.maito-ponder-button-go[data-phase="hold"] {
+  transform: scale(.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 4px 10px -6px rgba(59, 36, 102, .22);
+  transition: transform 140ms var(--pb-feedback);
+}
+/* confirmed: the button lets go of the press with one overshoot */
+.maito-ponder-button-go[data-phase="done"] { animation: maito-ponder-button-pop 480ms var(--pb-spring); }
+.maito-ponder-button-go:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 3px; }
+
+/* aurora: only while the hold fills and on the confirmed moment */
+.maito-ponder-button-fill {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pb-bg), var(--pb-haze) 30%, var(--pb-orchid) 74%, var(--pb-indigo));
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+.maito-ponder-button-go[data-phase="clear"] .maito-ponder-button-fill { opacity: 0; transition: opacity 700ms ease-in-out; }
+
+.maito-ponder-button-face { position: relative; display: grid; place-items: center; height: 100%; }
+.maito-ponder-button-label {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: transform 440ms var(--pb-spring), opacity 160ms var(--pb-feedback);
+}
+.maito-ponder-button-done { opacity: 0; transform: translateY(130%); }
+.maito-ponder-button-go[data-phase="done"] .maito-ponder-button-label { opacity: 0; transform: translateY(-130%); }
+.maito-ponder-button-go[data-phase="done"] .maito-ponder-button-done { opacity: 1; transform: translateY(0); transition-delay: 40ms; }
+.maito-ponder-button-ok { flex: none; transform: scale(.4); transition: transform 440ms var(--pb-spring); }
+.maito-ponder-button-go[data-phase="done"] .maito-ponder-button-ok { transform: scale(1); transition-delay: 80ms; }
+
+@keyframes maito-ponder-button-pop {
+  from { transform: scale(.97); }
+  55% { transform: scale(1.035); }
+  to { transform: scale(1); }
+}
+
+.maito-ponder-button-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-ponder-button-go,
+  .maito-ponder-button-go[data-phase],
+  .maito-ponder-button-go[data-phase] .maito-ponder-button-fill,
+  .maito-ponder-button-go[data-phase] .maito-ponder-button-label,
+  .maito-ponder-button-go[data-phase] .maito-ponder-button-ok { transition: none; animation: none; }
+}

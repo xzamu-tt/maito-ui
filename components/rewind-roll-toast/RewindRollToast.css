@@ -1,0 +1,288 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-rewind-roll-toast {
+  --rrt-bg: var(--maito-surface, #ffffff);
+  --rrt-ink: var(--maito-ink, #121016);
+  --rrt-ink-2: var(--maito-ink-2, #6e6880);
+  --rrt-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --rrt-haze: var(--maito-haze, #dccbf8);
+  --rrt-accent: var(--maito-accent, #8f3df2);
+  --rrt-indigo: var(--maito-indigo, #6b4cf6);
+  --rrt-orchid: var(--maito-orchid, #b25cf0);
+  --rrt-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --rrt-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+  --rrt-dur: 6000ms;
+  --rrt-from: 1;
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(100%, 380px);
+  padding: 9px 9px 12px 18px;
+  overflow: hidden;
+  border: 1px solid var(--rrt-line);
+  border-radius: 16px;
+  background: var(--rrt-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  color: var(--rrt-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  transition: transform 200ms var(--rrt-feedback), opacity 200ms var(--rrt-feedback);
+  animation: maito-rewind-roll-toast-in 460ms var(--rrt-spring) backwards;
+}
+
+.maito-rewind-roll-toast[data-state="done"] {
+  animation: maito-rewind-roll-toast-bump 620ms linear;
+}
+
+.maito-rewind-roll-toast[data-state="out"] {
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  animation: none;
+}
+
+/* Message and confirmation share one line; they roll past each other. */
+.maito-rewind-roll-toast-text {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.maito-rewind-roll-toast-msg,
+.maito-rewind-roll-toast-done {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: transform 420ms var(--rrt-spring), opacity 180ms var(--rrt-feedback);
+}
+
+.maito-rewind-roll-toast-done {
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(110%);
+}
+
+.maito-rewind-roll-toast[data-state="done"] .maito-rewind-roll-toast-msg {
+  opacity: 0;
+  transform: translateY(-110%);
+}
+
+.maito-rewind-roll-toast[data-state="done"] .maito-rewind-roll-toast-done {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 40ms;
+}
+
+.maito-rewind-roll-toast[data-state="expired"] .maito-rewind-roll-toast-msg {
+  opacity: 0.55;
+}
+
+.maito-rewind-roll-toast-secs {
+  flex: none;
+  color: var(--rrt-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-rewind-roll-toast-undo {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  height: 32px;
+  margin: 0;
+  padding: 0 14px;
+  overflow: hidden;
+  border: 1px solid var(--rrt-line);
+  border-radius: 999px;
+  background: var(--rrt-bg);
+  color: var(--rrt-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 400ms var(--rrt-spring), opacity 200ms var(--rrt-feedback);
+}
+
+.maito-rewind-roll-toast-undo:disabled {
+  cursor: default;
+}
+
+.maito-rewind-roll-toast-undo:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.maito-rewind-roll-toast-undo:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: 120ms;
+  transition-timing-function: var(--rrt-feedback);
+}
+
+.maito-rewind-roll-toast-undo:focus-visible {
+  outline: 2px solid var(--rrt-accent);
+  outline-offset: 2px;
+}
+
+.maito-rewind-roll-toast[data-state="expired"] .maito-rewind-roll-toast-undo {
+  opacity: 0.4;
+}
+
+/* Aurora: only on the confirmed moment. */
+.maito-rewind-roll-toast-undo::before,
+.maito-rewind-roll-toast-fill::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(115deg, var(--rrt-bg) -45%, var(--rrt-haze) -10%, var(--rrt-orchid) 45%, var(--rrt-indigo) 100%);
+  opacity: 0;
+  transition: opacity 200ms var(--rrt-feedback);
+}
+
+.maito-rewind-roll-toast[data-state="done"] .maito-rewind-roll-toast-undo::before,
+.maito-rewind-roll-toast[data-state="done"] .maito-rewind-roll-toast-fill::after {
+  opacity: 1;
+}
+
+.maito-rewind-roll-toast-label,
+.maito-rewind-roll-toast-check {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  transition: transform 420ms var(--rrt-spring), opacity 180ms var(--rrt-feedback);
+}
+
+.maito-rewind-roll-toast-check {
+  color: var(--rrt-bg);
+  opacity: 0;
+  transform: translateY(160%);
+}
+
+.maito-rewind-roll-toast[data-state="done"] .maito-rewind-roll-toast-label {
+  opacity: 0;
+  transform: translateY(-160%);
+}
+
+.maito-rewind-roll-toast[data-state="done"] .maito-rewind-roll-toast-check {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 80ms;
+}
+
+/* The line is the time left. It runs out toward the left and rewinds on undo. */
+.maito-rewind-roll-toast-track {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: var(--rrt-line);
+}
+
+.maito-rewind-roll-toast-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--rrt-ink);
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+  transition: transform 260ms var(--rrt-feedback);
+}
+
+.maito-rewind-roll-toast[data-state="count"] .maito-rewind-roll-toast-fill {
+  transform: scaleX(0);
+  transition: transform var(--rrt-dur) linear;
+}
+
+.maito-rewind-roll-toast[data-state="expired"] .maito-rewind-roll-toast-fill,
+.maito-rewind-roll-toast[data-state="out"] .maito-rewind-roll-toast-fill {
+  transform: scaleX(0);
+  transition: none;
+}
+
+.maito-rewind-roll-toast[data-state="done"] .maito-rewind-roll-toast-fill {
+  animation: maito-rewind-roll-toast-rewind 620ms linear backwards;
+}
+
+@keyframes maito-rewind-roll-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+/* Anticipation: the line slips a little further. Main move: it whips back to full. */
+@keyframes maito-rewind-roll-toast-rewind {
+  0% {
+    transform: scaleX(var(--rrt-from));
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  22% {
+    transform: scaleX(calc(var(--rrt-from) * 0.86));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  60%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Follow-through: the toast takes the hit when the line reaches the end, then rests. */
+@keyframes maito-rewind-roll-toast-bump {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  22% {
+    transform: translateX(-2px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  60% {
+    transform: translateX(3px);
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-rewind-roll-toast,
+  .maito-rewind-roll-toast[data-state="done"],
+  .maito-rewind-roll-toast[data-state="done"] .maito-rewind-roll-toast-fill {
+    animation: none;
+  }
+
+  .maito-rewind-roll-toast,
+  .maito-rewind-roll-toast-msg,
+  .maito-rewind-roll-toast-done,
+  .maito-rewind-roll-toast-undo,
+  .maito-rewind-roll-toast-undo::before,
+  .maito-rewind-roll-toast-label,
+  .maito-rewind-roll-toast-check,
+  .maito-rewind-roll-toast-fill,
+  .maito-rewind-roll-toast-fill::after,
+  .maito-rewind-roll-toast[data-state="count"] .maito-rewind-roll-toast-fill,
+  .maito-rewind-roll-toast[data-state="done"] .maito-rewind-roll-toast-done,
+  .maito-rewind-roll-toast[data-state="done"] .maito-rewind-roll-toast-check {
+    transition: none;
+  }
+
+  .maito-rewind-roll-toast[data-state="count"] .maito-rewind-roll-toast-fill {
+    transform: scaleX(1);
+  }
+
+  .maito-rewind-roll-toast-undo:hover:not(:disabled),
+  .maito-rewind-roll-toast-undo:active:not(:disabled) {
+    transform: none;
+  }
+}

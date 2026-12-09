@@ -1,0 +1,201 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-paper-overlap-filter {
+  --pof-bg: var(--maito-surface, #ffffff);
+  --pof-ink: var(--maito-ink, #121016);
+  --pof-ink-2: var(--maito-ink-2, #6e6880);
+  --pof-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --pof-haze: var(--maito-haze, #dccbf8);
+  --pof-accent: var(--maito-accent, #8f3df2);
+  --pof-indigo: var(--maito-indigo, #6b4cf6);
+  --pof-orchid: var(--maito-orchid, #b25cf0);
+  --pof-d: 128px;
+  --pof-nx: 0px;
+  --pof-ny: 0px;
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 340px;
+  margin: 0 auto;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--pof-ink);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.maito-paper-overlap-filter-disc,
+.maito-paper-overlap-filter-tag,
+.maito-paper-overlap-filter-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.maito-paper-overlap-filter-disc {
+  width: var(--pof-d);
+  height: var(--pof-d);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-paper-overlap-filter-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--pof-line);
+  border-radius: 999px;
+  background: var(--pof-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* The wide shadow lives on its own layer so a press can tighten it with opacity. */
+.maito-paper-overlap-filter-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .maito-paper-overlap-filter-disc:hover .maito-paper-overlap-filter-face {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-paper-overlap-filter-disc.maito-paper-overlap-filter-is-held {
+  cursor: grabbing;
+}
+
+.maito-paper-overlap-filter-disc.maito-paper-overlap-filter-is-held .maito-paper-overlap-filter-face {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-paper-overlap-filter-is-held .maito-paper-overlap-filter-face::after {
+  opacity: 0.3;
+}
+
+.maito-paper-overlap-filter-disc:focus-visible .maito-paper-overlap-filter-face {
+  outline: 2px solid var(--pof-accent);
+  outline-offset: 3px;
+}
+
+.maito-paper-overlap-filter-face.maito-paper-overlap-filter-is-give {
+  animation: maito-paper-overlap-filter-give 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes maito-paper-overlap-filter-give {
+  0% { transform: translate(0, 0); }
+  26% { transform: translate(var(--pof-nx), var(--pof-ny)); }
+  100% { transform: translate(0, 0); }
+}
+
+.maito-paper-overlap-filter-ink {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.maito-paper-overlap-filter-s1 { stop-color: var(--pof-bg); }
+.maito-paper-overlap-filter-s2 { stop-color: var(--pof-haze); }
+.maito-paper-overlap-filter-s3 { stop-color: var(--pof-orchid); }
+.maito-paper-overlap-filter-s4 { stop-color: var(--pof-indigo); }
+
+.maito-paper-overlap-filter-lens {
+  opacity: 0.9;
+}
+
+.maito-paper-overlap-filter-core {
+  fill: var(--pof-indigo);
+  opacity: 0.55;
+}
+
+.maito-paper-overlap-filter-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.maito-paper-overlap-filter-tag-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.maito-paper-overlap-filter-tag-num {
+  font-size: 13px;
+  color: var(--pof-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-paper-overlap-filter-pill {
+  pointer-events: none;
+}
+
+.maito-paper-overlap-filter-pill-face {
+  display: block;
+  padding: 4px 10px;
+  border: 1px solid var(--pof-line);
+  border-radius: 999px;
+  background: var(--pof-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-paper-overlap-filter-is-on > .maito-paper-overlap-filter-pill-face {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-paper-overlap-filter-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-paper-overlap-filter-face,
+  .maito-paper-overlap-filter-face::after,
+  .maito-paper-overlap-filter-pill-face,
+  .maito-paper-overlap-filter-is-on > .maito-paper-overlap-filter-pill-face {
+    transition: none;
+  }
+
+  .maito-paper-overlap-filter-face.maito-paper-overlap-filter-is-give {
+    animation: none;
+  }
+}

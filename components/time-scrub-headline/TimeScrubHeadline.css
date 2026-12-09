@@ -1,0 +1,134 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-time-scrub-headline-root {
+  --tsh-bg: var(--maito-surface, #ffffff);
+  --tsh-ink: var(--maito-ink, #121016);
+  --tsh-ink-2: var(--maito-ink-2, #6e6880);
+  --tsh-haze: var(--maito-haze, #dccbf8);
+  --tsh-accent: var(--maito-accent, #8f3df2);
+  --tsh-indigo: var(--maito-indigo, #6b4cf6);
+  --tsh-orchid: var(--maito-orchid, #b25cf0);
+  --tsh-step: 22px;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 16px 20px 20px;
+  border-radius: 16px;
+  color: var(--tsh-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.maito-time-scrub-headline-root:focus-visible {
+  outline: 2px solid var(--tsh-accent);
+  outline-offset: 2px;
+}
+
+/* the number: hover whispers, press commits, release springs back */
+.maito-time-scrub-headline-num {
+  display: block;
+  font-size: clamp(52px, 15vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-time-scrub-headline-root:hover .maito-time-scrub-headline-num {
+  transform: translateY(-1px);
+}
+.maito-time-scrub-headline-root.maito-time-scrub-headline-dragging .maito-time-scrub-headline-num {
+  transform: scale(.97);
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-time-scrub-headline-pull,
+.maito-time-scrub-headline-digits {
+  display: inline-block;
+}
+.maito-time-scrub-headline-slot {
+  position: relative;
+  display: inline-block;
+}
+.maito-time-scrub-headline-sp {
+  width: .26em;
+}
+.maito-time-scrub-headline-ch {
+  display: inline-block;
+}
+.maito-time-scrub-headline-out {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* the rail: twelve ticks and one aurora thumb */
+.maito-time-scrub-headline-rail {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(var(--tsh-step) * 11 + 4px);
+  height: 12px;
+}
+.maito-time-scrub-headline-tick {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--tsh-ink-2);
+  opacity: .32;
+}
+.maito-time-scrub-headline-thumb {
+  position: absolute;
+  left: -7px;
+  top: 0;
+  width: 18px;
+  height: 12px;
+}
+.maito-time-scrub-headline-pill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--tsh-bg);
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--tsh-bg) -10%, var(--tsh-haze) 18%, var(--tsh-orchid) 58%, var(--tsh-indigo) 100%);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 460ms ease-in-out;
+}
+.maito-time-scrub-headline-dragging .maito-time-scrub-headline-pill {
+  transform: scale(1.22, .8);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .14), 0 3px 8px -4px rgba(59, 36, 102, .28);
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), box-shadow 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-time-scrub-headline-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-time-scrub-headline-num,
+  .maito-time-scrub-headline-pill {
+    transition: none;
+  }
+  .maito-time-scrub-headline-root:hover .maito-time-scrub-headline-num,
+  .maito-time-scrub-headline-root.maito-time-scrub-headline-dragging .maito-time-scrub-headline-num,
+  .maito-time-scrub-headline-dragging .maito-time-scrub-headline-pill {
+    transform: none;
+  }
+}

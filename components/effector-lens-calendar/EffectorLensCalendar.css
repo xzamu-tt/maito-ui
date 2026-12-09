@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-effector-lens-calendar-root{
+  --elc-bg:var(--maito-surface,#ffffff);--elc-ink:var(--maito-ink,#121016);--elc-ink-2:var(--maito-ink-2,#6e6880);
+  --elc-line:var(--maito-line,rgba(18,16,22,.08));--elc-haze:var(--maito-haze,#dccbf8);--elc-accent:var(--maito-accent,#8f3df2);
+  --elc-indigo:var(--maito-indigo,#6b4cf6);--elc-orchid:var(--maito-orchid,#b25cf0);
+  position:relative;box-sizing:border-box;width:100%;max-width:760px;margin:0 auto;
+  user-select:none;-webkit-user-select:none;color:var(--elc-ink-2);font-family:inherit;font-size:12px;font-weight:500;letter-spacing:-.01em;
+}
+.maito-effector-lens-calendar-stage{position:relative;box-sizing:border-box;outline:none;border-radius:16px;touch-action:pan-y;cursor:crosshair}
+.maito-effector-lens-calendar-stage:focus-visible{outline:2px solid var(--elc-accent);outline-offset:4px}
+.maito-effector-lens-calendar-canvas{display:block;width:100%}
+.maito-effector-lens-calendar-tip{
+  position:absolute;left:0;top:0;box-sizing:border-box;pointer-events:none;display:flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:5px 10px;border-radius:999px;background:var(--elc-bg);border:1px solid var(--elc-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-variant-numeric:tabular-nums;opacity:0;
+  transition:opacity .16s cubic-bezier(.22,1,.36,1),transform .18s cubic-bezier(.22,1,.36,1);
+}
+.maito-effector-lens-calendar-tip.maito-effector-lens-calendar-on{opacity:1}
+.maito-effector-lens-calendar-value{font-weight:600;color:var(--elc-ink)}
+.maito-effector-lens-calendar-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.maito-effector-lens-calendar-tip{transition:none}}

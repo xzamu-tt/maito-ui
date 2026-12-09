@@ -1,0 +1,200 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-tide-inbox {
+  --ti-bg: var(--maito-surface, #ffffff);
+  --ti-ink: var(--maito-ink, #121016);
+  --ti-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --ti-haze: var(--maito-haze, #dccbf8);
+  --ti-accent: var(--maito-accent, #8f3df2);
+  --ti-indigo: var(--maito-indigo, #6b4cf6);
+  --ti-orchid: var(--maito-orchid, #b25cf0);
+  --ti-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ti-snap: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: min(240px, 100%);
+  aspect-ratio: 1;
+  color: var(--ti-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* one ring per unread item; folded into the core when read */
+.maito-tide-inbox-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.3);
+  transition: transform 200ms var(--ti-snap), opacity 200ms var(--ti-snap);
+}
+.maito-tide-inbox-ring[data-on] {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 480ms var(--ti-spring) 90ms, opacity 160ms var(--ti-snap) 90ms;
+}
+.maito-tide-inbox-wave {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ti-haze);
+  border-radius: 999px;
+}
+.maito-tide-inbox-ring[data-on]:has(+ .maito-tide-inbox-ring:not([data-on])) .maito-tide-inbox-wave,
+.maito-tide-inbox-ring[data-on]:has(+ .maito-tide-inbox-core) .maito-tide-inbox-wave {
+  border-color: var(--ti-orchid);
+}
+.maito-tide-inbox[data-pulse="in-a"] .maito-tide-inbox-ring[data-on] .maito-tide-inbox-wave {
+  animation: maito-tide-inbox-ripple-a 640ms ease-in-out both;
+}
+.maito-tide-inbox[data-pulse="in-b"] .maito-tide-inbox-ring[data-on] .maito-tide-inbox-wave {
+  animation: maito-tide-inbox-ripple-b 640ms ease-in-out both;
+}
+
+.maito-tide-inbox-core {
+  position: relative;
+  box-sizing: border-box;
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 420ms var(--ti-spring);
+}
+.maito-tide-inbox-core:hover {
+  transform: translateY(-1px);
+}
+.maito-tide-inbox-core:active {
+  transform: scale(.97);
+  transition: transform 140ms var(--ti-snap);
+}
+.maito-tide-inbox-core:focus-visible {
+  outline: 2px solid var(--ti-accent);
+  outline-offset: 4px;
+}
+
+/* aurora: only when everything is read */
+.maito-tide-inbox-halo {
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--ti-bg), var(--ti-haze) 30%, var(--ti-orchid) 65%, var(--ti-indigo));
+  opacity: 0;
+  transform: scale(.82);
+  transition: transform 200ms var(--ti-snap), opacity 200ms var(--ti-snap);
+}
+.maito-tide-inbox[data-clear] .maito-tide-inbox-halo {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 520ms var(--ti-spring) 140ms, opacity 200ms var(--ti-snap) 140ms;
+}
+
+.maito-tide-inbox-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--ti-bg);
+  box-shadow: 0 0 0 1px var(--ti-line), 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+}
+.maito-tide-inbox-core:active .maito-tide-inbox-face {
+  box-shadow: 0 0 0 1px var(--ti-line), 0 1px 2px rgba(59, 36, 102, .1), 0 4px 10px -6px rgba(59, 36, 102, .22);
+}
+.maito-tide-inbox[data-pulse="in-a"] .maito-tide-inbox-face {
+  animation: maito-tide-inbox-dip-a 520ms var(--ti-snap) both;
+}
+.maito-tide-inbox[data-pulse="in-b"] .maito-tide-inbox-face {
+  animation: maito-tide-inbox-dip-b 520ms var(--ti-snap) both;
+}
+.maito-tide-inbox[data-pulse="out-a"] .maito-tide-inbox-face {
+  animation: maito-tide-inbox-gulp-a 460ms var(--ti-snap) 120ms both;
+}
+.maito-tide-inbox[data-pulse="out-b"] .maito-tide-inbox-face {
+  animation: maito-tide-inbox-gulp-b 460ms var(--ti-snap) 120ms both;
+}
+
+.maito-tide-inbox-window {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  font-size: 26px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.maito-tide-inbox-roll {
+  display: block;
+  transition: transform 460ms var(--ti-spring);
+}
+.maito-tide-inbox-digit {
+  display: block;
+  height: 1em;
+  text-align: center;
+}
+
+.maito-tide-inbox-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes maito-tide-inbox-ripple-a {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.045); }
+}
+@keyframes maito-tide-inbox-ripple-b {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.045); }
+}
+@keyframes maito-tide-inbox-dip-a {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(.92); }
+  55% { transform: scale(1.05); }
+}
+@keyframes maito-tide-inbox-dip-b {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(.92); }
+  55% { transform: scale(1.05); }
+}
+@keyframes maito-tide-inbox-gulp-a {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.07); }
+}
+@keyframes maito-tide-inbox-gulp-b {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.07); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-tide-inbox-ring,
+  .maito-tide-inbox-ring[data-on],
+  .maito-tide-inbox-core,
+  .maito-tide-inbox-core:active,
+  .maito-tide-inbox-halo,
+  .maito-tide-inbox[data-clear] .maito-tide-inbox-halo,
+  .maito-tide-inbox-roll {
+    transition: none;
+  }
+  .maito-tide-inbox[data-pulse] .maito-tide-inbox-face,
+  .maito-tide-inbox[data-pulse] .maito-tide-inbox-ring[data-on] .maito-tide-inbox-wave {
+    animation: none;
+  }
+}

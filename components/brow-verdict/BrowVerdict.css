@@ -1,0 +1,113 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-brow-verdict {
+  --bv-bg: var(--maito-surface, #ffffff);
+  --bv-ink: var(--maito-ink, #121016);
+  --bv-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --bv-haze: var(--maito-haze, #dccbf8);
+  --bv-accent: var(--maito-accent, #8f3df2);
+  --bv-indigo: var(--maito-indigo, #6b4cf6);
+  --bv-orchid: var(--maito-orchid, #b25cf0);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  color: var(--bv-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-brow-verdict-pull { will-change: transform; }
+
+/* The slider: hover whispers, press commits, release springs back. */
+.maito-brow-verdict-face {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 999px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-brow-verdict-face[data-held] {
+  cursor: grabbing;
+  transform: scale(.97);
+  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-brow-verdict-face:focus-visible { outline: 2px solid var(--bv-accent); outline-offset: 6px; }
+
+.maito-brow-verdict-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--bv-bg);
+  border: 1px solid var(--bv-line);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+}
+/* The soft far shadow sits on its own layer so a press can tighten it with opacity alone. */
+.maito-brow-verdict-disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: opacity 440ms ease-in-out;
+}
+.maito-brow-verdict-face[data-held] .maito-brow-verdict-disc::after { opacity: .35; transition: opacity 140ms cubic-bezier(.22, 1, .36, 1); }
+
+/* Aurora rim: only while the face is held. */
+.maito-brow-verdict-aura {
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--bv-bg), var(--bv-haze) 30%, var(--bv-orchid) 65%, var(--bv-indigo));
+  opacity: 0;
+  transform: scale(.96);
+  transition: opacity 600ms ease-in-out, transform 600ms ease-in-out;
+}
+.maito-brow-verdict-face[data-held] .maito-brow-verdict-aura {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 420ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.maito-brow-verdict-features {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.maito-brow-verdict-num {
+  font-size: 40px;
+  line-height: 1.15;
+  height: 1.15em;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.maito-brow-verdict-strip { display: inline-flex; height: 1.15em; }
+.maito-brow-verdict-col { display: block; width: .62em; height: 1.15em; text-align: center; }
+.maito-brow-verdict-reel { display: block; will-change: transform; }
+.maito-brow-verdict-digit { display: block; height: 1.15em; }
+
+@media (hover: hover) {
+  .maito-brow-verdict-face:not([data-held]):hover { transform: translateY(-1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-brow-verdict-face,
+  .maito-brow-verdict-face[data-held],
+  .maito-brow-verdict-aura,
+  .maito-brow-verdict-face[data-held] .maito-brow-verdict-aura,
+  .maito-brow-verdict-disc::after,
+  .maito-brow-verdict-face[data-held] .maito-brow-verdict-disc::after { transition: none; }
+}

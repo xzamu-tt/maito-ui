@@ -1,0 +1,253 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-arrival-headlight {
+  --ah-bg: var(--maito-surface, #ffffff);
+  --ah-ink: var(--maito-ink, #121016);
+  --ah-ink-2: var(--maito-ink-2, #6e6880);
+  --ah-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ah-haze: var(--maito-haze, #dccbf8);
+  --ah-accent: var(--maito-accent, #8f3df2);
+  --ah-indigo: var(--maito-indigo, #6b4cf6);
+  --ah-orchid: var(--maito-orchid, #b25cf0);
+  --ah-aurora: linear-gradient(90deg, var(--ah-bg), var(--ah-haze) 30%, var(--ah-orchid) 68%, var(--ah-indigo));
+  --ah-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ah-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ah-p: 0;
+  --ah-d: 0;
+  --ah-i: 0;
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 340px);
+  padding: 16px 22px 16px 20px;
+  border: 1px solid var(--ah-line);
+  border-radius: 16px;
+  background: var(--ah-bg);
+  color: var(--ah-ink);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: transform 160ms var(--ah-out);
+}
+
+.maito-arrival-headlight:hover {
+  transform: translateY(-1px);
+}
+
+.maito-arrival-headlight:focus-visible {
+  outline: 2px solid var(--ah-accent);
+  outline-offset: 3px;
+}
+
+/* readout: rolling minutes, swapped for the arrived word */
+.maito-arrival-headlight-readout {
+  display: inline-grid;
+  flex: none;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.maito-arrival-headlight-count,
+.maito-arrival-headlight-arrived {
+  grid-area: 1 / 1;
+  transition: opacity 180ms var(--ah-out), transform 440ms var(--ah-spring);
+}
+
+.maito-arrival-headlight-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.maito-arrival-headlight-number {
+  display: inline-flex;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.maito-arrival-headlight-digit {
+  display: block;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.maito-arrival-headlight-strip {
+  display: block;
+  transform: translateY(calc(var(--ah-d) * -10%));
+  transition: transform 700ms ease-in-out calc(var(--ah-i) * 40ms);
+}
+
+.maito-arrival-headlight-cell {
+  display: block;
+  height: 1.2em;
+}
+
+.maito-arrival-headlight-unit {
+  color: var(--ah-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.maito-arrival-headlight-arrived {
+  font-size: 18px;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.maito-arrival-headlight[data-arrived="true"] .maito-arrival-headlight-count {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.maito-arrival-headlight[data-arrived="true"] .maito-arrival-headlight-arrived {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 300ms;
+}
+
+/* track: hairline rail, fill and the travelling light */
+.maito-arrival-headlight-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+}
+
+.maito-arrival-headlight-rail {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  left: 0;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ah-line);
+}
+
+.maito-arrival-headlight-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--ah-haze);
+  transform: scaleX(var(--ah-p));
+  transform-origin: 0 50%;
+  transition: transform 700ms ease-in-out;
+}
+
+.maito-arrival-headlight-fill::after {
+  position: absolute;
+  inset: 0;
+  background: var(--ah-aurora);
+  content: "";
+  opacity: 0;
+  transition: opacity 600ms ease-in-out;
+}
+
+.maito-arrival-headlight-runner {
+  position: absolute;
+  top: 0;
+  right: 22px;
+  left: 0;
+  height: 22px;
+  transform: translateX(calc(var(--ah-p) * 100%));
+  transition: transform 700ms ease-in-out;
+  pointer-events: none;
+}
+
+.maito-arrival-headlight-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--ah-line);
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--ah-accent) 0 3.5px, var(--ah-bg) 4.5px);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 4px 10px -3px rgba(59, 36, 102, 0.22);
+  transform: scale(calc(0.62 + 0.38 * var(--ah-p)));
+  transition: transform 700ms ease-in-out;
+}
+
+.maito-arrival-headlight-light::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--ah-bg), var(--ah-haze) 30%, var(--ah-orchid) 65%, var(--ah-indigo));
+  content: "";
+  opacity: 0;
+  transition: opacity 240ms var(--ah-out);
+}
+
+.maito-arrival-headlight-ring {
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--ah-orchid);
+  border-radius: 999px;
+  opacity: 0;
+}
+
+/* arrival: the light pulls back, leaps to the end with overshoot, blooms into aurora */
+.maito-arrival-headlight[data-arrived="true"] .maito-arrival-headlight-runner,
+.maito-arrival-headlight[data-arrived="true"] .maito-arrival-headlight-fill {
+  transition: transform 520ms cubic-bezier(0.45, -0.4, 0.3, 1.35);
+}
+
+.maito-arrival-headlight[data-arrived="true"] .maito-arrival-headlight-light {
+  transform: scale(1.12);
+  transition: transform 480ms var(--ah-spring) 260ms;
+}
+
+.maito-arrival-headlight[data-arrived="true"] .maito-arrival-headlight-light::after {
+  opacity: 1;
+  transition-delay: 280ms;
+}
+
+.maito-arrival-headlight[data-arrived="true"] .maito-arrival-headlight-fill::after {
+  opacity: 1;
+  transition-delay: 300ms;
+}
+
+.maito-arrival-headlight[data-burst="true"] .maito-arrival-headlight-ring {
+  animation: maito-arrival-headlight-ring 720ms var(--ah-out) 340ms 1;
+}
+
+@keyframes maito-arrival-headlight-ring {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.maito-arrival-headlight-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-arrival-headlight,
+  .maito-arrival-headlight *,
+  .maito-arrival-headlight *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .maito-arrival-headlight:hover {
+    transform: none;
+  }
+}

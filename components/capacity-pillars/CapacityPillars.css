@@ -1,0 +1,142 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-capacity-pillars-root {
+  --cp-bg: var(--maito-surface, #ffffff);
+  --cp-mist: var(--maito-mist, #fbfaff);
+  --cp-ink: var(--maito-ink, #121016);
+  --cp-ink-2: var(--maito-ink-2, #6e6880);
+  --cp-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --cp-haze: var(--maito-haze, #dccbf8);
+  --cp-accent: var(--maito-accent, #8f3df2);
+  --cp-indigo: var(--maito-indigo, #6b4cf6);
+  --cp-orchid: var(--maito-orchid, #b25cf0);
+  --cp-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --cp-feedback: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  padding: 16px;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--cp-ink);
+}
+
+.maito-capacity-pillars-pillar {
+  --t: 24px;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  padding: 16px 16px 18px;
+  border-radius: 16px;
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-line);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition: transform 460ms var(--cp-spring), filter 460ms var(--cp-spring);
+}
+.maito-capacity-pillars-pillar:hover { transform: translateY(-1px); }
+.maito-capacity-pillars-pillar:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 3px; }
+/* press commits: the pillar gathers itself before the tiles spring */
+.maito-capacity-pillars-pillar.maito-capacity-pillars-dragging {
+  transform: scale(.97);
+  filter: drop-shadow(0 2px 3px rgba(59, 36, 102, .1));
+  transition-duration: 160ms;
+  transition-timing-function: var(--cp-feedback);
+}
+
+.maito-capacity-pillars-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.maito-capacity-pillars-num { display: flex; font-size: 28px; font-weight: 600; }
+.maito-capacity-pillars-total { font-size: 13px; color: var(--cp-ink-2); }
+.maito-capacity-pillars-dig { display: block; height: 1em; overflow: hidden; }
+.maito-capacity-pillars-dig > span {
+  display: block;
+  transition: transform 440ms var(--cp-spring);
+}
+.maito-capacity-pillars-dig b { display: block; height: 1em; font-weight: inherit; }
+
+.maito-capacity-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--t));
+  gap: 5px;
+  transition: transform 480ms var(--cp-spring);
+}
+.maito-capacity-pillars-dragging .maito-capacity-pillars-grid { transition-duration: 0ms; }
+
+.maito-capacity-pillars-tile {
+  position: relative;
+  width: var(--t);
+  height: var(--t);
+  border-radius: 999px;
+  background: var(--cp-mist);
+  box-shadow: inset 0 0 0 1px var(--cp-line);
+}
+/* a seat leaves quickly and arrives on a spring, each one a step after its neighbour */
+.maito-capacity-pillars-seat {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--cp-accent);
+  opacity: 0;
+  transform: scale(.35);
+  transition: transform 160ms var(--cp-feedback), opacity 160ms var(--cp-feedback);
+}
+.maito-capacity-pillars-seat.maito-capacity-pillars-on {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 460ms var(--cp-spring), opacity 140ms var(--cp-feedback);
+}
+/* aurora marks the newest seat only, then settles into plain purple */
+.maito-capacity-pillars-seat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, var(--cp-bg) 0%, var(--cp-haze) 28%, var(--cp-orchid) 62%, var(--cp-indigo) 100%);
+  opacity: 0;
+  transition: opacity 700ms ease-in-out;
+}
+.maito-capacity-pillars-seat.maito-capacity-pillars-lead::after {
+  opacity: 1;
+  transition: opacity 180ms var(--cp-feedback);
+}
+
+.maito-capacity-pillars-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-capacity-pillars-pillar,
+  .maito-capacity-pillars-pillar:hover,
+  .maito-capacity-pillars-pillar.maito-capacity-pillars-dragging,
+  .maito-capacity-pillars-grid,
+  .maito-capacity-pillars-dig > span,
+  .maito-capacity-pillars-seat,
+  .maito-capacity-pillars-seat::after {
+    transition: none !important;
+    transform: none;
+  }
+  .maito-capacity-pillars-seat:not(.maito-capacity-pillars-on) { opacity: 0; }
+}

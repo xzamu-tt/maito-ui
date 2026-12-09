@@ -1,0 +1,114 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-wedge-slider-root {
+  --ws-bg: var(--maito-surface, #ffffff);
+  --ws-mist: var(--maito-mist, #fbfaff);
+  --ws-ink: var(--maito-ink, #121016);
+  --ws-ink-2: var(--maito-ink-2, #6e6880);
+  --ws-line: var(--maito-line, rgba(18,16,22,.08));
+  --ws-haze: var(--maito-haze, #dccbf8);
+  --ws-accent: var(--maito-accent, #8f3df2);
+  --ws-indigo: var(--maito-indigo, #6b4cf6);
+  --ws-orchid: var(--maito-orchid, #b25cf0);
+  --ws-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ws-feedback: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 340px;
+  max-width: 100%;
+  height: 100px;
+  padding-right: 72px;
+  color: var(--ws-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-wedge-slider-track {
+  position: absolute; left: 0; right: 72px; top: 78px; height: 8px;
+  overflow: hidden; border-radius: 999px;
+  background: var(--ws-mist);
+  box-shadow: inset 0 0 0 1px var(--ws-line);
+}
+.maito-wedge-slider-fill {
+  position: absolute; inset: 0;
+  background: var(--ws-accent);
+  transform-origin: 0 50%;
+}
+.maito-wedge-slider-aurora {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--ws-bg), var(--ws-haze) 30%, var(--ws-orchid) 68%, var(--ws-indigo));
+  opacity: 0;
+  transition: opacity 700ms ease-in-out;
+}
+.maito-wedge-slider-active .maito-wedge-slider-aurora { opacity: 1; transition: opacity 160ms var(--ws-feedback); }
+
+.maito-wedge-slider-ticks { position: absolute; left: 0; right: 72px; top: 91px; height: 5px; }
+.maito-wedge-slider-tick { position: absolute; top: 0; width: 1px; height: 5px; background: var(--ws-ink-2); opacity: .5; }
+
+.maito-wedge-slider-carrier {
+  position: absolute; left: 0; right: 72px; top: 0; height: 78px;
+  pointer-events: none;
+}
+.maito-wedge-slider-thumb {
+  position: absolute; left: 0; top: 0; width: 72px; height: 68px;
+  pointer-events: auto; cursor: grab; outline: none; border-radius: 8px;
+  transform-origin: 0 100%;
+  filter: drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 12px rgba(59,36,102,.22));
+  transition: transform 440ms var(--ws-spring), filter 440ms var(--ws-feedback);
+}
+.maito-wedge-slider-thumb:hover { transform: translateY(-1px); }
+.maito-wedge-slider-active .maito-wedge-slider-thumb {
+  cursor: grabbing;
+  transform: scale(.97);
+  filter: drop-shadow(0 1px 1px rgba(59,36,102,.08)) drop-shadow(0 3px 5px rgba(59,36,102,.22));
+  transition: transform 160ms var(--ws-feedback), filter 160ms var(--ws-feedback);
+}
+.maito-wedge-slider-thumb:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 4px; }
+
+.maito-wedge-slider-lean { position: absolute; inset: 0; transform-origin: 0 100%; }
+.maito-wedge-slider-wedge {
+  position: absolute; inset: 0; overflow: hidden;
+  background: var(--ws-ink); color: var(--ws-bg);
+  clip-path: polygon(0 31%, 100% 0, 68% 76%, 0 100%);
+}
+.maito-wedge-slider-needle {
+  position: absolute; left: 0; top: 66px; width: 2px; height: 12px;
+  background: var(--ws-ink);
+}
+
+.maito-wedge-slider-num {
+  position: absolute; left: 3px; bottom: 9px; display: flex;
+  font-size: 42px; line-height: 1; letter-spacing: -0.04em;
+  transition: transform 180ms var(--ws-feedback);
+}
+.maito-wedge-slider-one { transform: translateX(-.6em); }
+.maito-wedge-slider-col { display: block; width: .6em; height: 1em; overflow: hidden; }
+.maito-wedge-slider-tens { transition: opacity 180ms var(--ws-feedback); }
+.maito-wedge-slider-one .maito-wedge-slider-tens { opacity: 0; }
+.maito-wedge-slider-strip {
+  display: flex; flex-direction: column;
+  transition: transform 180ms var(--ws-feedback);
+}
+.maito-wedge-slider-tens .maito-wedge-slider-strip { transition-delay: 30ms; }
+.maito-wedge-slider-digit { display: block; height: 1em; text-align: center; }
+
+.maito-wedge-slider-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-wedge-slider-thumb,
+  .maito-wedge-slider-active .maito-wedge-slider-thumb,
+  .maito-wedge-slider-aurora,
+  .maito-wedge-slider-active .maito-wedge-slider-aurora,
+  .maito-wedge-slider-num,
+  .maito-wedge-slider-tens,
+  .maito-wedge-slider-strip { transition: none; }
+  .maito-wedge-slider-thumb:hover,
+  .maito-wedge-slider-active .maito-wedge-slider-thumb { transform: none; }
+}

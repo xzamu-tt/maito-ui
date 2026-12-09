@@ -1,0 +1,76 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-plush-segmented-control-root{
+  --psc-bg:var(--maito-surface,#ffffff);
+  --psc-mist:var(--maito-mist,#fbfaff);
+  --psc-ink:var(--maito-ink,#121016);
+  --psc-ink-2:var(--maito-ink-2,#6e6880);
+  --psc-line:var(--maito-line,rgba(18,16,22,.08));
+  --psc-haze:var(--maito-haze,#dccbf8);
+  --psc-accent:var(--maito-accent,#8f3df2);
+  --psc-indigo:var(--maito-indigo,#6b4cf6);
+  --psc-orchid:var(--maito-orchid,#b25cf0);
+  --psc-spring:cubic-bezier(.34,1.56,.64,1);
+  --psc-feedback:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box;position:relative;display:block;width:min(100%,400px);margin:0 auto;
+  color:var(--psc-ink);font-family:inherit;-webkit-font-smoothing:antialiased;
+}
+.maito-plush-segmented-control-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.maito-plush-segmented-control-tray{
+  box-sizing:border-box;display:flex;align-items:center;gap:4px;height:56px;padding:5px;border-radius:999px;
+  background:var(--psc-mist);border:1px solid var(--psc-line);
+}
+
+/* one transform, three parts: nudge (neighbour), lift, inflate.
+   every state change is a transition, so a new pick continues from where the last one is */
+.maito-plush-segmented-control-seg{
+  --psc-nx:0px;--psc-ly:0px;--psc-s:1;
+  box-sizing:border-box;position:relative;z-index:1;flex:1 1 0;min-width:0;height:44px;margin:0;padding:0;
+  display:grid;place-items:center;
+  border:0;border-radius:999px;background:none;color:inherit;
+  font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1;
+  cursor:pointer;
+  transform:translate(var(--psc-nx),var(--psc-ly)) scale(var(--psc-s));
+  transition:transform 200ms var(--psc-feedback);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.maito-plush-segmented-control-seg:focus{outline:none}
+.maito-plush-segmented-control-seg:focus-visible{z-index:20;outline:2px solid var(--psc-accent);outline-offset:3px}
+@media (hover:hover){
+  .maito-plush-segmented-control-seg[aria-checked="false"]:hover{--psc-ly:-1px}
+  .maito-plush-segmented-control-seg[aria-checked="false"]:hover .maito-plush-segmented-control-face{opacity:1}
+  .maito-plush-segmented-control-seg[aria-checked="false"]:hover .maito-plush-segmented-control-lo{opacity:1}
+}
+/* arrival: inflates and lifts past its rest size, then settles */
+.maito-plush-segmented-control-seg[aria-checked="true"]{--psc-s:1.08;--psc-ly:-2px;z-index:10;transition:transform 460ms var(--psc-spring)}
+/* anticipation: the press squeezes it before it inflates */
+.maito-plush-segmented-control-seg:active{--psc-s:.97;--psc-ly:0px;transition:transform 140ms var(--psc-feedback)}
+.maito-plush-segmented-control-seg[aria-checked="true"]:active{--psc-s:1.03}
+
+/* resting face: white pill, shown on hover */
+.maito-plush-segmented-control-face,.maito-plush-segmented-control-pop{position:absolute;inset:0;border-radius:999px;pointer-events:none}
+.maito-plush-segmented-control-face{
+  background:var(--psc-bg);box-shadow:inset 0 0 0 1px var(--psc-line);
+  opacity:0;transition:opacity 160ms var(--psc-feedback);
+}
+/* picked face: the aurora, with the soft violet shadow */
+.maito-plush-segmented-control-pop{
+  background:linear-gradient(118deg,#ffffff -18%,var(--psc-haze) 6%,var(--psc-orchid) 46%,var(--psc-indigo) 100%);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  opacity:0;transition:opacity 180ms var(--psc-feedback);
+}
+.maito-plush-segmented-control-seg[aria-checked="true"] .maito-plush-segmented-control-pop{opacity:1}
+.maito-plush-segmented-control-seg[aria-checked="true"]:active .maito-plush-segmented-control-pop{opacity:.86}
+
+.maito-plush-segmented-control-txt{position:relative;grid-area:1/1;white-space:nowrap;transition:opacity 180ms var(--psc-feedback)}
+.maito-plush-segmented-control-lo{color:var(--psc-ink-2);opacity:.9}
+.maito-plush-segmented-control-hi{color:var(--psc-bg);opacity:0}
+.maito-plush-segmented-control-seg[aria-checked="true"] .maito-plush-segmented-control-lo{opacity:0}
+.maito-plush-segmented-control-seg[aria-checked="true"] .maito-plush-segmented-control-hi{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-plush-segmented-control-seg,.maito-plush-segmented-control-face,.maito-plush-segmented-control-pop,.maito-plush-segmented-control-txt{transition:none!important}
+  .maito-plush-segmented-control-seg,.maito-plush-segmented-control-seg[aria-checked="true"],.maito-plush-segmented-control-seg:active{--psc-s:1;--psc-ly:0px}
+}

@@ -1,0 +1,220 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-wireframe-lanes {
+  --wl-bg: var(--maito-surface, #ffffff);
+  --wl-ink: var(--maito-ink, #121016);
+  --wl-ink-2: var(--maito-ink-2, #6e6880);
+  --wl-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --wl-haze: var(--maito-haze, #dccbf8);
+  --wl-accent: var(--maito-accent, #8f3df2);
+  --wl-indigo: var(--maito-indigo, #6b4cf6);
+  --wl-orchid: var(--maito-orchid, #b25cf0);
+  --wl-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --wl-feedback: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  color: var(--wl-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-wireframe-lanes-svg {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.maito-wireframe-lanes-main {
+  stroke: var(--wl-ink);
+  stroke-width: 1.5;
+}
+
+.maito-wireframe-lanes-wire {
+  stroke: var(--wl-ink-2);
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+
+.maito-wireframe-lanes-glow {
+  stroke-width: 2;
+}
+
+.maito-wireframe-lanes-stop-a {
+  stop-color: var(--wl-haze);
+  stop-opacity: 0;
+}
+
+.maito-wireframe-lanes-stop-b {
+  stop-color: var(--wl-orchid);
+}
+
+.maito-wireframe-lanes-stop-c {
+  stop-color: var(--wl-indigo);
+}
+
+.maito-wireframe-lanes-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.maito-wireframe-lanes-handle[data-dragging] {
+  cursor: grabbing;
+}
+
+.maito-wireframe-lanes-knob {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--wl-bg);
+  border: 1px solid var(--wl-line);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  transition: transform 440ms var(--wl-spring);
+}
+
+.maito-wireframe-lanes-knob::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22), 0 4px 10px -4px rgba(59, 36, 102, 0.18);
+  transition: opacity 160ms var(--wl-feedback);
+}
+
+.maito-wireframe-lanes-handle:hover .maito-wireframe-lanes-knob {
+  transform: translateY(-1px);
+}
+
+.maito-wireframe-lanes-handle[data-dragging] .maito-wireframe-lanes-knob {
+  transform: scale(0.97);
+  transition: transform 140ms var(--wl-feedback);
+}
+
+.maito-wireframe-lanes-handle[data-dragging] .maito-wireframe-lanes-knob::before {
+  opacity: 0.35;
+}
+
+.maito-wireframe-lanes-handle:focus-visible .maito-wireframe-lanes-knob {
+  outline: 2px solid var(--wl-accent);
+  outline-offset: 3px;
+}
+
+.maito-wireframe-lanes-aurora {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--wl-bg) 0%, var(--wl-haze) 20%, var(--wl-orchid) 58%, var(--wl-indigo) 100%);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: transform 200ms var(--wl-feedback), opacity 160ms var(--wl-feedback);
+}
+
+.maito-wireframe-lanes-handle[data-merged] .maito-wireframe-lanes-aurora {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 480ms var(--wl-spring), opacity 160ms var(--wl-feedback);
+}
+
+.maito-wireframe-lanes-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--wl-ink);
+  transition: transform 440ms var(--wl-spring), opacity 160ms var(--wl-feedback);
+}
+
+.maito-wireframe-lanes-handle[data-merged] .maito-wireframe-lanes-dot {
+  opacity: 0;
+  transform: scale(0.2);
+  transition: transform 160ms var(--wl-feedback), opacity 120ms var(--wl-feedback);
+}
+
+.maito-wireframe-lanes-check {
+  position: absolute;
+  fill: none;
+  stroke: var(--wl-bg);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.4) rotate(-24deg);
+  transition: transform 160ms var(--wl-feedback), opacity 120ms var(--wl-feedback);
+}
+
+.maito-wireframe-lanes-handle[data-merged] .maito-wireframe-lanes-check {
+  opacity: 1;
+  transform: none;
+  transition: transform 460ms var(--wl-spring) 50ms, opacity 140ms var(--wl-feedback) 50ms;
+}
+
+.maito-wireframe-lanes-pulse {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  border: 1.5px solid var(--wl-orchid);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.maito-wireframe-lanes-handle[data-merged] .maito-wireframe-lanes-pulse {
+  animation: maito-wireframe-lanes-ring 700ms ease-out 1 both;
+}
+
+@keyframes maito-wireframe-lanes-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+.maito-wireframe-lanes-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-wireframe-lanes-knob,
+  .maito-wireframe-lanes-knob::before,
+  .maito-wireframe-lanes-aurora,
+  .maito-wireframe-lanes-dot,
+  .maito-wireframe-lanes-check,
+  .maito-wireframe-lanes-handle[data-merged] .maito-wireframe-lanes-aurora,
+  .maito-wireframe-lanes-handle[data-merged] .maito-wireframe-lanes-dot,
+  .maito-wireframe-lanes-handle[data-merged] .maito-wireframe-lanes-check,
+  .maito-wireframe-lanes-handle[data-dragging] .maito-wireframe-lanes-knob {
+    transition: none;
+  }
+
+  .maito-wireframe-lanes-handle[data-merged] .maito-wireframe-lanes-pulse {
+    animation: none;
+  }
+}

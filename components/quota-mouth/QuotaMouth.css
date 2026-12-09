@@ -1,0 +1,77 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-quota-mouth-root{
+  --qm-bg:var(--maito-surface,#ffffff);
+  --qm-ink:var(--maito-ink,#121016);
+  --qm-ink-2:var(--maito-ink-2,#6e6880);
+  --qm-line:var(--maito-line,rgba(18,16,22,.08));
+  --qm-haze:var(--maito-haze,#dccbf8);
+  --qm-accent:var(--maito-accent,#8f3df2);
+  --qm-indigo:var(--maito-indigo,#6b4cf6);
+  --qm-orchid:var(--maito-orchid,#b25cf0);
+  position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:14px;
+  width:236px;max-width:100%;color:var(--qm-ink);
+  font:inherit;font-weight:500;letter-spacing:-0.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.maito-quota-mouth-dial{
+  display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation;
+  transition:transform 440ms cubic-bezier(.34,1.56,.64,1);
+}
+.maito-quota-mouth-dial:active{transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1)}
+
+.maito-quota-mouth-plate{
+  fill:var(--qm-bg);stroke:var(--qm-line);stroke-width:1;
+  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 14px rgba(59,36,102,.16));
+  transition:filter 440ms cubic-bezier(.34,1.56,.64,1);
+}
+.maito-quota-mouth-dial:active .maito-quota-mouth-plate{
+  filter:drop-shadow(0 1px 2px rgba(59,36,102,.1)) drop-shadow(0 3px 6px rgba(59,36,102,.14));
+  transition:filter 140ms cubic-bezier(.22,1,.36,1);
+}
+
+.maito-quota-mouth-band{transition:transform 760ms ease-in-out 140ms}
+.maito-quota-mouth-fill{fill:var(--qm-haze)}
+.maito-quota-mouth-aurora{opacity:0;transition:opacity 700ms ease-in-out}
+.maito-quota-mouth-full .maito-quota-mouth-aurora{opacity:1}
+.maito-quota-mouth-crest{fill:none;stroke:var(--qm-accent);stroke-width:1.5}
+.maito-quota-mouth-stop-0{stop-color:var(--qm-bg)}
+.maito-quota-mouth-stop-1{stop-color:var(--qm-haze)}
+.maito-quota-mouth-stop-2{stop-color:var(--qm-orchid)}
+.maito-quota-mouth-stop-3{stop-color:var(--qm-indigo)}
+
+.maito-quota-mouth-jaw{transform-box:view-box;transform-origin:85px 85px}
+.maito-quota-mouth-lip{fill:none;stroke:var(--qm-ink);stroke-width:3;stroke-linecap:round}
+
+.maito-quota-mouth-slot{transition:transform 440ms cubic-bezier(.34,1.56,.64,1),opacity 180ms cubic-bezier(.22,1,.36,1)}
+.maito-quota-mouth-stripe,.maito-quota-mouth-eaten{fill:var(--qm-ink-2);transform-box:fill-box;transform-origin:center}
+.maito-quota-mouth-grow{animation:maito-quota-mouth-grow 440ms cubic-bezier(.34,1.56,.64,1) both}
+.maito-quota-mouth-spit{animation:maito-quota-mouth-spit 440ms cubic-bezier(.34,1.56,.64,1) 110ms both}
+.maito-quota-mouth-eaten{fill:var(--qm-accent);transform:translateX(165px);animation:maito-quota-mouth-eat 220ms cubic-bezier(.5,0,.9,.4) both;pointer-events:none}
+
+.maito-quota-mouth-hit{fill:transparent;cursor:pointer;outline:none}
+.maito-quota-mouth-ring{fill:none;stroke:var(--qm-accent);stroke-width:2;opacity:0;pointer-events:none;transition:opacity 140ms cubic-bezier(.22,1,.36,1)}
+.maito-quota-mouth-hit:focus-visible + .maito-quota-mouth-ring{opacity:1}
+
+.maito-quota-mouth-nums{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.maito-quota-mouth-big{font-size:34px;line-height:1;font-weight:600;letter-spacing:-0.02em}
+.maito-quota-mouth-unit{font-size:14px;line-height:1;color:var(--qm-ink-2)}
+.maito-quota-mouth-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (hover:hover){
+  .maito-quota-mouth-dial:hover:not(:active){transform:translateY(-1px)}
+}
+
+@keyframes maito-quota-mouth-grow{from{transform:scaleY(.15);opacity:0}}
+@keyframes maito-quota-mouth-spit{from{transform:translateX(-26px) scaleY(.4);opacity:0}}
+@keyframes maito-quota-mouth-eat{
+  from{transform:translateX(165px);opacity:1}
+  to{transform:translateX(132px) scaleY(.5);opacity:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-quota-mouth-dial,.maito-quota-mouth-plate,.maito-quota-mouth-band,.maito-quota-mouth-aurora,.maito-quota-mouth-slot,.maito-quota-mouth-ring{transition:none}
+  .maito-quota-mouth-dial:hover,.maito-quota-mouth-dial:active{transform:none}
+  .maito-quota-mouth-grow,.maito-quota-mouth-spit,.maito-quota-mouth-eaten{animation:none}
+}

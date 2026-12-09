@@ -1,0 +1,30 @@
+name: Registry schema
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Validate the registry against the shadcn schemas
+        run: npm run validate:registry
+      - name: Open an issue when it fails
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh issue create
+          --title "Registry schema check failed"
+          --body "The weekly job found registry items that do not match the current shadcn schemas: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

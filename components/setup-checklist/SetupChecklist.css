@@ -1,0 +1,146 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-setup-checklist-root {
+  --sc-bg: var(--maito-surface, #ffffff);
+  --sc-ink: var(--maito-ink, #121016);
+  --sc-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --sc-haze: var(--maito-haze, #dccbf8);
+  --sc-accent: var(--maito-accent, #8f3df2);
+  --sc-indigo: var(--maito-indigo, #6b4cf6);
+  --sc-orchid: var(--maito-orchid, #b25cf0);
+  --sc-i: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  padding: 16px;
+  box-sizing: border-box;
+  color: var(--sc-ink);
+  font-family: inherit;
+}
+
+.maito-setup-checklist-strip {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  max-width: 344px;
+  padding: 14px 10px;
+  box-sizing: border-box;
+  background: var(--sc-bg);
+  border: 1px solid var(--sc-line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+}
+
+/* one step = one button made of thin bars */
+.maito-setup-checklist-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 56px;
+  margin: 0;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-setup-checklist-seg:hover { transform: translateY(-1px); }
+.maito-setup-checklist-seg:active {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-setup-checklist-seg:focus-visible {
+  box-shadow: 0 0 0 2px var(--sc-bg), 0 0 0 4px var(--sc-accent);
+}
+
+/* track bar: dips on press (anticipation), springs back on release */
+.maito-setup-checklist-bar {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 999px;
+  background: var(--sc-line);
+  transform-origin: 50% 100%;
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-setup-checklist-seg:active .maito-setup-checklist-bar {
+  transform: scaleY(0.84);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* fill: leaves quickly from the last bar back, arrives bar by bar with overshoot */
+.maito-setup-checklist-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sc-accent);
+  opacity: 0;
+  transform: scaleY(0.3);
+  transform-origin: 50% 100%;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1) calc((9 - var(--sc-i)) * 16ms),
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1) calc((9 - var(--sc-i)) * 16ms);
+}
+.maito-setup-checklist-done .maito-setup-checklist-fill {
+  opacity: 1;
+  transform: scaleY(1);
+  transition:
+    transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--sc-i) * 30ms),
+    opacity 140ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sc-i) * 30ms);
+}
+
+/* aurora: only on the step just confirmed, and on every step when all are done */
+.maito-setup-checklist-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--sc-indigo) 0%,
+    var(--sc-orchid) 50%,
+    var(--sc-haze) 100%
+  );
+  opacity: 0;
+  transition: opacity 750ms ease-in-out;
+}
+.maito-setup-checklist-last .maito-setup-checklist-fill::after,
+.maito-setup-checklist-full .maito-setup-checklist-fill::after {
+  opacity: 1;
+}
+
+.maito-setup-checklist-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-setup-checklist-seg,
+  .maito-setup-checklist-seg:hover,
+  .maito-setup-checklist-seg:active,
+  .maito-setup-checklist-bar,
+  .maito-setup-checklist-seg:active .maito-setup-checklist-bar,
+  .maito-setup-checklist-fill,
+  .maito-setup-checklist-done .maito-setup-checklist-fill,
+  .maito-setup-checklist-fill::after {
+    transition: none;
+    transform: none;
+  }
+}

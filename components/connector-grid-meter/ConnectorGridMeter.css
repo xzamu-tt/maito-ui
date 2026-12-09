@@ -1,0 +1,99 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-connector-grid-meter {
+  --cgm-bg: var(--maito-surface, #ffffff);
+  --cgm-mist: var(--maito-mist, #fbfaff);
+  --cgm-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --cgm-haze: var(--maito-haze, #dccbf8);
+  --cgm-accent: var(--maito-accent, #8f3df2);
+  --cgm-indigo: var(--maito-indigo, #6b4cf6);
+  --cgm-orchid: var(--maito-orchid, #b25cf0);
+  --cgm-wait: 0ms;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.maito-connector-grid-meter-grid {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: 16px;
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-connector-grid-meter-grid:focus-visible {
+  outline: 2px solid var(--cgm-accent);
+  outline-offset: 6px;
+}
+
+.maito-connector-grid-meter-hit { fill: transparent; }
+
+/* hover whispers, press commits, release springs back */
+.maito-connector-grid-meter-piece {
+  transform-origin: 50px 50px;
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);
+}
+@media (hover: hover) {
+  .maito-connector-grid-meter-hit:hover + .maito-connector-grid-meter-piece { transform: translateY(-1.5px); }
+}
+.maito-connector-grid-meter-hit:active + .maito-connector-grid-meter-piece {
+  transform: scale(.97);
+  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* signature: a free plus winds back, turns into a lit cross, overshoots and rests */
+.maito-connector-grid-meter-turn {
+  pointer-events: none;
+  transform-origin: 50px 50px;
+  transform: rotate(0deg) scale(.86);
+  transition: transform 520ms cubic-bezier(.5, -.4, .3, 1.45) var(--cgm-wait);
+}
+.maito-connector-grid-meter-turn[data-on="1"] { transform: rotate(135deg) scale(1); }
+
+.maito-connector-grid-meter-off {
+  fill: var(--cgm-mist);
+  stroke: var(--cgm-haze);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.maito-connector-grid-meter-on {
+  opacity: 0;
+  filter: drop-shadow(0 1px 1.5px rgba(59, 36, 102, .08)) drop-shadow(0 7px 7px rgba(59, 36, 102, .22));
+  transition: opacity 200ms cubic-bezier(.22, 1, .36, 1) var(--cgm-wait);
+}
+.maito-connector-grid-meter-turn[data-on="1"] .maito-connector-grid-meter-on { opacity: 1; }
+
+.maito-connector-grid-meter-core {
+  fill: var(--cgm-bg);
+  stroke: var(--cgm-line);
+  stroke-width: 1.5;
+}
+
+.maito-connector-grid-meter-stop-1 { stop-color: var(--cgm-bg); }
+.maito-connector-grid-meter-stop-2 { stop-color: var(--cgm-haze); }
+.maito-connector-grid-meter-stop-3 { stop-color: var(--cgm-orchid); }
+.maito-connector-grid-meter-stop-4 { stop-color: var(--cgm-indigo); }
+
+.maito-connector-grid-meter-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-connector-grid-meter-piece,
+  .maito-connector-grid-meter-turn,
+  .maito-connector-grid-meter-on { transition: none; }
+}

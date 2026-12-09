@@ -1,0 +1,156 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-shadowbox-card {
+  --sbx-bg: var(--maito-surface, #ffffff);
+  --sbx-ink: var(--maito-ink, #121016);
+  --sbx-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --sbx-haze: var(--maito-haze, #dccbf8);
+  --sbx-accent: var(--maito-accent, #8f3df2);
+  --sbx-indigo: var(--maito-indigo, #6b4cf6);
+  --sbx-orchid: var(--maito-orchid, #b25cf0);
+  --sbx-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --sbx-feedback: cubic-bezier(.22, 1, .36, 1);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 300px);
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--sbx-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.maito-shadowbox-card:focus-visible {
+  outline: 2px solid var(--sbx-accent);
+  outline-offset: 2px;
+}
+
+/* the wireframe box: 200 x 240 x 120 */
+.maito-shadowbox-card-box {
+  position: relative;
+  display: block;
+  width: 200px;
+  height: 240px;
+  transform: rotateX(-12deg) rotateY(22deg);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.maito-shadowbox-card-face,
+.maito-shadowbox-card-side {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--sbx-ink);
+  opacity: .3;
+}
+.maito-shadowbox-card-face { inset: 0; }
+.maito-shadowbox-card-back { transform: translateZ(-60px); opacity: .16; }
+.maito-shadowbox-card-front { transform: translateZ(60px); }
+.maito-shadowbox-card-side {
+  top: 0;
+  left: 40px;
+  width: 120px;
+  height: 240px;
+  border-width: 1px 0;
+  opacity: .2;
+}
+.maito-shadowbox-card-left { transform: translateX(-100px) rotateY(90deg); }
+.maito-shadowbox-card-right { transform: translateX(100px) rotateY(90deg); }
+
+/* shadow the pane casts on the back wall */
+.maito-shadowbox-card-shadow {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 144px;
+  height: 184px;
+  border-radius: 16px;
+  background: rgba(59, 36, 102, .22);
+  filter: blur(12px);
+  opacity: .55;
+  transform: translateZ(-59px);
+  transition: transform 460ms var(--sbx-spring), opacity 460ms var(--sbx-feedback);
+}
+
+/* the flat pane that floats in the box */
+.maito-shadowbox-card-pane {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  box-sizing: border-box;
+  width: 144px;
+  height: 184px;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid var(--sbx-line);
+  border-radius: 16px;
+  background: var(--sbx-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transform: translateZ(0);
+  transition: transform 460ms var(--sbx-spring);
+}
+.maito-shadowbox-card-aurora {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(40deg, var(--sbx-bg) 18%, var(--sbx-haze) 46%, var(--sbx-orchid) 76%, var(--sbx-indigo) 100%);
+  opacity: 0;
+  transition: opacity 180ms var(--sbx-feedback);
+}
+.maito-shadowbox-card-title {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* hover: a whisper */
+@media (hover: hover) and (pointer: fine) {
+  .maito-shadowbox-card:hover .maito-shadowbox-card-pane { transform: translateZ(6px); }
+}
+
+/* selected: the pane springs out past the front of the box */
+.maito-shadowbox-card-is-selected .maito-shadowbox-card-pane,
+.maito-shadowbox-card-is-selected:hover .maito-shadowbox-card-pane { transform: translateZ(84px); }
+.maito-shadowbox-card-is-selected .maito-shadowbox-card-aurora {
+  opacity: 1;
+  transition: opacity 520ms ease-in-out 40ms;
+}
+.maito-shadowbox-card-is-selected .maito-shadowbox-card-shadow {
+  opacity: .32;
+  transform: translateZ(-59px) scale(1.14);
+}
+
+/* press: the pane sinks toward the back wall and its shadow tightens */
+.maito-shadowbox-card:active .maito-shadowbox-card-pane {
+  transform: translateZ(-34px) scale(.97);
+  transition: transform 150ms var(--sbx-feedback);
+}
+.maito-shadowbox-card-is-selected:active .maito-shadowbox-card-pane { transform: translateZ(58px) scale(.97); }
+.maito-shadowbox-card:active .maito-shadowbox-card-shadow {
+  opacity: .8;
+  transform: translateZ(-59px) scale(.93);
+  transition: transform 150ms var(--sbx-feedback), opacity 150ms var(--sbx-feedback);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-shadowbox-card-pane,
+  .maito-shadowbox-card-shadow,
+  .maito-shadowbox-card-aurora,
+  .maito-shadowbox-card-is-selected .maito-shadowbox-card-aurora { transition: none; }
+}

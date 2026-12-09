@@ -1,0 +1,192 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-dot-rail-progress {
+  --drp-bg: var(--maito-surface, #ffffff);
+  --drp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --drp-haze: var(--maito-haze, #dccbf8);
+  --drp-accent: var(--maito-accent, #8f3df2);
+  --drp-indigo: var(--maito-indigo, #6b4cf6);
+  --drp-orchid: var(--maito-orchid, #b25cf0);
+  --drp-n: 6;
+  --drp-f: 0;
+  --drp-t: 260ms;
+  --drp-d: 0ms;
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--drp-n) * 56px);
+  margin: 0 auto;
+}
+
+/* The track runs between the centres of the first and last dot. */
+.maito-dot-rail-progress-track {
+  position: absolute;
+  top: 50%;
+  left: calc(50% / var(--drp-n));
+  right: calc(50% / var(--drp-n));
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 999px;
+  background: var(--drp-line);
+  pointer-events: none;
+}
+
+.maito-dot-rail-progress-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--drp-accent);
+  transform: scaleX(var(--drp-f));
+  transform-origin: 0 50%;
+  transition: transform var(--drp-t) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-dot-rail-progress-step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-dot-rail-progress-step:hover {
+  transform: translateY(-1px);
+}
+
+/* Press commits: the dot pulls in before it springs out as the new head. */
+.maito-dot-rail-progress-step:active {
+  transform: scale(0.82);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-dot-rail-progress-dot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid var(--drp-line);
+  background: var(--drp-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--drp-d);
+}
+
+.maito-dot-rail-progress-head .maito-dot-rail-progress-dot {
+  transform: scale(1.45);
+  transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--drp-d);
+}
+
+.maito-dot-rail-progress-core,
+.maito-dot-rail-progress-aura {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--drp-d),
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--drp-d);
+}
+
+.maito-dot-rail-progress-core {
+  background: var(--drp-accent);
+}
+
+/* Aurora: only on the head step. */
+.maito-dot-rail-progress-aura {
+  background: linear-gradient(
+    140deg,
+    var(--drp-bg) 0%,
+    var(--drp-haze) 26%,
+    var(--drp-orchid) 62%,
+    var(--drp-indigo) 100%
+  );
+  box-shadow:
+    0 1px 2px rgba(59, 36, 102, 0.08),
+    0 6px 14px -6px rgba(59, 36, 102, 0.45);
+}
+
+.maito-dot-rail-progress-done .maito-dot-rail-progress-core,
+.maito-dot-rail-progress-head .maito-dot-rail-progress-core,
+.maito-dot-rail-progress-head .maito-dot-rail-progress-aura {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Follow-through: one ring leaves the head when it lands. */
+.maito-dot-rail-progress-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1.5px solid var(--drp-orchid);
+  opacity: 0;
+  pointer-events: none;
+  animation: maito-dot-rail-progress-ring 700ms ease-in-out calc(var(--drp-d) + 120ms) both;
+}
+
+@keyframes maito-dot-rail-progress-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  25% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.maito-dot-rail-progress-step:focus-visible .maito-dot-rail-progress-dot {
+  outline: 2px solid var(--drp-accent);
+  outline-offset: 3px;
+}
+
+.maito-dot-rail-progress-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-dot-rail-progress-fill,
+  .maito-dot-rail-progress-step,
+  .maito-dot-rail-progress-step:active,
+  .maito-dot-rail-progress-dot,
+  .maito-dot-rail-progress-head .maito-dot-rail-progress-dot,
+  .maito-dot-rail-progress-core,
+  .maito-dot-rail-progress-aura {
+    transition: none;
+  }
+
+  .maito-dot-rail-progress-step:hover,
+  .maito-dot-rail-progress-step:active {
+    transform: none;
+  }
+
+  .maito-dot-rail-progress-ring {
+    display: none;
+  }
+}

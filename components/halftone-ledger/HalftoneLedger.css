@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-halftone-ledger-root{
+  --hl-bg:var(--maito-surface,#ffffff);
+  --hl-ink:var(--maito-ink,#121016);
+  --hl-line:var(--maito-line,rgba(18,16,22,.08));
+  --hl-haze:var(--maito-haze,#dccbf8);
+  --hl-accent:var(--maito-accent,#8f3df2);
+  --hl-indigo:var(--maito-indigo,#6b4cf6);
+  --hl-orchid:var(--maito-orchid,#b25cf0);
+  position:relative;display:block;width:100%;max-width:360px;height:56px;margin:0 auto;box-sizing:border-box;
+  overflow:hidden;isolation:isolate;border-radius:999px;border:1px solid var(--hl-line);background:var(--hl-bg);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  color:var(--hl-ink);font-family:inherit;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+  cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;
+  transition:transform 420ms cubic-bezier(.34,1.56,.64,1);
+}
+.maito-halftone-ledger-root:hover{transform:translateY(-1px)}
+.maito-halftone-ledger-root.maito-halftone-ledger-pressed{
+  transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 4px 10px -6px rgba(59,36,102,.22);
+}
+.maito-halftone-ledger-root:focus-visible{outline:2px solid var(--hl-accent);outline-offset:3px}
+
+.maito-halftone-ledger-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.maito-halftone-ledger-print,.maito-halftone-ledger-aurora{position:absolute;inset:0;pointer-events:none}
+.maito-halftone-ledger-print{
+  text-shadow:2px 0 0 var(--hl-bg),-2px 0 0 var(--hl-bg),0 2px 0 var(--hl-bg),0 -2px 0 var(--hl-bg),
+    1.5px 1.5px 0 var(--hl-bg),-1.5px 1.5px 0 var(--hl-bg),1.5px -1.5px 0 var(--hl-bg),-1.5px -1.5px 0 var(--hl-bg),
+    0 0 3px var(--hl-bg);
+}
+.maito-halftone-ledger-aurora{
+  background:linear-gradient(90deg,var(--hl-bg),var(--hl-haze) 30%,var(--hl-orchid) 68%,var(--hl-indigo));
+  opacity:0;transition:opacity 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-halftone-ledger-sealed .maito-halftone-ledger-aurora{opacity:1;transition:opacity 700ms ease-in-out}
+.maito-halftone-ledger-aurora .maito-halftone-ledger-value{color:var(--hl-bg)}
+
+.maito-halftone-ledger-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px}
+.maito-halftone-ledger-label{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:4px;margin:-4px}
+.maito-halftone-ledger-value{flex:none;display:inline-flex;align-items:center;font-weight:500;padding:4px;margin:-4px}
+.maito-halftone-ledger-num{display:inline-block;height:1.3em;overflow:hidden;padding:0 3px;margin:0 -3px}
+.maito-halftone-ledger-strip{display:flex;flex-direction:column;align-items:flex-end;transition:transform 460ms cubic-bezier(.34,1.56,.64,1)}
+.maito-halftone-ledger-digit{display:block;height:1.3em}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-halftone-ledger-root,.maito-halftone-ledger-root.maito-halftone-ledger-pressed,.maito-halftone-ledger-strip,
+  .maito-halftone-ledger-aurora,.maito-halftone-ledger-sealed .maito-halftone-ledger-aurora{transition:none}
+  .maito-halftone-ledger-root:hover,.maito-halftone-ledger-root.maito-halftone-ledger-pressed{transform:none}
+}

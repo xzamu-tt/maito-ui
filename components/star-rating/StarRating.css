@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-star-rating-root{
+  --sr-mist:var(--maito-mist,#fbfaff);
+  --sr-ink:var(--maito-ink,#121016);
+  --sr-line:var(--maito-line,rgba(18,16,22,.08));
+  --sr-haze:var(--maito-haze,#dccbf8);
+  --sr-accent:var(--maito-accent,#8f3df2);
+  --sr-indigo:var(--maito-indigo,#6b4cf6);
+  --sr-orchid:var(--maito-orchid,#b25cf0);
+  --sr-size:56px;--sr-delay:0ms;
+  --sr-spring:cubic-bezier(.34,1.56,.64,1);
+  --sr-feedback:cubic-bezier(.22,1,.36,1);
+  position:relative;display:inline-flex;align-items:center;max-width:100%;padding:6px 10px;border-radius:999px;
+  color:var(--sr-ink);font:inherit;font-weight:500;letter-spacing:-.01em;
+  cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none;
+}
+.maito-star-rating-root:focus-visible{outline:2px solid var(--sr-accent);outline-offset:3px}
+.maito-star-rating-small{--sr-size:30px;padding:4px 8px}
+.maito-star-rating-defs{position:absolute;pointer-events:none}
+
+/* hover is a whisper, press commits, release springs back */
+.maito-star-rating-star{display:block;padding:0 3px;transition:transform 180ms var(--sr-feedback)}
+.maito-star-rating-star:hover{transform:translateY(-1.5px)}
+.maito-star-rating-hop{display:block;transform-origin:50% 90%}
+.maito-star-rating-glyph{display:block;width:var(--sr-size);height:var(--sr-size);overflow:visible;
+  filter:drop-shadow(0 1px 1px rgba(59,36,102,0));
+  transition:transform 440ms var(--sr-spring),filter 440ms var(--sr-feedback)}
+.maito-star-rating-on .maito-star-rating-glyph{filter:drop-shadow(0 5px 6px rgba(59,36,102,.22));transition-delay:var(--sr-delay)}
+.maito-star-rating-star:active .maito-star-rating-glyph{transform:scale(.94);filter:drop-shadow(0 1px 1px rgba(59,36,102,.18));
+  transition:transform 140ms var(--sr-feedback),filter 140ms var(--sr-feedback);transition-delay:0ms}
+
+.maito-star-rating-empty{fill:var(--sr-mist);stroke:var(--sr-line);stroke-width:2.5;stroke-linejoin:round}
+.maito-star-rating-hint,.maito-star-rating-fill{transform-box:fill-box;transform-origin:50% 55%}
+.maito-star-rating-hint{fill:var(--sr-haze);opacity:0;transform:scale(.82);transition:opacity 160ms var(--sr-feedback),transform 160ms var(--sr-feedback)}
+.maito-star-rating-pre .maito-star-rating-hint{opacity:.7;transform:scale(1)}
+
+/* the aurora fill grows from the centre with spring overshoot, staggered along the row */
+.maito-star-rating-fill{opacity:0;transform:scale(.35);
+  transition:opacity 160ms var(--sr-feedback),transform 200ms var(--sr-feedback);transition-delay:var(--sr-delay)}
+.maito-star-rating-on .maito-star-rating-fill{opacity:1;transform:scale(1);
+  transition:opacity 140ms var(--sr-feedback),transform 460ms var(--sr-spring);transition-delay:var(--sr-delay)}
+.maito-star-rating-stop-a{stop-color:#fff}
+.maito-star-rating-stop-b{stop-color:var(--sr-haze)}
+.maito-star-rating-stop-c{stop-color:var(--sr-orchid)}
+.maito-star-rating-stop-d{stop-color:var(--sr-indigo)}
+
+.maito-star-rating-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-star-rating-star,.maito-star-rating-glyph,.maito-star-rating-hint,.maito-star-rating-fill{transition:none!important}
+  .maito-star-rating-star:hover{transform:none}
+}

@@ -1,0 +1,36 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-heat-gauge-gauge{
+  --hg-bg:var(--maito-surface,#ffffff);
+  --hg-ink:var(--maito-ink,#121016);
+  --hg-ink-2:var(--maito-ink-2,#6e6880);
+  --hg-line:var(--maito-line,rgba(18,16,22,.08));
+  --hg-haze:var(--maito-haze,#dccbf8);
+  --hg-accent:var(--maito-accent,#8f3df2);
+  --hg-indigo:var(--maito-indigo,#6b4cf6);
+  --hg-orchid:var(--maito-orchid,#b25cf0);
+  position:relative;overflow:hidden;box-sizing:border-box;
+  width:min(360px,100%);height:240px;border-radius:16px;
+  background:var(--hg-bg);color:var(--hg-ink);
+  box-shadow:0 0 0 1px var(--hg-line),0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  outline:none;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;
+  font-family:inherit;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;
+  transition:transform 440ms cubic-bezier(.34,1.56,.64,1);
+}
+.maito-heat-gauge-gauge:hover{transform:translateY(-1px)}
+.maito-heat-gauge-gauge.maito-heat-gauge-held{transform:scale(.97);transition:transform 160ms cubic-bezier(.22,1,.36,1)}
+.maito-heat-gauge-gauge:focus-visible{outline:2px solid var(--hg-accent);outline-offset:3px}
+.maito-heat-gauge-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.maito-heat-gauge-core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:grid;justify-items:center;gap:2px;pointer-events:none;white-space:nowrap;
+}
+.maito-heat-gauge-title{font-size:14px;font-weight:500;color:var(--hg-ink-2)}
+.maito-heat-gauge-num{font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.maito-heat-gauge-unit{font-size:16px;font-weight:500;color:var(--hg-ink-2);letter-spacing:0;margin-left:2px}
+.maito-heat-gauge-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-heat-gauge-gauge,.maito-heat-gauge-gauge.maito-heat-gauge-held{transition:none;transform:none}
+}

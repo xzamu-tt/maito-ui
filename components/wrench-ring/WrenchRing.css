@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-wrench-ring-root{
+  --wr-ink:var(--maito-ink,#121016);
+  --wr-ink-2:var(--maito-ink-2,#6e6880);
+  --wr-haze:var(--maito-haze,#dccbf8);
+  --wr-accent:var(--maito-accent,#8f3df2);
+  --wr-indigo:var(--maito-indigo,#6b4cf6);
+  --wr-orchid:var(--maito-orchid,#b25cf0);
+  --wr-spring:cubic-bezier(.34,1.56,.64,1);
+  --wr-feedback:cubic-bezier(.22,1,.36,1);
+  width:260px;max-width:100%;flex:none;container-type:inline-size;
+  font-family:inherit;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;color:var(--wr-ink);
+}
+
+.maito-wrench-ring-ring{
+  position:relative;aspect-ratio:1;border-radius:50%;outline:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;
+}
+.maito-wrench-ring-ring:focus-visible{outline:2px solid var(--wr-accent);outline-offset:2px}
+.maito-wrench-ring-ring svg{
+  display:block;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 6px 10px rgba(59,36,102,0));
+  transition:filter .8s ease-in-out;
+}
+/* confirmed: the full ring settles onto a soft violet glow */
+.maito-wrench-ring-done svg{filter:drop-shadow(0 6px 10px rgba(59,36,102,.28))}
+
+/* segment: hover whispers outward, press dips toward the center, release springs back */
+.maito-wrench-ring-seg{
+  transform-box:view-box;transform-origin:130px 130px;
+  transition:transform .46s var(--wr-spring);
+}
+.maito-wrench-ring-seg:hover{transform:scale(1.015)}
+.maito-wrench-ring-seg:active{transform:scale(.97);transition:transform .14s var(--wr-feedback)}
+
+.maito-wrench-ring-empty{fill:var(--wr-ink);stroke:var(--wr-ink);stroke-width:5;stroke-linejoin:round;opacity:.08}
+.maito-wrench-ring-full{
+  stroke-width:5;stroke-linejoin:round;
+  opacity:0;transform:scale(.88);transform-box:view-box;transform-origin:130px 130px;
+  transition:opacity .16s var(--wr-feedback),transform .46s var(--wr-spring);
+  transition-delay:calc(var(--wr-k,0) * 40ms);
+}
+.maito-wrench-ring-on .maito-wrench-ring-full{opacity:1;transform:none}
+.maito-wrench-ring-hit{fill:transparent}
+
+.maito-wrench-ring-pct{
+  position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;
+  padding-top:39cqw;pointer-events:none;
+  font-size:20cqw;line-height:1;letter-spacing:-.03em;
+  transition:color .8s ease-in-out;
+}
+.maito-wrench-ring-pct small{font-size:6cqw;font-weight:500;letter-spacing:-.01em;margin:1.6cqw 0 0 .8cqw;color:var(--wr-ink-2)}
+.maito-wrench-ring-done .maito-wrench-ring-pct{color:var(--wr-accent)}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-wrench-ring-ring svg,.maito-wrench-ring-seg,.maito-wrench-ring-seg:active,
+  .maito-wrench-ring-full,.maito-wrench-ring-pct{transition:none}
+  .maito-wrench-ring-seg:hover,.maito-wrench-ring-seg:active{transform:none}
+}

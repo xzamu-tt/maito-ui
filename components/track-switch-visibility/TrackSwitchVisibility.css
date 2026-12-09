@@ -1,0 +1,213 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-track-switch-visibility {
+  --tsv-bg: var(--maito-surface, #ffffff);
+  --tsv-ink: var(--maito-ink, #121016);
+  --tsv-ink-2: var(--maito-ink-2, #6e6880);
+  --tsv-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --tsv-haze: var(--maito-haze, #dccbf8);
+  --tsv-accent: var(--maito-accent, #8f3df2);
+  --tsv-indigo: var(--maito-indigo, #6b4cf6);
+  --tsv-orchid: var(--maito-orchid, #b25cf0);
+  --tsv-d: 0ms;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 320px);
+  padding: 14px 16px 10px;
+  border: 1px solid var(--tsv-line);
+  border-radius: 16px;
+  background: var(--tsv-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  color: var(--tsv-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.maito-track-switch-visibility-read {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.maito-track-switch-visibility-label {
+  font-weight: 600;
+}
+
+.maito-track-switch-visibility-count {
+  color: var(--tsv-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-track-switch-visibility-track {
+  position: relative;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.maito-track-switch-visibility-track:focus-visible {
+  outline: 2px solid var(--tsv-accent);
+  outline-offset: 2px;
+}
+
+.maito-track-switch-visibility-rail {
+  position: relative;
+  height: 100%;
+}
+
+.maito-track-switch-visibility-piece {
+  position: absolute;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  pointer-events: none;
+}
+
+.maito-track-switch-visibility-piece::before,
+.maito-track-switch-visibility-piece::after {
+  content: "";
+  position: absolute;
+  inset: 0 9px;
+  border-radius: 999px;
+}
+
+.maito-track-switch-visibility-piece::before {
+  background: var(--tsv-line);
+}
+
+.maito-track-switch-visibility-piece::after {
+  background: var(--tsv-accent);
+  opacity: 0;
+  transform: translateY(7px) scaleX(0.8);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--tsv-d), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--tsv-d);
+}
+
+.maito-track-switch-visibility-piece[data-on]::after {
+  opacity: 1;
+  transform: none;
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--tsv-d), opacity 160ms cubic-bezier(0.22, 1, 0.36, 1) var(--tsv-d);
+}
+
+.maito-track-switch-visibility-station {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 999px;
+  background: var(--tsv-haze);
+  pointer-events: none;
+}
+
+.maito-track-switch-visibility-station::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--tsv-accent);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--tsv-d), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--tsv-d);
+}
+
+.maito-track-switch-visibility-station[data-on]::after {
+  opacity: 1;
+  transform: none;
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--tsv-d), opacity 160ms cubic-bezier(0.22, 1, 0.36, 1) var(--tsv-d);
+}
+
+.maito-track-switch-visibility-runner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.maito-track-switch-visibility-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  box-sizing: border-box;
+  border: 2px solid var(--tsv-bg);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--tsv-bg) 0%, var(--tsv-haze) 28%, var(--tsv-orchid) 64%, var(--tsv-indigo) 100%);
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-track-switch-visibility-thumb::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22), 0 4px 10px -2px rgba(59, 36, 102, 0.28);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-track-switch-visibility-thumb::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.3);
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .maito-track-switch-visibility-track:hover .maito-track-switch-visibility-thumb {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-track-switch-visibility-track[data-press] {
+  cursor: grabbing;
+}
+
+.maito-track-switch-visibility-track[data-press] .maito-track-switch-visibility-thumb {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-track-switch-visibility-track[data-press] .maito-track-switch-visibility-thumb::before {
+  opacity: 0;
+}
+
+.maito-track-switch-visibility-track[data-press] .maito-track-switch-visibility-thumb::after {
+  opacity: 1;
+}
+
+.maito-track-switch-visibility-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-track-switch-visibility-piece::after,
+  .maito-track-switch-visibility-piece[data-on]::after,
+  .maito-track-switch-visibility-station::after,
+  .maito-track-switch-visibility-station[data-on]::after,
+  .maito-track-switch-visibility-thumb,
+  .maito-track-switch-visibility-thumb::before,
+  .maito-track-switch-visibility-thumb::after,
+  .maito-track-switch-visibility-track[data-press] .maito-track-switch-visibility-thumb {
+    transition: none;
+  }
+}

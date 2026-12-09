@@ -1,0 +1,158 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-vogue-frame-tour-root {
+  --vft-bg: var(--maito-surface, #ffffff);
+  --vft-ink: var(--maito-ink, #121016);
+  --vft-ink-2: var(--maito-ink-2, #6e6880);
+  --vft-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --vft-haze: var(--maito-haze, #dccbf8);
+  --vft-accent: var(--maito-accent, #8f3df2);
+  --vft-indigo: var(--maito-indigo, #6b4cf6);
+  --vft-orchid: var(--maito-orchid, #b25cf0);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--vft-ink);
+}
+
+.maito-vogue-frame-tour-stage {
+  position: relative;
+  max-width: 100%;
+  padding: 40px 28px;
+  box-sizing: border-box;
+}
+
+.maito-vogue-frame-tour-bar {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background: var(--vft-bg);
+  border: 1px solid var(--vft-line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+}
+
+.maito-vogue-frame-tour-target {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  border: 1px solid var(--vft-line);
+  border-radius: 999px;
+  background: var(--vft-bg);
+  color: var(--vft-ink-2);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* the framed target fills with haze as the brackets snap shut */
+.maito-vogue-frame-tour-target::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  background: var(--vft-haze);
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-vogue-frame-tour-is-on {
+  color: var(--vft-accent);
+}
+
+.maito-vogue-frame-tour-is-on::before {
+  opacity: .55;
+  transform: scale(1);
+  transition: opacity 200ms cubic-bezier(.22, 1, .36, 1) 500ms, transform 440ms cubic-bezier(.34, 1.56, .64, 1) 500ms;
+}
+
+.maito-vogue-frame-tour-target:hover {
+  transform: translateY(-1px);
+}
+
+.maito-vogue-frame-tour-target:active {
+  transform: scale(.97);
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-vogue-frame-tour-target:focus-visible {
+  outline: 2px solid var(--vft-accent);
+  outline-offset: 2px;
+}
+
+.maito-vogue-frame-tour-icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.maito-vogue-frame-tour-bracket {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(59, 36, 102, .22));
+}
+
+.maito-vogue-frame-tour-bracket svg {
+  display: block;
+  overflow: visible;
+}
+
+.maito-vogue-frame-tour-b-edge,
+.maito-vogue-frame-tour-b-fill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.maito-vogue-frame-tour-b-edge {
+  stroke: var(--vft-bg);
+  stroke-width: 7;
+}
+
+.maito-vogue-frame-tour-b-fill {
+  stroke-width: 3.5;
+}
+
+.maito-vogue-frame-tour-g-indigo { stop-color: var(--vft-indigo); }
+.maito-vogue-frame-tour-g-orchid { stop-color: var(--vft-orchid); }
+.maito-vogue-frame-tour-g-haze { stop-color: var(--vft-haze); }
+
+.maito-vogue-frame-tour-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-vogue-frame-tour-target,
+  .maito-vogue-frame-tour-target::before,
+  .maito-vogue-frame-tour-is-on::before {
+    transition: none;
+  }
+}

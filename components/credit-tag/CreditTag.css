@@ -1,0 +1,156 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-credit-tag {
+  --ct-bg: var(--maito-surface, #ffffff);
+  --ct-ink: var(--maito-ink, #121016);
+  --ct-ink-2: var(--maito-ink-2, #6e6880);
+  --ct-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --ct-haze: var(--maito-haze, #dccbf8);
+  --ct-accent: var(--maito-accent, #8f3df2);
+  --ct-indigo: var(--maito-indigo, #6b4cf6);
+  --ct-orchid: var(--maito-orchid, #b25cf0);
+  --ct-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ct-snap: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  display: inline-flex;
+  color: var(--ct-ink);
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+.maito-credit-tag-ic { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* pill: hover whispers, press commits, release springs back */
+.maito-credit-tag-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  margin: 0;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--ct-line);
+  border-radius: 999px;
+  background: var(--ct-bg);
+  color: var(--ct-ink);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 440ms var(--ct-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-credit-tag-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: opacity 160ms var(--ct-snap);
+  pointer-events: none;
+}
+.maito-credit-tag-pill::after { content: ""; position: absolute; inset: -6px; }
+.maito-credit-tag[data-variant="icon"] .maito-credit-tag-pill { width: 36px; padding: 0; justify-content: center; }
+.maito-credit-tag-open .maito-credit-tag-pill .maito-credit-tag-ic { color: var(--ct-accent); }
+@media (hover: hover) {
+  .maito-credit-tag-pill:hover { transform: translateY(-1px); transition-duration: 160ms; transition-timing-function: var(--ct-snap); }
+}
+.maito-credit-tag-pill:active { transform: scale(.97); transition-duration: 140ms; transition-timing-function: var(--ct-snap); }
+.maito-credit-tag-pill:active::before { opacity: .35; }
+
+/* sheet: springs out of the pill, contents follow in a stagger */
+.maito-credit-tag-sheet {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 32px));
+  padding: 12px 12px 12px 16px;
+  border: 1px solid var(--ct-line);
+  border-radius: 16px;
+  background: var(--ct-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -10px) scale(.86);
+  transform-origin: 50% 0;
+  transition: transform 180ms var(--ct-snap), opacity 180ms var(--ct-snap), visibility 0s linear 180ms;
+}
+.maito-credit-tag-open .maito-credit-tag-sheet {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: transform 480ms var(--ct-spring) 60ms, opacity 160ms var(--ct-snap) 60ms, visibility 0s;
+}
+.maito-credit-tag-info,
+.maito-credit-tag-copy { opacity: 0; transform: translateY(6px); transition: transform 160ms var(--ct-snap), opacity 160ms var(--ct-snap); }
+.maito-credit-tag-open .maito-credit-tag-info,
+.maito-credit-tag-open .maito-credit-tag-copy { opacity: 1; transform: none; transition: transform 440ms var(--ct-spring) 140ms, opacity 180ms var(--ct-snap) 140ms; }
+.maito-credit-tag-open .maito-credit-tag-copy { transition-delay: 180ms; }
+
+.maito-credit-tag-info { display: grid; gap: 5px; min-width: 0; }
+.maito-credit-tag-author { font-size: 14px; font-weight: 600; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.maito-credit-tag-license { font-size: 12px; font-weight: 500; line-height: 1.1; color: var(--ct-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* copy: the aurora blooms on the confirmed moment, the check pops after it */
+.maito-credit-tag-copy {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ct-line);
+  border-radius: 999px;
+  background: var(--ct-bg);
+  color: var(--ct-ink);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-credit-tag-open .maito-credit-tag-copy:active { transform: scale(.94); transition: transform 140ms var(--ct-snap); }
+.maito-credit-tag-copy::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--ct-bg) 0%, var(--ct-haze) 20%, var(--ct-orchid) 58%, var(--ct-indigo) 100%);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity 700ms ease-in-out, transform 700ms ease-in-out;
+}
+.maito-credit-tag-done::before { opacity: 1; transform: none; transition: opacity 180ms var(--ct-snap), transform 460ms var(--ct-spring); }
+.maito-credit-tag-copy .maito-credit-tag-ic { grid-area: 1 / 1; position: relative; width: 16px; height: 16px; transition: opacity 240ms var(--ct-snap) 300ms, transform 460ms var(--ct-spring) 300ms; }
+.maito-credit-tag-ic-check { color: var(--ct-bg); stroke-width: 2.6; opacity: 0; transform: scale(.4) rotate(-20deg); }
+.maito-credit-tag-copy .maito-credit-tag-ic-check { transition-delay: 0s; transition-duration: 160ms; }
+.maito-credit-tag-done .maito-credit-tag-ic-copy { opacity: 0; transform: scale(.6); transition: opacity 120ms var(--ct-snap), transform 120ms var(--ct-snap); }
+.maito-credit-tag-done .maito-credit-tag-ic-check { opacity: 1; transform: none; transition: opacity 160ms var(--ct-snap) 90ms, transform 460ms var(--ct-spring) 90ms; }
+
+.maito-credit-tag-pill:focus-visible,
+.maito-credit-tag-copy:focus-visible { outline: 2px solid var(--ct-accent); outline-offset: 2px; }
+.maito-credit-tag-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-credit-tag .maito-credit-tag-pill,
+  .maito-credit-tag .maito-credit-tag-pill::before,
+  .maito-credit-tag .maito-credit-tag-sheet,
+  .maito-credit-tag .maito-credit-tag-info,
+  .maito-credit-tag .maito-credit-tag-copy,
+  .maito-credit-tag .maito-credit-tag-copy::before,
+  .maito-credit-tag .maito-credit-tag-copy .maito-credit-tag-ic { transition: none; }
+  .maito-credit-tag .maito-credit-tag-pill:hover,
+  .maito-credit-tag .maito-credit-tag-pill:active,
+  .maito-credit-tag .maito-credit-tag-copy:active { transform: none; }
+}

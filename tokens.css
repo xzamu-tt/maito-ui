@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+/* Maito design tokens. Generated, do not edit. */
+:root {
+  --maito-ink: #111111;
+  --maito-surface: #ffffff;
+  --maito-track: #e6e6e6;
+  --maito-mist: #fbfaff;
+  --maito-ink-2: #6e6880;
+  --maito-line: #1210161a;
+  --maito-haze: #dccbf8;
+  --maito-accent: #8f3df2;
+  --maito-indigo: #6b4cf6;
+  --maito-orchid: #b25cf0;
+}
+
+[data-theme="dark"],
+.dark {
+  --maito-ink: #f5f5f5;
+  --maito-surface: #ffffff;
+  --maito-track: #3a3a3a;
+  --maito-mist: #1a1724;
+  --maito-ink-2: #a7a1b8;
+  --maito-line: #ffffff1a;
+  --maito-haze: #3b2466;
+  --maito-accent: #a66bff;
+  --maito-indigo: #8f7bff;
+  --maito-orchid: #c88af5;
+}

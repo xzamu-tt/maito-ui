@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-hug-filter-root{
+  --hf-bg:var(--maito-surface,#ffffff);--hf-ink:var(--maito-ink,#121016);--hf-line:var(--maito-line,rgba(18,16,22,.08));
+  --hf-haze:var(--maito-haze,#dccbf8);--hf-accent:var(--maito-accent,#8f3df2);--hf-indigo:var(--maito-indigo,#6b4cf6);--hf-orchid:var(--maito-orchid,#b25cf0);
+  --hf-spring:cubic-bezier(.34,1.56,.64,1);--hf-snap:cubic-bezier(.22,1,.36,1);
+  position:relative;box-sizing:border-box;width:330px;max-width:100%;margin:0 auto;padding:8px 0;
+  color:var(--hf-ink);font-family:inherit;font-size:13px;font-weight:500;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
+}
+.maito-hug-filter-row{position:relative;width:330px;height:40px}
+.maito-hug-filter-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the chip travels on the button; the face carries press, lean and squeeze */
+.maito-hug-filter-chip{
+  position:absolute;left:0;top:0;width:78px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:transparent;
+  color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform 480ms var(--hf-spring);
+}
+.maito-hug-filter-chip:focus-visible{outline:2px solid var(--hf-accent);outline-offset:3px}
+.maito-hug-filter-face{
+  box-sizing:border-box;display:grid;place-items:center;width:100%;height:100%;border-radius:999px;
+  background:var(--hf-bg);border:1px solid var(--hf-line);box-shadow:0 1px 2px rgba(59,36,102,.08);
+  transition:transform 440ms var(--hf-spring),box-shadow 180ms var(--hf-snap),border-color 180ms var(--hf-snap),color 180ms var(--hf-snap);
+}
+.maito-hug-filter-on .maito-hug-filter-face{
+  color:var(--hf-accent);font-weight:600;border-color:var(--hf-haze);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+}
+@media (hover:hover){.maito-hug-filter-chip:hover .maito-hug-filter-face{transform:translateY(-1px)}}
+.maito-hug-filter-chip:active .maito-hug-filter-face{transform:scale(.97);box-shadow:0 1px 2px rgba(59,36,102,.08);transition-duration:140ms;transition-timing-function:var(--hf-snap)}
+.maito-hug-filter-wind .maito-hug-filter-face{transition-duration:120ms;transition-timing-function:var(--hf-snap)}
+.maito-hug-filter-squeeze .maito-hug-filter-face{transform:translateX(-3px) scale(.95,1);transition-duration:140ms;transition-timing-function:var(--hf-snap)}
+
+/* seam between two picked chips: a lens where they hug (all), a link where they hold on (any) */
+.maito-hug-filter-seam{position:absolute;left:0;top:0;width:16px;height:40px;z-index:9;pointer-events:none;transition:transform 480ms var(--hf-spring)}
+.maito-hug-filter-lens,.maito-hug-filter-link{
+  position:absolute;opacity:0;
+  background:linear-gradient(180deg,var(--hf-bg),var(--hf-haze) 28%,var(--hf-orchid) 66%,var(--hf-indigo));
+  transition:opacity 140ms var(--hf-snap),transform 140ms var(--hf-snap);
+}
+.maito-hug-filter-lens{inset:0;clip-path:path("M8 4A20 20 0 0 1 8 36A20 20 0 0 1 8 4Z");transform:scale(.3)}
+.maito-hug-filter-link{left:1px;right:1px;top:18px;height:4px;border-radius:999px;transform:scaleX(.2);background:linear-gradient(90deg,var(--hf-haze),var(--hf-orchid),var(--hf-indigo))}
+.maito-hug-filter-and .maito-hug-filter-seam.maito-hug-filter-on .maito-hug-filter-lens,
+.maito-hug-filter-or .maito-hug-filter-seam.maito-hug-filter-on .maito-hug-filter-link{
+  opacity:1;transform:none;transition:opacity 200ms var(--hf-snap) 200ms,transform 460ms var(--hf-spring) 200ms;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-hug-filter-chip,.maito-hug-filter-face,.maito-hug-filter-seam,.maito-hug-filter-lens,.maito-hug-filter-link,
+  .maito-hug-filter-and .maito-hug-filter-seam.maito-hug-filter-on .maito-hug-filter-lens,
+  .maito-hug-filter-or .maito-hug-filter-seam.maito-hug-filter-on .maito-hug-filter-link{transition:none}
+}

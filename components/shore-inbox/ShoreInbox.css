@@ -1,0 +1,172 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-shore-inbox {
+  --si-bg: var(--maito-surface, #ffffff);
+  --si-ink: var(--maito-ink, #121016);
+  --si-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --si-haze: var(--maito-haze, #dccbf8);
+  --si-accent: var(--maito-accent, #8f3df2);
+  --si-indigo: var(--maito-indigo, #6b4cf6);
+  --si-orchid: var(--maito-orchid, #b25cf0);
+  --si-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --si-quick: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 368px;
+  max-width: 100%;
+  padding: 16px 24px 30px;
+  overflow: hidden;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--si-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.maito-shore-inbox-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+/* the row carries position; the pill inside carries hover and press */
+.maito-shore-inbox-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 44px;
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 460ms var(--si-spring), opacity 200ms var(--si-quick);
+}
+.maito-shore-inbox-enter {
+  transition: none;
+}
+.maito-shore-inbox-dip {
+  transition: transform 140ms var(--si-quick), opacity 200ms var(--si-quick);
+}
+.maito-shore-inbox-held {
+  cursor: grabbing;
+  transition: none;
+}
+.maito-shore-inbox-leave,
+.maito-shore-inbox-out {
+  pointer-events: none;
+  transition: transform 200ms var(--si-quick), opacity 200ms var(--si-quick);
+}
+
+.maito-shore-inbox-pill {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--si-line);
+  border-radius: 999px;
+  background: var(--si-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: transform 420ms var(--si-spring);
+}
+.maito-shore-inbox-item:hover .maito-shore-inbox-pill {
+  transform: translateY(-1px);
+}
+.maito-shore-inbox-item:active .maito-shore-inbox-pill,
+.maito-shore-inbox-held .maito-shore-inbox-pill {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 4px 10px -6px rgba(59, 36, 102, 0.22);
+  transition: transform 140ms var(--si-quick);
+}
+.maito-shore-inbox-item:focus-visible .maito-shore-inbox-pill {
+  outline: 2px solid var(--si-accent);
+  outline-offset: 2px;
+}
+
+/* aurora halo: only while a notification lands */
+.maito-shore-inbox-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--si-bg), var(--si-haze) 30%, var(--si-orchid) 65%, var(--si-indigo));
+  filter: blur(7px);
+  opacity: 0;
+  pointer-events: none;
+  animation: maito-shore-inbox-land 900ms ease-in-out 80ms 1 both;
+}
+@keyframes maito-shore-inbox-land {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.9);
+  }
+  35% {
+    opacity: 0.85;
+    transform: scaleX(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* unread dot: haze underneath, accent on top until the item is read */
+.maito-shore-inbox-dot {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--si-haze);
+}
+.maito-shore-inbox-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--si-accent);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 180ms var(--si-quick), transform 180ms var(--si-quick);
+}
+.maito-shore-inbox-fresh::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.maito-shore-inbox-txt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.maito-shore-inbox-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-shore-inbox-item,
+  .maito-shore-inbox-pill,
+  .maito-shore-inbox-dot::after {
+    transition: none;
+  }
+  .maito-shore-inbox-glow {
+    animation: none;
+  }
+}

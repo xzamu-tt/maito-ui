@@ -1,0 +1,220 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-activity-thread-root {
+  --at-bg: var(--maito-surface, #ffffff);
+  --at-ink: var(--maito-ink, #121016);
+  --at-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --at-haze: var(--maito-haze, #dccbf8);
+  --at-accent: var(--maito-accent, #8f3df2);
+  --at-indigo: var(--maito-indigo, #6b4cf6);
+  --at-orchid: var(--maito-orchid, #b25cf0);
+  --at-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --at-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  color: var(--at-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.maito-activity-thread-tree {
+  position: relative;
+  width: 220px;
+  max-width: 100%;
+  border-radius: 16px;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-activity-thread-tree:focus-visible {
+  outline: 2px solid var(--at-accent);
+  outline-offset: 4px;
+}
+
+.maito-activity-thread-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--at-line);
+}
+
+/* one stitch per event; --ly is the lens offset */
+.maito-activity-thread-dot {
+  position: absolute;
+  top: -1.5px;
+  left: 50%;
+  width: 12px;
+  height: 3px;
+  margin-left: -6px;
+  transform: translateY(calc(var(--y) + var(--ly, 0px)));
+  transition: transform 700ms ease-in-out;
+  pointer-events: none;
+}
+
+.maito-activity-thread-tree[data-lens="in"] .maito-activity-thread-dot {
+  transition: transform 420ms var(--at-spring);
+}
+
+.maito-activity-thread-tree[data-lens="ptr"] .maito-activity-thread-dot {
+  transition: transform 120ms var(--at-snap);
+}
+
+.maito-activity-thread-dot[data-on] {
+  z-index: 1;
+}
+
+.maito-activity-thread-mark {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.maito-activity-thread-mark::before,
+.maito-activity-thread-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  transition:
+    transform 700ms ease-in-out,
+    opacity 200ms var(--at-snap);
+}
+
+.maito-activity-thread-mark::before {
+  background: var(--at-ink);
+}
+
+/* aurora only on the selected stitch */
+.maito-activity-thread-mark::after {
+  background: linear-gradient(90deg, var(--at-bg), var(--at-haze) 22%, var(--at-orchid) 62%, var(--at-indigo));
+  box-shadow:
+    0 1px 2px rgba(59, 36, 102, 0.08),
+    0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  opacity: 0;
+}
+
+.maito-activity-thread-dot[data-on] .maito-activity-thread-mark::before,
+.maito-activity-thread-dot[data-on] .maito-activity-thread-mark::after {
+  transform: scale(2.4, 2.6);
+  transition:
+    transform 440ms var(--at-spring),
+    opacity 160ms var(--at-snap);
+}
+
+.maito-activity-thread-dot[data-on] .maito-activity-thread-mark::before {
+  opacity: 0;
+}
+
+.maito-activity-thread-dot[data-on] .maito-activity-thread-mark::after {
+  opacity: 1;
+}
+
+/* a new stitch: rises a little, falls, squashes on the thread, rests */
+.maito-activity-thread-drop {
+  animation: maito-activity-thread-drop 520ms var(--at-snap) both;
+}
+
+@keyframes maito-activity-thread-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.4);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(-28px) scale(1.1);
+  }
+  58% {
+    transform: translateY(2px) scale(1.35, 0.6);
+  }
+  78% {
+    transform: translateY(-1.5px) scale(0.96, 1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* the time pill: rests on the selection, follows the pointer 1:1 */
+.maito-activity-thread-pill {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 24px);
+  height: 0;
+  display: flex;
+  align-items: center;
+  transform: translateY(var(--ppy, var(--py)));
+  transition: transform 440ms var(--at-spring);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.maito-activity-thread-tree[data-lens="ptr"] .maito-activity-thread-pill {
+  transition: none;
+}
+
+.maito-activity-thread-chip {
+  position: relative;
+  display: block;
+  padding: 6px 11px;
+  overflow: hidden;
+  border: 1px solid var(--at-line);
+  border-radius: 999px;
+  background: var(--at-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  filter: drop-shadow(0 8px 10px rgba(59, 36, 102, 0.16));
+  transition:
+    transform 400ms var(--at-spring),
+    filter 400ms var(--at-spring);
+}
+
+.maito-activity-thread-tree:active .maito-activity-thread-chip {
+  transform: scale(0.97);
+  filter: drop-shadow(0 2px 3px rgba(59, 36, 102, 0.16));
+  transition-duration: 140ms;
+  transition-timing-function: var(--at-snap);
+}
+
+.maito-activity-thread-time {
+  display: block;
+}
+
+.maito-activity-thread-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-activity-thread-dot,
+  .maito-activity-thread-pill,
+  .maito-activity-thread-chip,
+  .maito-activity-thread-mark::before,
+  .maito-activity-thread-mark::after {
+    transition: none !important;
+  }
+
+  .maito-activity-thread-drop {
+    animation: none;
+  }
+}

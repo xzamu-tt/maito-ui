@@ -1,0 +1,251 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-peel-forward-stepper {
+  --pfs-bg: var(--maito-surface, #ffffff);
+  --pfs-mist: var(--maito-mist, #fbfaff);
+  --pfs-ink-2: var(--maito-ink-2, #6e6880);
+  --pfs-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --pfs-haze: var(--maito-haze, #dccbf8);
+  --pfs-accent: var(--maito-accent, #8f3df2);
+  --pfs-indigo: var(--maito-indigo, #6b4cf6);
+  --pfs-orchid: var(--maito-orchid, #b25cf0);
+  --pfs-lift: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  padding: 24px 16px;
+  direction: ltr;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-peel-forward-stepper-track {
+  position: relative;
+  box-sizing: content-box;
+  height: 40px;
+  padding: 6px 0;
+  border: 1px solid var(--pfs-line);
+  border-radius: 999px;
+  background: var(--pfs-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+}
+
+.maito-peel-forward-stepper-slots {
+  display: flex;
+  height: 100%;
+}
+
+.maito-peel-forward-stepper-slot {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 40px;
+  height: 40px;
+  margin: 0 6px;
+  border: 1px solid var(--pfs-line);
+  border-radius: 999px;
+  background: var(--pfs-mist);
+  color: var(--pfs-ink-2);
+  font-size: 13px;
+  line-height: 38px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-peel-forward-stepper-slot[data-near] {
+  transform: scale(1.1);
+}
+
+@media (hover: hover) {
+  .maito-peel-forward-stepper-slot:hover {
+    transform: translateY(-1px);
+  }
+  .maito-peel-forward-stepper-slot[data-near]:hover {
+    transform: scale(1.1);
+  }
+}
+
+.maito-peel-forward-stepper-slot:active {
+  transform: scale(0.97);
+}
+
+.maito-peel-forward-stepper-num,
+.maito-peel-forward-stepper-check {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-peel-forward-stepper-check {
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  fill: none;
+  stroke: var(--pfs-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.4) rotate(-20deg);
+}
+
+.maito-peel-forward-stepper-slot[data-state="done"] .maito-peel-forward-stepper-num {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.maito-peel-forward-stepper-slot[data-state="done"] .maito-peel-forward-stepper-check {
+  opacity: 1;
+  transform: none;
+  transition-delay: 40ms;
+}
+
+.maito-peel-forward-stepper-sticker {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--pfs-bg);
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: inherit;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  will-change: transform;
+}
+
+.maito-peel-forward-stepper-sticker[data-held] {
+  cursor: grabbing;
+}
+
+.maito-peel-forward-stepper-sticker:focus-visible {
+  outline: 2px solid var(--pfs-accent);
+  outline-offset: 3px;
+}
+
+.maito-peel-forward-stepper-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 14px 18px -6px rgba(59, 36, 102, 0.42);
+  opacity: var(--pfs-lift);
+  transform: translateY(calc(var(--pfs-lift) * 6px)) scale(0.92);
+  pointer-events: none;
+}
+
+.maito-peel-forward-stepper-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--pfs-bg) -12%,
+    var(--pfs-haze) 6%,
+    var(--pfs-orchid) 36%,
+    var(--pfs-indigo) 88%
+  );
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.28);
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (hover: hover) {
+  .maito-peel-forward-stepper-sticker:hover .maito-peel-forward-stepper-face {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-peel-forward-stepper-sticker[data-held] .maito-peel-forward-stepper-face {
+  transform: scale(0.97);
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-peel-forward-stepper-roll {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: block;
+  transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-peel-forward-stepper-digit {
+  display: block;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+}
+
+.maito-peel-forward-stepper-fold {
+  position: absolute;
+  inset: 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.maito-peel-forward-stepper-cut {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 100%;
+  height: 100%;
+  background: var(--pfs-bg);
+  transform: translateX(calc(var(--pfs-lift) * -10px));
+}
+
+.maito-peel-forward-stepper-flap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateX(calc(var(--pfs-lift) * -10px));
+}
+
+.maito-peel-forward-stepper-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pfs-bg) 0%, var(--pfs-mist) 14%, var(--pfs-haze) 30%);
+  box-shadow: -2px 0 5px rgba(59, 36, 102, 0.3);
+  opacity: calc(var(--pfs-lift) * 12);
+  transform: translateX(calc(40px - var(--pfs-lift) * 10px));
+}
+
+.maito-peel-forward-stepper-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-peel-forward-stepper-slot,
+  .maito-peel-forward-stepper-num,
+  .maito-peel-forward-stepper-check,
+  .maito-peel-forward-stepper-face,
+  .maito-peel-forward-stepper-roll {
+    transition: none;
+  }
+}

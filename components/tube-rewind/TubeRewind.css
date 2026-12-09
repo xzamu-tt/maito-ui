@@ -1,0 +1,216 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-tube-rewind {
+  --tr-bg: var(--maito-surface, #ffffff);
+  --tr-mist: var(--maito-mist, #fbfaff);
+  --tr-ink: var(--maito-ink, #121016);
+  --tr-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --tr-haze: var(--maito-haze, #dccbf8);
+  --tr-accent: var(--maito-accent, #8f3df2);
+  --tr-indigo: var(--maito-indigo, #6b4cf6);
+  --tr-orchid: var(--maito-orchid, #b25cf0);
+  --tr-pad: 12px;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  padding: 38px 10px 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tr-ink);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-tube-rewind[data-drag] {
+  cursor: grabbing;
+}
+
+.maito-tube-rewind-track {
+  box-sizing: border-box;
+  padding: var(--tr-pad);
+  border: 1px solid var(--tr-line);
+  border-radius: 16px;
+  background: var(--tr-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+}
+
+.maito-tube-rewind-tubes {
+  display: flex;
+  gap: 6px;
+  height: 44px;
+}
+
+/* A tube going dark shrinks; coming back it springs to full height. */
+.maito-tube-rewind-tube {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 999px;
+  background: var(--tr-mist);
+  box-shadow: inset 0 0 0 1px var(--tr-line);
+  transform: scaleY(0.58);
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--tr-wave, 0ms);
+}
+
+.maito-tube-rewind-tube[data-lit] {
+  transform: scaleY(1);
+}
+
+.maito-tube-rewind-fill,
+.maito-tube-rewind-aurora {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--tr-wave, 0ms);
+}
+
+.maito-tube-rewind-fill {
+  background: var(--tr-accent);
+}
+
+.maito-tube-rewind-tube[data-lit] .maito-tube-rewind-fill {
+  opacity: 1;
+}
+
+/* Aurora only on the step the playhead rests on. */
+.maito-tube-rewind-aurora {
+  background: linear-gradient(180deg, var(--tr-bg) 0%, var(--tr-haze) 22%, var(--tr-orchid) 62%, var(--tr-indigo) 100%);
+  box-shadow: inset 0 0 0 1px var(--tr-line);
+}
+
+.maito-tube-rewind-tube[data-now] .maito-tube-rewind-aurora {
+  opacity: 1;
+}
+
+.maito-tube-rewind-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(10px + var(--tr-pad) + 1px);
+  width: 0;
+  opacity: 0;
+  outline: none;
+  cursor: grab;
+  will-change: transform;
+}
+
+.maito-tube-rewind[data-ready] .maito-tube-rewind-playhead {
+  opacity: 1;
+}
+
+.maito-tube-rewind[data-drag] .maito-tube-rewind-playhead {
+  cursor: grabbing;
+}
+
+.maito-tube-rewind-stem {
+  position: absolute;
+  top: 28px;
+  bottom: 6px;
+  left: -1px;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--tr-ink);
+  transform-origin: 50% 0;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Anticipation: the stem pulls up a little while held, then drops back in. */
+.maito-tube-rewind[data-drag] .maito-tube-rewind-stem {
+  transform: scaleY(0.9);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-tube-rewind-knob {
+  position: absolute;
+  top: 0;
+  left: -20px;
+  box-sizing: border-box;
+  width: 40px;
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid var(--tr-line);
+  border-radius: 999px;
+  background: var(--tr-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  font-size: 13px;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Soft shadow on its own layer, so pressing tightens it with opacity only. */
+.maito-tube-rewind-playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -20px;
+  width: 40px;
+  height: 28px;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22), 0 6px 14px -6px rgba(59, 36, 102, 0.28);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-tube-rewind-playhead:hover .maito-tube-rewind-knob {
+  transform: translateY(-1px);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-tube-rewind[data-drag] .maito-tube-rewind-knob {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-tube-rewind[data-drag] .maito-tube-rewind-playhead::before {
+  opacity: 0.35;
+}
+
+.maito-tube-rewind-playhead:focus-visible .maito-tube-rewind-knob {
+  outline: 2px solid var(--tr-accent);
+  outline-offset: 2px;
+}
+
+/* The step number rolls as a strip, so a change mid-roll carries on from where it is. */
+.maito-tube-rewind-roll {
+  display: block;
+  height: 26px;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-tube-rewind-digit {
+  display: block;
+  height: 26px;
+}
+
+.maito-tube-rewind-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-tube-rewind-tube,
+  .maito-tube-rewind-fill,
+  .maito-tube-rewind-aurora,
+  .maito-tube-rewind-stem,
+  .maito-tube-rewind-knob,
+  .maito-tube-rewind-roll,
+  .maito-tube-rewind-playhead::before {
+    transition: none;
+  }
+
+  .maito-tube-rewind[data-drag] .maito-tube-rewind-stem,
+  .maito-tube-rewind[data-drag] .maito-tube-rewind-knob,
+  .maito-tube-rewind-playhead:hover .maito-tube-rewind-knob {
+    transform: none;
+  }
+}

@@ -1,0 +1,93 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-rotation-ring-root {
+  --rr-bg: var(--maito-surface, #ffffff);
+  --rr-ink: var(--maito-ink, #121016);
+  --rr-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --rr-haze: var(--maito-haze, #dccbf8);
+  --rr-accent: var(--maito-accent, #8f3df2);
+  --rr-indigo: var(--maito-indigo, #6b4cf6);
+  --rr-orchid: var(--maito-orchid, #b25cf0);
+  --rr-cw: 56px;
+  --rr-ch: 74px;
+  position: relative;
+  box-sizing: border-box;
+  width: 440px;
+  max-width: 100%;
+  height: 250px;
+  color: var(--rr-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.maito-rotation-ring-root.maito-rotation-ring-drag { cursor: grabbing; }
+
+.maito-rotation-ring-view { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 40%; }
+.maito-rotation-ring-tilt {
+  position: absolute; left: 50%; top: 46%; width: 0; height: 0;
+  transform: rotateX(-25deg);
+  transform-style: preserve-3d;
+}
+.maito-rotation-ring-slot {
+  position: absolute;
+  left: calc(var(--rr-cw) / -2); top: calc(var(--rr-ch) / -2);
+  width: var(--rr-cw); height: var(--rr-ch);
+}
+
+.maito-rotation-ring-face {
+  position: absolute; inset: 0;
+  box-sizing: border-box;
+  margin: 0; padding: 0;
+  border: 1px solid var(--rr-line);
+  border-radius: 16px;
+  background: var(--rr-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-rotation-ring-face::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+@media (hover: hover) {
+  .maito-rotation-ring-face:hover { transform: translateY(-2px); transition: transform 160ms cubic-bezier(.22, 1, .36, 1); }
+}
+.maito-rotation-ring-face:active { transform: scale(.97); transition: transform 120ms cubic-bezier(.22, 1, .36, 1); }
+.maito-rotation-ring-face:active::before { opacity: .3; }
+.maito-rotation-ring-drag .maito-rotation-ring-face { cursor: grabbing; }
+.maito-rotation-ring-face:focus { outline: none; }
+.maito-rotation-ring-face:focus-visible { outline: 2px solid var(--rr-accent); outline-offset: 4px; }
+
+.maito-rotation-ring-aurora {
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--rr-bg) 0%, var(--rr-haze) 38%, var(--rr-orchid) 76%, var(--rr-indigo) 100%);
+  pointer-events: none;
+}
+.maito-rotation-ring-name {
+  position: absolute; left: 0; right: 0; top: 16%;
+  font-size: 13px; line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.maito-rotation-ring-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-rotation-ring-face, .maito-rotation-ring-face::before { transition: none; }
+  .maito-rotation-ring-face:hover, .maito-rotation-ring-face:active { transform: none; transition: none; }
+}

@@ -1,0 +1,185 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-flashcard-deck {
+  --fd-bg: var(--maito-surface, #ffffff);
+  --fd-mist: var(--maito-mist, #fbfaff);
+  --fd-ink: var(--maito-ink, #121016);
+  --fd-ink-2: var(--maito-ink-2, #6e6880);
+  --fd-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --fd-haze: var(--maito-haze, #dccbf8);
+  --fd-accent: var(--maito-accent, #8f3df2);
+  --fd-indigo: var(--maito-indigo, #6b4cf6);
+  --fd-orchid: var(--maito-orchid, #b25cf0);
+  --fd-known: 0;
+  --fd-again: 0;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 32px 24px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--fd-ink);
+}
+
+.maito-flashcard-deck-card {
+  width: min(300px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  cursor: grab;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+.maito-flashcard-deck-card:focus-visible {
+  outline: 2px solid var(--fd-accent);
+  outline-offset: 5px;
+}
+.maito-flashcard-deck-pressed {
+  cursor: grabbing;
+}
+
+/* Hover whispers, press commits, release springs back. */
+.maito-flashcard-deck-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 900px;
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-flashcard-deck-card:hover .maito-flashcard-deck-body {
+  transform: translateY(-2px);
+}
+.maito-flashcard-deck-pressed .maito-flashcard-deck-body,
+.maito-flashcard-deck-card.maito-flashcard-deck-pressed:hover .maito-flashcard-deck-body {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-flashcard-deck-in .maito-flashcard-deck-body {
+  animation: maito-flashcard-deck-rise 480ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.maito-flashcard-deck-shade,
+.maito-flashcard-deck-aura {
+  position: absolute;
+  border-radius: 16px;
+  pointer-events: none;
+}
+.maito-flashcard-deck-shade {
+  inset: 0;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-flashcard-deck-pressed .maito-flashcard-deck-shade {
+  opacity: 0.35;
+}
+/* Aurora frame: only while the card is armed as known. */
+.maito-flashcard-deck-aura {
+  inset: -3px;
+  border-radius: 19px;
+  background: linear-gradient(120deg, var(--fd-bg), var(--fd-haze) 30%, var(--fd-orchid) 65%, var(--fd-indigo));
+  opacity: var(--fd-known);
+}
+
+.maito-flashcard-deck-spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-flashcard-deck-flipped .maito-flashcard-deck-spin {
+  transform: rotateY(180deg);
+}
+
+.maito-flashcard-deck-face {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border: 1px solid var(--fd-line);
+  border-radius: 16px;
+  background: var(--fd-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.maito-flashcard-deck-back {
+  background: var(--fd-mist);
+  transform: rotateY(180deg);
+}
+.maito-flashcard-deck-term {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.maito-flashcard-deck-def {
+  font-size: 17px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.maito-flashcard-deck-tag {
+  position: absolute;
+  top: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+.maito-flashcard-deck-tag-known {
+  left: 12px;
+  color: var(--fd-bg);
+  background: linear-gradient(120deg, var(--fd-orchid), var(--fd-indigo));
+  opacity: var(--fd-known);
+  transform: scale(calc(0.8 + 0.2 * var(--fd-known)));
+}
+.maito-flashcard-deck-tag-again {
+  right: 12px;
+  color: var(--fd-ink-2);
+  background: var(--fd-bg);
+  border: 1px solid var(--fd-line);
+  opacity: var(--fd-again);
+  transform: scale(calc(0.8 + 0.2 * var(--fd-again)));
+}
+
+.maito-flashcard-deck-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes maito-flashcard-deck-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-flashcard-deck-body,
+  .maito-flashcard-deck-spin,
+  .maito-flashcard-deck-shade {
+    transition: none;
+    animation: none;
+  }
+  .maito-flashcard-deck-card:hover .maito-flashcard-deck-body {
+    transform: none;
+  }
+}

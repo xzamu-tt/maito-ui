@@ -1,0 +1,203 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-quest-card {
+  --qc-bg: var(--maito-surface, #ffffff);
+  --qc-ink: var(--maito-ink, #121016);
+  --qc-ink-2: var(--maito-ink-2, #6e6880);
+  --qc-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --qc-haze: var(--maito-haze, #dccbf8);
+  --qc-accent: var(--maito-accent, #8f3df2);
+  --qc-indigo: var(--maito-indigo, #6b4cf6);
+  --qc-orchid: var(--maito-orchid, #b25cf0);
+  --qc-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --qc-feedback: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--qc-ink);
+}
+
+/* the card is the control */
+.maito-quest-card-q {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(340px, 100%);
+  margin: 0;
+  padding: 14px 14px 14px 20px;
+  box-sizing: border-box;
+  border: 1px solid var(--qc-line);
+  border-radius: 16px;
+  background: var(--qc-bg);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 460ms var(--qc-spring);
+}
+/* shadow lives on its own layer so it can tighten with opacity */
+.maito-quest-card-q::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: opacity 160ms var(--qc-feedback);
+  pointer-events: none;
+}
+.maito-quest-card-q:hover { transform: translateY(-1px); }
+.maito-quest-card-q:active {
+  transform: scale(.97);
+  transition-duration: 140ms;
+  transition-timing-function: var(--qc-feedback);
+}
+.maito-quest-card-q:active::before { opacity: .35; }
+.maito-quest-card-q:focus-visible {
+  outline: 2px solid var(--qc-accent);
+  outline-offset: 3px;
+}
+
+.maito-quest-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  line-height: 1.3;
+  transition: opacity 700ms ease-in-out;
+}
+.maito-quest-card-q[data-claimed="true"] .maito-quest-card-title { opacity: .45; }
+
+/* reward: digits roll when the value changes */
+.maito-quest-card-reward {
+  position: relative;
+  flex: none;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--qc-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.maito-quest-card-num { display: inline-flex; }
+.maito-quest-card-digits { display: inline-flex; }
+.maito-quest-card-col {
+  display: inline-block;
+  height: 1.3em;
+  overflow: hidden;
+}
+.maito-quest-card-strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--n) * -10%));
+  transition: transform 700ms ease-in-out;
+  transition-delay: calc(var(--k) * 40ms);
+}
+.maito-quest-card-strip > span {
+  display: block;
+  height: 1.3em;
+}
+
+/* claimed reward: dips, then floats up and fades */
+.maito-quest-card-float {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--qc-accent);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: maito-quest-card-float 820ms var(--qc-feedback) 80ms both;
+}
+@keyframes maito-quest-card-float {
+  0% { opacity: 0; transform: translateY(0) scale(1); }
+  14% { opacity: 1; transform: translateY(3px) scale(.96); }
+  55% { opacity: 1; transform: translateY(-20px) scale(1.08); }
+  100% { opacity: 0; transform: translateY(-30px) scale(1); }
+}
+
+/* check seal */
+.maito-quest-card-ok {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--qc-line);
+  color: var(--qc-ink-2);
+}
+.maito-quest-card-q[data-claimed="true"] .maito-quest-card-ok {
+  animation: maito-quest-card-commit 520ms var(--qc-spring) both;
+}
+@keyframes maito-quest-card-commit {
+  0% { transform: scale(1); }
+  22% { transform: scale(.86); }
+  100% { transform: scale(1); }
+}
+/* aurora: only on the claimed moment */
+.maito-quest-card-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 120% at 22% 12%, #ffffff 0%, var(--qc-haze) 22%, var(--qc-orchid) 58%, var(--qc-indigo) 100%);
+  opacity: 0;
+  transform: scale(.4);
+  transition: transform 180ms var(--qc-feedback), opacity 180ms var(--qc-feedback);
+}
+.maito-quest-card-q[data-claimed="true"] .maito-quest-card-fill {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 480ms var(--qc-spring) 90ms, opacity 160ms var(--qc-feedback) 90ms;
+}
+.maito-quest-card-check {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  opacity: .5;
+  transform: scale(.82);
+  transition: transform 180ms var(--qc-feedback), opacity 180ms var(--qc-feedback), filter 180ms var(--qc-feedback);
+}
+.maito-quest-card-q[data-claimed="true"] .maito-quest-card-check {
+  opacity: 1;
+  transform: scale(1);
+  filter: brightness(0) invert(1);
+  transition: transform 480ms var(--qc-spring) 130ms, opacity 160ms var(--qc-feedback) 130ms, filter 160ms var(--qc-feedback) 130ms;
+}
+
+.maito-quest-card-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-quest-card-q,
+  .maito-quest-card-q::before,
+  .maito-quest-card-title,
+  .maito-quest-card-strip,
+  .maito-quest-card-fill,
+  .maito-quest-card-check { transition: none; }
+  .maito-quest-card-q[data-claimed="true"] .maito-quest-card-ok { animation: none; }
+  .maito-quest-card-float { display: none; }
+}

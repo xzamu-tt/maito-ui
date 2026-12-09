@@ -1,0 +1,94 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-attentive-drop{
+  --ad-bg:var(--maito-surface, #ffffff);
+  --ad-mist:var(--maito-mist, #fbfaff);
+  --ad-ink:var(--maito-ink, #121016);
+  --ad-ink-2:var(--maito-ink-2, #6e6880);
+  --ad-line:var(--maito-line, rgba(18,16,22,.08));
+  --ad-haze:var(--maito-haze, #dccbf8);
+  --ad-accent:var(--maito-accent, #8f3df2);
+  --ad-indigo:var(--maito-indigo, #6b4cf6);
+  --ad-orchid:var(--maito-orchid, #b25cf0);
+  --ad-size:240px;
+  --ad-spring:cubic-bezier(.34,1.56,.64,1);
+  --ad-feedback:cubic-bezier(.22,1,.36,1);
+  --ad-shape:52% 48% 56% 44% / 46% 54% 46% 54%;
+  position:relative;display:inline-flex;max-width:100%;
+}
+.maito-attentive-drop *{box-sizing:border-box}
+
+/* the drop is a button: press it to pause its attention */
+.maito-attentive-drop-drop{
+  --ad-lx:0;--ad-ly:0;--ad-bx:0;--ad-by:0;--ad-at:0;--ad-glow:0;
+  display:block;width:var(--ad-size);max-width:100%;aspect-ratio:270/285;
+  margin:0;padding:0;border:0;background:none;cursor:pointer;
+  border-radius:var(--ad-shape);perspective:800px;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform 440ms var(--ad-spring);
+}
+.maito-attentive-drop-drop:hover{transform:translateY(-1px)}
+.maito-attentive-drop-drop:active{transform:scale(.97);transition:transform 140ms var(--ad-feedback)}
+.maito-attentive-drop-drop:focus-visible{outline:2px solid var(--ad-accent);outline-offset:5px}
+
+/* the body leans after the gaze, a beat late */
+.maito-attentive-drop-tilt{
+  position:relative;display:block;width:100%;height:100%;border-radius:inherit;
+  transform:rotateY(calc(var(--ad-bx) * 9deg)) rotateX(calc(var(--ad-by) * -9deg));
+}
+.maito-attentive-drop-tilt::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  transition:opacity 440ms var(--ad-spring);
+}
+.maito-attentive-drop-drop:active .maito-attentive-drop-tilt::before{opacity:.35;transition:opacity 140ms var(--ad-feedback)}
+.maito-attentive-drop-body{
+  position:relative;display:block;width:100%;height:100%;overflow:hidden;
+  border-radius:inherit;border:1px solid var(--ad-line);
+  background:radial-gradient(120% 120% at 32% 22%,var(--ad-bg) 0 38%,var(--ad-mist) 100%);
+  box-shadow:0 1px 2px rgba(59,36,102,.08);
+}
+
+/* the eye: an ink pupil that travels toward what matters */
+.maito-attentive-drop-eye{
+  position:absolute;left:36%;top:37%;width:28%;aspect-ratio:1;
+  transform:translate(calc(var(--ad-lx) * 78%),calc(var(--ad-ly) * 78%));
+  transition:opacity 460ms var(--ad-spring);
+}
+/* aurora iris: only while the drop is attending */
+.maito-attentive-drop-iris{
+  position:absolute;inset:-34%;border-radius:50%;
+  background:radial-gradient(circle,var(--ad-bg) 0 30%,var(--ad-haze) 48%,var(--ad-orchid) 74%,var(--ad-indigo) 100%);
+  opacity:var(--ad-glow);
+  transform:scale(calc(.55 + var(--ad-at) * .45));
+}
+.maito-attentive-drop-pupil{
+  position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,var(--ad-bg) 0 9%,transparent 11%),var(--ad-ink);
+  transform:scale(calc(.78 + var(--ad-at) * .22));
+}
+
+/* paused: a lid drops over the eye */
+.maito-attentive-drop-lid{
+  position:absolute;left:-4%;right:-4%;top:0;height:60%;
+  background:var(--ad-mist);border-bottom:2px solid var(--ad-ink-2);
+  border-radius:0 0 50% 50% / 0 0 26% 26%;
+  transform:translateY(-104%);
+  transition:transform 460ms var(--ad-spring);
+}
+.maito-attentive-drop-drop[data-paused] .maito-attentive-drop-lid{
+  transform:translateY(0);transition:transform 190ms var(--ad-feedback);
+}
+.maito-attentive-drop-drop[data-paused] .maito-attentive-drop-eye{
+  opacity:0;transition:opacity 190ms var(--ad-feedback);
+}
+
+.maito-attentive-drop-status{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-attentive-drop-drop,.maito-attentive-drop-tilt::before,.maito-attentive-drop-eye,.maito-attentive-drop-lid{transition:none !important}
+  .maito-attentive-drop-drop:hover,.maito-attentive-drop-drop:active{transform:none}
+}

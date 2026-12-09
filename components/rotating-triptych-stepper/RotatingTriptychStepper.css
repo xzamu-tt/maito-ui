@@ -1,0 +1,179 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-rotating-triptych-stepper-root {
+  --rts-bg: var(--maito-surface, #ffffff);
+  --rts-ink: var(--maito-ink, #121016);
+  --rts-ink-2: var(--maito-ink-2, #6e6880);
+  --rts-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --rts-haze: var(--maito-haze, #dccbf8);
+  --rts-accent: var(--maito-accent, #8f3df2);
+  --rts-indigo: var(--maito-indigo, #6b4cf6);
+  --rts-orchid: var(--maito-orchid, #b25cf0);
+  --rts-f: 200px;
+  --rts-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --rts-quick: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: calc(var(--rts-f) + 32px);
+  box-sizing: border-box;
+  padding: 16px;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--rts-ink);
+}
+.maito-rotating-triptych-stepper-compact { --rts-f: 150px; }
+
+.maito-rotating-triptych-stepper-ring {
+  position: relative;
+  width: var(--rts-f);
+  height: var(--rts-f);
+  max-width: 100%;
+  flex: none;
+}
+
+/* step marks: a rotated arm per step, the dot sits at its top */
+.maito-rotating-triptych-stepper-tick {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.maito-rotating-triptych-stepper-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 999px;
+  background: var(--rts-line);
+}
+.maito-rotating-triptych-stepper-fill,
+.maito-rotating-triptych-stepper-glow {
+  position: absolute;
+  border-radius: 999px;
+  opacity: 0;
+}
+.maito-rotating-triptych-stepper-fill {
+  inset: 0;
+  background: var(--rts-accent);
+  transition: opacity 160ms var(--rts-quick);
+}
+.maito-rotating-triptych-stepper-glow {
+  inset: -4px;
+  background: conic-gradient(from 210deg, #ffffff, var(--rts-haze), var(--rts-orchid), var(--rts-indigo), #ffffff);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 4px 10px -4px rgba(59, 36, 102, 0.22);
+  transform: scale(0.3);
+  transition: opacity 160ms var(--rts-quick), transform 160ms var(--rts-quick);
+}
+.maito-rotating-triptych-stepper-on .maito-rotating-triptych-stepper-fill { opacity: 1; }
+/* the mark blooms as the hand lands on it */
+.maito-rotating-triptych-stepper-active .maito-rotating-triptych-stepper-glow {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 200ms var(--rts-quick) 200ms, transform 460ms var(--rts-spring) 200ms;
+}
+
+.maito-rotating-triptych-stepper-dial {
+  position: absolute;
+  inset: 20px;
+  border-radius: 999px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition: transform 420ms var(--rts-spring);
+}
+.maito-rotating-triptych-stepper-dial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: opacity 160ms var(--rts-quick), transform 160ms var(--rts-quick);
+}
+.maito-rotating-triptych-stepper-dial:hover { transform: translateY(-1px); }
+.maito-rotating-triptych-stepper-dial.maito-rotating-triptych-stepper-held {
+  cursor: grabbing;
+  transform: scale(0.97);
+  transition: transform 140ms var(--rts-quick);
+}
+.maito-rotating-triptych-stepper-held::before { opacity: 0.55; transform: scale(0.95); }
+.maito-rotating-triptych-stepper-dial:focus-visible { outline: 2px solid var(--rts-accent); outline-offset: 3px; }
+
+.maito-rotating-triptych-stepper-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--rts-bg);
+  border: 1px solid var(--rts-line);
+  box-sizing: border-box;
+}
+.maito-rotating-triptych-stepper-turn {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+}
+.maito-rotating-triptych-stepper-hand {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 3px;
+  height: 14px;
+  margin-left: -1.5px;
+  border-radius: 999px;
+  background: var(--rts-ink);
+}
+
+.maito-rotating-triptych-stepper-value {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.maito-rotating-triptych-stepper-window {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  font-size: calc(var(--rts-f) * 0.26);
+  line-height: 1;
+  font-weight: 600;
+}
+.maito-rotating-triptych-stepper-roll {
+  display: flex;
+  flex-direction: column;
+  transition: transform 480ms var(--rts-spring);
+}
+.maito-rotating-triptych-stepper-digit { display: block; height: 1em; text-align: center; }
+.maito-rotating-triptych-stepper-of { font-size: 13px; line-height: 1; color: var(--rts-ink-2); }
+
+.maito-rotating-triptych-stepper-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-rotating-triptych-stepper-dial,
+  .maito-rotating-triptych-stepper-dial::before,
+  .maito-rotating-triptych-stepper-fill,
+  .maito-rotating-triptych-stepper-glow,
+  .maito-rotating-triptych-stepper-active .maito-rotating-triptych-stepper-glow,
+  .maito-rotating-triptych-stepper-roll { transition: none; }
+  .maito-rotating-triptych-stepper-dial:hover,
+  .maito-rotating-triptych-stepper-dial.maito-rotating-triptych-stepper-held { transform: none; }
+}

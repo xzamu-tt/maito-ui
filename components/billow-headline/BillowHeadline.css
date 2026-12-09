@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-billow-headline{
+  --bh-bg:var(--maito-surface, #ffffff);
+  --bh-ink:var(--maito-ink, #121016);
+  --bh-haze:var(--maito-haze, #dccbf8);
+  --bh-accent:var(--maito-accent, #8f3df2);
+  --bh-indigo:var(--maito-indigo, #6b4cf6);
+  --bh-orchid:var(--maito-orchid, #b25cf0);
+  --bh-spring:cubic-bezier(.34,1.56,.64,1);
+  --bh-feedback:cubic-bezier(.22,1,.36,1);
+  position:relative;width:100%;max-width:340px;
+  font-family:inherit;color:var(--bh-ink);
+}
+.maito-billow-headline-button{
+  display:block;width:100%;padding:0;margin:0;border:0;background:none;
+  cursor:pointer;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.maito-billow-headline-svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* press commits, release springs back */
+.maito-billow-headline-wedge{
+  transform-box:fill-box;transform-origin:50% 60%;
+  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 14px rgba(59,36,102,.22));
+  transition:transform .44s var(--bh-spring), filter .44s var(--bh-feedback);
+}
+.maito-billow-headline-button:hover .maito-billow-headline-wedge{transform:translateY(-2px)}
+.maito-billow-headline-button:active .maito-billow-headline-wedge{
+  transform:scale(.97) rotate(-.6deg);
+  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 3px 5px rgba(59,36,102,.22));
+  transition-duration:.14s;transition-timing-function:var(--bh-feedback);
+}
+
+.maito-billow-headline-face{fill:var(--bh-ink);stroke:var(--bh-ink);stroke-width:10px;stroke-linejoin:round}
+.maito-billow-headline-back{fill:var(--bh-bg);stroke:var(--bh-bg);stroke-width:16px;stroke-linejoin:round}
+.maito-billow-headline-glow{opacity:0}
+.maito-billow-headline-ring{fill:none;stroke:var(--bh-accent);stroke-width:22px;stroke-linejoin:round;opacity:0;transition:opacity .16s var(--bh-feedback)}
+.maito-billow-headline-button:focus-visible .maito-billow-headline-ring{opacity:1}
+
+/* words travel along the wedge's diagonal: leave fast, arrive on a spring */
+.maito-billow-headline-word{
+  font-family:inherit;font-weight:600;font-variant-numeric:tabular-nums;
+  opacity:0;
+  transition:transform .18s var(--bh-feedback), opacity .16s var(--bh-feedback);
+}
+.maito-billow-headline-word[data-at="next"]{transform:translate(-30px,13px)}
+.maito-billow-headline-word[data-at="prev"]{transform:translate(30px,-13px)}
+.maito-billow-headline-word[data-at="now"]{
+  opacity:1;transform:translate(0,0);
+  transition:transform .46s var(--bh-spring) .04s, opacity .2s var(--bh-feedback) .04s;
+}
+
+.maito-billow-headline-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion: reduce){
+  .maito-billow-headline-wedge,
+  .maito-billow-headline-ring,
+  .maito-billow-headline-word,
+  .maito-billow-headline-word[data-at="now"]{transition:none}
+  .maito-billow-headline-word[data-at]{transform:none}
+}

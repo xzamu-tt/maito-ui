@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-misregister{
+  --mr-bg:var(--maito-surface, #ffffff);
+  --mr-ink:var(--maito-ink, #121016);
+  --mr-ink-2:var(--maito-ink-2, #6e6880);
+  --mr-line:var(--maito-line, rgba(18,16,22,.08));
+  --mr-haze:var(--maito-haze, #dccbf8);
+  --mr-accent:var(--maito-accent, #8f3df2);
+  --mr-indigo:var(--maito-indigo, #6b4cf6);
+  --mr-orchid:var(--maito-orchid, #b25cf0);
+  --mr-sep:128px;
+  position:relative;box-sizing:border-box;width:100%;max-width:320px;margin:0 auto;
+  font-family:inherit;font-weight:500;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
+}
+.maito-misregister-card{
+  position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;
+  padding:18px 24px 26px;border-radius:16px;background:var(--mr-bg);color:var(--mr-ink);
+  border:1px solid var(--mr-line);box-shadow:0 1px 2px rgba(59,36,102,.08);
+  cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;
+  transition:transform .42s cubic-bezier(.34,1.56,.64,1);
+}
+/* the soft far shadow lives on its own layer so a press can tighten it with opacity */
+.maito-misregister-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  transition:opacity .16s cubic-bezier(.22,1,.36,1);
+}
+@media (hover:hover){
+  .maito-misregister-card:hover{transform:translateY(-1px)}
+}
+.maito-misregister-card.maito-misregister-dragging{
+  cursor:grabbing;transform:scale(.97);transition:transform .16s cubic-bezier(.22,1,.36,1);
+}
+.maito-misregister-card.maito-misregister-dragging::after{opacity:.35}
+.maito-misregister-card:focus-visible{outline:2px solid var(--mr-accent);outline-offset:3px}
+
+.maito-misregister-label{font-size:13px;line-height:1;color:var(--mr-ink-2)}
+.maito-misregister-value{
+  position:relative;display:block;height:40px;
+  font-size:40px;line-height:40px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+}
+.maito-misregister-before,.maito-misregister-now{position:absolute;right:0;top:0;white-space:nowrap;will-change:transform}
+.maito-misregister-now{color:var(--mr-ink)}
+.maito-misregister-before{color:var(--mr-accent)}
+/* aurora rule spanning the gap between the two passes, only while they are apart */
+.maito-misregister-bar{
+  position:absolute;right:0;bottom:-9px;width:var(--mr-sep);height:3px;border-radius:999px;
+  transform-origin:100% 50%;
+  background:linear-gradient(90deg,var(--mr-indigo),var(--mr-orchid) 45%,var(--mr-haze) 80%,var(--mr-bg));
+}
+.maito-misregister-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-misregister-card,.maito-misregister-card::after{transition:none}
+  .maito-misregister-card:hover,.maito-misregister-card.maito-misregister-dragging{transform:none}
+}

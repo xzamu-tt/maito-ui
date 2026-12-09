@@ -1,0 +1,237 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-light-frame-lens {
+  --lfl-bg: var(--maito-surface, #ffffff);
+  --lfl-mist: var(--maito-mist, #fbfaff);
+  --lfl-ink: var(--maito-ink, #121016);
+  --lfl-ink-2: var(--maito-ink-2, #6e6880);
+  --lfl-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --lfl-haze: var(--maito-haze, #dccbf8);
+  --lfl-accent: var(--maito-accent, #8f3df2);
+  --lfl-indigo: var(--maito-indigo, #6b4cf6);
+  --lfl-orchid: var(--maito-orchid, #b25cf0);
+  --lfl-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lfl-quick: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  height: 300px;
+  padding: 20px 20px 44px;
+  overflow: hidden;
+  color: var(--lfl-ink);
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+
+/* the field: every thread loose and out of focus */
+.maito-light-frame-lens-field {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: var(--lfl-mist);
+  box-shadow: inset 0 0 0 1px var(--lfl-line);
+  cursor: pointer;
+}
+
+.maito-light-frame-lens-loose {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  pointer-events: none;
+  filter: blur(2.5px);
+  opacity: 0.5;
+}
+
+.maito-light-frame-lens-veil {
+  fill: none;
+  stroke: var(--lfl-ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* the frame: placed by script, 1:1 with the pointer */
+.maito-light-frame-lens-frame {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  will-change: transform;
+}
+
+.maito-light-frame-lens-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: var(--lfl-bg);
+  box-shadow: 0 0 0 1px var(--lfl-line), 0 1px 2px rgba(59, 36, 102, 0.08);
+  cursor: grab;
+  touch-action: none;
+  transition: transform 460ms var(--lfl-spring);
+}
+
+/* the soft shadow lives on its own layer so a press can tighten it with opacity alone */
+.maito-light-frame-lens-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  pointer-events: none;
+  transition: opacity 700ms ease-in-out;
+}
+
+/* aurora edge: only while the frame is held */
+.maito-light-frame-lens-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #ffffff, var(--lfl-haze) 30%, var(--lfl-orchid) 65%, var(--lfl-indigo));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease-in-out;
+}
+
+@media (hover: hover) {
+  .maito-light-frame-lens-glass:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-light-frame-lens-dragging .maito-light-frame-lens-glass {
+  transform: scale(0.97);
+  cursor: grabbing;
+  transition: transform 160ms var(--lfl-quick);
+}
+
+.maito-light-frame-lens-dragging .maito-light-frame-lens-glass::before {
+  opacity: 0.35;
+  transition: opacity 160ms var(--lfl-quick);
+}
+
+.maito-light-frame-lens-dragging .maito-light-frame-lens-glass::after {
+  opacity: 1;
+  transition: opacity 160ms var(--lfl-quick);
+}
+
+.maito-light-frame-lens-pane {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.maito-light-frame-lens-taut {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  overflow: visible;
+}
+
+.maito-light-frame-lens-thread {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.maito-light-frame-lens-dot {
+  fill: currentColor;
+}
+
+.maito-light-frame-lens-tone-0 { color: var(--lfl-accent); }
+.maito-light-frame-lens-tone-1 { color: var(--lfl-indigo); }
+.maito-light-frame-lens-tone-2 { color: var(--lfl-orchid); }
+.maito-light-frame-lens-tone-3 { color: var(--lfl-ink-2); }
+
+/* sides: a wide hit area with a small grip */
+.maito-light-frame-lens-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.maito-light-frame-lens-start { left: -14px; }
+.maito-light-frame-lens-end { right: -14px; }
+
+.maito-light-frame-lens-thumb::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 32px;
+  margin: -16px 0 0 -3px;
+  border-radius: 999px;
+  background: var(--lfl-bg);
+  box-shadow: 0 0 0 1px var(--lfl-line), 0 1px 2px rgba(59, 36, 102, 0.08), 0 4px 10px -4px rgba(59, 36, 102, 0.22);
+  transition: transform 420ms var(--lfl-spring);
+}
+
+@media (hover: hover) {
+  .maito-light-frame-lens-thumb:hover::after {
+    transform: scaleY(1.12);
+  }
+}
+
+.maito-light-frame-lens-thumb:active::after {
+  transform: scaleY(0.9);
+  transition: transform 140ms var(--lfl-quick);
+}
+
+.maito-light-frame-lens-thumb:focus-visible::after {
+  box-shadow: 0 0 0 2px var(--lfl-bg), 0 0 0 4px var(--lfl-accent);
+}
+
+.maito-light-frame-lens-tag {
+  position: absolute;
+  top: calc(100% + 16px);
+  color: var(--lfl-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.maito-light-frame-lens-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-light-frame-lens-glass,
+  .maito-light-frame-lens-glass::before,
+  .maito-light-frame-lens-glass::after,
+  .maito-light-frame-lens-thumb::after {
+    transition: none;
+  }
+
+  .maito-light-frame-lens-glass:hover,
+  .maito-light-frame-lens-dragging .maito-light-frame-lens-glass {
+    transform: none;
+  }
+}

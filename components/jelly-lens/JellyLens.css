@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-jelly-lens{
+  --jl-bg:var(--maito-surface,#ffffff);--jl-mist:var(--maito-mist,#fbfaff);--jl-ink:var(--maito-ink,#121016);
+  --jl-ink-2:var(--maito-ink-2,#6e6880);--jl-line:var(--maito-line,rgba(18,16,22,.08));--jl-haze:var(--maito-haze,#dccbf8);
+  --jl-accent:var(--maito-accent,#8f3df2);--jl-indigo:var(--maito-indigo,#6b4cf6);--jl-orchid:var(--maito-orchid,#b25cf0);
+  position:relative;box-sizing:border-box;width:min(100%,360px);height:200px;margin:0 auto;overflow:hidden;
+  border-radius:16px;background:var(--jl-bg);border:1px solid var(--jl-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-family:inherit;letter-spacing:-.01em;color:var(--jl-ink);user-select:none;-webkit-user-select:none;
+}
+.maito-jelly-lens-layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--jl-bg)}
+.maito-jelly-lens-label{font-size:13px;font-weight:500;color:var(--jl-ink-2)}
+.maito-jelly-lens-value{font-size:40px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.maito-jelly-lens-alt{background:var(--jl-mist)}
+.maito-jelly-lens-alt .maito-jelly-lens-value{color:var(--jl-accent)}
+.maito-jelly-lens-lens{
+  position:absolute;left:0;top:0;width:96px;height:96px;border-radius:50%;
+  transform:translate3d(200px,72px,0);opacity:0;cursor:grab;touch-action:none;outline:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.maito-jelly-lens[data-ready] .maito-jelly-lens-lens{opacity:1}
+.maito-jelly-lens-lens[data-held]{cursor:grabbing}
+.maito-jelly-lens-lens:focus-visible{outline:2px solid var(--jl-accent);outline-offset:2px}
+.maito-jelly-lens-lift{width:100%;height:100%;transition:transform 160ms cubic-bezier(.22,1,.36,1)}
+.maito-jelly-lens-lens:hover .maito-jelly-lens-lift{transform:translateY(-1px)}
+.maito-jelly-lens-lens[data-held] .maito-jelly-lens-lift{transform:none}
+.maito-jelly-lens-jelly{position:relative;width:100%;height:100%;transform:scale(.82)}
+.maito-jelly-lens-shadow,.maito-jelly-lens-ring,.maito-jelly-lens-body{position:absolute;border-radius:50%}
+.maito-jelly-lens-shadow{
+  inset:0;opacity:0;box-shadow:0 2px 4px rgba(59,36,102,.1),0 18px 34px -8px rgba(59,36,102,.34);
+  transition:opacity 180ms cubic-bezier(.22,1,.36,1);
+}
+.maito-jelly-lens-ring{
+  inset:-3px;opacity:0;background:linear-gradient(135deg,var(--jl-bg),var(--jl-haze) 30%,var(--jl-orchid) 64%,var(--jl-indigo));
+  transition:opacity 180ms cubic-bezier(.22,1,.36,1);
+}
+.maito-jelly-lens-lens[data-held] .maito-jelly-lens-shadow,.maito-jelly-lens-lens[data-held] .maito-jelly-lens-ring{opacity:1}
+.maito-jelly-lens-body{
+  inset:0;overflow:hidden;background:var(--jl-mist);
+  box-shadow:0 0 0 1px var(--jl-line),0 1px 2px rgba(59,36,102,.08),0 6px 14px -6px rgba(59,36,102,.22);
+}
+.maito-jelly-lens-view{position:absolute;left:0;top:0;transform-origin:48px 48px;pointer-events:none}
+.maito-jelly-lens-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .maito-jelly-lens-lift,.maito-jelly-lens-shadow,.maito-jelly-lens-ring{transition:none}
+  .maito-jelly-lens-lens:hover .maito-jelly-lens-lift{transform:none}
+}

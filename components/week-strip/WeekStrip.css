@@ -1,0 +1,125 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-week-strip-root {
+  --ws-bg: var(--maito-surface, #ffffff);
+  --ws-ink: var(--maito-ink, #121016);
+  --ws-ink-2: var(--maito-ink-2, #6e6880);
+  --ws-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --ws-haze: var(--maito-haze, #dccbf8);
+  --ws-accent: var(--maito-accent, #8f3df2);
+  --ws-indigo: var(--maito-indigo, #6b4cf6);
+  --ws-orchid: var(--maito-orchid, #b25cf0);
+  --ws-feedback: cubic-bezier(.22, 1, .36, 1);
+  --ws-spring: cubic-bezier(.34, 1.56, .64, 1);
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 16px;
+  color: var(--ws-ink);
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Rail: the one surface ---------- */
+.maito-week-strip-rail {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 372px;
+  height: 80px;
+  background: var(--ws-bg);
+  border: 1px solid var(--ws-line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- Pill: slides (pill), stretches with speed (stretch), commits on press (skin) ---------- */
+.maito-week-strip-pill { position: absolute; top: 0; left: 0; width: calc(100% / 7); height: 100%; pointer-events: none; will-change: transform; }
+.maito-week-strip-stretch { position: absolute; inset: 6px 3px; }
+.maito-week-strip-skin {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--ws-haze) 30%, var(--ws-orchid) 68%, var(--ws-indigo) 100%);
+  box-shadow: inset 0 0 0 1px var(--ws-line), 0 1px 2px rgba(59, 36, 102, .08);
+  transition: transform 460ms var(--ws-spring);
+}
+.maito-week-strip-skin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22), 0 8px 16px -8px var(--ws-indigo);
+  transition: opacity 460ms var(--ws-spring);
+}
+.maito-week-strip-press .maito-week-strip-skin { transform: scale(.97); transition: transform 160ms var(--ws-feedback); }
+.maito-week-strip-press .maito-week-strip-skin::after { opacity: .35; transition: opacity 160ms var(--ws-feedback); }
+
+/* ---------- Days ---------- */
+.maito-week-strip-day {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-week-strip-day:focus { outline: none; }
+.maito-week-strip-day:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: -3px; border-radius: 999px; }
+.maito-week-strip-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  transition: transform 460ms var(--ws-spring);
+}
+.maito-week-strip-day:hover .maito-week-strip-face { transform: translateY(-1px); transition: transform 160ms var(--ws-feedback); }
+.maito-week-strip-day:active .maito-week-strip-face { transform: scale(.97); transition: transform 120ms var(--ws-feedback); }
+.maito-week-strip-letter { font-size: 12px; line-height: 14px; color: var(--ws-ink-2); }
+.maito-week-strip-nums { position: relative; display: block; min-width: 24px; height: 22px; font-size: 17px; line-height: 22px; font-weight: 600; text-align: center; }
+.maito-week-strip-num { display: block; color: var(--ws-ink); }
+.maito-week-strip-num-on { position: absolute; inset: 0; color: var(--ws-bg); }
+
+/* today: a small accent dot under the date */
+.maito-week-strip-today .maito-week-strip-nums::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 999px;
+  background: var(--ws-accent);
+}
+.maito-week-strip-today[aria-checked="true"] .maito-week-strip-nums::after { background: var(--ws-bg); }
+
+.maito-week-strip-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-week-strip-skin,
+  .maito-week-strip-skin::after,
+  .maito-week-strip-face,
+  .maito-week-strip-day:hover .maito-week-strip-face,
+  .maito-week-strip-day:active .maito-week-strip-face,
+  .maito-week-strip-press .maito-week-strip-skin { transition: none; transform: none; }
+}

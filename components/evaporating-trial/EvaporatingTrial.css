@@ -1,0 +1,161 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-evaporating-trial-root {
+  --et-bg: var(--maito-surface, #ffffff);
+  --et-ink: var(--maito-ink, #121016);
+  --et-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --et-haze: var(--maito-haze, #dccbf8);
+  --et-accent: var(--maito-accent, #8f3df2);
+  --et-indigo: var(--maito-indigo, #6b4cf6);
+  --et-orchid: var(--maito-orchid, #b25cf0);
+  --et-p: 0;
+  --et-len: 3;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* The one element: a word that evaporates with the trial. Hold to condense it. */
+.maito-evaporating-trial-name {
+  appearance: none;
+  margin: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 28px 56px;
+  border: 1px solid var(--et-line);
+  border-radius: 16px;
+  background: var(--et-bg);
+  color: var(--et-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: clamp(28px, calc(264px / var(--et-len)), 84px);
+  line-height: 1.1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  /* release: spring back */
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-evaporating-trial-name:hover {
+  transform: translateY(-1px);
+}
+
+.maito-evaporating-trial-name:focus-visible {
+  outline: 2px solid var(--et-accent);
+  outline-offset: 3px;
+}
+
+/* press commits: the surface tucks in before the letters gather */
+.maito-evaporating-trial-holding .maito-evaporating-trial-name {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 3px 10px -6px rgba(59, 36, 102, 0.24);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-evaporating-trial-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+/* each letter drifts out from the centre, rises, swells and blurs as p grows */
+.maito-evaporating-trial-ch {
+  position: relative;
+  display: inline-block;
+  transform: translate(
+      calc(var(--et-o) * var(--et-p) * 0.2em),
+      calc(var(--et-p) * -0.14em)
+    )
+    scale(calc(1 + var(--et-p) * 0.08));
+  filter: blur(calc(var(--et-p) * 0.07em));
+  opacity: calc(1 - var(--et-p) * 0.72);
+  /* settle: slow evaporation */
+  transition: transform 800ms ease-in-out, filter 800ms ease-in-out, opacity 800ms ease-in-out;
+}
+
+/* arrival: letters spring back solid, centre first */
+.maito-evaporating-trial-holding .maito-evaporating-trial-ch {
+  transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(60ms + var(--et-d) * 35ms);
+}
+
+.maito-evaporating-trial-ink {
+  display: block;
+  transition: opacity 700ms ease-in-out;
+}
+
+/* aurora only while the word is held solid */
+.maito-evaporating-trial-aurora {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: transparent;
+  background: linear-gradient(180deg, var(--et-haze) 0%, var(--et-orchid) 46%, var(--et-indigo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  transition: opacity 700ms ease-in-out;
+}
+
+.maito-evaporating-trial-holding .maito-evaporating-trial-ink {
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(140ms + var(--et-d) * 35ms);
+}
+
+.maito-evaporating-trial-holding .maito-evaporating-trial-aurora {
+  opacity: 1;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(140ms + var(--et-d) * 35ms);
+}
+
+.maito-evaporating-trial-snap .maito-evaporating-trial-ch {
+  transition: none;
+}
+
+.maito-evaporating-trial-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 420px) {
+  .maito-evaporating-trial-name {
+    padding: 24px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-evaporating-trial-name,
+  .maito-evaporating-trial-holding .maito-evaporating-trial-name,
+  .maito-evaporating-trial-ch,
+  .maito-evaporating-trial-holding .maito-evaporating-trial-ch,
+  .maito-evaporating-trial-ink,
+  .maito-evaporating-trial-aurora,
+  .maito-evaporating-trial-holding .maito-evaporating-trial-ink,
+  .maito-evaporating-trial-holding .maito-evaporating-trial-aurora {
+    transition: none;
+  }
+  .maito-evaporating-trial-name:hover,
+  .maito-evaporating-trial-holding .maito-evaporating-trial-name {
+    transform: none;
+  }
+}

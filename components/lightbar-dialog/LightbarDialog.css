@@ -1,0 +1,86 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-lightbar-dialog-root{
+  --ld-bg:var(--maito-surface,#ffffff);
+  --ld-ink:var(--maito-ink,#121016);
+  --ld-ink-2:var(--maito-ink-2,#6e6880);
+  --ld-line:var(--maito-line,rgba(18,16,22,.08));
+  --ld-haze:var(--maito-haze,#dccbf8);
+  --ld-accent:var(--maito-accent,#8f3df2);
+  --ld-indigo:var(--maito-indigo,#6b4cf6);
+  --ld-orchid:var(--maito-orchid,#b25cf0);
+  --ld-spring:cubic-bezier(.34,1.56,.64,1);
+  --ld-snap:cubic-bezier(.22,1,.36,1);
+  display:inline-block;
+  font-family:inherit;font-size:14px;font-weight:500;line-height:1;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.maito-lightbar-dialog-root *,.maito-lightbar-dialog-root *::before,.maito-lightbar-dialog-root *::after{box-sizing:border-box}
+.maito-lightbar-dialog-root button{font:inherit;letter-spacing:inherit;-webkit-tap-highlight-color:transparent}
+.maito-lightbar-dialog-root :focus{outline:none}
+.maito-lightbar-dialog-root :focus-visible{outline:2px solid var(--ld-accent);outline-offset:2px}
+
+/* Trigger: a pill that carries its own light */
+.maito-lightbar-dialog-trigger{
+  position:relative;display:inline-flex;align-items:center;height:40px;padding:0 20px;
+  border:1px solid var(--ld-line);border-radius:999px;background:var(--ld-bg);color:var(--ld-ink);cursor:pointer;
+  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  transition:transform 420ms var(--ld-spring);
+}
+/* the deep shadow lives on its own layer so a press can tighten it with opacity alone */
+.maito-lightbar-dialog-trigger::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  transition:opacity 420ms var(--ld-spring);
+}
+.maito-lightbar-dialog-trigger:hover{transform:translateY(-1px)}
+.maito-lightbar-dialog-trigger:active{transform:scale(.97);transition:transform 140ms var(--ld-snap)}
+.maito-lightbar-dialog-trigger:active::after{opacity:0;transition:opacity 140ms var(--ld-snap)}
+.maito-lightbar-dialog-trigger-bar{
+  position:absolute;top:-1px;left:18px;right:18px;height:3px;border-radius:0 0 3px 3px;background:var(--ld-accent);
+}
+/* while the dialog is mounted the travelling beam stands in for the button's bar */
+.maito-lightbar-dialog-root[data-open] .maito-lightbar-dialog-trigger-bar{opacity:0}
+
+.maito-lightbar-dialog-room{
+  position:fixed;inset:0;z-index:1000;opacity:0;
+  background:color-mix(in srgb,var(--ld-ink) 26%,transparent);
+}
+.maito-lightbar-dialog-dialog{
+  position:fixed;z-index:1001;left:0;right:0;top:max(16px,16vh);margin:0 auto;
+  width:min(calc(100vw - 32px),400px);
+}
+/* the sheet unfolds downward: it scales on Y while its content counter-scales, so nothing is squashed */
+.maito-lightbar-dialog-body{
+  overflow:hidden;border-radius:16px;opacity:0;transform-origin:50% 0;
+  background:var(--ld-bg);border:1px solid var(--ld-line);color:var(--ld-ink);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+}
+.maito-lightbar-dialog-inner{padding:28px 24px 20px;transform-origin:50% 0}
+.maito-lightbar-dialog-beam{
+  position:absolute;top:0;left:24px;right:24px;height:3px;border-radius:0 0 3px 3px;pointer-events:none;overflow:hidden;
+  background:var(--ld-accent);transform-origin:0 0;
+}
+/* aurora, only while the light is out of the button */
+.maito-lightbar-dialog-aurora{
+  position:absolute;inset:0;opacity:0;
+  background:linear-gradient(90deg,var(--ld-bg),var(--ld-haze) 22%,var(--ld-orchid) 58%,var(--ld-indigo));
+}
+
+.maito-lightbar-dialog-title{margin:0 0 24px;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--ld-ink)}
+.maito-lightbar-dialog-content{display:grid;gap:12px;margin-bottom:24px;line-height:1.5;color:var(--ld-ink-2)}
+.maito-lightbar-dialog-actions{display:flex;justify-content:flex-end;gap:8px}
+.maito-lightbar-dialog-primary,.maito-lightbar-dialog-secondary{
+  height:36px;border:0;border-radius:999px;cursor:pointer;transition:transform 420ms var(--ld-spring);
+}
+.maito-lightbar-dialog-secondary{padding:0 14px;background:none;color:var(--ld-ink-2)}
+.maito-lightbar-dialog-secondary:hover{color:var(--ld-ink)}
+.maito-lightbar-dialog-primary{padding:0 18px;background:var(--ld-ink);color:var(--ld-bg);font-weight:600}
+.maito-lightbar-dialog-primary:hover{transform:translateY(-1px)}
+.maito-lightbar-dialog-primary:active,.maito-lightbar-dialog-secondary:active{transform:scale(.97);transition:transform 140ms var(--ld-snap)}
+
+@media (prefers-reduced-motion: reduce){
+  .maito-lightbar-dialog-trigger,.maito-lightbar-dialog-trigger::after,.maito-lightbar-dialog-primary,.maito-lightbar-dialog-secondary{transition:none}
+  .maito-lightbar-dialog-trigger:hover,.maito-lightbar-dialog-trigger:active,.maito-lightbar-dialog-primary:hover,.maito-lightbar-dialog-primary:active,.maito-lightbar-dialog-secondary:active{transform:none}
+}

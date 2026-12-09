@@ -1,0 +1,99 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-diagonal-compare-root{
+  --dc-bg:var(--maito-surface,#ffffff);
+  --dc-mist:var(--maito-mist,#fbfaff);
+  --dc-ink:var(--maito-ink,#121016);
+  --dc-line:var(--maito-line,rgba(18,16,22,.08));
+  --dc-haze:var(--maito-haze,#dccbf8);
+  --dc-accent:var(--maito-accent,#8f3df2);
+  --dc-indigo:var(--maito-indigo,#6b4cf6);
+  --dc-orchid:var(--maito-orchid,#b25cf0);
+  --dc-aurora:linear-gradient(135deg,var(--dc-bg),var(--dc-haze) 34%,var(--dc-orchid) 70%,var(--dc-indigo));
+  --dc-spring:cubic-bezier(.34,1.56,.64,1);
+  --dc-feedback:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box;position:relative;width:100%;max-width:360px;margin:0 auto;
+  color:var(--dc-ink);font:inherit;font-weight:500;letter-spacing:-0.01em;
+}
+.maito-diagonal-compare-frame{
+  --dc-w:320px;--dc-h:320px;--dc-d:460px;
+  box-sizing:border-box;position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;isolation:isolate;
+  background:var(--dc-mist);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;
+}
+.maito-diagonal-compare-frame::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px var(--dc-line);
+}
+.maito-diagonal-compare-frame.maito-diagonal-compare-drag{cursor:grabbing}
+
+/* the two layers: the same shape, plain and filled */
+.maito-diagonal-compare-scene{position:absolute;inset:0;display:grid;place-items:center;background:var(--dc-mist)}
+.maito-diagonal-compare-dot{
+  box-sizing:border-box;width:46%;aspect-ratio:1;border-radius:50%;background:var(--dc-bg);
+  border:1px solid var(--dc-line);box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+}
+.maito-diagonal-compare-after{background:var(--dc-haze)}
+.maito-diagonal-compare-after .maito-diagonal-compare-dot{background:var(--dc-accent);border-color:transparent}
+
+.maito-diagonal-compare-mask{
+  position:absolute;left:50%;top:50%;width:calc(var(--dc-d) * 2);height:var(--dc-d);
+  margin:calc(var(--dc-d) * -1) 0 0 calc(var(--dc-d) * -1);
+  transform-origin:var(--dc-d) var(--dc-d);overflow:hidden;pointer-events:none;
+}
+.maito-diagonal-compare-pin{position:absolute;left:var(--dc-d);top:var(--dc-d);width:0;height:0}
+.maito-diagonal-compare-centered{
+  position:absolute;left:calc(var(--dc-w) / -2);top:calc(var(--dc-h) / -2);
+  width:var(--dc-w);height:var(--dc-h);
+}
+
+.maito-diagonal-compare-line{
+  position:absolute;left:calc(50% - 1px);top:-100%;width:2px;height:300%;
+  background:var(--dc-bg);box-shadow:0 0 0 1px var(--dc-line);pointer-events:none;
+}
+
+.maito-diagonal-compare-grip{position:absolute;left:50%;top:50%;width:0;height:0}
+.maito-diagonal-compare-knob{
+  box-sizing:border-box;position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:999px;
+  display:grid;place-items:center;background:var(--dc-bg);color:var(--dc-ink);
+  border:1px solid var(--dc-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  cursor:grab;touch-action:none;outline:none;
+  transition:transform 440ms var(--dc-spring);
+}
+.maito-diagonal-compare-knob svg{position:relative;width:20px;height:20px}
+.maito-diagonal-compare-knob:focus-visible{outline:2px solid var(--dc-accent);outline-offset:3px}
+@media (hover:hover){
+  .maito-diagonal-compare-knob:hover{transform:translateY(-1px)}
+}
+/* press commits: the handle squeezes and takes the aurora while it is held */
+.maito-diagonal-compare-drag .maito-diagonal-compare-knob{
+  transform:scale(.94);cursor:grabbing;
+  transition:transform 140ms var(--dc-feedback);
+}
+.maito-diagonal-compare-glow{
+  position:absolute;inset:-1px;border-radius:inherit;background:var(--dc-aurora);
+  opacity:0;transition:opacity 600ms ease-in-out;
+}
+.maito-diagonal-compare-drag .maito-diagonal-compare-glow{opacity:1;transition:opacity 160ms var(--dc-feedback)}
+
+/* one ring leaves the handle when the cut catches the middle */
+.maito-diagonal-compare-halo{
+  position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:999px;
+  background:var(--dc-aurora);opacity:0;pointer-events:none;
+}
+.maito-diagonal-compare-halo.maito-diagonal-compare-pulse{animation:maito-diagonal-compare-ring 520ms var(--dc-feedback) both}
+@keyframes maito-diagonal-compare-ring{
+  from{opacity:.7;transform:scale(1)}
+  to{opacity:0;transform:scale(1.9)}
+}
+
+.maito-diagonal-compare-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-diagonal-compare-knob,.maito-diagonal-compare-glow{transition:none}
+  .maito-diagonal-compare-knob:hover,.maito-diagonal-compare-drag .maito-diagonal-compare-knob{transform:none}
+  .maito-diagonal-compare-halo.maito-diagonal-compare-pulse{animation:none}
+}

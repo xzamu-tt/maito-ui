@@ -1,0 +1,82 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-stamp-streak {
+  --ss-bg: var(--maito-surface, #ffffff);
+  --ss-ink-2: var(--maito-ink-2, #6e6880);
+  --ss-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --ss-haze: var(--maito-haze, #dccbf8);
+  --ss-accent: var(--maito-accent, #8f3df2);
+  --ss-indigo: var(--maito-indigo, #6b4cf6);
+  --ss-orchid: var(--maito-orchid, #b25cf0);
+  --ss-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ss-feedback: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 420px);
+  font: inherit;
+}
+.maito-stamp-streak-days {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px;
+}
+.maito-stamp-streak-day { aspect-ratio: 1; display: grid; min-width: 0; }
+
+/* one day: a white halo that takes the stamp */
+.maito-stamp-streak-halo {
+  position: relative; box-sizing: border-box; display: block; padding: 0; cursor: pointer;
+  border: 1px solid var(--ss-line); border-radius: 999px; background: var(--ss-bg);
+  transition: transform 180ms var(--ss-feedback);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.maito-stamp-streak-today { border-color: var(--ss-ink-2); }
+.maito-stamp-streak-halo::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  opacity: 0; transition: opacity 180ms var(--ss-feedback);
+}
+.maito-stamp-streak-halo:hover { transform: translateY(-1px); }
+.maito-stamp-streak-halo:hover::before { opacity: 1; }
+.maito-stamp-streak-halo:active { transform: scale(.97); transition-duration: 120ms; }
+.maito-stamp-streak-halo:active::before { opacity: .35; }
+.maito-stamp-streak-halo:focus { outline: none; }
+.maito-stamp-streak-halo:focus-visible { outline: 2px solid var(--ss-accent); outline-offset: 2px; }
+
+/* the seal hovers above the halo, then lands; clearing lifts it back off */
+.maito-stamp-streak-seal {
+  position: absolute; inset: 14%; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(140deg, var(--ss-bg) -12%, var(--ss-haze) 16%, var(--ss-orchid) 58%, var(--ss-indigo) 100%);
+  opacity: 0; transform: scale(1.4);
+  transition: transform 200ms var(--ss-feedback), opacity 140ms linear;
+}
+.maito-stamp-streak-seal::after {
+  content: ""; position: absolute; inset: 20%; border-radius: 50%;
+  border: 1.5px solid var(--ss-bg); opacity: .85;
+}
+.maito-stamp-streak-on .maito-stamp-streak-seal {
+  opacity: 1; transform: scale(1);
+  transition: transform 460ms var(--ss-spring), opacity 90ms linear;
+}
+
+/* ink ring pushed out by the impact */
+.maito-stamp-streak-bloom {
+  position: absolute; inset: 14%; border-radius: 50%; pointer-events: none;
+  border: 2px solid var(--ss-orchid); opacity: 0;
+  animation: maito-stamp-streak-bloom 520ms var(--ss-feedback) 110ms 1;
+}
+@keyframes maito-stamp-streak-bloom {
+  from { opacity: .55; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.6); }
+}
+
+.maito-stamp-streak-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .maito-stamp-streak-days { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maito-stamp-streak-bloom { animation: none; }
+  .maito-stamp-streak-halo, .maito-stamp-streak-halo::before { transition: none; }
+  .maito-stamp-streak-halo:hover, .maito-stamp-streak-halo:active { transform: none; }
+  .maito-stamp-streak-seal, .maito-stamp-streak-on .maito-stamp-streak-seal { transform: none; transition: none; }
+}

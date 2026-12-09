@@ -1,0 +1,119 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-bend-path {
+  --bp-bg: var(--maito-surface, #ffffff);
+  --bp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --bp-haze: var(--maito-haze, #dccbf8);
+  --bp-accent: var(--maito-accent, #8f3df2);
+  --bp-indigo: var(--maito-indigo, #6b4cf6);
+  --bp-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 16px;
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-bend-path[data-dragging] {
+  cursor: grabbing;
+}
+
+.maito-bend-path:focus-visible {
+  outline: 2px solid var(--bp-accent);
+  outline-offset: 4px;
+}
+
+.maito-bend-path-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.maito-bend-path-later,
+.maito-bend-path-fill,
+.maito-bend-path-aurora {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.maito-bend-path-later {
+  stroke: var(--bp-line);
+}
+
+.maito-bend-path-fill {
+  stroke: var(--bp-accent);
+}
+
+.maito-bend-path-aurora {
+  opacity: 0;
+  transition: opacity 0.7s ease-in-out;
+}
+
+.maito-bend-path[data-done] .maito-bend-path-aurora {
+  opacity: 1;
+}
+
+.maito-bend-path-stop-bg {
+  stop-color: var(--bp-bg);
+}
+
+.maito-bend-path-stop-haze {
+  stop-color: var(--bp-haze);
+}
+
+.maito-bend-path-stop-orchid {
+  stop-color: var(--bp-orchid);
+}
+
+.maito-bend-path-stop-indigo {
+  stop-color: var(--bp-indigo);
+}
+
+.maito-bend-path-tipdot {
+  fill: var(--bp-bg);
+  stroke: var(--bp-accent);
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 2px 4px rgba(59, 36, 102, 0.28));
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .maito-bend-path:hover .maito-bend-path-tipdot {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-bend-path[data-dragging] .maito-bend-path-tipdot {
+  transform: scale(0.9);
+  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, 0.3));
+  transition-duration: 0.16s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-bend-path-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-bend-path-aurora,
+  .maito-bend-path-tipdot {
+    transition: none;
+  }
+}

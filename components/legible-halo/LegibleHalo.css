@@ -1,0 +1,161 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-legible-halo {
+  --lh-bg: var(--maito-surface, #ffffff);
+  --lh-ink: var(--maito-ink, #121016);
+  --lh-ink-2: var(--maito-ink-2, #6e6880);
+  --lh-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --lh-haze: var(--maito-haze, #dccbf8);
+  --lh-accent: var(--maito-accent, #8f3df2);
+  --lh-indigo: var(--maito-indigo, #6b4cf6);
+  --lh-orchid: var(--maito-orchid, #b25cf0);
+  --lh-alpha: 0;
+  --lh-blur: 26px;
+  position: relative;
+  width: min(100%, 520px);
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  color: var(--lh-ink);
+}
+
+.maito-legible-halo-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--lh-line);
+  background: var(--lh-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* release: spring back */
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 460ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-legible-halo-stage:hover { transform: translateY(-1px); }
+.maito-legible-halo-stage.maito-legible-halo-held {
+  transform: scale(.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 3px 10px -6px rgba(59, 36, 102, .22);
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), box-shadow 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-legible-halo-stage:focus-visible { outline: 2px solid var(--lh-accent); outline-offset: 3px; }
+
+.maito-legible-halo-field { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* the halo: pulls in fast when hidden, blooms back past its size and settles */
+.maito-legible-halo-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.9);
+  filter: blur(var(--lh-blur));
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-legible-halo-glow.maito-legible-halo-on {
+  opacity: var(--lh-alpha);
+  transform: scale(1);
+  transition: opacity 380ms cubic-bezier(.22, 1, .36, 1), transform 520ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-legible-halo-patch {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 0;
+  background: var(--lh-bg);
+  transition: transform 700ms ease-in-out;
+}
+
+.maito-legible-halo-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 28px;
+  pointer-events: none;
+}
+.maito-legible-halo-text {
+  margin: 0;
+  max-width: 11em;
+  font-size: clamp(26px, 7.4vw, 42px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--lh-ink);
+}
+
+.maito-legible-halo-ratio {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--lh-line);
+  background: var(--lh-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--lh-ink-2);
+  pointer-events: none;
+  transition: color 200ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-legible-halo-ratio.maito-legible-halo-ok { color: var(--lh-ink); }
+.maito-legible-halo-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--lh-ink-2);
+}
+/* aurora only when the target is met */
+.maito-legible-halo-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--lh-bg), var(--lh-haze) 30%, var(--lh-orchid) 62%, var(--lh-indigo));
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-legible-halo-ok .maito-legible-halo-dot::after {
+  opacity: 1;
+  transform: scale(1.2);
+  transition: opacity 200ms cubic-bezier(.22, 1, .36, 1), transform 440ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.maito-legible-halo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-legible-halo-stage,
+  .maito-legible-halo-stage.maito-legible-halo-held,
+  .maito-legible-halo-glow,
+  .maito-legible-halo-glow.maito-legible-halo-on,
+  .maito-legible-halo-patch,
+  .maito-legible-halo-ratio,
+  .maito-legible-halo-dot::after,
+  .maito-legible-halo-ok .maito-legible-halo-dot::after { transition: none; }
+  .maito-legible-halo-stage:hover,
+  .maito-legible-halo-stage.maito-legible-halo-held { transform: none; }
+}

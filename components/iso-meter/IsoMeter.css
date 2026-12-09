@@ -1,0 +1,121 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-iso-meter {
+  --im-bg: var(--maito-surface, #ffffff);
+  --im-mist: var(--maito-mist, #fbfaff);
+  --im-ink: var(--maito-ink, #121016);
+  --im-ink-2: var(--maito-ink-2, #6e6880);
+  --im-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --im-haze: var(--maito-haze, #dccbf8);
+  --im-accent: var(--maito-accent, #8f3df2);
+  --im-indigo: var(--maito-indigo, #6b4cf6);
+  --im-orchid: var(--maito-orchid, #b25cf0);
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 16px;
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-iso-meter:focus-visible {
+  outline: 2px solid var(--im-accent);
+  outline-offset: 2px;
+}
+
+/* press commits, release springs back */
+.maito-iso-meter-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px rgba(59, 36, 102, .22));
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1), filter 460ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-iso-meter:active .maito-iso-meter-svg {
+  transform: scale(.97);
+  filter: drop-shadow(0 3px 5px rgba(59, 36, 102, .2));
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-iso-meter-cell {
+  fill: var(--im-mist);
+  stroke: var(--im-line);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/* off: lifted and gone. Leaving is quick feedback. */
+.maito-iso-meter-cube {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-22px);
+  transition:
+    transform 180ms cubic-bezier(.22, 1, .36, 1) var(--im-d, 0ms),
+    opacity 140ms cubic-bezier(.22, 1, .36, 1) var(--im-d, 0ms);
+}
+/* on: drops, overshoots into the floor, springs to rest */
+.maito-iso-meter-on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    transform 480ms cubic-bezier(.34, 1.56, .64, 1) var(--im-d, 0ms),
+    opacity 120ms cubic-bezier(.22, 1, .36, 1) var(--im-d, 0ms);
+}
+
+.maito-iso-meter-lift {
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+@media (hover: hover) {
+  .maito-iso-meter-on:hover .maito-iso-meter-lift {
+    transform: translateY(-1.5px);
+  }
+}
+
+.maito-iso-meter-left,
+.maito-iso-meter-right,
+.maito-iso-meter-cap,
+.maito-iso-meter-glow {
+  stroke: var(--im-bg);
+  stroke-width: .75;
+  stroke-linejoin: round;
+}
+.maito-iso-meter-cap { fill: var(--im-haze); }
+.maito-iso-meter-left { fill: var(--im-orchid); }
+.maito-iso-meter-right { fill: var(--im-indigo); }
+.maito-iso-meter-over .maito-iso-meter-cap { fill: var(--im-ink-2); }
+.maito-iso-meter-over .maito-iso-meter-left { fill: color-mix(in srgb, var(--im-ink) 82%, var(--im-ink-2)); }
+.maito-iso-meter-over .maito-iso-meter-right { fill: var(--im-ink); }
+
+/* aurora marks the top unit only: washes in after the landing, leaves fast */
+.maito-iso-meter-glow {
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-iso-meter-top .maito-iso-meter-glow {
+  opacity: 1;
+  transition: opacity 700ms ease-in-out calc(var(--im-d, 0ms) + 180ms);
+}
+.maito-iso-meter-a0 { stop-color: var(--im-bg); }
+.maito-iso-meter-a1 { stop-color: var(--im-haze); }
+.maito-iso-meter-a2 { stop-color: var(--im-orchid); }
+.maito-iso-meter-a3 { stop-color: var(--im-indigo); }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-iso-meter-svg,
+  .maito-iso-meter-cube,
+  .maito-iso-meter-on,
+  .maito-iso-meter-lift,
+  .maito-iso-meter-glow,
+  .maito-iso-meter-top .maito-iso-meter-glow {
+    transition: none;
+  }
+  .maito-iso-meter:active .maito-iso-meter-svg { transform: none; }
+}

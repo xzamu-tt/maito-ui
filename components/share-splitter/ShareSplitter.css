@@ -1,0 +1,147 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-share-splitter-root {
+  --ss-bg: var(--maito-surface, #ffffff);
+  --ss-ink: var(--maito-ink, #121016);
+  --ss-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ss-haze: var(--maito-haze, #dccbf8);
+  --ss-accent: var(--maito-accent, #8f3df2);
+  --ss-indigo: var(--maito-indigo, #6b4cf6);
+  --ss-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  color: var(--ss-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-share-splitter-plot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.maito-share-splitter-stop-0 { stop-color: var(--ss-bg); }
+.maito-share-splitter-stop-1 { stop-color: var(--ss-haze); }
+.maito-share-splitter-stop-2 { stop-color: var(--ss-orchid); }
+.maito-share-splitter-stop-3 { stop-color: var(--ss-indigo); }
+
+/* slices: hover is a 2px whisper outward */
+.maito-share-splitter-slice {
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-share-splitter-arc,
+.maito-share-splitter-aurora {
+  fill: none;
+  stroke-width: 28;
+}
+.maito-share-splitter-arc {
+  stroke: var(--ss-haze);
+  opacity: 0.5;
+}
+.maito-share-splitter-aurora {
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-share-splitter-sel .maito-share-splitter-aurora {
+  opacity: 1;
+}
+
+/* handles: press commits, release springs back */
+.maito-share-splitter-handle {
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+.maito-share-splitter-hit {
+  fill: transparent;
+}
+.maito-share-splitter-knob {
+  fill: var(--ss-bg);
+  stroke: var(--ss-line);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.08)) drop-shadow(0 5px 9px rgba(59, 36, 102, 0.22));
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@media (hover: hover) {
+  .maito-share-splitter-handle:hover .maito-share-splitter-knob {
+    transform: scale(1.06);
+  }
+}
+.maito-share-splitter-handle.maito-share-splitter-drag {
+  cursor: grabbing;
+}
+.maito-share-splitter-handle.maito-share-splitter-drag .maito-share-splitter-knob {
+  transform: scale(0.9);
+  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, 0.08)) drop-shadow(0 2px 3px rgba(59, 36, 102, 0.22));
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-share-splitter-focus {
+  fill: none;
+  stroke: var(--ss-accent);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-share-splitter-handle:focus-visible .maito-share-splitter-focus {
+  opacity: 1;
+}
+
+/* the selected share's amount: digits roll, never jump */
+.maito-share-splitter-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.maito-share-splitter-d {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+.maito-share-splitter-col {
+  display: flex;
+  flex-direction: column;
+  transition: transform 640ms ease-in-out;
+}
+.maito-share-splitter-col > span {
+  height: 1em;
+}
+
+.maito-share-splitter-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-share-splitter-slice,
+  .maito-share-splitter-aurora,
+  .maito-share-splitter-knob,
+  .maito-share-splitter-focus,
+  .maito-share-splitter-col {
+    transition: none;
+  }
+}

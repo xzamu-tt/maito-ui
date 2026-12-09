@@ -1,0 +1,98 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-cloud-veil-stack {
+  --cvs-bg: var(--maito-surface, #ffffff);
+  --cvs-ink: var(--maito-ink, #121016);
+  --cvs-ink-2: var(--maito-ink-2, #6e6880);
+  --cvs-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --cvs-haze: var(--maito-haze, #dccbf8);
+  --cvs-accent: var(--maito-accent, #8f3df2);
+  --cvs-indigo: var(--maito-indigo, #6b4cf6);
+  --cvs-orchid: var(--maito-orchid, #b25cf0);
+  --cvs-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --cvs-feedback: cubic-bezier(.22, 1, .36, 1);
+  --cvs-w: min(320px, 100%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: pan-y;
+  box-sizing: border-box;
+  width: var(--cvs-w);
+  aspect-ratio: 4 / 5;
+  color: var(--cvs-ink);
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  outline: none;
+}
+.maito-cloud-veil-stack-compact { --cvs-w: min(232px, 100%); }
+.maito-cloud-veil-stack-wide { --cvs-w: min(400px, 100%); aspect-ratio: 16 / 11; }
+
+.maito-cloud-veil-stack-deck { position: absolute; inset: 48px 28px 32px; margin: 0; padding: 0; list-style: none; }
+
+/* the card carries the pose; the face inside carries the surface */
+.maito-cloud-veil-stack-card {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .5s var(--cvs-spring), opacity .3s var(--cvs-feedback);
+}
+.maito-cloud-veil-stack-card:not([data-slot="0"]) { pointer-events: none; }
+.maito-cloud-veil-stack-card.maito-cloud-veil-stack-dragging { transition: none; will-change: transform; cursor: grabbing; }
+
+.maito-cloud-veil-stack-face {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--cvs-line);
+  border-radius: 16px;
+  background: var(--cvs-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  transition: transform .44s var(--cvs-spring);
+}
+.maito-cloud-veil-stack-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: opacity .16s var(--cvs-feedback);
+}
+.maito-cloud-veil-stack-card[data-slot="0"]:hover .maito-cloud-veil-stack-face { transform: translateY(-2px); }
+.maito-cloud-veil-stack-card.maito-cloud-veil-stack-dragging .maito-cloud-veil-stack-face { transform: scale(.97); transition-duration: .16s; transition-timing-function: var(--cvs-feedback); }
+.maito-cloud-veil-stack-card.maito-cloud-veil-stack-dragging .maito-cloud-veil-stack-face::before { opacity: .45; }
+.maito-cloud-veil-stack:focus-visible .maito-cloud-veil-stack-card[data-slot="0"] .maito-cloud-veil-stack-face { outline: 2px solid var(--cvs-accent); outline-offset: 3px; }
+
+/* aurora: only the front card wears it */
+.maito-cloud-veil-stack-glow {
+  border-radius: 10px;
+  background: linear-gradient(150deg, var(--cvs-bg) 0%, var(--cvs-haze) 34%, var(--cvs-orchid) 72%, var(--cvs-indigo) 100%);
+}
+.maito-cloud-veil-stack-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; padding: 0 4px 4px; }
+.maito-cloud-veil-stack-glow,
+.maito-cloud-veil-stack-row { transition: opacity .3s var(--cvs-feedback); }
+.maito-cloud-veil-stack-card:not([data-slot="0"]) .maito-cloud-veil-stack-glow,
+.maito-cloud-veil-stack-card:not([data-slot="0"]) .maito-cloud-veil-stack-row { opacity: 0; }
+.maito-cloud-veil-stack-title { min-width: 0; font-size: 17px; line-height: 1.2; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.maito-cloud-veil-stack-compact .maito-cloud-veil-stack-title { font-size: 15px; }
+.maito-cloud-veil-stack-num { font-size: 12px; line-height: 1; color: var(--cvs-ink-2); font-variant-numeric: tabular-nums; }
+
+.maito-cloud-veil-stack-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-cloud-veil-stack-card,
+  .maito-cloud-veil-stack-face,
+  .maito-cloud-veil-stack-face::before,
+  .maito-cloud-veil-stack-glow,
+  .maito-cloud-veil-stack-row { transition: none !important; }
+  .maito-cloud-veil-stack-card[data-slot="0"]:hover .maito-cloud-veil-stack-face { transform: none; }
+}

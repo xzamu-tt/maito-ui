@@ -1,0 +1,228 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-dig-history {
+  --dh-bg: var(--maito-surface, #ffffff);
+  --dh-ink: var(--maito-ink, #121016);
+  --dh-ink-2: var(--maito-ink-2, #6e6880);
+  --dh-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --dh-haze: var(--maito-haze, #dccbf8);
+  --dh-accent: var(--maito-accent, #8f3df2);
+  --dh-indigo: var(--maito-indigo, #6b4cf6);
+  --dh-orchid: var(--maito-orchid, #b25cf0);
+  --dh-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dh-quick: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 280px);
+  margin-inline: auto;
+  padding: 4px;
+  border-radius: 16px;
+  color: var(--dh-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-dig-history:focus-visible {
+  outline: 2px solid var(--dh-accent);
+  outline-offset: 4px;
+}
+
+.maito-dig-history-list {
+  position: relative;
+}
+
+/* a row owns the slot move; the card inside owns hover, press and the pop */
+.maito-dig-history-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 48px;
+  height: 40px;
+  transition: transform 480ms var(--dh-spring);
+}
+
+.maito-dig-history-card {
+  --dh-x: 0px;
+  --dh-y: 0px;
+  --dh-s: 1;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 16px;
+  border: 1px solid var(--dh-line);
+  border-radius: 16px;
+  background: var(--dh-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  cursor: pointer;
+  transform: translate(var(--dh-x), var(--dh-y)) scale(var(--dh-s));
+  transition: transform 180ms var(--dh-quick);
+}
+
+.maito-dig-history-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  pointer-events: none;
+  transition: opacity 180ms var(--dh-quick);
+}
+
+.maito-dig-history-card:hover {
+  --dh-y: -1px;
+}
+
+.maito-dig-history-card[data-on] {
+  --dh-x: 6px;
+  border-color: var(--dh-accent);
+}
+
+.maito-dig-history-card:active {
+  --dh-s: 0.97;
+}
+
+.maito-dig-history-card:active::after {
+  opacity: 0.35;
+}
+
+/* aurora: only shown while a restore is being confirmed */
+.maito-dig-history-aurora {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(100deg, var(--dh-bg), var(--dh-haze) 35%, var(--dh-orchid) 70%, var(--dh-indigo));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.maito-dig-history-dot {
+  position: relative;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dh-accent);
+  opacity: 0;
+  transform: scale(0.3);
+  transition: transform 420ms var(--dh-spring), opacity 180ms var(--dh-quick);
+}
+
+.maito-dig-history-card[data-current] .maito-dig-history-dot {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 320ms;
+}
+
+.maito-dig-history-time {
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.maito-dig-history-who {
+  position: relative;
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--dh-ink-2);
+}
+
+.maito-dig-history-rail {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  right: 21px;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--dh-line);
+}
+
+.maito-dig-history-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--dh-accent);
+  transform-origin: 50% 0;
+  transition: transform 460ms var(--dh-spring);
+}
+
+.maito-dig-history-knob {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 460ms var(--dh-spring);
+}
+
+.maito-dig-history[data-dragging] .maito-dig-history-knob,
+.maito-dig-history[data-dragging] .maito-dig-history-fill {
+  transition: none;
+}
+
+.maito-dig-history[data-dragging] .maito-dig-history-knob {
+  cursor: grabbing;
+}
+
+.maito-dig-history-grip {
+  position: relative;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--dh-line);
+  border-radius: 999px;
+  background: var(--dh-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: transform 180ms var(--dh-quick);
+}
+
+.maito-dig-history-grip::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 999px;
+  background: var(--dh-accent);
+}
+
+.maito-dig-history-knob:hover .maito-dig-history-grip {
+  transform: translateY(-1px);
+}
+
+.maito-dig-history[data-dragging] .maito-dig-history-grip {
+  transform: scale(0.9);
+}
+
+.maito-dig-history-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-dig-history-row,
+  .maito-dig-history-card,
+  .maito-dig-history-card::after,
+  .maito-dig-history-dot,
+  .maito-dig-history-fill,
+  .maito-dig-history-knob,
+  .maito-dig-history-grip {
+    transition: none;
+  }
+}

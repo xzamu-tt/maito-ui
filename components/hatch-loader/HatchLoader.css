@@ -1,0 +1,61 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-hatch-loader {
+  --hl-bg: var(--maito-surface, #ffffff);
+  --hl-ink: var(--maito-ink, #121016);
+  --hl-line: var(--maito-line, rgba(18,16,22,.08));
+  --hl-haze: var(--maito-haze, #dccbf8);
+  --hl-accent: var(--maito-accent, #8f3df2);
+  --hl-indigo: var(--maito-indigo, #6b4cf6);
+  --hl-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: min(100%, 280px);
+  aspect-ratio: 8 / 5;
+  margin: 0 auto;
+  border: 1px solid var(--hl-line);
+  border-radius: 16px;
+  background: var(--hl-bg);
+  box-shadow: 0 1px 2px rgba(59,36,102,.08), 0 10px 28px -10px rgba(59,36,102,.22);
+}
+.maito-hatch-loader-plate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 700ms ease-in-out;
+}
+.maito-hatch-loader-hatch { stroke: var(--hl-ink); stroke-width: 1; }
+.maito-hatch-loader-pass { transition: opacity 700ms ease-in-out; }
+.maito-hatch-loader-stall { opacity: .4; }
+.maito-hatch-loader-edge {
+  stroke: var(--hl-accent);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-hatch-loader-edge-on { opacity: 1; }
+.maito-hatch-loader-error .maito-hatch-loader-plate { opacity: .35; }
+/* screen blend: the ink lines take the aurora, the white stays white */
+.maito-hatch-loader-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--hl-bg) -45%, var(--hl-haze) -5%, var(--hl-orchid) 45%, var(--hl-indigo) 100%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-hatch-loader-done .maito-hatch-loader-aurora {
+  opacity: 1;
+  transition: opacity 700ms ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .maito-hatch-loader-plate,
+  .maito-hatch-loader-pass,
+  .maito-hatch-loader-edge,
+  .maito-hatch-loader-aurora,
+  .maito-hatch-loader-done .maito-hatch-loader-aurora { transition: none; }
+}

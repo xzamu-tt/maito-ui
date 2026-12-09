@@ -1,0 +1,76 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-crescent-quota-moon-root {
+  --cqm-bg: var(--maito-surface, #ffffff);
+  --cqm-mist: var(--maito-mist, #fbfaff);
+  --cqm-ink: var(--maito-ink, #121016);
+  --cqm-ink-2: var(--maito-ink-2, #6e6880);
+  --cqm-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --cqm-haze: var(--maito-haze, #dccbf8);
+  --cqm-accent: var(--maito-accent, #8f3df2);
+  --cqm-indigo: var(--maito-indigo, #6b4cf6);
+  --cqm-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-width: 100%;
+  color: var(--cqm-ink);
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+}
+.maito-crescent-quota-moon-moon {
+  position: relative;
+  flex: none;
+  border-radius: 999px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.maito-crescent-quota-moon-moon:focus-visible { outline: 2px solid var(--cqm-accent); outline-offset: 4px; }
+.maito-crescent-quota-moon-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--cqm-ink);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-crescent-quota-moon-disc::after { content: ""; position: absolute; inset: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--cqm-line); pointer-events: none; }
+.maito-crescent-quota-moon-moon:hover .maito-crescent-quota-moon-disc { transform: translateY(-1px); }
+.maito-crescent-quota-moon-moon.maito-crescent-quota-moon-press { cursor: grabbing; }
+.maito-crescent-quota-moon-moon.maito-crescent-quota-moon-press .maito-crescent-quota-moon-disc { transform: scale(.97); transition: transform 140ms cubic-bezier(.22, 1, .36, 1); }
+.maito-crescent-quota-moon-aurora {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(140deg, var(--cqm-bg) 4%, var(--cqm-haze) 30%, var(--cqm-orchid) 62%, var(--cqm-indigo) 96%);
+  opacity: 0;
+  transform: scale(.9) rotate(-24deg);
+  transition: opacity 320ms ease-in-out, transform 320ms ease-in-out;
+}
+.maito-crescent-quota-moon-full .maito-crescent-quota-moon-aurora { opacity: 1; transform: none; transition: opacity 700ms ease-in-out 120ms, transform 800ms ease-in-out 120ms; }
+.maito-crescent-quota-moon-shade { position: absolute; inset: -1px; border-radius: 999px; background: var(--cqm-mist); will-change: transform; }
+.maito-crescent-quota-moon-count { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: baseline; column-gap: 5px; line-height: 1; font-variant-numeric: tabular-nums; }
+.maito-crescent-quota-moon-roll { display: block; height: 1em; overflow: hidden; font-size: 28px; font-weight: 600; text-align: right; }
+.maito-crescent-quota-moon-strip { display: block; transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1); }
+.maito-crescent-quota-moon-strip > span { display: block; height: 1em; }
+.maito-crescent-quota-moon-of { font-size: 15px; color: var(--cqm-ink-2); }
+.maito-crescent-quota-moon-k { grid-column: 1 / -1; margin-top: 8px; font-size: 13px; color: var(--cqm-ink-2); text-align: center; overflow-wrap: anywhere; }
+.maito-crescent-quota-moon-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-crescent-quota-moon-disc, .maito-crescent-quota-moon-moon.maito-crescent-quota-moon-press .maito-crescent-quota-moon-disc,
+  .maito-crescent-quota-moon-aurora, .maito-crescent-quota-moon-full .maito-crescent-quota-moon-aurora,
+  .maito-crescent-quota-moon-strip { transition: none; }
+  .maito-crescent-quota-moon-moon:hover .maito-crescent-quota-moon-disc, .maito-crescent-quota-moon-moon.maito-crescent-quota-moon-press .maito-crescent-quota-moon-disc { transform: none; }
+}

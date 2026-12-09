@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-audiobook-player-root{
+  --mab-bg:var(--maito-surface,#ffffff);
+  --mab-ink:var(--maito-ink,#121016);
+  --mab-ink-2:var(--maito-ink-2,#6e6880);
+  --mab-line:var(--maito-line,rgba(18,16,22,.08));
+  --mab-haze:var(--maito-haze,#dccbf8);
+  --mab-accent:var(--maito-accent,#8f3df2);
+  --mab-indigo:var(--maito-indigo,#6b4cf6);
+  --mab-orchid:var(--maito-orchid,#b25cf0);
+  --mab-spring:cubic-bezier(.34,1.56,.64,1);
+  --mab-feedback:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box;position:relative;width:100%;max-width:440px;margin:0 auto;
+  padding:26px 0 24px;border-radius:16px;overflow:hidden;
+  background:var(--mab-bg);color:var(--mab-ink);border:1px solid var(--mab-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font:inherit;font-weight:600;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+}
+.maito-audiobook-player-root[data-held="true"]{cursor:grabbing}
+.maito-audiobook-player-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.maito-audiobook-player-row{
+  box-sizing:border-box;position:relative;display:flex;gap:18px;width:max-content;
+  margin:0;padding:0 50%;list-style:none;will-change:transform;
+}
+.maito-audiobook-player-row > li{margin:0;padding:0;list-style:none}
+
+.maito-audiobook-player-chapter{
+  all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:flex-start;gap:6px;
+  padding:6px 12px 16px;border-radius:999px;white-space:nowrap;cursor:pointer;
+  transition:transform 380ms var(--mab-spring);
+}
+.maito-audiobook-player-root[data-held="true"] .maito-audiobook-player-chapter{cursor:grabbing}
+.maito-audiobook-player-chapter:focus-visible{outline:2px solid var(--mab-accent);outline-offset:2px}
+.maito-audiobook-player-chapter:hover{transform:translateY(-1px)}
+.maito-audiobook-player-chapter:active{transform:scale(.97);transition-duration:140ms;transition-timing-function:var(--mab-feedback)}
+
+/* waiting titles lean and sit back; the chosen one stands up with a small overshoot */
+.maito-audiobook-player-title{
+  display:inline-block;font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.03em;
+  color:var(--mab-ink);opacity:.34;
+  transform:skewX(-11deg) scale(.9);transform-origin:50% 100%;
+  transition:transform 480ms var(--mab-spring),opacity 180ms var(--mab-feedback);
+}
+.maito-audiobook-player-chapter[aria-current="true"] .maito-audiobook-player-title{transform:none;opacity:1}
+
+.maito-audiobook-player-time{
+  padding-top:5px;font-size:11px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums;
+  color:var(--mab-ink-2);opacity:.6;
+  transition:opacity 180ms var(--mab-feedback);
+}
+.maito-audiobook-player-chapter[aria-current="true"] .maito-audiobook-player-time{opacity:1}
+
+/* aurora: only under the chosen chapter */
+.maito-audiobook-player-mark{
+  position:absolute;left:50%;bottom:4px;width:44px;height:4px;margin-left:-22px;border-radius:999px;
+  background:linear-gradient(90deg,var(--mab-bg),var(--mab-haze) 22%,var(--mab-orchid) 62%,var(--mab-indigo));
+  opacity:0;transform:scaleX(.15);
+  transition:transform 160ms var(--mab-feedback),opacity 160ms var(--mab-feedback);
+}
+.maito-audiobook-player-chapter[aria-current="true"] .maito-audiobook-player-mark{
+  opacity:1;transform:none;
+  transition:transform 520ms var(--mab-spring) 50ms,opacity 160ms var(--mab-feedback) 50ms;
+}
+
+@media (max-width:420px){
+  .maito-audiobook-player-title{font-size:28px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-audiobook-player-chapter,.maito-audiobook-player-title,.maito-audiobook-player-time,.maito-audiobook-player-mark{transition:none}
+  .maito-audiobook-player-chapter:hover,.maito-audiobook-player-chapter:active{transform:none}
+}

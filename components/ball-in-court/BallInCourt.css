@@ -1,0 +1,105 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ball-in-court-root {
+  --bic-bg: var(--maito-surface, #ffffff);
+  --bic-ink: var(--maito-ink, #121016);
+  --bic-line: var(--maito-line, rgba(18,16,22,.08));
+  --bic-haze: var(--maito-haze, #dccbf8);
+  --bic-accent: var(--maito-accent, #8f3df2);
+  --bic-indigo: var(--maito-indigo, #6b4cf6);
+  --bic-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 280px;
+}
+
+.maito-ball-in-court-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  padding: 0 50px;
+  border: 1px solid var(--bic-line);
+  border-radius: 999px;
+  background: var(--bic-bg);
+  color: var(--bic-ink);
+  box-shadow: 0 1px 2px rgba(59,36,102,.08);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 420ms cubic-bezier(.34,1.56,.64,1);
+}
+.maito-ball-in-court-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59,36,102,.22);
+  pointer-events: none;
+  transition: opacity 420ms cubic-bezier(.22,1,.36,1);
+}
+@media (hover: hover) {
+  .maito-ball-in-court-pill:hover { transform: translateY(-1px); }
+}
+.maito-ball-in-court-pill:active { transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22,1,.36,1); }
+.maito-ball-in-court-pill:active::before { opacity: .35; transition-duration: 140ms; }
+.maito-ball-in-court-pill:focus { outline: none; }
+.maito-ball-in-court-pill:focus-visible { outline: 2px solid var(--bic-accent); outline-offset: 3px; }
+
+.maito-ball-in-court-name {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: .42;
+  transition: opacity 200ms cubic-bezier(.22,1,.36,1);
+}
+.maito-ball-in-court-name.maito-ball-in-court-on { opacity: 1; }
+
+.maito-ball-in-court-ball {
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 26%, var(--bic-bg) 0%, var(--bic-haze) 26%, var(--bic-orchid) 62%, var(--bic-indigo) 100%);
+  box-shadow: 0 1px 2px rgba(59,36,102,.08);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+.maito-ball-in-court-shade {
+  position: absolute;
+  left: 19px;
+  top: 50%;
+  width: 18px;
+  height: 5px;
+  margin-top: 9px;
+  border-radius: 999px;
+  background: rgba(59,36,102,.22);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.maito-ball-in-court-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-ball-in-court-pill, .maito-ball-in-court-pill::before, .maito-ball-in-court-name { transition: none; }
+}

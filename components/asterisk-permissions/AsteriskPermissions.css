@@ -1,0 +1,175 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-asterisk-permissions {
+  --ap-bg: var(--maito-surface, #ffffff);
+  --ap-mist: var(--maito-mist, #fbfaff);
+  --ap-ink: var(--maito-ink, #121016);
+  --ap-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ap-haze: var(--maito-haze, #dccbf8);
+  --ap-accent: var(--maito-accent, #8f3df2);
+  --ap-indigo: var(--maito-indigo, #6b4cf6);
+  --ap-orchid: var(--maito-orchid, #b25cf0);
+  --ap-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ap-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: inline-flex;
+  font: inherit;
+  color: var(--ap-ink);
+}
+
+.maito-asterisk-permissions-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 18px 6px 6px;
+  border: 1px solid var(--ap-line);
+  border-radius: 999px;
+  background: var(--ap-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  transition: transform 420ms var(--ap-spring);
+}
+
+/* The wide shadow lives on its own layer so pressing can tighten it with opacity. */
+.maito-asterisk-permissions-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  pointer-events: none;
+  transition: opacity 160ms var(--ap-snap);
+}
+
+.maito-asterisk-permissions-button:focus-visible {
+  outline: 2px solid var(--ap-accent);
+  outline-offset: 3px;
+}
+
+.maito-asterisk-permissions-button:active {
+  transform: scale(0.97);
+  transition: transform 140ms var(--ap-snap);
+}
+
+.maito-asterisk-permissions-button:active::before {
+  opacity: 0.25;
+}
+
+@media (hover: hover) {
+  .maito-asterisk-permissions-button:hover:not(:active) {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-asterisk-permissions-chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+/* Aurora ring: only at the top level. */
+.maito-asterisk-permissions-aurora {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: conic-gradient(from 210deg, #ffffff, var(--ap-haze), var(--ap-orchid), var(--ap-indigo), var(--ap-orchid), var(--ap-haze), #ffffff);
+  opacity: 0;
+  transform: scale(0.7) rotate(-90deg);
+  transition: opacity 180ms var(--ap-snap), transform 700ms ease-in-out;
+}
+
+.maito-asterisk-permissions-button[data-level="3"] .maito-asterisk-permissions-aurora {
+  opacity: 1;
+  transform: none;
+  transition: opacity 180ms var(--ap-snap) 120ms, transform 520ms var(--ap-spring) 120ms;
+}
+
+.maito-asterisk-permissions-face {
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  background: var(--ap-mist);
+  box-shadow: inset 0 0 0 1px var(--ap-line);
+}
+
+/* The seal turns half a turn per step, so every shape lands upright and a new step continues from where it is. */
+.maito-asterisk-permissions-seal {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  transform: rotate(calc(var(--ap-turn, 0) * 180deg));
+  transition: transform 500ms var(--ap-spring);
+}
+
+/* Anticipation: the seal winds back and tucks in while held. */
+.maito-asterisk-permissions-button:active .maito-asterisk-permissions-seal {
+  transform: rotate(calc(var(--ap-turn, 0) * 180deg - 16deg)) scale(0.88);
+  transition: transform 140ms var(--ap-snap);
+}
+
+.maito-asterisk-permissions-dot {
+  fill: var(--ap-ink);
+  transition: opacity 160ms var(--ap-snap);
+}
+
+.maito-asterisk-permissions-arm {
+  stroke: var(--ap-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transition: transform 460ms var(--ap-spring), opacity 160ms var(--ap-snap);
+}
+
+.maito-asterisk-permissions-window {
+  display: block;
+  height: 20px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.maito-asterisk-permissions-reel {
+  display: grid;
+  grid-auto-rows: 20px;
+  white-space: nowrap;
+  transition: transform 420ms var(--ap-spring);
+}
+
+.maito-asterisk-permissions-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-asterisk-permissions-button,
+  .maito-asterisk-permissions-button::before,
+  .maito-asterisk-permissions-aurora,
+  .maito-asterisk-permissions-button[data-level="3"] .maito-asterisk-permissions-aurora,
+  .maito-asterisk-permissions-seal,
+  .maito-asterisk-permissions-dot,
+  .maito-asterisk-permissions-arm,
+  .maito-asterisk-permissions-reel {
+    transition: none !important;
+  }
+  .maito-asterisk-permissions-button:active .maito-asterisk-permissions-seal {
+    transform: rotate(calc(var(--ap-turn, 0) * 180deg));
+  }
+}

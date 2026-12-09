@@ -1,0 +1,195 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-cloud-search {
+  --cs-bg: var(--maito-surface, #ffffff);
+  --cs-ink: var(--maito-ink, #121016);
+  --cs-ink-2: var(--maito-ink-2, #6e6880);
+  --cs-haze: var(--maito-haze, #dccbf8);
+  --cs-accent: var(--maito-accent, #8f3df2);
+  --cs-indigo: var(--maito-indigo, #6b4cf6);
+  --cs-orchid: var(--maito-orchid, #b25cf0);
+  --cs-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cs-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 560px;
+  max-width: 100%;
+  height: calc(var(--cs-h, 66px) + 64px);
+  padding-top: 28px;
+  font-family: inherit;
+  color: var(--cs-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* the cloud you type into */
+.maito-cloud-search-q {
+  position: relative;
+  height: var(--cs-h, 66px);
+}
+.maito-cloud-search-body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 80%;
+}
+.maito-cloud-search-puffs {
+  position: absolute;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 0 1px rgba(59, 36, 102, 0.28)) drop-shadow(0 1px 2px rgba(59, 36, 102, 0.08))
+    drop-shadow(0 10px 14px rgba(59, 36, 102, 0.16));
+}
+.maito-cloud-search-puff,
+.maito-cloud-search-mid,
+.maito-cloud-search-peek {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--cs-bg);
+  transform-origin: 0 0;
+}
+.maito-cloud-search-mid {
+  border-radius: 0;
+}
+/* the confirmed moment: an aurora puff rises behind the cloud */
+.maito-cloud-search-peek {
+  background: linear-gradient(20deg, var(--cs-bg) 8%, var(--cs-haze) 34%, var(--cs-orchid) 66%, var(--cs-indigo) 96%);
+}
+
+.maito-cloud-search-letters,
+.maito-cloud-search-input {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: var(--cs-f, 44px);
+  line-height: var(--cs-h, 66px);
+  font-kerning: none;
+  font-variant-ligatures: none;
+  letter-spacing: -0.01em;
+  white-space: pre;
+}
+.maito-cloud-search-letters {
+  display: flex;
+  pointer-events: none;
+}
+.maito-cloud-search-ch {
+  display: block;
+  transform-origin: 50% 72%;
+}
+.maito-cloud-search-ph {
+  color: var(--cs-ink-2);
+  opacity: 0.6;
+}
+.maito-cloud-search-ghost {
+  color: var(--cs-ink-2);
+  opacity: 0.45;
+}
+.maito-cloud-search-input {
+  height: var(--cs-h, 66px);
+  background: transparent;
+  color: transparent;
+  caret-color: var(--cs-accent);
+  outline: none;
+}
+.maito-cloud-search-input::selection {
+  background: var(--cs-haze);
+}
+.maito-cloud-search-halo {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  border-radius: 999px;
+  border: 2px solid var(--cs-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.maito-cloud-search-input:focus-visible ~ .maito-cloud-search-halo {
+  opacity: 0.55;
+}
+.maito-cloud-search-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* motion starts after the first measure, so nothing plays on load */
+.maito-cloud-search[data-live="true"] .maito-cloud-search-q {
+  transition: transform 0.2s var(--cs-snap);
+}
+.maito-cloud-search[data-live="true"] .maito-cloud-search-body {
+  transition: transform 0.18s var(--cs-snap);
+}
+.maito-cloud-search[data-live="true"] .maito-cloud-search-puff {
+  transition: transform 0.46s var(--cs-spring);
+}
+.maito-cloud-search[data-live="true"] .maito-cloud-search-mid {
+  transition: transform 0.2s var(--cs-snap);
+}
+.maito-cloud-search[data-live="true"] .maito-cloud-search-in {
+  animation: maito-cloud-search-inflate 0.42s var(--cs-spring) backwards;
+}
+.maito-cloud-search[data-live="true"] .maito-cloud-search-peek {
+  transition: transform 0.16s var(--cs-snap);
+}
+.maito-cloud-search[data-live="true"] .maito-cloud-search-halo {
+  transition: opacity 0.16s var(--cs-snap);
+}
+.maito-cloud-search[data-live="true"][data-caught="true"] .maito-cloud-search-peek {
+  transition: transform 0.5s var(--cs-spring) 0.26s;
+}
+.maito-cloud-search[data-live="true"][data-caught="true"] .maito-cloud-search-body {
+  animation: maito-cloud-search-catch 0.7s ease-in-out;
+}
+@media (hover: hover) {
+  .maito-cloud-search-body:hover {
+    transform: translateY(-1px);
+  }
+}
+.maito-cloud-search-body:active {
+  transform: scale(0.97);
+}
+@keyframes maito-cloud-search-inflate {
+  from {
+    transform: translateY(0.18em) scale(0.4);
+    opacity: 0;
+  }
+}
+/* dip first, swell as the letters land, then rest */
+@keyframes maito-cloud-search-catch {
+  0% {
+    transform: none;
+  }
+  16% {
+    transform: translateY(2px) scale(0.97);
+  }
+  52% {
+    transform: translateY(-1px) scale(1.018);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-cloud-search .maito-cloud-search-q,
+  .maito-cloud-search .maito-cloud-search-body,
+  .maito-cloud-search .maito-cloud-search-puff,
+  .maito-cloud-search .maito-cloud-search-mid,
+  .maito-cloud-search .maito-cloud-search-peek,
+  .maito-cloud-search .maito-cloud-search-in,
+  .maito-cloud-search .maito-cloud-search-halo {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,201 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-event-horizon-bin-root {
+  --ehb-bg: var(--maito-surface, #ffffff);
+  --ehb-ink: var(--maito-ink, #121016);
+  --ehb-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --ehb-accent: var(--maito-accent, #8f3df2);
+  --ehb-i: 0;
+  --ehb-dir: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ehb-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-event-horizon-bin-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-end;
+  gap: 8px;
+  min-height: 80px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.maito-event-horizon-bin-slot {
+  display: block;
+}
+
+.maito-event-horizon-bin-item {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--ehb-line);
+  border-radius: 999px;
+  background: var(--ehb-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-event-horizon-bin-item:hover {
+  transform: translateY(-1px);
+}
+
+.maito-event-horizon-bin-item:active {
+  transform: scale(.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .12), 0 4px 10px -6px rgba(59, 36, 102, .22);
+}
+
+.maito-event-horizon-bin-lifted {
+  z-index: 3;
+  cursor: grabbing;
+  transition: none;
+}
+
+.maito-event-horizon-bin-back {
+  animation: maito-event-horizon-bin-arrive 440ms cubic-bezier(.34, 1.56, .64, 1) backwards;
+  animation-delay: calc(var(--ehb-i) * 40ms);
+}
+
+.maito-event-horizon-bin-item:focus-visible,
+.maito-event-horizon-bin-hole:focus-visible {
+  outline: 2px solid var(--ehb-accent);
+  outline-offset: 2px;
+}
+
+.maito-event-horizon-bin-well {
+  position: relative;
+  flex: none;
+  width: 232px;
+  height: 232px;
+}
+
+.maito-event-horizon-bin-rings {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.maito-event-horizon-bin-hole {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  padding: 0;
+  border: 1px solid var(--ehb-line);
+  border-radius: 999px;
+  background: var(--ehb-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  overflow: hidden;
+  cursor: default;
+}
+
+.maito-event-horizon-bin-can {
+  cursor: pointer;
+}
+
+.maito-event-horizon-bin-can:active {
+  transform: scale(.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .12), 0 4px 10px -6px rgba(59, 36, 102, .22);
+}
+
+.maito-event-horizon-bin-count {
+  display: grid;
+  place-items: center;
+}
+
+.maito-event-horizon-bin-count > span {
+  grid-area: 1 / 1;
+}
+
+.maito-event-horizon-bin-in {
+  animation: maito-event-horizon-bin-roll-in 440ms cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+
+.maito-event-horizon-bin-out {
+  animation: maito-event-horizon-bin-roll-out 180ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.maito-event-horizon-bin-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.maito-event-horizon-bin-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes maito-event-horizon-bin-arrive {
+  from { opacity: 0; transform: scale(.6); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes maito-event-horizon-bin-roll-in {
+  from { opacity: 0; transform: translateY(calc(var(--ehb-dir) * 80%)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes maito-event-horizon-bin-roll-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(calc(var(--ehb-dir) * -80%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-event-horizon-bin-item,
+  .maito-event-horizon-bin-back,
+  .maito-event-horizon-bin-in {
+    animation: none;
+    transition: none;
+  }
+
+  .maito-event-horizon-bin-out {
+    animation: none;
+    opacity: 0;
+  }
+}

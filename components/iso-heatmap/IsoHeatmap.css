@@ -1,0 +1,122 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-iso-heatmap-root {
+  --ih-bg: var(--maito-surface, #ffffff);
+  --ih-mist: var(--maito-mist, #fbfaff);
+  --ih-ink: var(--maito-ink, #121016);
+  --ih-ink-2: var(--maito-ink-2, #6e6880);
+  --ih-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --ih-haze: var(--maito-haze, #dccbf8);
+  --ih-accent: var(--maito-accent, #8f3df2);
+  --ih-indigo: var(--maito-indigo, #6b4cf6);
+  --ih-orchid: var(--maito-orchid, #b25cf0);
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  margin: 0 auto;
+  padding: 44px 8px 8px;
+  border-radius: 16px;
+  outline: none;
+  color: var(--ih-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-iso-heatmap-root:focus-visible { outline: 2px solid var(--ih-accent); outline-offset: 2px; }
+
+.maito-iso-heatmap-stage { position: relative; }
+.maito-iso-heatmap-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* arrival: columns rise in along the diagonals, once */
+.maito-iso-heatmap-col { animation: maito-iso-heatmap-rise 460ms cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes maito-iso-heatmap-rise {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* cubes: release springs back; lift dips first, then overshoots, upper cubes trail */
+.maito-iso-heatmap-cube {
+  stroke: var(--ih-line);
+  stroke-width: .5;
+  stroke-linejoin: round;
+  transition: transform 400ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-iso-heatmap-lift .maito-iso-heatmap-cube {
+  transform: translateY(calc(-3px - var(--ih-k) * 1.6px));
+  transition: transform 480ms cubic-bezier(.5, -0.6, .3, 1.6) calc(var(--ih-k) * 30ms);
+}
+.maito-iso-heatmap-base .maito-iso-heatmap-f-top { fill: var(--ih-bg); }
+.maito-iso-heatmap-base .maito-iso-heatmap-f-left { fill: var(--ih-mist); }
+.maito-iso-heatmap-base .maito-iso-heatmap-f-right { fill: color-mix(in srgb, var(--ih-mist) 80%, var(--ih-ink-2)); }
+.maito-iso-heatmap-act .maito-iso-heatmap-f-top { fill: var(--ih-haze); }
+.maito-iso-heatmap-act .maito-iso-heatmap-f-left { fill: color-mix(in srgb, var(--ih-haze) 72%, var(--ih-orchid)); }
+.maito-iso-heatmap-act .maito-iso-heatmap-f-right { fill: color-mix(in srgb, var(--ih-haze) 55%, var(--ih-indigo)); }
+
+/* tooltip: a full-size layer glides to the day, the pill pops on it */
+.maito-iso-heatmap-tip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-iso-heatmap-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid var(--ih-line);
+  border-radius: 999px;
+  background: var(--ih-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -100%) translateY(5px) scale(.9);
+  transform-origin: 50% 100%;
+  transition: opacity 140ms cubic-bezier(.22, 1, .36, 1), transform 140ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-iso-heatmap-on .maito-iso-heatmap-pill {
+  opacity: 1;
+  transform: translate(-50%, -100%);
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 420ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-iso-heatmap-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--ih-bg), var(--ih-haze) 30%, var(--ih-orchid) 65%, var(--ih-indigo));
+}
+.maito-iso-heatmap-count { height: 18px; overflow: hidden; font-weight: 600; font-variant-numeric: tabular-nums; }
+.maito-iso-heatmap-digits {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--ih-n) * -18px));
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-iso-heatmap-date { color: var(--ih-ink-2); }
+
+.maito-iso-heatmap-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-iso-heatmap-col { animation: none; }
+  .maito-iso-heatmap-cube,
+  .maito-iso-heatmap-lift .maito-iso-heatmap-cube,
+  .maito-iso-heatmap-tip,
+  .maito-iso-heatmap-pill,
+  .maito-iso-heatmap-on .maito-iso-heatmap-pill,
+  .maito-iso-heatmap-digits { transition: none; }
+}

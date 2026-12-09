@@ -1,0 +1,209 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-cutout-diff {
+  --cd-bg: var(--maito-surface, #ffffff);
+  --cd-mist: var(--maito-mist, #fbfaff);
+  --cd-ink: var(--maito-ink, #121016);
+  --cd-ink-2: var(--maito-ink-2, #6e6880);
+  --cd-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --cd-haze: var(--maito-haze, #dccbf8);
+  --cd-accent: var(--maito-accent, #8f3df2);
+  --cd-indigo: var(--maito-indigo, #6b4cf6);
+  --cd-orchid: var(--maito-orchid, #b25cf0);
+  --cd-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  --cd-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cd-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 100%;
+  padding: 24px 16px;
+  color: var(--cd-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.maito-cutout-diff-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.maito-cutout-diff-slot {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.maito-cutout-diff-pinned {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* one slip of text; the fill and the aurora edge are layers behind it */
+.maito-cutout-diff-slip {
+  --cd-fill: var(--cd-bg);
+  --cd-fall: 9deg;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px 16px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--cd-line), var(--cd-shadow);
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 460ms var(--cd-spring), opacity 200ms var(--cd-snap);
+}
+
+.maito-cutout-diff-slip::before,
+.maito-cutout-diff-slip::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.maito-cutout-diff-slip::before {
+  inset: -2px;
+  background: linear-gradient(115deg, #ffffff, var(--cd-haze) 30%, var(--cd-orchid) 68%, var(--cd-indigo));
+  opacity: 0;
+  transition: opacity 200ms var(--cd-snap);
+}
+
+.maito-cutout-diff-slip::after {
+  inset: 0;
+  background: var(--cd-fill);
+}
+
+.maito-cutout-diff-cut {
+  --cd-fill: var(--cd-mist);
+  --cd-fall: -9deg;
+  font-weight: 500;
+}
+
+.maito-cutout-diff-text {
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 180ms var(--cd-snap);
+}
+
+.maito-cutout-diff-cut .maito-cutout-diff-text {
+  opacity: 0.6;
+}
+
+/* the strike is a line that retracts when the removed text is kept */
+.maito-cutout-diff-cut .maito-cutout-diff-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: 0 50%;
+  transition: transform 200ms var(--cd-snap);
+}
+
+/* kept: aurora edge settles in */
+.maito-cutout-diff-kept::before {
+  opacity: 1;
+  transition: opacity 700ms ease-in-out 140ms;
+}
+
+.maito-cutout-diff-kept .maito-cutout-diff-text {
+  opacity: 1;
+}
+
+.maito-cutout-diff-cut.maito-cutout-diff-kept .maito-cutout-diff-text::after {
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+
+/* gone: lifts a little against the fall, then drops away */
+.maito-cutout-diff-gone {
+  transform: translateY(46px) rotate(var(--cd-fall));
+  opacity: 0;
+  transition: transform 520ms cubic-bezier(0.5, -0.38, 0.74, 0.6), opacity 300ms ease-in 200ms;
+}
+
+.maito-cutout-diff-acts {
+  display: flex;
+  gap: 10px;
+}
+
+.maito-cutout-diff-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cd-bg);
+  color: var(--cd-ink);
+  box-shadow: 0 0 0 1px var(--cd-line), var(--cd-shadow);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 420ms var(--cd-spring);
+}
+
+.maito-cutout-diff-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.maito-cutout-diff-btn:hover {
+  transform: translateY(-1px);
+}
+
+.maito-cutout-diff-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 0 1px var(--cd-line), 0 1px 2px rgba(59, 36, 102, 0.12);
+  transition: transform 140ms var(--cd-snap);
+}
+
+.maito-cutout-diff-btn[aria-pressed="true"] {
+  background: var(--cd-accent);
+  color: var(--cd-bg);
+}
+
+.maito-cutout-diff-btn:focus-visible {
+  outline: 2px solid var(--cd-accent);
+  outline-offset: 3px;
+}
+
+.maito-cutout-diff-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-cutout-diff-slip,
+  .maito-cutout-diff-slip::before,
+  .maito-cutout-diff-text,
+  .maito-cutout-diff-cut .maito-cutout-diff-text::after,
+  .maito-cutout-diff-btn {
+    transition: none;
+  }
+}

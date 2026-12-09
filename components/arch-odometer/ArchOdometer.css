@@ -1,0 +1,75 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-arch-odometer{
+  --ao-bg:var(--maito-surface, #ffffff);
+  --ao-ink:var(--maito-ink, #121016);
+  --ao-line:var(--maito-line, rgba(18,16,22,.08));
+  --ao-haze:var(--maito-haze, #dccbf8);
+  --ao-accent:var(--maito-accent, #8f3df2);
+  --ao-indigo:var(--maito-indigo, #6b4cf6);
+  --ao-orchid:var(--maito-orchid, #b25cf0);
+  --ao-spring:cubic-bezier(.34,1.56,.64,1);
+  --ao-feedback:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box;max-width:100%;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:16px;
+  border:1px solid var(--ao-line);background:var(--ao-bg);color:var(--ao-ink);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-family:inherit;font-weight:600;font-size:44px;line-height:1;letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+
+.maito-arch-odometer-value{
+  position:relative;box-sizing:border-box;display:flex;padding:4px 8px 8px;
+  border-radius:12px;outline:none;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.maito-arch-odometer-value:focus-visible{outline:2px solid var(--ao-accent);outline-offset:2px}
+
+.maito-arch-odometer-window{
+  display:block;width:.64em;height:1.2em;overflow:hidden;
+  transition:opacity .7s ease-in-out;
+}
+.maito-arch-odometer-window[data-lead]{opacity:.22}
+.maito-arch-odometer-strip{display:block;will-change:transform}
+.maito-arch-odometer-cell{
+  display:block;height:1.2em;line-height:1.2em;text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Aurora: lit only while the count is moving. */
+.maito-arch-odometer-glow{
+  position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:999px;pointer-events:none;
+  background:linear-gradient(90deg,var(--ao-bg),var(--ao-haze),var(--ao-orchid),var(--ao-indigo));
+  opacity:0;transform:scaleX(.35);
+  transition:opacity .7s ease-in-out,transform .7s ease-in-out;
+}
+.maito-arch-odometer[data-rolling] .maito-arch-odometer-glow{
+  opacity:1;transform:scaleX(1);
+  transition:opacity .16s var(--ao-feedback),transform .16s var(--ao-feedback);
+}
+
+.maito-arch-odometer-btn{
+  position:relative;flex:none;box-sizing:border-box;display:grid;place-items:center;
+  width:40px;height:40px;padding:0;border-radius:999px;cursor:pointer;
+  border:1px solid var(--ao-line);background:var(--ao-bg);color:var(--ao-ink);
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform .42s var(--ao-spring),opacity .16s var(--ao-feedback);
+}
+.maito-arch-odometer-btn::after{
+  content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 6px 14px -6px rgba(59,36,102,.22);
+  transition:opacity .16s var(--ao-feedback);
+}
+.maito-arch-odometer-btn:hover{transform:translateY(-1px)}
+.maito-arch-odometer-btn:active{transform:scale(.97);transition-duration:.14s;transition-timing-function:var(--ao-feedback)}
+.maito-arch-odometer-btn:active::after{opacity:.35}
+.maito-arch-odometer-btn:focus-visible{outline:2px solid var(--ao-accent);outline-offset:2px}
+.maito-arch-odometer-btn[data-off]{opacity:.35}
+.maito-arch-odometer-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+
+@media (prefers-reduced-motion: reduce){
+  .maito-arch-odometer-btn,.maito-arch-odometer-btn::after,.maito-arch-odometer-window{transition:none}
+  .maito-arch-odometer-btn:hover,.maito-arch-odometer-btn:active{transform:none}
+  .maito-arch-odometer-glow{display:none}
+}

@@ -1,0 +1,175 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-unraveling-stripes-countdown {
+  --usc-bg: var(--maito-surface, #ffffff);
+  --usc-ink: var(--maito-ink, #121016);
+  --usc-ink-2: var(--maito-ink-2, #6e6880);
+  --usc-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --usc-haze: var(--maito-haze, #dccbf8);
+  --usc-accent: var(--maito-accent, #8f3df2);
+  --usc-indigo: var(--maito-indigo, #6b4cf6);
+  --usc-orchid: var(--maito-orchid, #b25cf0);
+  --usc-d: 0ms;
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--usc-ink);
+}
+
+.maito-unraveling-stripes-countdown-block {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  width: 200px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--usc-line);
+  border-radius: 16px;
+  background: var(--usc-bg);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 460ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-unraveling-stripes-countdown-block:hover { transform: translateY(-1px); }
+.maito-unraveling-stripes-countdown-block:active {
+  transform: scale(.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .1), 0 3px 8px -4px rgba(59, 36, 102, .22);
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.maito-unraveling-stripes-countdown-block:focus-visible {
+  outline: 2px solid var(--usc-accent);
+  outline-offset: 3px;
+}
+
+.maito-unraveling-stripes-countdown-stripes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.maito-unraveling-stripes-countdown-slot {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--usc-line);
+}
+
+/* off: the stripe swells a touch, then thins to a strand pulled out to one side */
+.maito-unraveling-stripes-countdown-stripe {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--usc-ink);
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0, .3);
+  transform-origin: 100% 50%;
+  transition:
+    transform 500ms cubic-bezier(.5, -0.35, .75, .3) var(--usc-d),
+    opacity 140ms cubic-bezier(.22, 1, .36, 1) calc(var(--usc-d) + 360ms);
+}
+.maito-unraveling-stripes-countdown-stripe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--usc-bg), var(--usc-haze) 25%, var(--usc-orchid) 62%, var(--usc-indigo));
+  opacity: 1;
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1) var(--usc-d);
+}
+/* on: knitted back with a spring, aurora cooling to ink */
+.maito-unraveling-stripes-countdown-stripe[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 480ms cubic-bezier(.34, 1.56, .64, 1) var(--usc-d),
+    opacity 120ms cubic-bezier(.22, 1, .36, 1) var(--usc-d);
+}
+.maito-unraveling-stripes-countdown-stripe[data-on="true"]::after {
+  opacity: 0;
+  transition: opacity 700ms ease-in-out calc(var(--usc-d) + 220ms);
+}
+
+.maito-unraveling-stripes-countdown-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 28px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.maito-unraveling-stripes-countdown-window {
+  display: block;
+  height: 1.25em;
+  overflow: hidden;
+}
+.maito-unraveling-stripes-countdown-roll {
+  display: flex;
+  flex-direction: column;
+  transition: transform 520ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-unraveling-stripes-countdown-digit {
+  display: block;
+  height: 1.25em;
+  text-align: left;
+}
+.maito-unraveling-stripes-countdown-unit {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--usc-ink-2);
+}
+
+/* inline: a row of upright stripes beside the number */
+.maito-unraveling-stripes-countdown-inline .maito-unraveling-stripes-countdown-block {
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  padding: 14px 18px;
+}
+.maito-unraveling-stripes-countdown-inline .maito-unraveling-stripes-countdown-stripes { flex-direction: row; }
+.maito-unraveling-stripes-countdown-inline .maito-unraveling-stripes-countdown-slot { width: 6px; height: 30px; }
+.maito-unraveling-stripes-countdown-inline .maito-unraveling-stripes-countdown-stripe {
+  transform: scale(.3, 0);
+  transform-origin: 50% 0;
+}
+.maito-unraveling-stripes-countdown-inline .maito-unraveling-stripes-countdown-stripe[data-on="true"] { transform: none; }
+.maito-unraveling-stripes-countdown-inline .maito-unraveling-stripes-countdown-stripe::after {
+  background: linear-gradient(0deg, var(--usc-bg), var(--usc-haze) 25%, var(--usc-orchid) 62%, var(--usc-indigo));
+}
+.maito-unraveling-stripes-countdown-inline .maito-unraveling-stripes-countdown-count { font-size: 22px; }
+.maito-unraveling-stripes-countdown-inline .maito-unraveling-stripes-countdown-digit { text-align: right; }
+
+.maito-unraveling-stripes-countdown-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-unraveling-stripes-countdown-block,
+  .maito-unraveling-stripes-countdown-stripe,
+  .maito-unraveling-stripes-countdown-stripe::after,
+  .maito-unraveling-stripes-countdown-stripe[data-on="true"],
+  .maito-unraveling-stripes-countdown-stripe[data-on="true"]::after,
+  .maito-unraveling-stripes-countdown-roll { transition: none; }
+}

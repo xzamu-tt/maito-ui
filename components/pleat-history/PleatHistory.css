@@ -1,0 +1,88 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-pleat-history-root {
+  --ph-bg: var(--maito-surface, #ffffff);
+  --ph-mist: var(--maito-mist, #fbfaff);
+  --ph-ink: var(--maito-ink, #121016);
+  --ph-ink-2: var(--maito-ink-2, #6e6880);
+  --ph-line: var(--maito-line, rgba(18,16,22,.08));
+  --ph-haze: var(--maito-haze, #dccbf8);
+  --ph-accent: var(--maito-accent, #8f3df2);
+  --ph-indigo: var(--maito-indigo, #6b4cf6);
+  --ph-orchid: var(--maito-orchid, #b25cf0);
+  --ph-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ph-feedback: cubic-bezier(.22, 1, .36, 1);
+  /* dips first, then overshoots: the chosen pleat's pop */
+  --ph-pop: cubic-bezier(.5, -.45, .3, 1.5);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  color: var(--ph-ink);
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.maito-pleat-history-dial {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: visible; touch-action: none; cursor: grab; outline: none; border-radius: 50%;
+}
+.maito-pleat-history-drag .maito-pleat-history-dial { cursor: grabbing; }
+.maito-pleat-history-dial:focus-visible { outline: 2px solid var(--ph-accent); outline-offset: 2px; }
+
+.maito-pleat-history-a0 { stop-color: var(--ph-bg); }
+.maito-pleat-history-a1 { stop-color: var(--ph-haze); }
+.maito-pleat-history-a2 { stop-color: var(--ph-orchid); }
+.maito-pleat-history-a3 { stop-color: var(--ph-indigo); }
+
+.maito-pleat-history-ring { transform-box: view-box; transform-origin: 120px 120px; }
+.maito-pleat-history-ring.maito-pleat-history-snap { transition: transform .46s var(--ph-spring); }
+.maito-pleat-history-fin {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform .44s var(--ph-spring);
+}
+.maito-pleat-history-fin.maito-pleat-history-on { transition: transform .5s var(--ph-pop); }
+.maito-pleat-history-flank { fill: var(--ph-haze); }
+.maito-pleat-history-crest { fill: var(--ph-mist); stroke: var(--ph-haze); stroke-width: .75; stroke-linejoin: round; }
+.maito-pleat-history-flank-on { fill: var(--ph-indigo); }
+.maito-pleat-history-lit { opacity: 0; transition: opacity .18s var(--ph-feedback); }
+.maito-pleat-history-on .maito-pleat-history-lit { opacity: 1; }
+
+.maito-pleat-history-hub {
+  position: absolute; inset: 0; margin: auto;
+  width: 40%; height: 40%;
+  display: grid; place-content: center; justify-items: center; gap: 6px;
+  border-radius: 999px;
+  background: var(--ph-bg);
+  border: 1px solid var(--ph-line);
+  box-shadow: 0 1px 2px rgba(59,36,102,.08);
+  pointer-events: none;
+  transition: transform .42s var(--ph-spring);
+}
+.maito-pleat-history-hub::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59,36,102,.22);
+  transition: opacity .16s var(--ph-feedback);
+}
+.maito-pleat-history-root:hover .maito-pleat-history-hub { transform: translateY(-1px); }
+.maito-pleat-history-root.maito-pleat-history-drag .maito-pleat-history-hub { transform: scale(.97); transition: transform .16s var(--ph-feedback); }
+.maito-pleat-history-drag .maito-pleat-history-hub::before { opacity: .35; }
+
+.maito-pleat-history-num { display: flex; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.maito-pleat-history-col { display: block; height: 1em; overflow: hidden; }
+.maito-pleat-history-strip { display: block; transition: transform .34s var(--ph-feedback); }
+.maito-pleat-history-digit { display: block; height: 1em; }
+.maito-pleat-history-of { font-size: 12px; line-height: 1; font-weight: 500; color: var(--ph-ink-2); font-variant-numeric: tabular-nums; }
+
+.maito-pleat-history-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-pleat-history-fin, .maito-pleat-history-fin.maito-pleat-history-on, .maito-pleat-history-ring.maito-pleat-history-snap,
+  .maito-pleat-history-lit, .maito-pleat-history-strip, .maito-pleat-history-hub, .maito-pleat-history-hub::before { transition: none; }
+  .maito-pleat-history-root:hover .maito-pleat-history-hub, .maito-pleat-history-root.maito-pleat-history-drag .maito-pleat-history-hub { transform: none; }
+}

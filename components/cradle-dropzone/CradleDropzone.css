@@ -1,0 +1,121 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-cradle-dropzone {
+  --cd-bg: var(--maito-surface, #ffffff);
+  --cd-ink: var(--maito-ink, #121016);
+  --cd-ink-2: var(--maito-ink-2, #6e6880);
+  --cd-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --cd-haze: var(--maito-haze, #dccbf8);
+  --cd-accent: var(--maito-accent, #8f3df2);
+  --cd-indigo: var(--maito-indigo, #6b4cf6);
+  --cd-orchid: var(--maito-orchid, #b25cf0);
+  --cd-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --cd-feedback: cubic-bezier(.22, 1, .36, 1);
+  --cd-core: 56px;
+  box-sizing: border-box; width: 100%; max-width: 280px; margin: 0 auto;
+  font: inherit; font-weight: 500; letter-spacing: -.01em; color: var(--cd-ink);
+}
+.maito-cradle-dropzone[data-size="sm"] { --cd-core: 44px; max-width: 220px; }
+
+.maito-cradle-dropzone-zone {
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 100%; margin: 0; padding: 28px 20px 22px; border: 0; border-radius: 16px;
+  background: var(--cd-bg); color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer;
+  box-shadow: 0 0 0 1px var(--cd-line), 0 1px 2px rgba(59, 36, 102, .08);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform 420ms var(--cd-spring);
+}
+.maito-cradle-dropzone[data-size="sm"] .maito-cradle-dropzone-zone { padding: 20px 16px 16px; }
+.maito-cradle-dropzone-zone > .maito-cradle-dropzone-core,
+.maito-cradle-dropzone-zone > .maito-cradle-dropzone-label,
+.maito-cradle-dropzone-zone > .maito-cradle-dropzone-count { pointer-events: none; }
+/* soft shadow lives on its own layer so the press can tighten it with opacity */
+.maito-cradle-dropzone-zone::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: opacity 160ms var(--cd-feedback);
+}
+/* accent ring while a file hovers */
+.maito-cradle-dropzone-zone::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px var(--cd-accent); opacity: 0;
+  transition: opacity 160ms var(--cd-feedback);
+}
+.maito-cradle-dropzone[data-phase="over"] .maito-cradle-dropzone-zone::before { opacity: 1; }
+.maito-cradle-dropzone-zone:hover { transform: translateY(-1px); }
+.maito-cradle-dropzone-zone:active { transform: scale(.97); transition-duration: 140ms; transition-timing-function: var(--cd-feedback); }
+.maito-cradle-dropzone-zone:active::after { opacity: .35; }
+.maito-cradle-dropzone-zone:focus-visible { outline: 2px solid var(--cd-accent); outline-offset: 3px; }
+
+.maito-cradle-dropzone-core {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  width: var(--cd-core); height: var(--cd-core); margin-bottom: 10px; border-radius: 999px;
+  background: var(--cd-bg); box-shadow: inset 0 0 0 1px var(--cd-line), 0 1px 2px rgba(59, 36, 102, .08);
+  will-change: transform;
+}
+.maito-cradle-dropzone-fill,
+.maito-cradle-dropzone-aurora { position: absolute; inset: 0; border-radius: inherit; }
+.maito-cradle-dropzone-fill {
+  background: var(--cd-haze); transform: scale(0); opacity: 0;
+  transition: transform 180ms var(--cd-feedback), opacity 700ms ease-in-out;
+}
+.maito-cradle-dropzone[data-phase="uploading"] .maito-cradle-dropzone-fill,
+.maito-cradle-dropzone[data-phase="done"] .maito-cradle-dropzone-fill { opacity: 1; transition-duration: 180ms, 160ms; }
+.maito-cradle-dropzone-aurora {
+  background: radial-gradient(circle at 28% 16%, var(--cd-bg) 0%, var(--cd-haze) 24%, var(--cd-orchid) 60%, var(--cd-indigo) 100%);
+  opacity: 0; transition: opacity 700ms ease-in-out;
+}
+.maito-cradle-dropzone[data-phase="done"] .maito-cradle-dropzone-aurora { opacity: 1; transition: opacity 180ms var(--cd-feedback); }
+
+.maito-cradle-dropzone-arrow,
+.maito-cradle-dropzone-check {
+  grid-area: 1 / 1; position: relative; width: 43%; height: 43%;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.maito-cradle-dropzone-arrow { transition: transform 440ms var(--cd-spring), opacity 160ms var(--cd-feedback); }
+.maito-cradle-dropzone[data-phase="over"] .maito-cradle-dropzone-arrow { transform: translateY(-2px); }
+.maito-cradle-dropzone[data-phase="done"] .maito-cradle-dropzone-arrow { opacity: 0; transform: translateY(-8px) scale(.6); transition: transform 160ms var(--cd-feedback), opacity 120ms var(--cd-feedback); }
+.maito-cradle-dropzone[data-phase="rejected"] .maito-cradle-dropzone-arrow { opacity: .35; }
+.maito-cradle-dropzone-check {
+  color: var(--cd-bg); stroke-width: 2.4; opacity: 0; transform: scale(.4) rotate(-12deg);
+  transition: transform 180ms var(--cd-feedback), opacity 180ms var(--cd-feedback);
+}
+.maito-cradle-dropzone[data-phase="done"] .maito-cradle-dropzone-check {
+  opacity: 1; transform: none;
+  transition: transform 460ms var(--cd-spring) 60ms, opacity 140ms var(--cd-feedback) 60ms;
+}
+
+.maito-cradle-dropzone-label {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 15px; font-weight: 600; line-height: 1.35;
+  animation: maito-cradle-dropzone-label-in 180ms var(--cd-feedback) both;
+}
+.maito-cradle-dropzone-count {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  font-size: 13px; line-height: 1.4; color: var(--cd-ink-2); font-variant-numeric: tabular-nums;
+}
+.maito-cradle-dropzone-window { display: inline-block; height: 1.4em; overflow: hidden; }
+.maito-cradle-dropzone-strip { display: flex; flex-direction: column; transition: transform 480ms var(--cd-spring); }
+.maito-cradle-dropzone-digit { height: 1.4em; color: var(--cd-ink); font-weight: 600; }
+.maito-cradle-dropzone[data-size="sm"] .maito-cradle-dropzone-label { font-size: 14px; }
+
+.maito-cradle-dropzone-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@keyframes maito-cradle-dropzone-label-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-cradle-dropzone-zone,
+  .maito-cradle-dropzone-zone::after,
+  .maito-cradle-dropzone-zone::before,
+  .maito-cradle-dropzone-fill,
+  .maito-cradle-dropzone-aurora,
+  .maito-cradle-dropzone-arrow,
+  .maito-cradle-dropzone-check,
+  .maito-cradle-dropzone-strip { transition: none !important; }
+  .maito-cradle-dropzone-zone:hover,
+  .maito-cradle-dropzone-zone:active { transform: none; }
+  .maito-cradle-dropzone-label { animation: none; }
+}

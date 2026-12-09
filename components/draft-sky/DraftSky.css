@@ -1,0 +1,189 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-draft-sky-root {
+  --ds-bg: var(--maito-surface, #ffffff);
+  --ds-ink: var(--maito-ink, #121016);
+  --ds-ink-2: var(--maito-ink-2, #6e6880);
+  --ds-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ds-haze: var(--maito-haze, #dccbf8);
+  --ds-accent: var(--maito-accent, #8f3df2);
+  --ds-indigo: var(--maito-indigo, #6b4cf6);
+  --ds-orchid: var(--maito-orchid, #b25cf0);
+  --ds-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 400px);
+  margin: 0 auto;
+  padding: 16px;
+  color: var(--ds-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-draft-sky-shelf {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  gap: 8px;
+  min-height: 72px;
+}
+
+.maito-draft-sky-pill {
+  box-sizing: border-box;
+  max-width: 156px;
+  height: 32px;
+  margin: 0;
+  padding: 0 13px;
+  overflow: hidden;
+  border: 1px solid var(--ds-line);
+  border-radius: 999px;
+  background: var(--ds-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 6px 16px -8px rgba(59, 36, 102, 0.22);
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 30px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transform-origin: 0 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-draft-sky-pill:hover {
+  transform: translateY(-1px);
+}
+
+.maito-draft-sky-pill:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.14);
+}
+
+.maito-draft-sky-pill:focus-visible,
+.maito-draft-sky-send:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
+}
+
+.maito-draft-sky-field {
+  position: relative;
+  isolation: isolate;
+}
+
+.maito-draft-sky-glow {
+  position: absolute;
+  z-index: -1;
+  inset: -3px;
+  border-radius: 19px;
+  background: linear-gradient(100deg, var(--ds-bg), var(--ds-haze) 30%, var(--ds-orchid) 65%, var(--ds-indigo));
+  filter: blur(5px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.maito-draft-sky-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--ds-line);
+  border-radius: 16px;
+  background: var(--ds-bg);
+  box-shadow: var(--ds-shadow);
+}
+
+.maito-draft-sky-box:focus-within {
+  border-color: var(--ds-accent);
+}
+
+.maito-draft-sky-input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  resize: none;
+}
+
+.maito-draft-sky-input::placeholder {
+  color: var(--ds-ink-2);
+  opacity: 1;
+}
+
+.maito-draft-sky-send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ds-ink);
+  color: var(--ds-bg);
+  cursor: pointer;
+  opacity: 0.28;
+  touch-action: manipulation;
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-draft-sky-send svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.maito-draft-sky-ready {
+  opacity: 1;
+}
+
+.maito-draft-sky-ready:hover {
+  transform: translateY(-1px);
+}
+
+.maito-draft-sky-send:active {
+  transform: scale(0.97);
+}
+
+.maito-draft-sky-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-draft-sky-pill,
+  .maito-draft-sky-send {
+    transition: none;
+  }
+}

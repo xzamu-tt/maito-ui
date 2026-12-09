@@ -1,0 +1,116 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-lettered-level-meter {
+  --llm-bg: var(--maito-surface, #ffffff);
+  --llm-ink: var(--maito-ink, #121016);
+  --llm-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --llm-haze: var(--maito-haze, #dccbf8);
+  --llm-accent: var(--maito-accent, #8f3df2);
+  --llm-indigo: var(--maito-indigo, #6b4cf6);
+  --llm-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  font-family: inherit;
+}
+
+/* the word is the button and the meter */
+.maito-lettered-level-meter-btn {
+  appearance: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 14px 24px;
+  border: 1px solid var(--llm-line);
+  border-radius: 16px;
+  background: var(--llm-bg);
+  color: var(--llm-ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-lettered-level-meter-btn:hover {
+  transform: translateY(-1px);
+}
+.maito-lettered-level-meter-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 3px 8px -4px rgba(59, 36, 102, 0.22);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-lettered-level-meter-btn:focus-visible {
+  outline: 2px solid var(--llm-accent);
+  outline-offset: 3px;
+}
+.maito-lettered-level-meter-rec .maito-lettered-level-meter-btn {
+  border-color: var(--llm-haze);
+}
+
+.maito-lettered-level-meter-word {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0 0.26em;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: pre;
+}
+.maito-lettered-level-meter-group {
+  display: flex;
+  align-items: flex-end;
+}
+.maito-lettered-level-meter-letter {
+  position: relative;
+  display: block;
+  margin: 0 0.03em;
+}
+.maito-lettered-level-meter-ghost {
+  display: block;
+  opacity: 0.1;
+}
+
+/* the fill: an aurora glyph revealed from the baseline up */
+.maito-lettered-level-meter-well {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateY(100%);
+}
+.maito-lettered-level-meter-fill {
+  display: block;
+  color: transparent;
+  background: linear-gradient(to top, var(--llm-indigo) 14%, var(--llm-orchid) 54%, var(--llm-haze) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: translateY(-100%);
+}
+
+.maito-lettered-level-meter-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-lettered-level-meter-btn,
+  .maito-lettered-level-meter-btn:hover,
+  .maito-lettered-level-meter-btn:active {
+    transform: none;
+    transition: none;
+  }
+}

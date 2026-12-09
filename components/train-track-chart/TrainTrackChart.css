@@ -1,0 +1,127 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-train-track-chart-root {
+  --ttc-bg: var(--maito-surface, #ffffff);
+  --ttc-ink: var(--maito-ink, #121016);
+  --ttc-ink-2: var(--maito-ink-2, #6e6880);
+  --ttc-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ttc-haze: var(--maito-haze, #dccbf8);
+  --ttc-accent: var(--maito-accent, #8f3df2);
+  --ttc-indigo: var(--maito-indigo, #6b4cf6);
+  --ttc-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  color: var(--ttc-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-train-track-chart-track {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.maito-train-track-chart-stop-a { stop-color: var(--ttc-bg); stop-opacity: 0; }
+.maito-train-track-chart-stop-b { stop-color: var(--ttc-haze); }
+.maito-train-track-chart-stop-c { stop-color: var(--ttc-orchid); }
+.maito-train-track-chart-stop-d { stop-color: var(--ttc-indigo); }
+
+.maito-train-track-chart-piece path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.maito-train-track-chart-hit {
+  stroke: transparent;
+  stroke-width: 34;
+  pointer-events: stroke;
+  cursor: pointer;
+  outline: none;
+}
+.maito-train-track-chart-body {
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-train-track-chart-ring {
+  stroke: var(--ttc-accent);
+  stroke-width: 24;
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-train-track-chart-gapfill {
+  stroke: var(--ttc-bg);
+  stroke-width: 20;
+  opacity: 0;
+}
+.maito-train-track-chart-rail {
+  stroke: var(--ttc-line);
+  stroke-width: 14;
+}
+.maito-train-track-chart-aurora {
+  stroke-width: 14;
+  opacity: 0;
+  transition: opacity 600ms ease-in-out;
+}
+.maito-train-track-chart-sel .maito-train-track-chart-aurora {
+  opacity: 1;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1) 110ms;
+}
+.maito-train-track-chart-hit:hover + .maito-train-track-chart-body {
+  transform: translateY(-1.5px);
+}
+.maito-train-track-chart-hit:active + .maito-train-track-chart-body {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-train-track-chart-hit:focus-visible + .maito-train-track-chart-body .maito-train-track-chart-ring,
+.maito-train-track-chart-hit:focus-visible + .maito-train-track-chart-body .maito-train-track-chart-gapfill {
+  opacity: 1;
+}
+
+.maito-train-track-chart-bead {
+  fill: var(--ttc-bg);
+  stroke: var(--ttc-accent);
+  stroke-width: 2.5;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.08)) drop-shadow(0 6px 10px rgba(59, 36, 102, 0.22));
+}
+
+.maito-train-track-chart-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.maito-train-track-chart-name {
+  font-size: 13px;
+  color: var(--ttc-ink-2);
+}
+.maito-train-track-chart-number {
+  font-size: clamp(26px, 8.5vw, 34px);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-train-track-chart-body,
+  .maito-train-track-chart-ring,
+  .maito-train-track-chart-aurora,
+  .maito-train-track-chart-sel .maito-train-track-chart-aurora {
+    transition: none;
+  }
+  .maito-train-track-chart-hit:hover + .maito-train-track-chart-body,
+  .maito-train-track-chart-hit:active + .maito-train-track-chart-body {
+    transform: none;
+  }
+}

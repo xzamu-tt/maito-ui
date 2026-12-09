@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-thermal-map-root{
+  --tm-bg:var(--maito-surface,#ffffff);
+  --tm-ink:var(--maito-ink,#121016);
+  --tm-ink-2:var(--maito-ink-2,#6e6880);
+  --tm-line:var(--maito-line,rgba(18,16,22,.08));
+  --tm-haze:var(--maito-haze,#dccbf8);
+  --tm-accent:var(--maito-accent,#8f3df2);
+  --tm-indigo:var(--maito-indigo,#6b4cf6);
+  --tm-orchid:var(--maito-orchid,#b25cf0);
+  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;
+  border-radius:16px;border:1px solid var(--tm-line);background:var(--tm-bg);color:var(--tm-ink);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-family:inherit;font-weight:500;letter-spacing:-.01em;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.maito-thermal-map-field{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.maito-thermal-map-map{position:relative;box-sizing:border-box;margin:12px;aspect-ratio:360 / 136;border-radius:10px;outline:none;touch-action:pan-y}
+.maito-thermal-map-map:focus-visible{outline:2px solid var(--tm-accent);outline-offset:2px}
+.maito-thermal-map-tip{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+.maito-thermal-map-tip[data-glide]{transition:transform 200ms cubic-bezier(.22,1,.36,1)}
+.maito-thermal-map-pill{
+  display:flex;align-items:baseline;gap:6px;white-space:nowrap;box-sizing:border-box;
+  padding:5px 11px;border-radius:999px;border:1px solid var(--tm-line);background:var(--tm-bg);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-size:13px;line-height:18px;
+  opacity:0;transform:translateY(4px) scale(.9);transform-origin:50% 100%;
+  transition:opacity 140ms cubic-bezier(.22,1,.36,1),transform 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-thermal-map-tip[data-on] .maito-thermal-map-pill{
+  opacity:1;transform:none;
+  transition:opacity 140ms cubic-bezier(.22,1,.36,1),transform 440ms cubic-bezier(.34,1.56,.64,1);
+}
+.maito-thermal-map-value{font-weight:600;font-variant-numeric:tabular-nums}
+.maito-thermal-map-label{color:var(--tm-ink-2)}
+.maito-thermal-map-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){
+  .maito-thermal-map-tip[data-glide],
+  .maito-thermal-map-pill,
+  .maito-thermal-map-tip[data-on] .maito-thermal-map-pill{transition:none}
+}

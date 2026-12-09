@@ -1,0 +1,156 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-viewfinder-select-root {
+  --vfs-bg: var(--maito-surface, #ffffff);
+  --vfs-ink: var(--maito-ink, #121016);
+  --vfs-ink-2: var(--maito-ink-2, #6e6880);
+  --vfs-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --vfs-haze: var(--maito-haze, #dccbf8);
+  --vfs-accent: var(--maito-accent, #8f3df2);
+  --vfs-indigo: var(--maito-indigo, #6b4cf6);
+  --vfs-orchid: var(--maito-orchid, #b25cf0);
+  --vfs-cols: 4;
+  --vfs-i: 0;
+  --vfs-sx: 1;
+  --vfs-sy: 1;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, calc(var(--vfs-cols) * 84px + 16px));
+  padding: 8px;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--vfs-ink);
+}
+
+.maito-viewfinder-select-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--vfs-cols), minmax(0, 1fr));
+  gap: 10px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.maito-viewfinder-select-tile {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--vfs-line);
+  border-radius: 16px;
+  background: var(--vfs-bg);
+  color: var(--vfs-ink-2);
+  font: inherit;
+  cursor: crosshair;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  -webkit-tap-highlight-color: transparent;
+  /* release springs back */
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-viewfinder-select-tile:focus { outline: none; }
+.maito-viewfinder-select-tile:focus-visible {
+  outline: 2px solid var(--vfs-accent);
+  outline-offset: 1px;
+}
+.maito-viewfinder-select-is-hover {
+  transform: translateY(-1px);
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-viewfinder-select-is-framed {
+  transform: scale(.97);
+  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* aurora: only on the selected tile */
+.maito-viewfinder-select-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--vfs-bg) 8%, var(--vfs-haze) 38%, var(--vfs-orchid) 72%, var(--vfs-indigo) 100%);
+  opacity: 0;
+  transform: scale(.8);
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 200ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-viewfinder-select-is-on .maito-viewfinder-select-glow {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 200ms cubic-bezier(.22, 1, .36, 1), transform 460ms cubic-bezier(.34, 1.56, .64, 1);
+  transition-delay: calc(110ms + var(--vfs-i) * 35ms);
+}
+
+.maito-viewfinder-select-num {
+  position: absolute;
+  top: 9px;
+  left: 11px;
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.maito-viewfinder-select-is-on .maito-viewfinder-select-num { color: var(--vfs-ink); }
+
+/* the viewfinder: four corners that snap to tile edges */
+.maito-viewfinder-select-finder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.maito-viewfinder-select-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-viewfinder-select-is-live .maito-viewfinder-select-corner {
+  opacity: 1;
+  transition: opacity 140ms cubic-bezier(.22, 1, .36, 1), transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-viewfinder-select-mark {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 0 solid var(--vfs-accent);
+  /* follow-through: springs back out past rest after the pinch */
+  transition: transform 480ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-viewfinder-select-mark-tl { border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 7px; }
+.maito-viewfinder-select-mark-tr { border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 7px; --vfs-sx: -1; }
+.maito-viewfinder-select-mark-bl { border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 7px; --vfs-sy: -1; }
+.maito-viewfinder-select-mark-br { border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 7px; --vfs-sx: -1; --vfs-sy: -1; }
+/* shutter: the corners pinch in on release */
+.maito-viewfinder-select-is-shot .maito-viewfinder-select-mark {
+  transform: translate(calc(var(--vfs-sx) * 6px), calc(var(--vfs-sy) * 6px));
+  transition: transform 130ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.maito-viewfinder-select-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-viewfinder-select-tile,
+  .maito-viewfinder-select-glow,
+  .maito-viewfinder-select-is-on .maito-viewfinder-select-glow,
+  .maito-viewfinder-select-corner,
+  .maito-viewfinder-select-is-live .maito-viewfinder-select-corner,
+  .maito-viewfinder-select-mark {
+    transition: none;
+    transition-delay: 0s;
+  }
+  .maito-viewfinder-select-is-hover,
+  .maito-viewfinder-select-is-framed { transform: none; }
+}

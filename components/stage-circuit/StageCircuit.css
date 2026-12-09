@@ -1,0 +1,103 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-stage-circuit-root {
+  --sc-bg: var(--maito-surface, #ffffff);
+  --sc-ink: var(--maito-ink, #121016);
+  --sc-ink-2: var(--maito-ink-2, #6e6880);
+  --sc-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --sc-haze: var(--maito-haze, #dccbf8);
+  --sc-accent: var(--maito-accent, #8f3df2);
+  --sc-indigo: var(--maito-indigo, #6b4cf6);
+  --sc-orchid: var(--maito-orchid, #b25cf0);
+  --sc-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --sc-ease: cubic-bezier(.22, 1, .36, 1);
+  box-sizing: border-box;
+  position: relative;
+  width: 520px;
+  max-width: 100%;
+  padding: 24px 16px;
+  color: var(--sc-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.maito-stage-circuit-root *, .maito-stage-circuit-root *::before, .maito-stage-circuit-root *::after { box-sizing: border-box; }
+
+.maito-stage-circuit-net { display: flex; align-items: flex-start; justify-content: center; border-radius: 16px; outline: none; }
+.maito-stage-circuit-net:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 10px; }
+
+.maito-stage-circuit-node {
+  position: relative; z-index: 1; flex: 0 0 56px;
+  display: grid; justify-items: center; gap: 10px;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.maito-stage-circuit-dot {
+  position: relative; width: 44px; height: 44px; display: grid; place-items: center;
+  transition: transform 420ms var(--sc-spring);
+}
+.maito-stage-circuit-node:hover .maito-stage-circuit-dot { transform: translateY(-1px); }
+.maito-stage-circuit-node:active .maito-stage-circuit-dot { transform: scale(.97); transition: transform 140ms var(--sc-ease); }
+
+/* aurora ring: only on the active stage */
+.maito-stage-circuit-ring {
+  position: absolute; inset: -4px; border-radius: 999px;
+  background: linear-gradient(135deg, #ffffff, var(--sc-haze) 30%, var(--sc-orchid) 65%, var(--sc-indigo));
+  opacity: 0; transform: scale(.7);
+  transition: transform 180ms var(--sc-ease), opacity 180ms var(--sc-ease);
+}
+.maito-stage-circuit-active .maito-stage-circuit-ring {
+  opacity: 1; transform: scale(1);
+  transition: transform 480ms var(--sc-spring) 260ms, opacity 200ms var(--sc-ease) 260ms;
+}
+.maito-stage-circuit-face {
+  position: absolute; inset: 0; border-radius: 999px;
+  background: var(--sc-bg); border: 1px solid var(--sc-line);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+}
+.maito-stage-circuit-node:active .maito-stage-circuit-face { box-shadow: 0 1px 2px rgba(59, 36, 102, .12); }
+
+/* the number rolls out, the check rolls in */
+.maito-stage-circuit-num, .maito-stage-circuit-check { grid-area: 1 / 1; position: relative; }
+.maito-stage-circuit-num {
+  font-size: 15px; font-weight: 600; line-height: 1; color: var(--sc-ink);
+  transition: transform 420ms var(--sc-spring), opacity 180ms var(--sc-ease);
+}
+.maito-stage-circuit-wait .maito-stage-circuit-num { opacity: .4; }
+.maito-stage-circuit-done .maito-stage-circuit-num { opacity: 0; transform: translateY(-10px); }
+.maito-stage-circuit-check {
+  width: 16px; height: 16px;
+  fill: none; stroke: var(--sc-accent); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+  opacity: 0; transform: translateY(10px) scale(.6);
+  transition: transform 180ms var(--sc-ease), opacity 140ms var(--sc-ease);
+}
+.maito-stage-circuit-done .maito-stage-circuit-check {
+  opacity: 1; transform: none;
+  transition: transform 460ms var(--sc-spring) 40ms, opacity 160ms var(--sc-ease) 40ms;
+}
+
+.maito-stage-circuit-name {
+  font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--sc-ink);
+  transition: opacity 200ms var(--sc-ease);
+}
+.maito-stage-circuit-wait .maito-stage-circuit-name { opacity: .45; }
+.maito-stage-circuit-done .maito-stage-circuit-name { opacity: .7; }
+
+/* cable: the charge runs from the finished stage to the next */
+.maito-stage-circuit-cable {
+  position: relative; flex: 1 1 40px; min-width: 8px; max-width: 60px; height: 2px; margin-top: 21px;
+  border-radius: 999px; background: var(--sc-line);
+}
+.maito-stage-circuit-charge {
+  position: absolute; inset: 0; border-radius: 999px; background: var(--sc-accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 240ms var(--sc-ease);
+}
+.maito-stage-circuit-on .maito-stage-circuit-charge { transform: scaleX(1); transition: transform 340ms var(--sc-ease) 60ms; }
+
+.maito-stage-circuit-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-stage-circuit-root *, .maito-stage-circuit-root *::before, .maito-stage-circuit-root *::after { transition: none !important; }
+}

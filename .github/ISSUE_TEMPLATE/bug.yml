@@ -1,0 +1,30 @@
+name: Bug report
+description: A component does not work as its live demo shows.
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: The folder name under components/, for example iso-meter.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: meta.version of the registry item you installed.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and framework
+      description: For example Chrome 140, Next.js 16, React 19.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: What you did, what you expected, what happened.
+    validations:
+      required: true

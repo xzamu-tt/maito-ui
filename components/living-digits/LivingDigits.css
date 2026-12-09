@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-living-digits-root{
+  --ld-bg:var(--maito-surface,#ffffff);--ld-ink:var(--maito-ink,#121016);--ld-ink-2:var(--maito-ink-2,#6e6880);
+  --ld-haze:var(--maito-haze,#dccbf8);--ld-accent:var(--maito-accent,#8f3df2);--ld-indigo:var(--maito-indigo,#6b4cf6);--ld-orchid:var(--maito-orchid,#b25cf0);
+  position:relative;box-sizing:border-box;display:flex;justify-content:center;align-items:flex-start;width:100%;margin:0 auto;
+  color:var(--ld-ink);font-family:inherit;font-weight:600;font-size:min(72px,15vw);line-height:1.15;letter-spacing:-0.01em;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+}
+.maito-living-digits-root[data-variant=compact]{font-size:min(40px,10vw)}
+.maito-living-digits-root[data-variant=hero]{font-size:min(104px,19vw)}
+.maito-living-digits-cell{display:flex;align-items:flex-start}
+.maito-living-digits-digit{
+  position:relative;display:block;box-sizing:border-box;margin:0;padding:0 .03em;border:0;border-radius:.16em;background:none;
+  color:inherit;font:inherit;letter-spacing:inherit;font-variant-numeric:inherit;cursor:pointer;outline:none;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-living-digits-digit:hover{transform:translateY(-1px)}
+.maito-living-digits-digit:active{transform:scale(.97)}
+.maito-living-digits-digit:focus-visible{outline:2px solid var(--ld-accent);outline-offset:3px}
+.maito-living-digits-new{animation:maito-living-digits-in 440ms cubic-bezier(.34,1.56,.64,1) both}
+.maito-living-digits-lift{display:block}
+.maito-living-digits-win{display:block;height:1.15em;overflow:hidden}
+.maito-living-digits-strip{display:flex;flex-direction:column}
+.maito-living-digits-glyph{display:block;height:1.15em;text-align:center}
+.maito-living-digits-glow{
+  position:absolute;left:14%;right:14%;bottom:-.04em;height:max(3px,.05em);border-radius:999px;pointer-events:none;
+  background:linear-gradient(90deg,var(--ld-bg),var(--ld-haze),var(--ld-orchid),var(--ld-indigo));
+  opacity:0;transform:scaleX(.4);
+}
+.maito-living-digits-sep{display:block;color:var(--ld-ink-2);font-weight:500}
+.maito-living-digits-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes maito-living-digits-in{from{opacity:0;transform:translateY(.18em) scale(.7)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .maito-living-digits-digit{transition:none}
+  .maito-living-digits-digit:hover,.maito-living-digits-digit:active{transform:none}
+  .maito-living-digits-new{animation:none}
+}

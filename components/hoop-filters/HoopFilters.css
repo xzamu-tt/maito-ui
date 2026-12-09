@@ -1,0 +1,117 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-hoop-filters {
+  --hf-bg: var(--maito-surface, #ffffff);
+  --hf-mist: var(--maito-mist, #fbfaff);
+  --hf-ink: var(--maito-ink, #121016);
+  --hf-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --hf-haze: var(--maito-haze, #dccbf8);
+  --hf-accent: var(--maito-accent, #8f3df2);
+  --hf-indigo: var(--maito-indigo, #6b4cf6);
+  --hf-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 36px 8px;
+  width: 100%;
+  max-width: 372px;
+  margin: 0 auto;
+  padding: 8px 8px 40px;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--hf-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-hoop-filters-item { position: relative; display: inline-flex; }
+
+.maito-hoop-filters-chip {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--hf-line);
+  border-radius: 999px;
+  background: var(--hf-bg);
+  color: var(--hf-ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 160ms cubic-bezier(.22, 1, .36, 1), border-color 160ms cubic-bezier(.22, 1, .36, 1), color 160ms cubic-bezier(.22, 1, .36, 1), background-color 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-hoop-filters-chip:hover { transform: translateY(-1px); }
+.maito-hoop-filters-chip:active {
+  transform: scale(.97);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 3px 8px -6px rgba(59, 36, 102, .22);
+  transition-duration: 140ms, 140ms, 140ms, 140ms, 140ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.maito-hoop-filters-chip:focus-visible { outline: 2px solid var(--hf-accent); outline-offset: 2px; }
+.maito-hoop-filters-on .maito-hoop-filters-chip {
+  border-color: var(--hf-accent);
+  background: var(--hf-mist);
+  color: var(--hf-accent);
+  font-weight: 600;
+}
+
+/* the hoop hangs from the middle of the chip's lower edge and swings around that point */
+.maito-hoop-filters-hang {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+.maito-hoop-filters-drop {
+  position: absolute;
+  top: 0;
+  left: -11px;
+  width: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(-20px) scale(.3);
+  transform-origin: 50% 0;
+  pointer-events: none;
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-hoop-filters-on .maito-hoop-filters-drop {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1), opacity 140ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-hoop-filters-hook { width: 1.5px; height: 5px; background: var(--hf-accent); }
+.maito-hoop-filters-ring {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--hf-bg) 0%, var(--hf-haze) 22%, var(--hf-orchid) 58%, var(--hf-indigo) 100%);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 6px 12px -6px rgba(59, 36, 102, .22);
+  cursor: grab;
+  touch-action: none;
+}
+.maito-hoop-filters-ring:active { cursor: grabbing; }
+.maito-hoop-filters-ring::before { content: ""; position: absolute; inset: -9px; border-radius: 999px; }
+.maito-hoop-filters-ring::after { content: ""; position: absolute; inset: 3.5px; border-radius: 999px; background: var(--hf-bg); }
+
+.maito-hoop-filters-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-hoop-filters-chip,
+  .maito-hoop-filters-drop,
+  .maito-hoop-filters-on .maito-hoop-filters-drop { transition: none; }
+  .maito-hoop-filters-chip:hover,
+  .maito-hoop-filters-chip:active { transform: none; }
+}

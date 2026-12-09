@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-card-fan-cf{
+  --cf-bg:var(--maito-surface,#ffffff);
+  --cf-ink:var(--maito-ink,#121016);
+  --cf-ink-2:var(--maito-ink-2,#6e6880);
+  --cf-line:var(--maito-line,rgba(18,16,22,.08));
+  --cf-haze:var(--maito-haze,#dccbf8);
+  --cf-accent:var(--maito-accent,#8f3df2);
+  --cf-indigo:var(--maito-indigo,#6b4cf6);
+  --cf-orchid:var(--maito-orchid,#b25cf0);
+  --cf-aurora:linear-gradient(135deg,var(--cf-bg),var(--cf-haze) 30%,var(--cf-orchid) 65%,var(--cf-indigo));
+  --cf-spring:cubic-bezier(.34,1.56,.64,1);
+  --cf-feedback:cubic-bezier(.22,1,.36,1);
+  container:maito-card-fan / inline-size;
+  position:relative;width:100%;max-width:100%;
+  font-family:inherit;font-weight:600;font-size:16px;line-height:1;letter-spacing:-.01em;
+  color:var(--cf-ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+}
+.maito-card-fan-cf *,.maito-card-fan-cf *::before,.maito-card-fan-cf *::after{box-sizing:border-box}
+.maito-card-fan-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+.maito-card-fan-fan{
+  --cf-cw:150px;--cf-ch:204px;
+  position:relative;width:min(560px,100%);margin:0 auto;height:calc(var(--cf-ch) + 64px);
+  --cf-spread:min(calc(var(--cf-cw) * .74), calc((100cqw - var(--cf-cw) - 8px) / var(--cf-nm1)));
+}
+@container maito-card-fan (max-width:520px){
+  .maito-card-fan-fan{--cf-cw:112px;--cf-ch:158px}
+  .maito-card-fan-price{font-size:24px}
+  .maito-card-fan-title{font-size:14px}
+}
+
+/* the button carries the fan position; neighbours follow the chosen card in a short stagger */
+.maito-card-fan-card{
+  position:absolute;left:50%;top:40px;width:var(--cf-cw);height:var(--cf-ch);margin:0 0 0 calc(var(--cf-cw) / -2);
+  padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;border-radius:16px;
+  -webkit-tap-highlight-color:transparent;
+  transform:translate(calc(var(--cf-kx) * var(--cf-spread)),var(--cf-y)) rotate(var(--cf-r));
+  transition:transform 460ms var(--cf-spring);transition-delay:calc(var(--cf-d) * 35ms);
+}
+.maito-card-fan-card:focus-visible{outline:2px solid var(--cf-accent);outline-offset:3px}
+
+/* the face carries hover and press, so they never fight the fan position */
+.maito-card-fan-face{
+  position:absolute;inset:0;border-radius:16px;border:1px solid var(--cf-line);background:var(--cf-bg);
+  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;
+  transition:transform 420ms var(--cf-spring);
+}
+/* soft far shadow on its own layer: it tightens on press through opacity */
+.maito-card-fan-face::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  transition:opacity 160ms var(--cf-feedback);
+}
+/* aurora ring: only on the chosen card */
+.maito-card-fan-face::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;
+  background:var(--cf-aurora);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:0;transition:opacity 180ms var(--cf-feedback);
+}
+.maito-card-fan-card[aria-checked="true"] .maito-card-fan-face::before{opacity:1;transition-delay:120ms}
+
+@media (hover:hover){
+  .maito-card-fan-card:hover .maito-card-fan-face{transform:translateY(-2px)}
+}
+/* press: the card dips before it rises */
+.maito-card-fan-card:active .maito-card-fan-face{
+  transform:translateY(3px) scale(.97);transition:transform 120ms var(--cf-feedback);
+}
+.maito-card-fan-card:active .maito-card-fan-face::after{opacity:.35}
+
+.maito-card-fan-title{font-size:16px;font-weight:600;color:var(--cf-ink-2)}
+.maito-card-fan-card[aria-checked="true"] .maito-card-fan-title{color:var(--cf-ink)}
+.maito-card-fan-price{font-size:32px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.maito-card-fan-price small{font-size:12px;font-weight:500;letter-spacing:-.01em;color:var(--cf-ink-2);margin-left:2px}
+
+/* aurora dot: lands after the card, as the follow-through */
+.maito-card-fan-dot{
+  position:absolute;top:16px;right:16px;width:14px;height:14px;border-radius:999px;background:var(--cf-aurora);
+  opacity:0;transform:scale(.2);
+  transition:transform 160ms var(--cf-feedback),opacity 160ms var(--cf-feedback);
+}
+.maito-card-fan-card[aria-checked="true"] .maito-card-fan-dot{
+  opacity:1;transform:scale(1);
+  transition:transform 420ms var(--cf-spring) 200ms,opacity 160ms var(--cf-feedback) 200ms;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-card-fan-cf *,.maito-card-fan-cf *::before,.maito-card-fan-cf *::after{transition:none!important}
+}

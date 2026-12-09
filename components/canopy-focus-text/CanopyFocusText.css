@@ -1,0 +1,101 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-canopy-focus-text{
+  --cft-bg:var(--maito-surface, #ffffff);
+  --cft-ink:var(--maito-ink, #121016);
+  --cft-haze:var(--maito-haze, #dccbf8);
+  --cft-accent:var(--maito-accent, #8f3df2);
+  --cft-indigo:var(--maito-indigo, #6b4cf6);
+  --cft-orchid:var(--maito-orchid, #b25cf0);
+  --cft-spring:cubic-bezier(.34,1.56,.64,1);
+  --cft-feedback:cubic-bezier(.22,1,.36,1);
+  --cft-blur:10px;
+  --cft-d:0ms;
+  box-sizing:border-box;
+  position:relative;
+  max-width:min(20ch,100%);
+  margin:0;
+  padding:4px 8px;
+  color:var(--cft-ink);
+  font:inherit;
+  font-weight:600;
+  font-size:clamp(30px,5vw,56px);
+  line-height:1.08;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  border-radius:16px;
+  outline:none;
+}
+.maito-canopy-focus-text[data-split="letter"]{--cft-blur:6px}
+.maito-canopy-focus-text[role="button"]{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.maito-canopy-focus-text:focus-visible{outline:2px solid var(--cft-accent);outline-offset:4px}
+
+.maito-canopy-focus-text-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Hover whispers, press commits, release springs back. */
+.maito-canopy-focus-text-vis{display:block;transition:transform 420ms var(--cft-spring)}
+.maito-canopy-focus-text[role="button"]:active .maito-canopy-focus-text-vis{
+  transform:scale(.97);
+  transition:transform 140ms var(--cft-feedback);
+}
+@media (hover:hover) and (pointer:fine){
+  .maito-canopy-focus-text[role="button"]:hover:not(:active) .maito-canopy-focus-text-vis{transform:translateY(-1px)}
+}
+
+.maito-canopy-focus-text-word{display:inline-block;white-space:nowrap}
+.maito-canopy-focus-text-u{
+  position:relative;
+  display:inline-block;
+  color:var(--cft-ink);
+}
+/* The aurora copy sits on the ink and shows only while a piece lands. */
+.maito-canopy-focus-text-aurora{
+  position:absolute;
+  inset:0;
+  color:transparent;
+  background:linear-gradient(100deg,var(--cft-bg) -30%,var(--cft-haze) 0%,var(--cft-orchid) 48%,var(--cft-indigo) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  pointer-events:none;
+  opacity:0;
+}
+
+/* far: first paint, out of focus, no transition. */
+.maito-canopy-focus-text[data-phase="far"] .maito-canopy-focus-text-u,
+.maito-canopy-focus-text[data-phase="away"] .maito-canopy-focus-text-u{
+  opacity:0;
+  transform:translateY(10px) scale(.96);
+  filter:blur(var(--cft-blur));
+}
+.maito-canopy-focus-text[data-phase="far"] .maito-canopy-focus-text-aurora,
+.maito-canopy-focus-text[data-phase="away"] .maito-canopy-focus-text-aurora,
+.maito-canopy-focus-text[data-phase="in"] .maito-canopy-focus-text-aurora{opacity:1}
+
+/* away: pull out of focus from wherever each piece is now. */
+.maito-canopy-focus-text[data-phase="away"] .maito-canopy-focus-text-u{
+  transition:opacity 180ms var(--cft-feedback),transform 180ms var(--cft-feedback),filter 180ms var(--cft-feedback);
+}
+.maito-canopy-focus-text[data-phase="away"] .maito-canopy-focus-text-aurora{transition:opacity 180ms var(--cft-feedback)}
+
+/* in: each piece springs into focus in its turn, lit by the aurora. */
+.maito-canopy-focus-text[data-phase="in"] .maito-canopy-focus-text-u{
+  will-change:transform,opacity,filter;
+  transition:
+    opacity 320ms var(--cft-feedback) var(--cft-d),
+    filter 480ms var(--cft-feedback) var(--cft-d),
+    transform 480ms var(--cft-spring) var(--cft-d);
+}
+
+/* settled: the aurora drains to ink, full rest. */
+.maito-canopy-focus-text[data-phase="settled"] .maito-canopy-focus-text-aurora{
+  transition:opacity 760ms ease-in-out var(--cft-d);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-canopy-focus-text .maito-canopy-focus-text-vis,
+  .maito-canopy-focus-text[data-phase] .maito-canopy-focus-text-u{
+    opacity:1;transform:none;filter:none;transition:none;
+  }
+  .maito-canopy-focus-text[data-phase] .maito-canopy-focus-text-aurora{opacity:0;transition:none}
+}

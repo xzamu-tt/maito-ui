@@ -1,0 +1,52 @@
+# Mirror of the generated tree into this repo. A description only: GitHub runs workflows from
+# .github/workflows/, and this file is not there, so it never runs in this repo.
+#
+# It belongs in the source repo. There it builds the tree, checks it, and replaces this repo's files with it.
+# To turn it on: copy it to the source repo's .github/workflows/, create the repository variable PUBLIC_REPO
+# (owner/name of this repo) and the secret PUBLIC_REPO_TOKEN (a fine-grained token with contents: write on this repo
+# only), then set the variable SYNC_ENABLED to true.
+name: Sync public repo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-public-repo
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: ${{ vars.SYNC_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run content:check
+      - run: npm run content:test
+      - run: npm test
+      - run: npm run content:build
+      - name: Build the public tree (tree check and secret scanner run inside)
+        run: npm run export:repo
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.PUBLIC_REPO }}
+          token: ${{ secrets.PUBLIC_REPO_TOKEN }}
+          path: public-repo
+      - name: Replace the files, keep the git history
+        run: |
+          find public-repo -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R generated/public-repo/. public-repo/
+          node tools/content/export-repo.ts --check public-repo
+      - name: Commit and push when something changed
+        working-directory: public-repo
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Sync from the source at ${GITHUB_SHA::12}"
+          git push

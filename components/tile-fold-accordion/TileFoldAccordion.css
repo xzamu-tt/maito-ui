@@ -1,0 +1,139 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-tile-fold-accordion{
+  --tfa-bg:var(--maito-surface,#ffffff);
+  --tfa-ink:var(--maito-ink,#121016);
+  --tfa-ink-2:var(--maito-ink-2,#6e6880);
+  --tfa-line:var(--maito-line,rgba(18,16,22,.08));
+  --tfa-haze:var(--maito-haze,#dccbf8);
+  --tfa-accent:var(--maito-accent,#8f3df2);
+  --tfa-indigo:var(--maito-indigo,#6b4cf6);
+  --tfa-orchid:var(--maito-orchid,#b25cf0);
+  --tfa-spring:cubic-bezier(.34,1.56,.64,1);
+  --tfa-snap:cubic-bezier(.22,1,.36,1);
+  --tfa-u:48px;
+  --tfa-r:0;--tfa-i:0;--tfa-n:1;--tfa-y:0%;
+  position:relative;box-sizing:border-box;
+  width:100%;max-width:420px;
+  color:var(--tfa-ink);
+  font-family:inherit;font-size:15px;font-weight:500;line-height:1.5;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.maito-tile-fold-accordion *,.maito-tile-fold-accordion *::before,.maito-tile-fold-accordion *::after{box-sizing:border-box}
+
+.maito-tile-fold-accordion-section{position:relative;z-index:1;padding:8px 0;background:var(--tfa-bg)}
+.maito-tile-fold-accordion-section + .maito-tile-fold-accordion-section{border-top:1px solid var(--tfa-line)}
+.maito-tile-fold-accordion-section:focus-within{z-index:2}
+
+.maito-tile-fold-accordion-head{
+  display:grid;grid-template-columns:var(--tfa-u) minmax(0,1fr);column-gap:16px;align-items:center;
+  width:100%;margin:0;padding:0;border:0;border-radius:calc(var(--tfa-u) / 4);
+  background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.maito-tile-fold-accordion-head:focus-visible{outline:2px solid var(--tfa-accent);outline-offset:3px}
+.maito-tile-fold-accordion-title{font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.maito-tile-fold-accordion[data-size="compact"] .maito-tile-fold-accordion-title{font-size:14px}
+.maito-tile-fold-accordion[data-size="large"] .maito-tile-fold-accordion-title{font-size:17px}
+
+/* The header tile: white at rest, the top of the aurora when open. */
+.maito-tile-fold-accordion-key{
+  position:relative;display:block;width:var(--tfa-u);height:var(--tfa-u);
+  border:1px solid var(--tfa-line);border-radius:calc(var(--tfa-u) / 4);
+  background:var(--tfa-bg);isolation:isolate;
+  transition:transform 440ms var(--tfa-spring);
+}
+.maito-tile-fold-accordion-key::before,.maito-tile-fold-accordion-key::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+}
+.maito-tile-fold-accordion-key::before{
+  z-index:-1;
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  transition:opacity 160ms var(--tfa-snap);
+}
+.maito-tile-fold-accordion-key::after{
+  background:linear-gradient(180deg,var(--tfa-bg),var(--tfa-haze));
+  opacity:0;transition:opacity 200ms var(--tfa-snap);
+}
+.maito-tile-fold-accordion-section[data-open] .maito-tile-fold-accordion-key::after{opacity:1}
+.maito-tile-fold-accordion-chevron{
+  position:relative;z-index:1;display:block;width:100%;height:100%;padding:22%;
+  fill:none;stroke:var(--tfa-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform 460ms var(--tfa-spring);
+}
+.maito-tile-fold-accordion-section[data-open] .maito-tile-fold-accordion-chevron{transform:rotate(90deg)}
+@media (hover:hover){
+  .maito-tile-fold-accordion-head:hover .maito-tile-fold-accordion-key{transform:translateY(-1px)}
+}
+/* Press: the tile sinks and the chevron leans back before it turns. */
+.maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-key{
+  transform:scale(.97);transition:transform 140ms var(--tfa-snap);
+}
+.maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-key::before{opacity:.35}
+.maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-chevron{
+  transform:rotate(-12deg);transition:transform 140ms var(--tfa-snap);
+}
+.maito-tile-fold-accordion-section[data-open] .maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-chevron{
+  transform:rotate(102deg);
+}
+
+.maito-tile-fold-accordion-panel{
+  display:grid;grid-template-columns:var(--tfa-u) minmax(0,1fr);column-gap:16px;align-items:start;
+  padding-top:3px;
+}
+.maito-tile-fold-accordion-panel[hidden]{display:none}
+.maito-tile-fold-accordion-panel[data-state="closing"]{
+  position:absolute;top:calc(100% - 8px);left:0;right:0;z-index:-1;pointer-events:none;
+}
+
+/* The strip: one aurora cut into tiles, each hinged on the tile above it. */
+.maito-tile-fold-accordion-strip{display:flex;flex-direction:column;gap:3px}
+.maito-tile-fold-accordion-tile{
+  display:block;width:var(--tfa-u);height:var(--tfa-u);border-radius:calc(var(--tfa-u) / 4);
+  background:linear-gradient(180deg,var(--tfa-haze),var(--tfa-orchid),var(--tfa-indigo)) 0 var(--tfa-y) / 100% calc(var(--tfa-n) * 100%) no-repeat;
+  transform-origin:50% 0;backface-visibility:hidden;
+}
+.maito-tile-fold-accordion-panel[data-state="open"] .maito-tile-fold-accordion-tile{
+  opacity:1;transform:perspective(320px) rotateX(0deg);
+  transition:transform 480ms var(--tfa-spring) calc(var(--tfa-i) * 40ms),opacity 140ms var(--tfa-snap) calc(var(--tfa-i) * 40ms);
+}
+@starting-style{
+  .maito-tile-fold-accordion-panel[data-state="open"] .maito-tile-fold-accordion-tile{
+    opacity:0;transform:perspective(320px) rotateX(-100deg);
+  }
+}
+.maito-tile-fold-accordion-panel[data-state="closing"] .maito-tile-fold-accordion-tile{
+  opacity:0;transform:perspective(320px) rotateX(-100deg);
+  transition:transform 240ms var(--tfa-snap) calc(var(--tfa-r) * 30ms),opacity 160ms var(--tfa-snap) calc(var(--tfa-r) * 30ms + 60ms);
+}
+
+.maito-tile-fold-accordion-body{
+  padding:6px 8px 8px 0;max-width:40ch;
+  color:var(--tfa-ink-2);font-size:14px;line-height:1.55;
+}
+.maito-tile-fold-accordion-body > :first-child{margin-top:0}
+.maito-tile-fold-accordion-body > :last-child{margin-bottom:0}
+.maito-tile-fold-accordion-panel[data-state="open"] .maito-tile-fold-accordion-body{
+  opacity:1;transform:none;
+  transition:opacity 200ms var(--tfa-snap) 90ms,transform 200ms var(--tfa-snap) 90ms;
+}
+@starting-style{
+  .maito-tile-fold-accordion-panel[data-state="open"] .maito-tile-fold-accordion-body{opacity:0;transform:translateY(-6px)}
+}
+.maito-tile-fold-accordion-panel[data-state="closing"] .maito-tile-fold-accordion-body{
+  opacity:0;transition:opacity 120ms var(--tfa-snap);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .maito-tile-fold-accordion-key,
+  .maito-tile-fold-accordion-key::before,
+  .maito-tile-fold-accordion-key::after,
+  .maito-tile-fold-accordion-chevron,
+  .maito-tile-fold-accordion-panel .maito-tile-fold-accordion-tile,
+  .maito-tile-fold-accordion-panel .maito-tile-fold-accordion-body{transition:none !important}
+  .maito-tile-fold-accordion-head:hover .maito-tile-fold-accordion-key,
+  .maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-key{transform:none}
+  .maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-chevron{transform:none}
+  .maito-tile-fold-accordion-section[data-open] .maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-chevron{transform:rotate(90deg)}
+}

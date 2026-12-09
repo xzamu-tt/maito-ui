@@ -1,0 +1,167 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-orbit-brackets {
+  --ob-bg: var(--maito-surface, #ffffff);
+  --ob-ink: var(--maito-ink, #121016);
+  --ob-ink-2: var(--maito-ink-2, #6e6880);
+  --ob-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --ob-haze: var(--maito-haze, #dccbf8);
+  --ob-accent: var(--maito-accent, #8f3df2);
+  --ob-indigo: var(--maito-indigo, #6b4cf6);
+  --ob-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  width: 240px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--ob-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* the surface the brackets orbit */
+.maito-orbit-brackets-disc {
+  position: relative;
+  z-index: 1;
+  width: 112px;
+  height: 112px;
+  border-radius: 999px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
+  box-sizing: border-box;
+  padding-top: 38px;
+  background: var(--ob-bg);
+  border: 1px solid var(--ob-line);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-orbit-brackets:hover .maito-orbit-brackets-disc {
+  transform: translateY(-1px);
+}
+.maito-orbit-brackets-num {
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.maito-orbit-brackets-unit {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ob-ink-2);
+}
+
+.maito-orbit-brackets-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  overflow: visible;
+  pointer-events: none;
+}
+.maito-orbit-brackets-ring,
+.maito-orbit-brackets-spin,
+.maito-orbit-brackets-wave {
+  transform-origin: 0 0;
+}
+.maito-orbit-brackets-arc {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transform-origin: 0 0;
+}
+.maito-orbit-brackets-inner {
+  stroke: var(--ob-accent);
+}
+.maito-orbit-brackets-outer {
+  stroke: var(--ob-ink);
+}
+.maito-orbit-brackets-spin,
+.maito-orbit-brackets-aurora {
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-orbit-brackets-aurora {
+  opacity: 0;
+}
+.maito-orbit-brackets-stop-a {
+  stop-color: var(--ob-bg);
+}
+.maito-orbit-brackets-stop-b {
+  stop-color: var(--ob-haze);
+}
+.maito-orbit-brackets-stop-c {
+  stop-color: var(--ob-orchid);
+}
+.maito-orbit-brackets-stop-d {
+  stop-color: var(--ob-indigo);
+}
+.maito-orbit-brackets-wave {
+  fill: none;
+  stroke-width: 3;
+  opacity: 0;
+}
+
+/* done: gather, close into the aurora ring, overshoot, send one wave, rest */
+.maito-orbit-brackets[data-state="done"] .maito-orbit-brackets-spin {
+  opacity: 0;
+  transition-delay: 0.3s;
+}
+.maito-orbit-brackets[data-state="done"] .maito-orbit-brackets-aurora {
+  opacity: 1;
+  transition-duration: 0.3s;
+  transition-delay: 0.2s;
+}
+.maito-orbit-brackets[data-state="done"] .maito-orbit-brackets-ring {
+  animation: maito-orbit-brackets-close 0.76s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.maito-orbit-brackets[data-state="done"] .maito-orbit-brackets-disc {
+  animation: maito-orbit-brackets-nod 0.76s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.maito-orbit-brackets[data-state="done"] .maito-orbit-brackets-wave {
+  animation: maito-orbit-brackets-wave 0.8s 0.4s ease-in-out both;
+}
+@keyframes maito-orbit-brackets-close {
+  0% { transform: scale(1); }
+  26% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+@keyframes maito-orbit-brackets-nod {
+  0% { transform: scale(1); }
+  26% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+@keyframes maito-orbit-brackets-wave {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+.maito-orbit-brackets-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-orbit-brackets-disc,
+  .maito-orbit-brackets-spin,
+  .maito-orbit-brackets-aurora {
+    transition: none;
+  }
+  .maito-orbit-brackets[data-state="done"] .maito-orbit-brackets-ring,
+  .maito-orbit-brackets[data-state="done"] .maito-orbit-brackets-disc,
+  .maito-orbit-brackets[data-state="done"] .maito-orbit-brackets-wave {
+    animation: none;
+  }
+}

@@ -1,0 +1,111 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-low-tide-sidebar{
+  --lts-bg:var(--maito-surface,#ffffff);
+  --lts-mist:var(--maito-mist,#fbfaff);
+  --lts-ink:var(--maito-ink,#121016);
+  --lts-ink-2:var(--maito-ink-2,#6e6880);
+  --lts-line:var(--maito-line,rgba(18,16,22,.08));
+  --lts-haze:var(--maito-haze,#dccbf8);
+  --lts-accent:var(--maito-accent,#8f3df2);
+  --lts-indigo:var(--maito-indigo,#6b4cf6);
+  --lts-orchid:var(--maito-orchid,#b25cf0);
+  --lts-feedback:cubic-bezier(.22,1,.36,1);
+  --lts-spring:cubic-bezier(.34,1.56,.64,1);
+  /* One curve for the fold: a small counter-move, the pull, a small overshoot. */
+  --lts-tide:cubic-bezier(.4,-.2,.3,1.15);
+  --lts-strip:236px;
+  --lts-shift:-192px;
+  --lts-lead:120ms;
+  --lts-total:720ms;
+  position:relative;box-sizing:border-box;flex:none;
+  display:flex;flex-direction:column;align-items:flex-start;
+  width:256px;height:100%;min-height:340px;padding:12px 0;
+  font:inherit;font-size:15px;line-height:1;font-weight:500;letter-spacing:-.01em;color:var(--lts-ink-2);
+  -webkit-font-smoothing:antialiased;
+  transition:width 0s;
+}
+.maito-low-tide-sidebar[data-low]{width:64px;transition:width 0s linear var(--lts-total)}
+
+/* Surface: a wide sheet slides under a fixed left clip, so only transform moves. */
+.maito-low-tide-sidebar-surface{
+  position:absolute;left:0;top:0;bottom:0;width:280px;pointer-events:none;
+  filter:drop-shadow(0 0 .5px var(--lts-ink-2)) drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 14px rgba(59,36,102,.14));
+}
+.maito-low-tide-sidebar-clip{position:absolute;inset:0;overflow:hidden;border-radius:16px 0 0 16px}
+.maito-low-tide-sidebar-sheet{
+  position:absolute;top:0;bottom:0;left:-240px;width:496px;border-radius:16px;background:var(--lts-bg);
+  transition:transform .52s var(--lts-tide);
+}
+.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-sheet{transform:translateX(var(--lts-shift));transition-delay:var(--lts-lead)}
+
+.maito-low-tide-sidebar-toggle{
+  position:relative;flex:none;box-sizing:border-box;margin-left:10px;width:44px;height:44px;padding:0;border:0;border-radius:999px;
+  display:grid;place-items:center;background:none;color:var(--lts-ink-2);cursor:pointer;
+  transition:transform .16s var(--lts-feedback),color .16s var(--lts-feedback),background-color .16s var(--lts-feedback);
+}
+.maito-low-tide-sidebar-toggle:hover{background:var(--lts-mist);color:var(--lts-ink)}
+.maito-low-tide-sidebar-toggle:active{transform:scale(.97)}
+.maito-low-tide-sidebar-toggle svg{transition:transform .44s var(--lts-spring)}
+.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-toggle svg{transform:rotate(180deg);transition-delay:var(--lts-lead)}
+
+/* Active pill: aurora paint stays still while its right end travels. */
+.maito-low-tide-sidebar-pill{
+  position:absolute;left:10px;top:72px;width:var(--lts-strip);height:44px;pointer-events:none;
+  transform:translateY(calc(var(--lts-at) * 52px));
+  transition:transform .44s var(--lts-spring);
+}
+.maito-low-tide-sidebar-pill-clip{position:absolute;inset:0;overflow:hidden;border-radius:999px 0 0 999px}
+.maito-low-tide-sidebar-pill-end{position:absolute;inset:0;overflow:hidden;border-radius:999px}
+.maito-low-tide-sidebar-pill-end::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--lts-line);
+}
+.maito-low-tide-sidebar-pill-paint{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--lts-indigo) 0,var(--lts-orchid) 22%,var(--lts-haze) 58%,var(--lts-bg) 100%);
+}
+.maito-low-tide-sidebar-pill-end,.maito-low-tide-sidebar-pill-paint{transition:transform .52s var(--lts-tide) 50ms}
+.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-pill-end{transform:translateX(var(--lts-shift));transition-delay:calc(var(--lts-lead) + 50ms)}
+.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-pill-paint{transform:translateX(calc(var(--lts-shift) * -1));transition-delay:calc(var(--lts-lead) + 50ms)}
+
+.maito-low-tide-sidebar-list{position:relative;margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.maito-low-tide-sidebar-link{
+  position:relative;box-sizing:border-box;display:flex;align-items:center;gap:16px;
+  margin-left:10px;width:var(--lts-strip);height:44px;padding:0 12px 0 11px;
+  border:0;border-radius:999px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;text-align:left;cursor:pointer;
+  transition:transform .16s var(--lts-feedback),color .16s var(--lts-feedback),width 0s;
+}
+.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-link{width:44px;transition:transform .16s var(--lts-feedback),color .16s var(--lts-feedback),width 0s linear var(--lts-total)}
+.maito-low-tide-sidebar-link:hover{color:var(--lts-ink)}
+.maito-low-tide-sidebar-link:active{transform:scale(.97)}
+.maito-low-tide-sidebar-link[data-on]{color:var(--lts-ink);font-weight:600}
+.maito-low-tide-sidebar-link:focus-visible,.maito-low-tide-sidebar-toggle:focus-visible{outline:2px solid var(--lts-accent);outline-offset:2px}
+.maito-low-tide-sidebar-icon{flex:none;display:block;width:22px;height:22px;transition:transform .16s var(--lts-feedback),color .16s var(--lts-feedback)}
+.maito-low-tide-sidebar-link:hover .maito-low-tide-sidebar-icon{transform:translateY(-1px)}
+.maito-low-tide-sidebar-link[data-on] .maito-low-tide-sidebar-icon{color:var(--lts-bg)}
+
+/* Labels leave first when folding and come back last when unfolding. */
+.maito-low-tide-sidebar-label{
+  white-space:nowrap;
+  transition:opacity .18s var(--lts-feedback),transform .18s var(--lts-feedback);
+  transition-delay:calc(300ms + var(--lts-i) * 30ms);
+}
+.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-label{
+  opacity:0;transform:translateX(-8px);transition-delay:calc(var(--lts-i) * 30ms);
+}
+
+.maito-low-tide-sidebar-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion: reduce){
+  .maito-low-tide-sidebar,.maito-low-tide-sidebar[data-low],
+  .maito-low-tide-sidebar-sheet,.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-sheet,
+  .maito-low-tide-sidebar-pill,.maito-low-tide-sidebar-pill-end,.maito-low-tide-sidebar-pill-paint,
+  .maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-pill-end,.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-pill-paint,
+  .maito-low-tide-sidebar-toggle,.maito-low-tide-sidebar-toggle svg,.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-toggle svg,
+  .maito-low-tide-sidebar-link,.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-link,
+  .maito-low-tide-sidebar-icon,
+  .maito-low-tide-sidebar-label,.maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-label{transition:none}
+  .maito-low-tide-sidebar-link:active,.maito-low-tide-sidebar-toggle:active,
+  .maito-low-tide-sidebar-link:hover .maito-low-tide-sidebar-icon{transform:none}
+}

@@ -1,0 +1,204 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-word-search-picker-root {
+  --wsp-bg: var(--maito-surface, #ffffff);
+  --wsp-mist: var(--maito-mist, #fbfaff);
+  --wsp-ink: var(--maito-ink, #121016);
+  --wsp-ink-2: var(--maito-ink-2, #6e6880);
+  --wsp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --wsp-haze: var(--maito-haze, #dccbf8);
+  --wsp-accent: var(--maito-accent, #8f3df2);
+  --wsp-indigo: var(--maito-indigo, #6b4cf6);
+  --wsp-orchid: var(--maito-orchid, #b25cf0);
+  box-sizing: border-box;
+  width: min(100%, 400px);
+  margin: 0 auto;
+  padding: 12px 20px;
+  background: var(--wsp-bg);
+  border: 1px solid var(--wsp-line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  color: var(--wsp-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  position: relative;
+}
+
+.maito-word-search-picker-grid {
+  --wsp-cols: 10;
+  display: grid;
+}
+
+.maito-word-search-picker-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--wsp-cols), minmax(0, 1fr));
+  align-items: center;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 999px;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (hover: hover) {
+  .maito-word-search-picker-row:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.maito-word-search-picker-row:active {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-word-search-picker-row:focus-visible {
+  outline: 2px solid var(--wsp-accent);
+  outline-offset: 2px;
+}
+
+/* the ring: a stretchable middle and two round ends, moved only by transform */
+.maito-word-search-picker-ring {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  bottom: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-word-search-picker-on .maito-word-search-picker-ring {
+  opacity: 1;
+}
+
+.maito-word-search-picker-mid,
+.maito-word-search-picker-end {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / var(--wsp-cols));
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.maito-word-search-picker-mid {
+  box-sizing: border-box;
+  border: solid transparent;
+  border-width: 2px 0;
+  background:
+    linear-gradient(90deg, var(--wsp-bg), var(--wsp-mist)) padding-box,
+    linear-gradient(90deg, var(--wsp-haze), var(--wsp-orchid) 55%, var(--wsp-indigo)) border-box;
+}
+
+.maito-word-search-picker-cap-a,
+.maito-word-search-picker-cap-b {
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  border: 2px solid var(--wsp-haze);
+  background: var(--wsp-bg);
+}
+
+.maito-word-search-picker-cap-a {
+  right: calc(100% - 10px);
+  border-right: 0;
+  border-radius: 16px 0 0 16px;
+}
+
+.maito-word-search-picker-cap-b {
+  left: -10px;
+  border-left: 0;
+  border-color: var(--wsp-indigo);
+  border-radius: 0 16px 16px 0;
+  background: var(--wsp-mist);
+}
+
+.maito-word-search-picker-c {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 17px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.maito-word-search-picker-g {
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-word-search-picker-n .maito-word-search-picker-g {
+  color: var(--wsp-ink-2);
+  opacity: 0.45;
+}
+
+/* the chosen letter is a second glyph that fades in over the first */
+.maito-word-search-picker-w::after {
+  content: attr(data-ch);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--wsp-accent);
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-word-search-picker-taken .maito-word-search-picker-w::after {
+  opacity: 1;
+}
+
+.maito-word-search-picker-taken .maito-word-search-picker-w .maito-word-search-picker-g {
+  opacity: 0;
+}
+
+.maito-word-search-picker-taken .maito-word-search-picker-w {
+  animation: maito-word-search-picker-hop 460ms ease-in-out both;
+  animation-delay: calc(var(--wsp-i, 0) * 30ms);
+}
+
+@keyframes maito-word-search-picker-hop {
+  0% { transform: translateY(0); }
+  24% { transform: translateY(1.5px); }
+  58% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+.maito-word-search-picker-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-word-search-picker-row,
+  .maito-word-search-picker-ring,
+  .maito-word-search-picker-g,
+  .maito-word-search-picker-w::after {
+    transition: none;
+  }
+  .maito-word-search-picker-row:hover,
+  .maito-word-search-picker-row:active {
+    transform: none;
+  }
+  .maito-word-search-picker-taken .maito-word-search-picker-w {
+    animation: none;
+  }
+}

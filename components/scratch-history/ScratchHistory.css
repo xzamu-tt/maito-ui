@@ -1,0 +1,155 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-scratch-history {
+  --sh-bg: var(--maito-surface, #ffffff);
+  --sh-ink: var(--maito-ink, #121016);
+  --sh-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --sh-haze: var(--maito-haze, #dccbf8);
+  --sh-accent: var(--maito-accent, #8f3df2);
+  --sh-indigo: var(--maito-indigo, #6b4cf6);
+  --sh-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 16px;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--sh-ink);
+}
+
+.maito-scratch-history-stage {
+  position: relative;
+  box-sizing: border-box;
+  width: min(320px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--sh-line);
+  background: var(--sh-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.maito-scratch-history[data-size="small"] .maito-scratch-history-stage {
+  width: min(200px, 100%);
+}
+/* the deep shadow lives on its own layer so the press can tighten it with opacity */
+.maito-scratch-history-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-scratch-history-stage:hover {
+  transform: translateY(-1px);
+}
+.maito-scratch-history-stage.maito-scratch-history-dragging {
+  cursor: grabbing;
+  transform: scale(0.97);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-scratch-history-stage.maito-scratch-history-dragging::before {
+  opacity: 0.3;
+}
+.maito-scratch-history-stage:focus-visible {
+  outline: 2px solid var(--sh-accent);
+  outline-offset: 4px;
+}
+
+.maito-scratch-history-svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.maito-scratch-history-groove {
+  fill: none;
+  stroke: var(--sh-ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.2;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.maito-scratch-history-groove.maito-scratch-history-ahead {
+  opacity: 0.06;
+}
+.maito-scratch-history-tick {
+  fill: var(--sh-ink);
+  opacity: 0.18;
+}
+.maito-scratch-history-tick-lead {
+  fill: var(--sh-accent);
+  opacity: 1;
+}
+.maito-scratch-history-ring {
+  fill: none;
+  stroke-width: 3.5;
+  vector-effect: non-scaling-stroke;
+}
+.maito-scratch-history-stop-a { stop-color: var(--sh-bg); }
+.maito-scratch-history-stop-b { stop-color: var(--sh-haze); }
+.maito-scratch-history-stop-c { stop-color: var(--sh-orchid); }
+.maito-scratch-history-stop-d { stop-color: var(--sh-indigo); }
+
+.maito-scratch-history-pulse {
+  transform-origin: 0 0;
+}
+.maito-scratch-history-pulse.maito-scratch-history-confirm {
+  animation: maito-scratch-history-confirm 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes maito-scratch-history-confirm {
+  0% { transform: scale(1); }
+  28% { transform: scale(0.975); }
+  100% { transform: scale(1); }
+}
+
+.maito-scratch-history-hub {
+  fill: var(--sh-bg);
+  stroke: var(--sh-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.maito-scratch-history-num {
+  fill: var(--sh-ink);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+}
+
+.maito-scratch-history-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-scratch-history-stage,
+  .maito-scratch-history-stage::before,
+  .maito-scratch-history-groove {
+    transition: none;
+  }
+  .maito-scratch-history-stage:hover,
+  .maito-scratch-history-stage.maito-scratch-history-dragging {
+    transform: none;
+  }
+  .maito-scratch-history-pulse.maito-scratch-history-confirm {
+    animation: none;
+  }
+}

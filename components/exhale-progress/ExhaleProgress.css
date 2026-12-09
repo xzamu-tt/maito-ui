@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-exhale-progress {
+  --ep-bg: var(--maito-surface, #ffffff);
+  --ep-ink: var(--maito-ink, #121016);
+  --ep-ink-2: var(--maito-ink-2, #6e6880);
+  --ep-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --ep-haze: var(--maito-haze, #dccbf8);
+  --ep-accent: var(--maito-accent, #8f3df2);
+  --ep-indigo: var(--maito-indigo, #6b4cf6);
+  --ep-orchid: var(--maito-orchid, #b25cf0);
+  --ep-d: 0ms;
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: 14px;
+  width: min(100%, 360px);
+  padding: 16px 18px 18px;
+  border: 1px solid var(--ep-line);
+  border-radius: 16px;
+  background: var(--ep-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  color: var(--ep-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.maito-exhale-progress-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.maito-exhale-progress-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--ep-ink-2); }
+.maito-exhale-progress-num { display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; }
+.maito-exhale-progress-n { display: flex; font-size: 22px; font-weight: 600; }
+.maito-exhale-progress-of { font-size: 14px; color: var(--ep-ink-2); }
+
+/* numbers roll: each place is a strip of ten digits behind a one-line window */
+.maito-exhale-progress-digit { display: block; height: 1.2em; overflow: hidden; transition: opacity 180ms cubic-bezier(.22, 1, .36, 1); }
+.maito-exhale-progress-blank { opacity: 0; }
+.maito-exhale-progress-roll { display: block; transition: transform 480ms cubic-bezier(.34, 1.56, .64, 1); }
+.maito-exhale-progress-roll > span { display: block; height: 1.2em; }
+
+.maito-exhale-progress-track {
+  display: flex;
+  gap: 3px;
+  height: 30px;
+  border-radius: 999px;
+  transform-origin: 0 50%;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-exhale-progress-track:focus-visible { box-shadow: 0 0 0 4px var(--ep-bg), 0 0 0 6px var(--ep-accent); }
+
+.maito-exhale-progress-step { position: relative; flex: 1 1 0; min-width: 0; border-radius: 999px; background: var(--ep-line); }
+.maito-exhale-progress-fill,
+.maito-exhale-progress-aura { position: absolute; inset: 0; border-radius: inherit; }
+
+/* breathed in: a step lets go fast */
+.maito-exhale-progress-fill {
+  background: var(--ep-ink);
+  opacity: 0;
+  transform: scaleY(.3);
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1) var(--ep-d), opacity 140ms cubic-bezier(.22, 1, .36, 1) var(--ep-d);
+}
+/* breathed out: it springs to full height and overshoots a little */
+.maito-exhale-progress-step[data-on] .maito-exhale-progress-fill {
+  opacity: 1;
+  transform: none;
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1) var(--ep-d), opacity 160ms cubic-bezier(.22, 1, .36, 1) var(--ep-d);
+}
+/* aurora marks the newest step, and every step when the run is complete */
+.maito-exhale-progress-aura {
+  background: linear-gradient(to top, var(--ep-indigo), var(--ep-orchid) 55%, var(--ep-haze));
+  opacity: 0;
+  transform: scaleY(.3);
+  transition: opacity 700ms ease-in-out, transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-exhale-progress-step[data-on] .maito-exhale-progress-aura { transform: none; transition: opacity 700ms ease-in-out, transform 460ms cubic-bezier(.34, 1.56, .64, 1) var(--ep-d); }
+.maito-exhale-progress-step[data-lit] .maito-exhale-progress-aura { opacity: 1; transition: opacity 200ms cubic-bezier(.22, 1, .36, 1) var(--ep-d), transform 460ms cubic-bezier(.34, 1.56, .64, 1) var(--ep-d); }
+
+.maito-exhale-progress-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-exhale-progress-digit,
+  .maito-exhale-progress-roll,
+  .maito-exhale-progress-fill,
+  .maito-exhale-progress-aura,
+  .maito-exhale-progress-step[data-on] .maito-exhale-progress-fill,
+  .maito-exhale-progress-step[data-on] .maito-exhale-progress-aura,
+  .maito-exhale-progress-step[data-lit] .maito-exhale-progress-aura { transition: none; }
+}

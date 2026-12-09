@@ -1,0 +1,140 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-watchful-login {
+  --wl-bg: var(--maito-surface, #ffffff);
+  --wl-ink: var(--maito-ink, #121016);
+  --wl-ink-2: var(--maito-ink-2, #6e6880);
+  --wl-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --wl-haze: var(--maito-haze, #dccbf8);
+  --wl-accent: var(--maito-accent, #8f3df2);
+  --wl-indigo: var(--maito-indigo, #6b4cf6);
+  --wl-orchid: var(--maito-orchid, #b25cf0);
+  --wl-x: 0px;
+  --wl-lid: 1;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 16px;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--wl-ink);
+}
+
+.maito-watchful-login-field {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: min(320px, 100%);
+  height: 56px;
+  padding: 0 8px 0 22px;
+  border-radius: 999px;
+  background: var(--wl-bg);
+  border: 1px solid var(--wl-line);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+}
+
+/* focus ring fades in on its own layer */
+.maito-watchful-login-field::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--wl-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-watchful-login-field:has(.maito-watchful-login-input:focus-visible)::after { opacity: 1; }
+
+.maito-watchful-login-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: inherit;
+}
+.maito-watchful-login-input::placeholder { color: var(--wl-ink-2); font-weight: 500; opacity: 1; }
+
+.maito-watchful-login-eyes {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 64px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--wl-haze) 0%, var(--wl-orchid) 58%, var(--wl-indigo) 100%);
+}
+.maito-watchful-login-peek {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-watchful-login-peek:hover { transform: translateY(-1px); }
+.maito-watchful-login-peek:active {
+  transform: scale(.97);
+  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-watchful-login-peek:focus-visible { outline: 2px solid var(--wl-accent); outline-offset: 2px; }
+
+.maito-watchful-login-socket {
+  position: relative;
+  display: block;
+  width: 7px;
+  height: 7px;
+}
+/* each eye is one small solid pixel; the lid squashes it */
+.maito-watchful-login-eye {
+  position: absolute;
+  inset: 0;
+  transform: scaleY(var(--wl-lid));
+  opacity: calc((var(--wl-lid) - .08) * 8);
+}
+.maito-watchful-login-pupil {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5px;
+  background: var(--wl-ink);
+  transform: translateX(var(--wl-x));
+}
+.maito-watchful-login-lash {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: 3px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--wl-ink);
+  opacity: calc((.45 - var(--wl-lid)) * 4);
+}
+
+.maito-watchful-login-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-watchful-login-field::after,
+  .maito-watchful-login-peek,
+  .maito-watchful-login-peek:active { transition: none; }
+  .maito-watchful-login-peek:hover { transform: none; }
+}

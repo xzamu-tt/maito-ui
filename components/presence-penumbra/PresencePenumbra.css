@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-presence-penumbra{
+  --pp-bg:var(--maito-surface,#ffffff);
+  --pp-ink:var(--maito-ink,#121016);
+  --pp-ink-2:var(--maito-ink-2,#6e6880);
+  --pp-line:var(--maito-line,rgba(18,16,22,.08));
+  --pp-haze:var(--maito-haze,#dccbf8);
+  --pp-accent:var(--maito-accent,#8f3df2);
+  --pp-indigo:var(--maito-indigo,#6b4cf6);
+  --pp-orchid:var(--maito-orchid,#b25cf0);
+  --pp-d:168px;
+  position:relative;display:grid;place-items:center;max-width:100%;margin:0 auto;box-sizing:border-box;
+  color:var(--pp-ink);font-family:inherit;font-weight:600;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
+}
+.maito-presence-penumbra[data-size=s]{--pp-d:112px}
+.maito-presence-penumbra[data-size=l]{--pp-d:232px}
+.maito-presence-penumbra-pp{
+  position:relative;display:grid;place-items:center;width:var(--pp-d);height:var(--pp-d);max-width:100%;
+  border:0;padding:0;border-radius:50%;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.maito-presence-penumbra-halo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.maito-presence-penumbra-disc{
+  position:relative;display:grid;place-items:center;width:42%;height:42%;border-radius:50%;box-sizing:border-box;
+  transition:transform 460ms cubic-bezier(.34,1.56,.64,1);
+}
+.maito-presence-penumbra-face{
+  position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;
+  background:var(--pp-bg);border:1px solid var(--pp-line);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font-size:calc(var(--pp-d) * .1);line-height:1;
+}
+/* aurora rim: only while the person is active */
+.maito-presence-penumbra-ring{
+  position:absolute;inset:-2px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pp-bg),var(--pp-haze) 30%,var(--pp-orchid) 62%,var(--pp-indigo));
+  opacity:0;transform:scale(.94);
+  transition:opacity 700ms ease-in-out,transform 700ms ease-in-out;
+}
+.maito-presence-penumbra-on .maito-presence-penumbra-ring{
+  opacity:1;transform:scale(1);
+  transition:opacity 160ms cubic-bezier(.22,1,.36,1),transform 460ms cubic-bezier(.34,1.56,.64,1);
+}
+.maito-presence-penumbra-pp:hover .maito-presence-penumbra-disc{transform:translateY(-1px)}
+.maito-presence-penumbra-pp:active .maito-presence-penumbra-disc{transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1)}
+.maito-presence-penumbra-pp:active .maito-presence-penumbra-face{box-shadow:0 1px 2px rgba(59,36,102,.08),0 4px 10px -6px rgba(59,36,102,.22)}
+.maito-presence-penumbra-pp:focus{outline:none}
+.maito-presence-penumbra-pp:focus-visible .maito-presence-penumbra-disc{outline:2px solid var(--pp-accent);outline-offset:4px}
+.maito-presence-penumbra-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+@media (prefers-reduced-motion:reduce){
+  .maito-presence-penumbra-disc,.maito-presence-penumbra-ring,.maito-presence-penumbra-on .maito-presence-penumbra-ring,.maito-presence-penumbra-pp:active .maito-presence-penumbra-disc{transition:none}
+  .maito-presence-penumbra-pp:hover .maito-presence-penumbra-disc,.maito-presence-penumbra-pp:active .maito-presence-penumbra-disc{transform:none}
+}

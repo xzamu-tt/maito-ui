@@ -1,0 +1,81 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-spotlight-handoff{
+  --sh-bg:var(--maito-surface,#ffffff);
+  --sh-ink:var(--maito-ink,#121016);
+  --sh-ink-2:var(--maito-ink-2,#6e6880);
+  --sh-line:var(--maito-line,rgba(18,16,22,.08));
+  --sh-haze:var(--maito-haze,#dccbf8);
+  --sh-accent:var(--maito-accent,#8f3df2);
+  --sh-indigo:var(--maito-indigo,#6b4cf6);
+  --sh-orchid:var(--maito-orchid,#b25cf0);
+  --sh-w:96px;
+  --sh-p:0;
+  --sh-l:0;
+  --sh-s:0;
+  --sh-feedback:cubic-bezier(.22,1,.36,1);
+  --sh-spring:cubic-bezier(.34,1.56,.64,1);
+  position:relative;display:inline-flex;box-sizing:border-box;
+  font-family:inherit;font-weight:600;font-size:14px;line-height:1;letter-spacing:-.01em;
+  color:var(--sh-ink);-webkit-font-smoothing:antialiased;
+  user-select:none;-webkit-user-select:none;
+}
+.maito-spotlight-handoff-track{
+  position:relative;display:flex;box-sizing:border-box;margin:0;padding:5px;
+  border:1px solid var(--sh-line);border-radius:999px;background:var(--sh-bg);
+  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  font:inherit;letter-spacing:inherit;color:inherit;cursor:grab;
+  touch-action:pan-y;-webkit-tap-highlight-color:transparent;appearance:none;outline:none;
+}
+.maito-spotlight-handoff-track[data-pressed]{cursor:grabbing}
+.maito-spotlight-handoff-track:focus-visible{outline:2px solid var(--sh-accent);outline-offset:3px}
+
+/* The light: position and stretch come from the spring, lift and press from CSS. */
+.maito-spotlight-handoff-thumb{
+  position:absolute;top:5px;left:5px;width:var(--sh-w);height:44px;pointer-events:none;
+  transform:translate3d(calc(var(--sh-p) * var(--sh-w)),0,0)
+    scale(calc(1 + var(--sh-s)),calc(1 - var(--sh-s) * .5));
+}
+.maito-spotlight-handoff-puck{
+  position:absolute;inset:0;border-radius:999px;
+  background:linear-gradient(120deg,var(--sh-bg) 0%,var(--sh-haze) 34%,var(--sh-orchid) 78%,var(--sh-indigo) 100%);
+  box-shadow:0 1px 2px rgba(59,36,102,.18);
+  transition:transform 420ms var(--sh-spring);
+}
+.maito-spotlight-handoff-puck::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:0 8px 18px -8px rgba(59,36,102,.45);
+  transition:opacity 160ms var(--sh-feedback);
+}
+.maito-spotlight-handoff-track:hover .maito-spotlight-handoff-puck{transform:translateY(-1px)}
+.maito-spotlight-handoff-track[data-pressed] .maito-spotlight-handoff-puck{
+  transform:scale(.97);transition:transform 140ms var(--sh-feedback);
+}
+.maito-spotlight-handoff-track[data-pressed] .maito-spotlight-handoff-puck::after{opacity:.3}
+
+.maito-spotlight-handoff-seat{position:relative;display:grid;width:var(--sh-w);height:44px}
+.maito-spotlight-handoff-dim,
+.maito-spotlight-handoff-lit{
+  grid-area:1 / 1;display:flex;align-items:center;justify-content:center;gap:6px;
+  min-width:0;padding:0 10px;white-space:nowrap;overflow:hidden;
+}
+.maito-spotlight-handoff-dim{font-weight:500;color:var(--sh-ink-2)}
+.maito-spotlight-handoff-lit{color:var(--sh-ink)}
+.maito-spotlight-handoff-seat[data-seat="agent"] .maito-spotlight-handoff-dim{opacity:var(--sh-l)}
+.maito-spotlight-handoff-seat[data-seat="agent"] .maito-spotlight-handoff-lit{opacity:calc(1 - var(--sh-l))}
+.maito-spotlight-handoff-seat[data-seat="human"] .maito-spotlight-handoff-dim{opacity:calc(1 - var(--sh-l))}
+.maito-spotlight-handoff-seat[data-seat="human"] .maito-spotlight-handoff-lit{opacity:var(--sh-l)}
+.maito-spotlight-handoff-icon{flex:none;width:16px;height:16px;fill:currentColor}
+
+.maito-spotlight-handoff-sr{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;border:0;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-spotlight-handoff-puck,
+  .maito-spotlight-handoff-puck::after{transition:none}
+  .maito-spotlight-handoff-track:hover .maito-spotlight-handoff-puck,
+  .maito-spotlight-handoff-track[data-pressed] .maito-spotlight-handoff-puck{transform:none}
+}

@@ -1,0 +1,152 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-variant-tile-picker-root {
+  --vtp-bg: var(--maito-surface, #ffffff);
+  --vtp-ink: var(--maito-ink, #121016);
+  --vtp-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --vtp-haze: var(--maito-haze, #dccbf8);
+  --vtp-accent: var(--maito-accent, #8f3df2);
+  --vtp-indigo: var(--maito-indigo, #6b4cf6);
+  --vtp-orchid: var(--maito-orchid, #b25cf0);
+  --vtp-size: 84px;
+  --vtp-gap: 14px;
+  --vtp-radius: 16px;
+  --vtp-col: 0;
+  --vtp-row: 0;
+  --vtp-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --vtp-feedback: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  display: inline-block;
+  padding: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--vtp-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-variant-tile-picker-root[data-shape="round"] { --vtp-radius: 999px; }
+
+.maito-variant-tile-picker-grid {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, var(--vtp-size));
+  grid-auto-rows: var(--vtp-size);
+  gap: var(--vtp-gap);
+}
+
+/* the selection ring: one element that travels between tiles */
+.maito-variant-tile-picker-mover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: var(--vtp-size);
+  height: var(--vtp-size);
+  pointer-events: none;
+  transform: translate(
+    calc(var(--vtp-col) * (var(--vtp-size) + var(--vtp-gap))),
+    calc(var(--vtp-row) * (var(--vtp-size) + var(--vtp-gap)))
+  );
+  transition: transform 480ms var(--vtp-spring);
+}
+.maito-variant-tile-picker-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: calc(var(--vtp-radius) + 3px);
+  background: linear-gradient(135deg, var(--vtp-bg) 0%, var(--vtp-haze) 20%, var(--vtp-orchid) 62%, var(--vtp-indigo) 100%);
+  transition: transform 460ms var(--vtp-spring);
+}
+/* anticipation: the ring tucks under its tile while another tile is held */
+.maito-variant-tile-picker-brace {
+  transform: scale(.93);
+  transition: transform 150ms var(--vtp-feedback);
+}
+
+.maito-variant-tile-picker-tile {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--vtp-line);
+  border-radius: var(--vtp-radius);
+  background: var(--vtp-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 420ms var(--vtp-spring);
+}
+.maito-variant-tile-picker-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  pointer-events: none;
+  transition: opacity 180ms var(--vtp-feedback);
+}
+.maito-variant-tile-picker-tile[aria-checked="true"]::before { opacity: 0; }
+@media (hover: hover) {
+  .maito-variant-tile-picker-tile[aria-checked="false"]:hover { transform: translateY(-1px); }
+}
+.maito-variant-tile-picker-tile:active {
+  transform: scale(.97);
+  transition: transform 140ms var(--vtp-feedback);
+}
+.maito-variant-tile-picker-tile:active::before { opacity: .35; }
+.maito-variant-tile-picker-tile:focus-visible {
+  outline: 2px solid var(--vtp-accent);
+  outline-offset: 5px;
+}
+
+.maito-variant-tile-picker-label {
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.maito-variant-tile-picker-off,
+.maito-variant-tile-picker-on {
+  grid-area: 1 / 1;
+  transition: opacity 180ms var(--vtp-feedback);
+}
+.maito-variant-tile-picker-on { color: var(--vtp-accent); opacity: 0; }
+.maito-variant-tile-picker-tile[aria-checked="true"] .maito-variant-tile-picker-off { opacity: 0; }
+.maito-variant-tile-picker-tile[aria-checked="true"] .maito-variant-tile-picker-on { opacity: 1; }
+/* follow-through: the label pops as the ring lands */
+.maito-variant-tile-picker-land { animation: maito-variant-tile-picker-land 520ms var(--vtp-spring) 140ms both; }
+@keyframes maito-variant-tile-picker-land {
+  0% { transform: scale(1); }
+  35% { transform: scale(.86); }
+  100% { transform: scale(1); }
+}
+
+.maito-variant-tile-picker-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-variant-tile-picker-mover,
+  .maito-variant-tile-picker-ring,
+  .maito-variant-tile-picker-tile,
+  .maito-variant-tile-picker-tile::before,
+  .maito-variant-tile-picker-off,
+  .maito-variant-tile-picker-on { transition: none; }
+  .maito-variant-tile-picker-land { animation: none; }
+  .maito-variant-tile-picker-brace,
+  .maito-variant-tile-picker-tile:active,
+  .maito-variant-tile-picker-tile[aria-checked="false"]:hover { transform: none; }
+}

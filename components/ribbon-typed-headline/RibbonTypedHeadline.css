@@ -1,0 +1,72 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ribbon-typed-headline{
+  --rth-ink:var(--maito-ink, #121016);
+  --rth-haze:var(--maito-haze, #dccbf8);
+  --rth-accent:var(--maito-accent, #8f3df2);
+  --rth-indigo:var(--maito-indigo, #6b4cf6);
+  --rth-orchid:var(--maito-orchid, #b25cf0);
+  --rth-feedback:cubic-bezier(.22,1,.36,1);
+  --rth-spring:cubic-bezier(.34,1.56,.64,1);
+  position:relative;box-sizing:border-box;display:flex;justify-content:center;
+  width:404px;max-width:100%;padding:16px;
+  color:var(--rth-ink);font-family:inherit;-webkit-font-smoothing:antialiased;
+}
+.maito-ribbon-typed-headline-line{
+  box-sizing:border-box;appearance:none;-webkit-appearance:none;border:0;margin:0;padding:12px 16px;background:none;
+  display:block;width:100%;max-width:13em;min-height:calc(1.3em * 3 + 24px);border-radius:16px;
+  font:inherit;font-size:clamp(26px,7vw,32px);font-weight:600;line-height:1.3;letter-spacing:-.01em;
+  color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .44s var(--rth-spring);
+}
+.maito-ribbon-typed-headline-line:hover{transform:translateY(-1px)}
+.maito-ribbon-typed-headline-line:active{transform:scale(.97);transition:transform .14s var(--rth-feedback)}
+.maito-ribbon-typed-headline-line:focus-visible{outline:2px solid var(--rth-accent);outline-offset:2px}
+.maito-ribbon-typed-headline-text{display:block}
+.maito-ribbon-typed-headline-word{display:inline-block;white-space:nowrap}
+.maito-ribbon-typed-headline-run{display:inline-block;position:relative}
+
+/* letters: out of sight below the line, then spring up into place */
+.maito-ribbon-typed-headline-ch{
+  display:inline-block;opacity:0;transform:translateY(.32em) scale(.9);filter:blur(3px);
+  transition:opacity .09s linear,transform .09s linear,filter .09s linear;
+}
+.maito-ribbon-typed-headline-in{
+  opacity:1;transform:none;filter:none;
+  transition:opacity .16s var(--rth-feedback),transform .44s var(--rth-spring),filter .2s var(--rth-feedback);
+}
+
+/* highlighted word: accent ink, aurora underline drawn only when the phrase is complete */
+.maito-ribbon-typed-headline-mark{color:var(--rth-accent)}
+.maito-ribbon-typed-headline-mark::after{
+  content:"";position:absolute;left:0;right:0;bottom:-.02em;height:.12em;border-radius:999px;
+  background:linear-gradient(90deg,var(--rth-haze),var(--rth-orchid) 55%,var(--rth-indigo));
+  transform:scaleX(0);transform-origin:0 50%;opacity:0;
+  transition:transform .14s var(--rth-feedback),opacity .14s var(--rth-feedback);
+}
+.maito-ribbon-typed-headline-still .maito-ribbon-typed-headline-mark::after{
+  transform:scaleX(1);opacity:1;
+  transition:transform .72s ease-in-out .16s,opacity .2s var(--rth-feedback) .16s;
+}
+
+/* caret: takes no room; when the phrase lands it dips, rebounds and leaves */
+.maito-ribbon-typed-headline-caret{display:inline-block;position:relative;width:0;height:1em;vertical-align:-.14em}
+.maito-ribbon-typed-headline-caret::after{content:"";position:absolute;left:1px;top:0;width:2px;height:100%;border-radius:999px;background:var(--rth-accent)}
+.maito-ribbon-typed-headline-still .maito-ribbon-typed-headline-caret{animation:maito-ribbon-typed-headline-rest .8s ease-in-out both}
+@keyframes maito-ribbon-typed-headline-rest{
+  0%{transform:scaleY(1);opacity:1}
+  20%{transform:scaleY(.55);opacity:1}
+  46%{transform:scaleY(1.14);opacity:1}
+  64%{transform:scaleY(1);opacity:1}
+  100%{transform:scaleY(1);opacity:0}
+}
+
+.maito-ribbon-typed-headline-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+@media (prefers-reduced-motion:reduce){
+  .maito-ribbon-typed-headline-line,.maito-ribbon-typed-headline-ch,.maito-ribbon-typed-headline-in,
+  .maito-ribbon-typed-headline-mark::after,.maito-ribbon-typed-headline-still .maito-ribbon-typed-headline-mark::after{transition:none}
+  .maito-ribbon-typed-headline-line:hover,.maito-ribbon-typed-headline-line:active{transform:none}
+  .maito-ribbon-typed-headline-caret{display:none}
+}

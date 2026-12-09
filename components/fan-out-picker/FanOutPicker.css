@@ -1,0 +1,184 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-fan-out-picker-root {
+  --fop-bg: var(--maito-surface, #ffffff);
+  --fop-ink: var(--maito-ink, #121016);
+  --fop-ink-2: var(--maito-ink-2, #6e6880);
+  --fop-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --fop-haze: var(--maito-haze, #dccbf8);
+  --fop-accent: var(--maito-accent, #8f3df2);
+  --fop-indigo: var(--maito-indigo, #6b4cf6);
+  --fop-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 380px);
+  margin: 0 auto;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--fop-ink);
+}
+
+/* ---------- Fan: one origin, a line to every tile ---------- */
+.maito-fan-out-picker-fan {
+  position: relative;
+  height: 104px;
+  margin-top: 6px;
+}
+.maito-fan-out-picker-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.maito-fan-out-picker-base,
+.maito-fan-out-picker-line {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.maito-fan-out-picker-base {
+  stroke: var(--fop-line);
+  stroke-width: 1.5;
+}
+.maito-fan-out-picker-line {
+  stroke-width: 2;
+}
+/* The mask slides down while its line slides up by the same amount, so the line draws from the origin. */
+.maito-fan-out-picker-mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateY(-101%);
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-fan-out-picker-mask > .maito-fan-out-picker-svg {
+  transform: translateY(101%);
+  transition: inherit;
+}
+.maito-fan-out-picker-mask[data-on],
+.maito-fan-out-picker-mask[data-on] > .maito-fan-out-picker-svg {
+  transform: none;
+  transition-duration: 400ms;
+}
+.maito-fan-out-picker-origin {
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fop-ink);
+}
+
+/* ---------- Tiles ---------- */
+.maito-fan-out-picker-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.maito-fan-out-picker-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.maito-fan-out-picker-disc {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.maito-fan-out-picker-tile:hover .maito-fan-out-picker-disc {
+  transform: translateY(-1px);
+}
+.maito-fan-out-picker-tile:active .maito-fan-out-picker-disc {
+  transform: scale(.97);
+  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-fan-out-picker-tile:focus-visible .maito-fan-out-picker-disc {
+  outline: 2px solid var(--fop-accent);
+  outline-offset: 5px;
+  border-radius: 999px;
+}
+/* Aurora ring: only on a selected tile. It arrives when the line lands. */
+.maito-fan-out-picker-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--fop-bg), var(--fop-haze) 30%, var(--fop-orchid) 65%, var(--fop-indigo));
+  opacity: 0;
+  transform: scale(.8);
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), opacity 160ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-fan-out-picker-tile[aria-checked="true"] .maito-fan-out-picker-ring {
+  opacity: 1;
+  transform: none;
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1) 200ms, opacity 160ms cubic-bezier(.22, 1, .36, 1) 200ms;
+}
+.maito-fan-out-picker-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--fop-bg);
+  box-shadow: 0 0 0 1px var(--fop-line), 0 1px 2px rgba(59, 36, 102, .08);
+  font-size: 12px;
+  font-weight: 600;
+}
+.maito-fan-out-picker-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: opacity 140ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-fan-out-picker-tile:active .maito-fan-out-picker-face::after {
+  opacity: .3;
+}
+.maito-fan-out-picker-face > svg {
+  width: 20px;
+  height: 20px;
+}
+.maito-fan-out-picker-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--fop-ink-2);
+}
+
+.maito-fan-out-picker-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-fan-out-picker-mask,
+  .maito-fan-out-picker-mask > .maito-fan-out-picker-svg,
+  .maito-fan-out-picker-disc,
+  .maito-fan-out-picker-ring,
+  .maito-fan-out-picker-face::after {
+    transition: none !important;
+  }
+}

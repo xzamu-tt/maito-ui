@@ -1,0 +1,234 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-gulp-pipeline {
+  --gp-bg: var(--maito-surface, #ffffff);
+  --gp-mist: var(--maito-mist, #fbfaff);
+  --gp-ink: var(--maito-ink, #121016);
+  --gp-ink-2: var(--maito-ink-2, #6e6880);
+  --gp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
+  --gp-haze: var(--maito-haze, #dccbf8);
+  --gp-accent: var(--maito-accent, #8f3df2);
+  --gp-indigo: var(--maito-indigo, #6b4cf6);
+  --gp-orchid: var(--maito-orchid, #b25cf0);
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 420px);
+  height: 64px;
+  margin: 0 auto;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--gp-ink);
+}
+
+.maito-gulp-pipeline-track {
+  position: absolute;
+  left: 0;
+  right: 28px;
+  top: 50%;
+  height: 36px;
+  margin-top: -18px;
+  box-sizing: border-box;
+  border: 1px solid var(--gp-line);
+  border-radius: 999px 0 0 999px;
+  background: var(--gp-mist);
+  overflow: hidden;
+}
+
+.maito-gulp-pipeline-stop {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: var(--gp-haze);
+}
+
+.maito-gulp-pipeline-rail {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.maito-gulp-pipeline-pod {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 1px solid var(--gp-line);
+  border-radius: 999px;
+  background: var(--gp-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 4px 10px -4px rgba(59, 36, 102, 0.22);
+}
+
+.maito-gulp-pipeline-pod::before,
+.maito-gulp-pipeline-pod::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 999px;
+  background: var(--gp-ink-2);
+}
+
+.maito-gulp-pipeline-pod::after {
+  background: var(--gp-accent);
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-gulp-pipeline-pod[data-live]::after {
+  opacity: 1;
+}
+
+.maito-gulp-pipeline-squash {
+  animation: maito-gulp-pipeline-squash 440ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes maito-gulp-pipeline-squash {
+  0% {
+    transform: scale(0.72, 1.24);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+.maito-gulp-pipeline-mouth {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-gulp-pipeline-mouth:hover {
+  transform: translateY(-1px);
+}
+
+.maito-gulp-pipeline-mouth:active {
+  transform: scale(0.97);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-gulp-pipeline-mouth:focus-visible {
+  outline: 2px solid var(--gp-accent);
+  outline-offset: 4px;
+}
+
+/* Rest: the long settle back from a gulp. */
+.maito-gulp-pipeline-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  transition: transform 720ms ease-in-out;
+}
+
+/* Anticipation: the mouth leans toward the pod and tightens. */
+.maito-gulp-pipeline-mouth[data-phase="open"] .maito-gulp-pipeline-body {
+  transform: translateX(-3px) scale(0.92);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Main move: the swallow overshoots outward. */
+.maito-gulp-pipeline-mouth[data-phase="gulp"] .maito-gulp-pipeline-body {
+  transform: scale(1.1);
+  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-gulp-pipeline-aurora {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gp-bg), var(--gp-haze) 30%, var(--gp-orchid) 65%, var(--gp-indigo));
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 720ms ease-in-out, transform 720ms ease-in-out;
+}
+
+.maito-gulp-pipeline-mouth[data-phase="gulp"] .maito-gulp-pipeline-aurora {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-gulp-pipeline-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid var(--gp-line);
+  border-radius: 999px;
+  background: var(--gp-bg);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  font-size: 18px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maito-gulp-pipeline-mouth:active .maito-gulp-pipeline-face {
+  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 3px 8px -4px rgba(59, 36, 102, 0.22);
+}
+
+.maito-gulp-pipeline-digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.maito-gulp-pipeline-col {
+  display: block;
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.maito-gulp-pipeline-col > span {
+  display: block;
+  height: 1em;
+}
+
+.maito-gulp-pipeline-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-gulp-pipeline-mouth,
+  .maito-gulp-pipeline-body,
+  .maito-gulp-pipeline-aurora,
+  .maito-gulp-pipeline-face,
+  .maito-gulp-pipeline-col,
+  .maito-gulp-pipeline-pod::after {
+    transition: none;
+  }
+
+  .maito-gulp-pipeline-squash {
+    animation: none;
+  }
+}

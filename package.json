@@ -1,0 +1,24 @@
+{
+  "name": "maito",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open-source interactive React components.",
+  "license": "MIT",
+  "author": "Maito <https://maito.dev>",
+  "homepage": "https://maito.dev",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "validate:registry": "node .github/scripts/validate-registry.mjs"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "ajv": "8.20.0",
+    "typescript": "6.0.3"
+  }
+}

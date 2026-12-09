@@ -1,0 +1,169 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-ink-seal-confirm {
+  --isc-bg: var(--maito-surface, #ffffff);
+  --isc-ink: var(--maito-ink, #121016);
+  --isc-ink-2: var(--maito-ink-2, #6e6880);
+  --isc-line: var(--maito-line, rgba(18,16,22,.08));
+  --isc-haze: var(--maito-haze, #dccbf8);
+  --isc-accent: var(--maito-accent, #8f3df2);
+  --isc-indigo: var(--maito-indigo, #6b4cf6);
+  --isc-orchid: var(--maito-orchid, #b25cf0);
+  --isc-p: 0;
+  position: relative;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--isc-ink);
+}
+.maito-ink-seal-confirm-button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.maito-ink-seal-confirm-seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 999px;
+  background: var(--isc-bg);
+  box-shadow: 0 0 0 1px var(--isc-line), 0 1px 2px rgba(59,36,102,.08);
+  transition: transform 380ms cubic-bezier(.34,1.56,.64,1);
+}
+/* the wide shadow lives on its own layer so the press can tighten it with opacity */
+.maito-ink-seal-confirm-seal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 28px -10px rgba(59,36,102,.22);
+  transition: opacity 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-ink-seal-confirm-button:hover .maito-ink-seal-confirm-seal { transform: translateY(-1px); }
+.maito-ink-seal-confirm-hold .maito-ink-seal-confirm-button .maito-ink-seal-confirm-seal {
+  transform: scale(.97);
+  transition: transform 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-ink-seal-confirm-hold .maito-ink-seal-confirm-seal::before { opacity: .3; }
+.maito-ink-seal-confirm-button:focus-visible .maito-ink-seal-confirm-seal {
+  outline: 2px solid var(--isc-accent);
+  outline-offset: 4px;
+}
+
+/* ink wells up from the center while held, 1:1 with the hold */
+.maito-ink-seal-confirm-ink {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(140deg, var(--isc-bg) -25%, var(--isc-haze) 8%, var(--isc-orchid) 52%, var(--isc-indigo) 100%);
+  transform: scale(var(--isc-p));
+}
+.maito-ink-seal-confirm-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--isc-orchid);
+  opacity: 0;
+}
+.maito-ink-seal-confirm-glyph {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--isc-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 160ms cubic-bezier(.22,1,.36,1);
+}
+.maito-ink-seal-confirm-glyph-on {
+  stroke: var(--isc-bg);
+  stroke-width: 2.4;
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity 160ms cubic-bezier(.22,1,.36,1), transform 160ms cubic-bezier(.22,1,.36,1);
+}
+
+/* the stamp: lift, slam, spring to rest */
+.maito-ink-seal-confirm-done .maito-ink-seal-confirm-seal { animation: maito-ink-seal-confirm-stamp 520ms both; }
+.maito-ink-seal-confirm-done .maito-ink-seal-confirm-ring { animation: maito-ink-seal-confirm-print 700ms 235ms ease-out both; }
+.maito-ink-seal-confirm-done .maito-ink-seal-confirm-glyph { opacity: 0; }
+.maito-ink-seal-confirm-done .maito-ink-seal-confirm-glyph-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 160ms 235ms cubic-bezier(.22,1,.36,1), transform 440ms 235ms cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes maito-ink-seal-confirm-stamp {
+  0% { transform: scale(.97); animation-timing-function: cubic-bezier(.22,1,.36,1); }
+  30% { transform: translateY(-7px) scale(1.06); animation-timing-function: cubic-bezier(.6,0,.9,.4); }
+  45% { transform: translateY(2px) scale(.91); animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
+  100% { transform: none; }
+}
+@keyframes maito-ink-seal-confirm-print {
+  0% { opacity: .8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+.maito-ink-seal-confirm-label {
+  display: grid;
+  justify-items: center;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--isc-ink-2);
+}
+.maito-ink-seal-confirm-ask,
+.maito-ink-seal-confirm-past {
+  grid-area: 1 / 1;
+  transition: opacity 180ms cubic-bezier(.22,1,.36,1), transform 180ms cubic-bezier(.22,1,.36,1);
+}
+.maito-ink-seal-confirm-past {
+  font-weight: 600;
+  color: var(--isc-ink);
+  opacity: 0;
+  transform: translateY(6px);
+}
+.maito-ink-seal-confirm-done .maito-ink-seal-confirm-ask { opacity: 0; transform: translateY(-6px); }
+.maito-ink-seal-confirm-done .maito-ink-seal-confirm-past {
+  opacity: 1;
+  transform: none;
+  transition: opacity 180ms 275ms cubic-bezier(.22,1,.36,1), transform 440ms 275ms cubic-bezier(.34,1.56,.64,1);
+}
+
+.maito-ink-seal-confirm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-ink-seal-confirm-seal,
+  .maito-ink-seal-confirm-seal::before,
+  .maito-ink-seal-confirm-glyph,
+  .maito-ink-seal-confirm-ask,
+  .maito-ink-seal-confirm-past,
+  .maito-ink-seal-confirm-done .maito-ink-seal-confirm-glyph-on,
+  .maito-ink-seal-confirm-done .maito-ink-seal-confirm-past { transition: none; }
+  .maito-ink-seal-confirm-done .maito-ink-seal-confirm-seal,
+  .maito-ink-seal-confirm-done .maito-ink-seal-confirm-ring { animation: none; }
+  .maito-ink-seal-confirm-button:hover .maito-ink-seal-confirm-seal,
+  .maito-ink-seal-confirm-hold .maito-ink-seal-confirm-button .maito-ink-seal-confirm-seal { transform: none; }
+  .maito-ink-seal-confirm-ink { transform: none; opacity: var(--isc-p); }
+}

@@ -1,0 +1,114 @@
+/* SPDX-License-Identifier: MIT */
+/* Generated from the Maito source. To change it, read CONTRIBUTING.md */
+
+.maito-discard-well-root {
+  --dw-bg: var(--maito-surface, #ffffff);
+  --dw-mist: var(--maito-mist, #fbfaff);
+  --dw-ink: var(--maito-ink, #121016);
+  --dw-ink-2: var(--maito-ink-2, #6e6880);
+  --dw-line: var(--maito-line, rgba(18, 16, 22, .08));
+  --dw-haze: var(--maito-haze, #dccbf8);
+  --dw-accent: var(--maito-accent, #8f3df2);
+  --dw-indigo: var(--maito-indigo, #6b4cf6);
+  --dw-orchid: var(--maito-orchid, #b25cf0);
+  --dw-d: 132px;
+  --dw-p: 0;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 28px 16px;
+  color: var(--dw-ink);
+  font: 500 14px/1 inherit;
+  font-family: inherit;
+  letter-spacing: -.01em;
+}
+.maito-discard-well-inline { --dw-d: 56px; flex-direction: row; justify-content: center; gap: 20px; }
+
+.maito-discard-well-slot { position: relative; z-index: 2; display: flex; justify-content: center; min-width: 40px; height: 40px; }
+.maito-discard-well-chip {
+  appearance: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  outline: none; will-change: transform;
+}
+.maito-discard-well-chip[hidden] { display: none; }
+.maito-discard-well-chip:active { cursor: grabbing; }
+.maito-discard-well-face {
+  display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; box-sizing: border-box;
+  max-width: min(300px, calc(100vw - 64px)); white-space: nowrap;
+  background: var(--dw-bg); border: 1px solid var(--dw-line); border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-discard-well-name { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.maito-discard-well-size { color: var(--dw-ink-2); font-variant-numeric: tabular-nums; }
+.maito-discard-well-chip:hover .maito-discard-well-face { transform: translateY(-1px); }
+.maito-discard-well-chip:active .maito-discard-well-face {
+  transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .1), 0 3px 8px -4px rgba(59, 36, 102, .22);
+}
+.maito-discard-well-chip:focus-visible .maito-discard-well-face { outline: 2px solid var(--dw-accent); outline-offset: 3px; }
+
+.maito-discard-well-well {
+  appearance: none; position: relative; flex: none; width: var(--dw-d); height: var(--dw-d); padding: 0; margin: 0;
+  border: 1px solid var(--dw-line); border-radius: 999px; background: var(--dw-bg); color: inherit; font: inherit;
+  cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.maito-discard-well-well[aria-disabled="true"] { cursor: default; }
+.maito-discard-well-well:not([aria-disabled="true"]):hover { transform: translateY(-1px); }
+.maito-discard-well-well:not([aria-disabled="true"]):active {
+  transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 1px 2px rgba(59, 36, 102, .1), 0 3px 8px -4px rgba(59, 36, 102, .22);
+}
+.maito-discard-well-well:focus-visible { outline: 2px solid var(--dw-accent); outline-offset: 3px; }
+
+.maito-discard-well-aurora {
+  position: absolute; inset: 0; border-radius: 999px; opacity: 0; pointer-events: none;
+  background: conic-gradient(from 210deg, var(--dw-bg), var(--dw-haze), var(--dw-orchid), var(--dw-indigo), var(--dw-haze), var(--dw-bg));
+}
+.maito-discard-well-hole {
+  position: absolute; left: 22%; top: 22%; width: 56%; height: 56%; box-sizing: border-box; border-radius: 999px;
+  background: var(--dw-mist); border: 1px solid var(--dw-line);
+  transform: scale(calc(1 + .2 * var(--dw-p)));
+}
+.maito-discard-well-beads { position: absolute; inset: 0; pointer-events: none; }
+.maito-discard-well-bead {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform: rotate(var(--dw-a)) translateY(calc(var(--dw-d) * -.415));
+  transition: transform 700ms ease-in-out;
+}
+.maito-discard-well-dot {
+  position: absolute; left: calc(var(--dw-d) * -.025); top: calc(var(--dw-d) * -.025);
+  width: calc(var(--dw-d) * .05); height: calc(var(--dw-d) * .05); min-width: 4px; min-height: 4px;
+  border-radius: 999px; background: var(--dw-haze);
+  animation: maito-discard-well-pop 460ms cubic-bezier(.34, 1.56, .64, 1) 140ms backwards;
+}
+.maito-discard-well-latest { background: var(--dw-accent); }
+.maito-discard-well-count {
+  position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; border-radius: 999px;
+  font-weight: 600; font-size: calc(var(--dw-d) * .22); font-variant-numeric: tabular-nums; --dw-roll: 70%;
+}
+.maito-discard-well-inline .maito-discard-well-count { font-size: 14px; }
+.maito-discard-well-count[data-dir="down"] { --dw-roll: -70%; }
+.maito-discard-well-count > span { grid-area: 1 / 1; }
+.maito-discard-well-in { animation: maito-discard-well-roll-in 420ms cubic-bezier(.34, 1.56, .64, 1) 120ms backwards; }
+.maito-discard-well-out { animation: maito-discard-well-roll-out 180ms cubic-bezier(.22, 1, .36, 1) 120ms forwards; }
+
+.maito-discard-well-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@keyframes maito-discard-well-pop { from { transform: scale(0); opacity: 0; } }
+@keyframes maito-discard-well-roll-in { from { transform: translateY(var(--dw-roll)); opacity: 0; } }
+@keyframes maito-discard-well-roll-out { to { transform: translateY(calc(var(--dw-roll) * -1)); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .maito-discard-well-face, .maito-discard-well-well, .maito-discard-well-bead { transition: none; }
+  .maito-discard-well-dot, .maito-discard-well-in { animation: none; }
+  .maito-discard-well-out { animation: none; opacity: 0; }
+}
