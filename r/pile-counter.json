@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pile-counter",
+  "type": "registry:component",
+  "title": "Pile Counter",
+  "description": "A counter button for React that drops one layer onto a pile per press, rolls its number and lights the goal layer.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/pile-counter/PileCounter.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/pile-counter/PileCounter.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./PileCounter.css\";\nimport \"../maito-tokens.css\";\n\nexport interface PileCounterProps {\n  /** Number of layers in the pile (0 to 24). */\n  count?: number;\n  /** Layer that turns aurora once the pile reaches it (5 to 24). */\n  goal?: number;\n  className?: string;\n}\n\nconst MAX = 24;\nconst PITCH = 8;\nconst STAGGER = 30;\nconst SLOTS = Array.from({ length: MAX }, (_, i) => i);\nconst DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\nconst clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));\n\nfunction Digit({ value, hidden = false }: { value: number; hidden?: boolean }) {\n  return (\n    <span className=\"maito-pile-counter-digit\" data-hidden={hidden || undefined}>\n      <span className=\"maito-pile-counter-reel\" style={{ transform: `translateY(${-value * 10}%)` }}>\n        {DIGITS.map(d => <span key={d}>{d}</span>)}\n      </span>\n    </span>\n  );\n}\n\nexport function PileCounter({ count = 17, goal: goalProp = 20, className }: PileCounterProps) {\n  const target = clamp(Math.round(count), 0, MAX);\n  const goal = clamp(Math.round(goalProp), 5, MAX);\n\n  /* n = layers shown, from = where the last change started (drives the stagger) */\n  const [st, setSt] = useState({ n: target, from: target, src: target });\n  if (st.src !== target) setSt({ n: target, from: st.n, src: target });\n  const { n, from } = st;\n  const go = (next: number) => setSt(p => (next === p.n ? p : { n: next, from: p.n, src: p.src }));\n\n  /* follow-through: the pile takes the weight of the layer that just landed */\n  const pileRef = useRef<HTMLSpanElement>(null);\n  const squash = useRef<Animation | null>(null);\n  const prev = useRef(n);\n  const [announce, setAnnounce] = useState(\"\");\n  useEffect(() => {\n    const was = prev.current;\n    prev.current = n;\n    if (n === was) return;\n    setAnnounce(`${n} of ${goal}${n >= goal && was < goal ? \", goal reached\" : \"\"}`);\n    const el = pileRef.current;\n    if (n < was || !el || window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    squash.current?.cancel();\n    squash.current = el.animate(\n      [\n        { transform: \"scaleY(1)\", easing: \"cubic-bezier(.22,1,.36,1)\" },\n        { transform: \"scaleY(.955)\", offset: 0.28, easing: \"cubic-bezier(.34,1.56,.64,1)\" },\n        { transform: \"scaleY(1)\" },\n      ],\n      { duration: 460, delay: 150 + (n - was - 1) * STAGGER },\n    );\n  }, [n, goal]);\n\n  const full = n >= MAX;\n  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {\n    if (e.key === \"ArrowUp\") { e.preventDefault(); go(Math.min(MAX, n + 1)); }\n    if (e.key === \"ArrowDown\" || e.key === \"Backspace\") { e.preventDefault(); go(Math.max(0, n - 1)); }\n  };\n\n  return (\n    <div className={[\"maito-pile-counter-root\", className].filter(Boolean).join(\" \")}>\n      <button\n        type=\"button\"\n        className=\"maito-pile-counter-button\"\n        aria-label={full ? \"Clear pile\" : \"Add layer\"}\n        onClick={() => go(full ? 0 : n + 1)}\n        onKeyDown={onKey}\n      >\n        <span ref={pileRef} className=\"maito-pile-counter-pile\" aria-hidden=\"true\">\n          {SLOTS.map(i => {\n            const on = i < n;\n            const delay = n > from ? (i >= from && on ? (i - from) * STAGGER : 0) : !on && i < from ? (from - 1 - i) * STAGGER : 0;\n            return (\n              <span\n                key={i}\n                className=\"maito-pile-counter-layer\"\n                data-on={on || undefined}\n                data-top={(on && i === n - 1) || undefined}\n                data-goal={(i === goal - 1 && n >= goal) || undefined}\n                style={{ bottom: i * PITCH, \"--pc-x\": `${((i * 7) % 5) - 2}px`, \"--pc-d\": `${delay}ms` } as CSSProperties}\n              />\n            );\n          })}\n          <span className=\"maito-pile-counter-goal\" style={{ transform: `translateY(${-goal * PITCH}px)` }} />\n        </span>\n        <span className=\"maito-pile-counter-readout\" aria-hidden=\"true\">\n          <span className=\"maito-pile-counter-digits\">\n            <Digit value={Math.floor(n / 10)} hidden={n < 10} />\n            <Digit value={n % 10} />\n          </span>\n          <span className=\"maito-pile-counter-of\">of {goal}</span>\n        </span>\n      </button>\n      <p className=\"maito-pile-counter-sr\" aria-live=\"polite\">{announce}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/pile-counter/PileCounter.css",
+      "type": "registry:file",
+      "target": "@components/maito/pile-counter/PileCounter.css",
+      "content": ".maito-pile-counter-root{\n  --pc-bg:var(--maito-surface,#ffffff);\n  --pc-ink:var(--maito-ink,#121016);\n  --pc-ink-2:var(--maito-ink-2,#6e6880);\n  --pc-line:var(--maito-line,rgba(18,16,22,.08));\n  --pc-haze:var(--maito-haze,#dccbf8);\n  --pc-accent:var(--maito-accent,#8f3df2);\n  --pc-indigo:var(--maito-indigo,#6b4cf6);\n  --pc-orchid:var(--maito-orchid,#b25cf0);\n  --pc-x:0px;--pc-d:0ms;\n  --pc-spring:cubic-bezier(.34,1.56,.64,1);\n  --pc-out:cubic-bezier(.22,1,.36,1);\n  position:relative;display:flex;justify-content:center;max-width:100%;\n}\n.maito-pile-counter-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n\n/* the one element: a button that holds the pile and its count */\n.maito-pile-counter-button{\n  box-sizing:border-box;display:flex;align-items:flex-end;gap:24px;max-width:100%;margin:0;padding:20px 24px 20px 20px;\n  border:1px solid var(--pc-line);border-radius:16px;background:var(--pc-bg);color:var(--pc-ink);\n  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);\n  font:inherit;font-weight:600;letter-spacing:-.01em;text-align:left;cursor:pointer;\n  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;\n  transition:transform .42s var(--pc-spring),filter .18s var(--pc-out);\n}\n@media (hover:hover){\n  .maito-pile-counter-button:hover{transform:translateY(-1px)}\n}\n.maito-pile-counter-button:active{transform:scale(.97);filter:brightness(.985);transition-duration:.14s;transition-timing-function:var(--pc-out)}\n.maito-pile-counter-button:focus-visible{outline:2px solid var(--pc-accent);outline-offset:3px}\n\n/* pile */\n.maito-pile-counter-pile{position:relative;flex:none;display:block;width:112px;height:192px;transform-origin:50% 100%}\n.maito-pile-counter-layer{\n  position:absolute;left:4px;right:4px;height:6px;border-radius:999px;background:var(--pc-haze);\n  opacity:0;transform:translate(var(--pc-x),-30px);\n  transition:transform .2s var(--pc-out) var(--pc-d),opacity .16s var(--pc-out) var(--pc-d);\n}\n.maito-pile-counter-layer[data-on]{\n  opacity:1;transform:translate(var(--pc-x),0);\n  transition:transform .46s var(--pc-spring) var(--pc-d),opacity .12s var(--pc-out) var(--pc-d);\n}\n.maito-pile-counter-layer::before,.maito-pile-counter-layer::after{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .2s var(--pc-out);\n}\n.maito-pile-counter-layer::before{background:var(--pc-accent)}\n.maito-pile-counter-layer[data-top]::before{opacity:1}\n.maito-pile-counter-layer::after{\n  background:linear-gradient(90deg,var(--pc-bg),var(--pc-haze) 22%,var(--pc-orchid) 62%,var(--pc-indigo));\n  box-shadow:0 0 0 1px var(--pc-line),0 4px 12px -2px rgba(59,36,102,.35);\n  transition:opacity .7s ease-in-out;\n}\n.maito-pile-counter-layer[data-goal]::after{opacity:1}\n.maito-pile-counter-goal{\n  position:absolute;left:0;right:0;bottom:0;height:1px;\n  background:repeating-linear-gradient(90deg,var(--pc-ink-2) 0 3px,transparent 3px 7px);opacity:.45;\n  transition:transform .46s var(--pc-out);\n}\n\n/* count */\n.maito-pile-counter-readout{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:52px;font-variant-numeric:tabular-nums}\n.maito-pile-counter-digits{display:flex;font-size:44px;line-height:48px}\n.maito-pile-counter-digit{display:block;height:48px;overflow:hidden;transition:opacity .2s var(--pc-out)}\n.maito-pile-counter-digit[data-hidden]{opacity:0}\n.maito-pile-counter-reel{display:flex;flex-direction:column;transition:transform .5s var(--pc-out)}\n.maito-pile-counter-reel > span{display:block;height:48px}\n.maito-pile-counter-of{font-size:13px;line-height:18px;font-weight:500;color:var(--pc-ink-2);white-space:nowrap}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-pile-counter-button,.maito-pile-counter-layer,.maito-pile-counter-layer::before,.maito-pile-counter-layer::after,\n  .maito-pile-counter-goal,.maito-pile-counter-digit,.maito-pile-counter-reel{transition:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "counter",
+    "progress",
+    "button",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/pile-counter\n\n```tsx\nimport { PileCounter } from \"@/components/maito/pile-counter/PileCounter\";\n\n<PileCounter />\n```\n\nProps:\n\n- `count` (`number`): How many layers are in the pile. From 0 to 24.\n- `goal` (`number`): Layer that turns aurora when reached. From 5 to 24.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/pile-counter",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/pile-counter.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one button that stacks layers with a spring drop, a rolling count and an aurora goal layer.",
+    "api": {
+      "export": "PileCounter",
+      "files": [
+        "PileCounter.tsx",
+        "PileCounter.css"
+      ],
+      "props": {
+        "count": "number",
+        "goal": "number",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

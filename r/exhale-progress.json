@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "exhale-progress",
+  "type": "registry:component",
+  "title": "Exhale Progress",
+  "description": "A segmented step progress bar for React that draws in, then lets each new step spring out in turn.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/exhale-progress/ExhaleProgress.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/exhale-progress/ExhaleProgress.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./ExhaleProgress.css\";\nimport \"../maito-tokens.css\";\n\nconst p = \"maito-exhale-progress\";\nconst DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\nconst clampTotal = (n: number) => Math.max(4, Math.min(24, Math.round(n)));\nconst clampDone = (d: number, n: number) => Math.max(0, Math.min(n, Math.round(d)));\n\nexport type ExhaleProgressProps = {\n  /** Completed steps. */\n  done?: number;\n  /** Total steps, 4 to 24. */\n  total?: number;\n  /** One or two words beside the number. */\n  label?: string;\n  className?: string;\n};\n\ntype Move = { from: number; to: number; quick: boolean };\n\nexport function ExhaleProgress({ done = 18, total = 24, label = \"Lessons\", className }: ExhaleProgressProps) {\n  const N = clampTotal(total);\n  const seed = clampDone(done, N);\n  const [move, setMove] = useState<Move>({ from: seed, to: seed, quick: true });\n  const [seen, setSeen] = useState(seed);\n  const [say, setSay] = useState(\"\");\n  const trackRef = useRef<HTMLDivElement>(null);\n  const dragging = useRef(false);\n\n  /* a new prop value moves the bar from where it is now */\n  if (seen !== seed) {\n    setSeen(seed);\n    if (seed !== move.to) setMove({ from: move.to, to: seed, quick: false });\n  }\n  const D = Math.min(move.to, N);\n  const from = Math.min(move.from, N);\n  const go = (to: number, quick: boolean) => setMove(m => (m.to === to ? m : { from: m.to, to, quick }));\n\n  /* the inhale: the track draws in a little before the new steps are let out */\n  const first = useRef(true);\n  useEffect(() => {\n    if (first.current) { first.current = false; return; }\n    setSay(D === N ? `All ${N} complete` : `${D} of ${N}`);\n    const el = trackRef.current;\n    if (!el || move.quick || D <= from || window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    el.animate(\n      [\n        { transform: \"scaleX(1)\", easing: \"cubic-bezier(.22,1,.36,1)\" },\n        { transform: \"scaleX(.975)\", offset: 0.24, easing: \"cubic-bezier(.34,1.56,.64,1)\" },\n        { transform: \"scaleX(1)\" },\n      ],\n      { duration: 520 },\n    );\n  }, [D, N, from, move.quick]);\n\n  const fromPointer = (e: PointerEvent<HTMLDivElement>) => {\n    const r = e.currentTarget.getBoundingClientRect();\n    go(clampDone(Math.ceil(((e.clientX - r.left) / r.width) * N), N), true);\n  };\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    let to = D;\n    if (e.key === \"ArrowRight\" || e.key === \"ArrowUp\") to = D + 1;\n    else if (e.key === \"ArrowLeft\" || e.key === \"ArrowDown\") to = D - 1;\n    else if (e.key === \"Home\") to = 0;\n    else if (e.key === \"End\") to = N;\n    else return;\n    e.preventDefault();\n    go(clampDone(to, N), false);\n  };\n\n  /* steps leave one after another; a long run is squeezed so it never drags */\n  const span = Math.abs(D - from);\n  const gap = Math.min(30, 360 / Math.max(1, span));\n  const lead = move.quick ? 0 : 90;\n  const delay = (k: number) => {\n    if (D > from) return k >= from ? lead + (k - from) * gap : D === N ? lead + k * 25 : 0;\n    return k >= D && k < from ? (from - 1 - k) * gap : 0;\n  };\n\n  const places = String(N).length;\n  const shown = String(D).padStart(places, \"0\");\n\n  return (\n    <div className={className ? `${p} ${className}` : p}>\n      <div className={`${p}-head`} aria-hidden=\"true\">\n        <span className={`${p}-label`}>{label}</span>\n        <span className={`${p}-num`}>\n          <span className={`${p}-n`}>\n            {shown.split(\"\").map((c, i) => (\n              <span key={i} className={i < places - String(D).length ? `${p}-digit ${p}-blank` : `${p}-digit`}>\n                <span className={`${p}-roll`} style={{ transform: `translateY(${-Number(c) * 10}%)` }}>\n                  {DIGITS.map(d => <span key={d}>{d}</span>)}\n                </span>\n              </span>\n            ))}\n          </span>\n          <span className={`${p}-of`}>/ {N}</span>\n        </span>\n      </div>\n      <div\n        ref={trackRef}\n        className={`${p}-track`}\n        role=\"slider\"\n        tabIndex={0}\n        aria-label={label}\n        aria-valuemin={0}\n        aria-valuemax={N}\n        aria-valuenow={D}\n        aria-valuetext={`${D} of ${N}`}\n        onKeyDown={onKey}\n        onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); dragging.current = true; fromPointer(e); }}\n        onPointerMove={e => { if (dragging.current) fromPointer(e); }}\n        onPointerUp={() => { dragging.current = false; }}\n        onPointerCancel={() => { dragging.current = false; }}\n      >\n        {Array.from({ length: N }, (_, k) => (\n          <span\n            key={k}\n            className={`${p}-step`}\n            data-on={k < D ? \"\" : undefined}\n            data-lit={k < D && (k === D - 1 || D === N) ? \"\" : undefined}\n            style={{ \"--ep-d\": `${Math.round(delay(k))}ms` } as CSSProperties}\n          >\n            <span className={`${p}-fill`} />\n            <span className={`${p}-aura`} />\n          </span>\n        ))}\n      </div>\n      <p className={`${p}-sr`} aria-live=\"polite\">{say}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/exhale-progress/ExhaleProgress.css",
+      "type": "registry:file",
+      "target": "@components/maito/exhale-progress/ExhaleProgress.css",
+      "content": ".maito-exhale-progress {\n  --ep-bg: var(--maito-surface, #ffffff);\n  --ep-ink: var(--maito-ink, #121016);\n  --ep-ink-2: var(--maito-ink-2, #6e6880);\n  --ep-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --ep-haze: var(--maito-haze, #dccbf8);\n  --ep-accent: var(--maito-accent, #8f3df2);\n  --ep-indigo: var(--maito-indigo, #6b4cf6);\n  --ep-orchid: var(--maito-orchid, #b25cf0);\n  --ep-d: 0ms;\n  position: relative;\n  box-sizing: border-box;\n  display: grid;\n  gap: 14px;\n  width: min(100%, 360px);\n  padding: 16px 18px 18px;\n  border: 1px solid var(--ep-line);\n  border-radius: 16px;\n  background: var(--ep-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  color: var(--ep-ink);\n  font: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  line-height: 1.2;\n}\n.maito-exhale-progress-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }\n.maito-exhale-progress-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--ep-ink-2); }\n.maito-exhale-progress-num { display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; }\n.maito-exhale-progress-n { display: flex; font-size: 22px; font-weight: 600; }\n.maito-exhale-progress-of { font-size: 14px; color: var(--ep-ink-2); }\n\n/* numbers roll: each place is a strip of ten digits behind a one-line window */\n.maito-exhale-progress-digit { display: block; height: 1.2em; overflow: hidden; transition: opacity 180ms cubic-bezier(.22, 1, .36, 1); }\n.maito-exhale-progress-blank { opacity: 0; }\n.maito-exhale-progress-roll { display: block; transition: transform 480ms cubic-bezier(.34, 1.56, .64, 1); }\n.maito-exhale-progress-roll > span { display: block; height: 1.2em; }\n\n.maito-exhale-progress-track {\n  display: flex;\n  gap: 3px;\n  height: 30px;\n  border-radius: 999px;\n  transform-origin: 0 50%;\n  cursor: pointer;\n  touch-action: none;\n  outline: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-exhale-progress-track:focus-visible { box-shadow: 0 0 0 4px var(--ep-bg), 0 0 0 6px var(--ep-accent); }\n\n.maito-exhale-progress-step { position: relative; flex: 1 1 0; min-width: 0; border-radius: 999px; background: var(--ep-line); }\n.maito-exhale-progress-fill,\n.maito-exhale-progress-aura { position: absolute; inset: 0; border-radius: inherit; }\n\n/* breathed in: a step lets go fast */\n.maito-exhale-progress-fill {\n  background: var(--ep-ink);\n  opacity: 0;\n  transform: scaleY(.3);\n  transition: transform 180ms cubic-bezier(.22, 1, .36, 1) var(--ep-d), opacity 140ms cubic-bezier(.22, 1, .36, 1) var(--ep-d);\n}\n/* breathed out: it springs to full height and overshoots a little */\n.maito-exhale-progress-step[data-on] .maito-exhale-progress-fill {\n  opacity: 1;\n  transform: none;\n  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1) var(--ep-d), opacity 160ms cubic-bezier(.22, 1, .36, 1) var(--ep-d);\n}\n/* aurora marks the newest step, and every step when the run is complete */\n.maito-exhale-progress-aura {\n  background: linear-gradient(to top, var(--ep-indigo), var(--ep-orchid) 55%, var(--ep-haze));\n  opacity: 0;\n  transform: scaleY(.3);\n  transition: opacity 700ms ease-in-out, transform 180ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-exhale-progress-step[data-on] .maito-exhale-progress-aura { transform: none; transition: opacity 700ms ease-in-out, transform 460ms cubic-bezier(.34, 1.56, .64, 1) var(--ep-d); }\n.maito-exhale-progress-step[data-lit] .maito-exhale-progress-aura { opacity: 1; transition: opacity 200ms cubic-bezier(.22, 1, .36, 1) var(--ep-d), transform 460ms cubic-bezier(.34, 1.56, .64, 1) var(--ep-d); }\n\n.maito-exhale-progress-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-exhale-progress-digit,\n  .maito-exhale-progress-roll,\n  .maito-exhale-progress-fill,\n  .maito-exhale-progress-aura,\n  .maito-exhale-progress-step[data-on] .maito-exhale-progress-fill,\n  .maito-exhale-progress-step[data-on] .maito-exhale-progress-aura,\n  .maito-exhale-progress-step[data-lit] .maito-exhale-progress-aura { transition: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "drag",
+    "progress",
+    "steps",
+    "slider",
+    "animation",
+    "spring"
+  ],
+  "docs": "Live: https://maito.dev/components/exhale-progress\n\n```tsx\nimport { ExhaleProgress } from \"@/components/maito/exhale-progress/ExhaleProgress\";\n\n<ExhaleProgress />\n```\n\nProps:\n\n- `done` (`number`): Finished steps. From 0 to 24.\n- `total` (`number`): Number of steps. From 4 to 24.\n- `label` (`string`): One or two words beside the number. Up to 14 characters.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/exhale-progress",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/exhale-progress.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "drag",
+    "changes": "Rebuilt as one segmented step bar in the light purple base style; the sax bell, piano keys, tooltip, sound, inline layout and background color are gone.",
+    "api": {
+      "export": "ExhaleProgress",
+      "files": [
+        "ExhaleProgress.tsx",
+        "ExhaleProgress.css"
+      ],
+      "props": {
+        "done": "number",
+        "total": "number",
+        "label": "string",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

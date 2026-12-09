@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cooling-embers",
+  "type": "registry:component",
+  "title": "Cooling Embers",
+  "description": "A message row for React whose ember edge drains as the message ages, with a press-and-hold that rekindles it.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/cooling-embers/CoolingEmbers.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/cooling-embers/CoolingEmbers.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./CoolingEmbers.css\";\nimport \"../maito-tokens.css\";\n\ntype Vars = CSSProperties & Record<`--${string}`, string>;\n\nconst HOUR = 60;\nconst LIFE = 24 * HOUR;\nconst START_AGE = 9 * HOUR;\nconst HOLD_MS = 700;\n\nconst word = (t: number) => (t === 0 ? \"Cold\" : t > 0.66 ? \"Hot\" : t > 0.33 ? \"Warm\" : \"Cooling\");\nconst ageOf = (d: number) => (d < 1 ? \"just now\" : d < HOUR ? `${Math.floor(d)} min ago` : `${Math.floor(d / HOUR)} h ago`);\nconst cls = (n: string) => `maito-cooling-embers-${n}`;\n\nexport interface CoolingEmbersProps {\n  elapsed?: number;\n  label?: string;\n}\n\nexport function CoolingEmbers({ elapsed = 0, label = \"Payment failed\" }: CoolingEmbersProps) {\n  const clock = elapsed * HOUR;\n  const [born, setBorn] = useState(-START_AGE);\n  const [holding, setHolding] = useState(false);\n  const [lit, setLit] = useState(0);\n  const [live, setLive] = useState(\"\");\n  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);\n  const mounted = useRef(false);\n  const clockRef = useRef(clock);\n  clockRef.current = clock;\n\n  useEffect(() => {\n    mounted.current = true;\n    return () => { if (timer.current) clearTimeout(timer.current); };\n  }, []);\n\n  const age = Math.max(0, clock - born);\n  const t = Math.max(0, Math.min(1, 1 - age / LIFE));\n  const state = word(t);\n\n  /* press and hold: the ember rises with the hold, and falls back from where it is on an early release */\n  const start = () => {\n    if (timer.current) return;\n    setHolding(true);\n    timer.current = setTimeout(() => {\n      timer.current = null;\n      setHolding(false);\n      setBorn(clockRef.current);\n      setLit(n => n + 1);\n      setLive(`${label} rekindled`);\n    }, HOLD_MS);\n  };\n  const stop = () => {\n    if (timer.current) clearTimeout(timer.current);\n    timer.current = null;\n    setHolding(false);\n  };\n  const isKey = (e: KeyboardEvent) => e.key === \" \" || e.key === \"Enter\";\n\n  return (\n    <div className={cls(\"root\")}>\n      <button type=\"button\" className={[cls(\"row\"), holding && cls(\"holding\"), t > 0.66 && cls(\"hot\")].filter(Boolean).join(\" \")}\n        style={{ \"--mce-t\": t.toFixed(3) } as Vars}\n        onPointerDown={e => { if (e.button === 0) start(); }} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}\n        onKeyDown={e => { if (isKey(e)) { e.preventDefault(); if (!e.repeat) start(); } }}\n        onKeyUp={e => { if (isKey(e)) stop(); }} onBlur={stop} onContextMenu={e => e.preventDefault()}>\n        <span className={cls(\"edge\")} aria-hidden=\"true\">\n          <span className={cls(\"fill\")} />\n          {lit > 0 && <span key={lit} className={cls(\"aurora\")} />}\n        </span>\n        {lit > 0 && <span key={`s${lit}`} className={cls(\"sheen\")} aria-hidden=\"true\" />}\n        <span className={cls(\"txt\")}>\n          <span className={cls(\"label\")}>{label}</span>\n          <span className={cls(\"meta\")}>\n            <span key={state} className={[cls(\"word\"), mounted.current && cls(\"roll\")].filter(Boolean).join(\" \")}>{state}</span>\n            <span className={cls(\"age\")}>{ageOf(age)}</span>\n          </span>\n        </span>\n      </button>\n      <div className={cls(\"sr\")} aria-live=\"polite\">{live}</div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/cooling-embers/CoolingEmbers.css",
+      "type": "registry:file",
+      "target": "@components/maito/cooling-embers/CoolingEmbers.css",
+      "content": ".maito-cooling-embers-root {\n  --mce-bg: var(--maito-surface, #ffffff);\n  --mce-ink: var(--maito-ink, #121016);\n  --mce-ink-2: var(--maito-ink-2, #6e6880);\n  --mce-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --mce-haze: var(--maito-haze, #dccbf8);\n  --mce-accent: var(--maito-accent, #8f3df2);\n  --mce-indigo: var(--maito-indigo, #6b4cf6);\n  --mce-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  width: min(100%, 320px);\n  margin: 0 auto;\n  font: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--mce-ink);\n}\n\n.maito-cooling-embers-row {\n  --mce-t: 0;\n  position: relative;\n  display: flex;\n  align-items: stretch;\n  gap: 14px;\n  width: 100%;\n  padding: 14px 18px 14px 14px;\n  border: 1px solid var(--mce-line);\n  border-radius: 16px;\n  background: var(--mce-bg);\n  color: inherit;\n  font: inherit;\n  letter-spacing: inherit;\n  text-align: left;\n  cursor: pointer;\n  overflow: hidden;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-touch-callout: none;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 460ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-cooling-embers-row:hover { transform: translateY(-1px); }\n.maito-cooling-embers-row:focus-visible { outline: 2px solid var(--mce-accent); outline-offset: 3px; }\n.maito-cooling-embers-row.maito-cooling-embers-holding {\n  transform: scale(.97);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .1), 0 3px 8px -4px rgba(59, 36, 102, .22);\n  transition-duration: 160ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n\n/* the ember: a track whose fill height is the temperature */\n.maito-cooling-embers-edge {\n  position: relative;\n  flex: none;\n  width: 4px;\n  min-height: 40px;\n  border-radius: 999px;\n  background: var(--mce-line);\n  overflow: hidden;\n}\n.maito-cooling-embers-fill {\n  position: absolute;\n  inset: 0;\n  border-radius: 999px;\n  background: var(--mce-accent);\n  transform-origin: 50% 100%;\n  transform: scaleY(var(--mce-t));\n  opacity: calc(.35 + .65 * var(--mce-t));\n  transition: transform 200ms cubic-bezier(.22, 1, .36, 1), opacity 200ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-cooling-embers-holding .maito-cooling-embers-fill {\n  transform: scaleY(1);\n  opacity: 1;\n  transition: transform 700ms linear, opacity 700ms linear;\n}\n.maito-cooling-embers-aurora {\n  position: absolute;\n  inset: 0;\n  border-radius: 999px;\n  background: linear-gradient(to top, var(--mce-indigo), var(--mce-orchid), var(--mce-haze), var(--mce-bg));\n  opacity: 0;\n  animation: maito-cooling-embers-glow 900ms ease-in-out both;\n}\n.maito-cooling-embers-sheen {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 0;\n  width: 60%;\n  background: linear-gradient(90deg, transparent, var(--mce-haze) 35%, var(--mce-orchid) 60%, var(--mce-indigo) 80%, transparent);\n  filter: blur(14px);\n  opacity: 0;\n  pointer-events: none;\n  animation: maito-cooling-embers-sweep 800ms ease-in-out both;\n}\n\n.maito-cooling-embers-txt {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  gap: 3px;\n  min-width: 0;\n}\n.maito-cooling-embers-label {\n  font-size: 15px;\n  font-weight: 600;\n  line-height: 1.25;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.maito-cooling-embers-meta {\n  display: flex;\n  gap: 8px;\n  font-size: 13px;\n  line-height: 1.25;\n  color: var(--mce-ink-2);\n  font-variant-numeric: tabular-nums;\n  overflow: hidden;\n}\n.maito-cooling-embers-word { display: inline-block; font-weight: 600; }\n.maito-cooling-embers-hot .maito-cooling-embers-word { color: var(--mce-accent); }\n.maito-cooling-embers-roll { animation: maito-cooling-embers-roll 440ms cubic-bezier(.34, 1.56, .64, 1) both; }\n\n.maito-cooling-embers-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@keyframes maito-cooling-embers-glow {\n  0% { opacity: 0; }\n  18% { opacity: 1; }\n  100% { opacity: 0; }\n}\n@keyframes maito-cooling-embers-sweep {\n  0% { transform: translateX(-110%); opacity: 0; }\n  25% { opacity: .55; }\n  100% { transform: translateX(190%); opacity: 0; }\n}\n@keyframes maito-cooling-embers-roll {\n  0% { transform: translateY(70%); opacity: 0; }\n  100% { transform: none; opacity: 1; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-cooling-embers-row,\n  .maito-cooling-embers-fill,\n  .maito-cooling-embers-holding .maito-cooling-embers-fill { transition: none; }\n  .maito-cooling-embers-row:hover,\n  .maito-cooling-embers-row.maito-cooling-embers-holding { transform: none; }\n  .maito-cooling-embers-aurora,\n  .maito-cooling-embers-sheen,\n  .maito-cooling-embers-roll { animation: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "notification",
+    "status",
+    "button",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/cooling-embers\n\n```tsx\nimport { CoolingEmbers } from \"@/components/maito/cooling-embers/CoolingEmbers\";\n\n<CoolingEmbers />\n```\n\nProps:\n\n- `elapsed` (`number`): Hours that pass on the message clock. From 0 to 24.\n- `label` (`string`): Title of the message. Up to 28 characters.\n",
+  "meta": {
+    "url": "https://maito.dev/components/cooling-embers",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/cooling-embers.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single message row with a cooling ember edge and a press-and-hold rekindle, restyled to the light purple base.",
+    "api": {
+      "export": "CoolingEmbers",
+      "files": [
+        "CoolingEmbers.tsx",
+        "CoolingEmbers.css"
+      ],
+      "props": {
+        "elapsed": "number",
+        "label": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

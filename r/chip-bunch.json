@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chip-bunch",
+  "type": "registry:component",
+  "title": "Chip Bunch",
+  "description": "A filter pill for React whose chips fold into a fanned bunch under it and spring open into a list.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/chip-bunch/ChipBunch.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/chip-bunch/ChipBunch.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./ChipBunch.css\";\nimport \"../maito-tokens.css\";\n\nexport type ChipBunchLayout = \"open\" | \"bunch\";\n\nexport type ChipBunchProps = {\n  /** \"open\" lists the chips under the pill; \"bunch\" folds them into a fanned stack. */\n  layout?: ChipBunchLayout;\n  /** Number of chips in the bunch, from 0 to 5. */\n  count?: number;\n  className?: string;\n};\n\n/* Sizes in px. */\nconst STEM_H = 36, PITCH = 34, TOP_OPEN = 10, TOP_FAN = 6, FAN_STEP = 6, FAN_MAX = 4;\nconst ROT = [0, -3, 3, -4.5, 0];\nconst LABELS = [\"Aster\", \"Birch\", \"Cobalt\", \"Delta\", \"Ember\"];\nconst MAX = LABELS.length;\nconst WIND_MS = 110;\n\ntype Phase = \"open\" | \"bunch\" | \"wind-open\" | \"wind-close\";\n\nconst clamp = (n: number) => Math.max(0, Math.min(MAX, Math.round(Number.isFinite(n) ? n : 0)));\n\n/* Where chip i rests in each phase. */\nfunction pose(phase: Phase, i: number, n: number): CSSProperties {\n  const on = i < n;\n  const d = Math.min(i, FAN_MAX - 1);\n  let y: number, r = 0, s = 1, o = on ? 1 : 0, lo = 1, delay = 0;\n  if (phase === \"open\" || phase === \"wind-close\") {\n    y = STEM_H + TOP_OPEN + i * PITCH;\n    if (phase === \"wind-close\") { y += 4; s = 0.98; } else delay = i * 35;\n  } else {\n    lo = i === 0 ? 1 : 0;\n    if (i >= FAN_MAX) o = 0;\n    if (phase === \"bunch\") {\n      y = STEM_H + TOP_FAN + d * FAN_STEP;\n      r = ROT[i];\n      s = 1 - d * 0.04;\n      delay = Math.max(0, n - 1 - i) * 30;\n    } else {\n      y = STEM_H + 1 + d * 2;\n      r = ROT[i] * 0.3;\n      s = 0.95 - d * 0.04;\n    }\n  }\n  if (!on) s *= 0.8;\n  return {\n    \"--cb-y\": y + \"px\",\n    \"--cb-r\": r + \"deg\",\n    \"--cb-s\": s,\n    \"--cb-o\": o,\n    \"--cb-lo\": lo,\n    \"--cb-d\": delay + \"ms\",\n    zIndex: MAX - i,\n  } as CSSProperties;\n}\n\nexport function ChipBunch({ layout = \"open\", count = 4, className }: ChipBunchProps) {\n  const listId = \"maito-chip-bunch-\" + useId().replace(/[^a-zA-Z0-9]/g, \"\");\n  const n = clamp(count);\n  const [phase, setPhase] = useState<Phase>(layout === \"bunch\" ? \"bunch\" : \"open\");\n  const [say, setSay] = useState(\"\");\n  const timer = useRef(0);\n  const first = useRef(true);\n  const wantOpen = phase === \"open\" || phase === \"wind-open\";\n\n  /* Anticipation first (a short counter-move), then the main move. A new call mid-flight just retargets. */\n  const go = (open: boolean) => {\n    window.clearTimeout(timer.current);\n    const still = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    if (still) setPhase(open ? \"open\" : \"bunch\");\n    else {\n      setPhase(open ? \"wind-open\" : \"wind-close\");\n      timer.current = window.setTimeout(() => setPhase(open ? \"open\" : \"bunch\"), WIND_MS);\n    }\n    setSay(open ? `${n} filters shown` : \"Filters folded\");\n  };\n\n  useEffect(() => {\n    if (first.current) { first.current = false; return; }\n    go(layout !== \"bunch\");\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [layout]);\n  useEffect(() => () => window.clearTimeout(timer.current), []);\n\n  const onKey = (e: KeyboardEvent) => {\n    if (e.key === \"Escape\" && wantOpen) { e.preventDefault(); go(false); }\n  };\n\n  return (\n    <div\n      className={\"maito-chip-bunch\" + (className ? \" \" + className : \"\")}\n      data-open={wantOpen ? \"\" : undefined}\n      data-wind={phase.startsWith(\"wind\") ? \"\" : undefined}\n      onKeyDown={onKey}\n    >\n      <button\n        type=\"button\"\n        className=\"maito-chip-bunch-stem\"\n        aria-expanded={wantOpen}\n        aria-controls={listId}\n        aria-label={`Brand, ${n} filters`}\n        onClick={() => go(!wantOpen)}\n      >\n        <span className=\"maito-chip-bunch-name\">Brand</span>\n        <span className=\"maito-chip-bunch-count\" aria-hidden=\"true\">\n          <span className=\"maito-chip-bunch-roll\" style={{ \"--cb-n\": n } as CSSProperties}>\n            {Array.from({ length: MAX + 1 }, (_, i) => <span key={i}>{i}</span>)}\n          </span>\n        </span>\n        <span className=\"maito-chip-bunch-knob\" aria-hidden=\"true\">\n          <svg className=\"maito-chip-bunch-chev\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2.4\" strokeLinecap=\"round\" strokeLinejoin=\"round\"><path d=\"M6 9l6 6 6-6\" /></svg>\n        </span>\n      </button>\n      <ul id={listId} className=\"maito-chip-bunch-list\" onClick={wantOpen ? undefined : () => go(true)}>\n        {LABELS.map((label, i) => (\n          <li key={label} className=\"maito-chip-bunch-chip\" style={pose(phase, i, n)} aria-hidden={i < n ? undefined : true}>\n            <span className=\"maito-chip-bunch-label\">{label}</span>\n          </li>\n        ))}\n      </ul>\n      <span className=\"maito-chip-bunch-say\" aria-live=\"polite\">{say}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/chip-bunch/ChipBunch.css",
+      "type": "registry:file",
+      "target": "@components/maito/chip-bunch/ChipBunch.css",
+      "content": ".maito-chip-bunch {\n  --cb-bg: var(--maito-surface, #ffffff);\n  --cb-mist: var(--maito-mist, #fbfaff);\n  --cb-ink: var(--maito-ink, #121016);\n  --cb-ink-2: var(--maito-ink-2, #6e6880);\n  --cb-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --cb-haze: var(--maito-haze, #dccbf8);\n  --cb-accent: var(--maito-accent, #8f3df2);\n  --cb-indigo: var(--maito-indigo, #6b4cf6);\n  --cb-orchid: var(--maito-orchid, #b25cf0);\n  --cb-spring: cubic-bezier(0.34, 1.56, 0.64, 1);\n  --cb-snap: cubic-bezier(0.22, 1, 0.36, 1);\n  --cb-y: 0px;\n  --cb-r: 0deg;\n  --cb-s: 1;\n  --cb-o: 1;\n  --cb-lo: 1;\n  --cb-d: 0ms;\n  --cb-n: 0;\n  position: relative;\n  width: 168px;\n  max-width: 100%;\n  height: 216px;\n  font: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--cb-ink);\n  -webkit-tap-highlight-color: transparent;\n}\n\n/* ---------- Pill ---------- */\n.maito-chip-bunch-stem {\n  position: relative;\n  z-index: 10;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 36px;\n  margin: 0;\n  padding: 0 6px 0 14px;\n  border: 1px solid var(--cb-line);\n  border-radius: 999px;\n  background: var(--cb-bg);\n  color: inherit;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  letter-spacing: inherit;\n  cursor: pointer;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  transition: transform 440ms var(--cb-spring), filter 160ms var(--cb-snap);\n  touch-action: manipulation;\n}\n.maito-chip-bunch-stem:hover {\n  transform: translateY(-1px);\n}\n.maito-chip-bunch-stem:active,\n.maito-chip-bunch[data-wind] .maito-chip-bunch-stem {\n  transform: scale(0.97);\n  filter: brightness(0.985);\n  transition-duration: 120ms;\n  transition-timing-function: var(--cb-snap);\n}\n.maito-chip-bunch-stem:focus-visible {\n  outline: 2px solid var(--cb-accent);\n  outline-offset: 3px;\n}\n\n.maito-chip-bunch-count {\n  height: 1.2em;\n  line-height: 1.2;\n  overflow: hidden;\n  color: var(--cb-ink-2);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n.maito-chip-bunch-roll {\n  display: flex;\n  flex-direction: column;\n  transform: translateY(calc(var(--cb-n) * -1.2em));\n  transition: transform 460ms var(--cb-spring);\n}\n\n/* Chevron knob: aurora shows only while the bunch is open. */\n.maito-chip-bunch-knob {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 24px;\n  height: 24px;\n  margin-left: auto;\n  border-radius: 999px;\n  background: var(--cb-mist);\n  overflow: hidden;\n}\n.maito-chip-bunch-knob::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(135deg, #ffffff 0%, var(--cb-haze) 30%, var(--cb-orchid) 68%, var(--cb-indigo) 100%);\n  opacity: 0;\n  transform: scale(0.4);\n  border-radius: inherit;\n  transition: opacity 180ms var(--cb-snap), transform 460ms var(--cb-spring);\n}\n.maito-chip-bunch[data-open] .maito-chip-bunch-knob::before {\n  opacity: 1;\n  transform: scale(1);\n}\n.maito-chip-bunch-chev {\n  position: relative;\n  width: 14px;\n  height: 14px;\n  transition: transform 460ms var(--cb-spring);\n}\n.maito-chip-bunch[data-open] .maito-chip-bunch-chev {\n  transform: rotate(180deg);\n}\n\n/* ---------- Chips ---------- */\n.maito-chip-bunch-list {\n  position: absolute;\n  inset: 0;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n  pointer-events: none;\n}\n.maito-chip-bunch-chip {\n  position: absolute;\n  top: 0;\n  left: 12px;\n  right: 12px;\n  display: flex;\n  align-items: center;\n  height: 28px;\n  padding: 0 12px;\n  border: 1px solid var(--cb-line);\n  border-radius: 999px;\n  background: var(--cb-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);\n  font-size: 13px;\n  opacity: var(--cb-o);\n  transform: translate3d(0, var(--cb-y), 0) rotate(var(--cb-r)) scale(var(--cb-s));\n  transition: transform 460ms var(--cb-spring) var(--cb-d), opacity 180ms var(--cb-snap) var(--cb-d);\n  pointer-events: auto;\n}\n.maito-chip-bunch:not([data-open]) .maito-chip-bunch-chip {\n  cursor: pointer;\n}\n.maito-chip-bunch[data-wind] .maito-chip-bunch-chip {\n  transition: transform 120ms var(--cb-snap), opacity 120ms var(--cb-snap);\n}\n.maito-chip-bunch-label {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  opacity: var(--cb-lo);\n  transition: opacity 180ms var(--cb-snap) var(--cb-d);\n}\n\n.maito-chip-bunch-say {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-chip-bunch-stem,\n  .maito-chip-bunch-roll,\n  .maito-chip-bunch-knob::before,\n  .maito-chip-bunch-chev,\n  .maito-chip-bunch-chip,\n  .maito-chip-bunch-label {\n    transition: none;\n  }\n  .maito-chip-bunch-stem:hover,\n  .maito-chip-bunch-stem:active {\n    transform: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "animation",
+    "card"
+  ],
+  "docs": "Live: https://maito.dev/components/chip-bunch\n\n```tsx\nimport { ChipBunch } from \"@/components/maito/chip-bunch/ChipBunch\";\n\n<ChipBunch />\n```\n\nProps:\n\n- `layout` (`ChipBunchLayout`): Chips open as a list, or folded into a bunch. One of: open, bunch.\n- `count` (`number`): Number of chips in the bunch, from none to five. From 0 to 5.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/chip-bunch",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/chip-bunch.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single filter pill whose chips fan into a bunch or spring open into a list, in the light purple base style.",
+    "api": {
+      "export": "ChipBunch",
+      "files": [
+        "ChipBunch.tsx",
+        "ChipBunch.css"
+      ],
+      "props": {
+        "layout": "ChipBunchLayout",
+        "count": "number",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

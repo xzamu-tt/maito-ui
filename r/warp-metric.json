@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "warp-metric",
+  "type": "registry:component",
+  "title": "Warp Metric",
+  "description": "A metric readout for React whose digits roll to each new value with a small dip, an overshoot and a brief aurora line.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/warp-metric/WarpMetric.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/warp-metric/WarpMetric.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport \"./WarpMetric.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-warp-metric-\";\nconst CELL = 1.15;\nconst STRIP = [\"9\", \"0\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"0\"];\nconst fmt = (n: number) => String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\n\nexport type WarpMetricProps = {\n  /** Current value; the digits roll to it. */\n  value?: number;\n  /** Short label above the number. */\n  label?: string;\n  /** Unit after the number. */\n  unit?: string;\n  className?: string;\n};\n\nexport function WarpMetric({ value = 1280, label = \"Traffic\", unit = \"req/s\", className }: WarpMetricProps) {\n  const v = Math.max(0, Math.round(value));\n  const [shown, setShown] = useState(v);\n  const [phase, setPhase] = useState<\"rest\" | \"prep\" | \"roll\">(\"rest\");\n  const [dir, setDir] = useState(1);\n  const [live, setLive] = useState(\"\");\n  const shownRef = useRef(v);\n\n  /* a new value: dip the other way, roll, then settle. Timers restart on interruption. */\n  useEffect(() => {\n    if (v === shownRef.current) { setPhase(\"rest\"); return; }\n    setDir(v > shownRef.current ? 1 : -1);\n    setPhase(\"prep\");\n    let t2: ReturnType<typeof setTimeout> | undefined;\n    const t1 = setTimeout(() => {\n      shownRef.current = v;\n      setShown(v);\n      setPhase(\"roll\");\n      setLive(`${fmt(v)} ${unit}`);\n      t2 = setTimeout(() => setPhase(\"rest\"), 400);\n    }, 90);\n    return () => { clearTimeout(t1); clearTimeout(t2); };\n  }, [v]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  const text = fmt(shown);\n  const chars = [...text];\n\n  return (\n    <div className={[`${P}root`, className].filter(Boolean).join(\" \")} data-phase={phase} data-dir={dir > 0 ? \"up\" : \"down\"}\n      style={{ \"--wm-dir\": dir } as CSSProperties}>\n      <span className={`${P}label`}>{label}</span>\n      <span className={`${P}row`}>\n        <span className={`${P}num`} tabIndex={0} role=\"img\" aria-label={`${text} ${unit}`}>\n          {chars.map((ch, i) => {\n            const fromRight = chars.length - 1 - i;\n            return /\\d/.test(ch) ? (\n              <span key={fromRight} className={`${P}digit`} aria-hidden=\"true\">\n                <span className={`${P}strip`}\n                  style={{ transform: `translateY(${-(Number(ch) + 1) * CELL}em)`, transitionDelay: `${Math.min(fromRight, 6) * 35}ms` }}>\n                  {STRIP.map((d, k) => <span key={k} className={`${P}cell`}>{d}</span>)}\n                </span>\n              </span>\n            ) : (\n              <span key={fromRight} className={`${P}sep`} aria-hidden=\"true\">{ch}</span>\n            );\n          })}\n        </span>\n        <span className={`${P}unit`} aria-hidden=\"true\">{unit}</span>\n      </span>\n      <span className={`${P}bar`} aria-hidden=\"true\" />\n      <span className={`${P}sr`} aria-live=\"polite\">{live}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/warp-metric/WarpMetric.css",
+      "type": "registry:file",
+      "target": "@components/maito/warp-metric/WarpMetric.css",
+      "content": ".maito-warp-metric-root {\n  --wm-bg: var(--maito-surface, #ffffff);\n  --wm-ink: var(--maito-ink, #121016);\n  --wm-ink-2: var(--maito-ink-2, #6e6880);\n  --wm-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --wm-haze: var(--maito-haze, #dccbf8);\n  --wm-accent: var(--maito-accent, #8f3df2);\n  --wm-indigo: var(--maito-indigo, #6b4cf6);\n  --wm-orchid: var(--maito-orchid, #b25cf0);\n  --wm-dir: 1;\n  position: relative;\n  display: inline-flex;\n  flex-direction: column;\n  gap: 6px;\n  box-sizing: border-box;\n  max-width: 100%;\n  padding: 20px 28px 26px;\n  border: 1px solid var(--wm-line);\n  border-radius: 16px;\n  background: var(--wm-bg);\n  color: var(--wm-ink);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  font: inherit;\n  letter-spacing: -0.01em;\n  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-warp-metric-root:hover { transform: translateY(-1px); }\n\n.maito-warp-metric-label { font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--wm-ink-2); }\n\n.maito-warp-metric-row { display: flex; align-items: baseline; gap: 8px; }\n\n/* rest: the number settles back from the roll */\n.maito-warp-metric-num {\n  display: inline-flex;\n  font-size: clamp(40px, 13vw, 60px);\n  font-weight: 600;\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  font-variant-numeric: tabular-nums;\n  border-radius: 8px;\n  outline: none;\n  transform-origin: 50% 60%;\n  transition: transform 640ms ease-in-out, filter 320ms ease-in-out;\n}\n.maito-warp-metric-num:focus-visible { outline: 2px solid var(--wm-accent); outline-offset: 6px; }\n\n/* anticipation: a small dip against the roll */\n.maito-warp-metric-root[data-phase=\"prep\"] .maito-warp-metric-num {\n  transform: translateY(calc(var(--wm-dir) * 2px)) scale(.98);\n  transition: transform 90ms cubic-bezier(.22, 1, .36, 1);\n}\n/* main move: the number stretches along the roll */\n.maito-warp-metric-root[data-phase=\"roll\"] .maito-warp-metric-num {\n  transform: translateY(calc(var(--wm-dir) * -1px)) scaleY(1.05);\n  filter: blur(.7px);\n  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), filter 160ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-warp-metric-digit { display: inline-block; height: 1.15em; overflow: hidden; }\n.maito-warp-metric-strip {\n  display: flex;\n  flex-direction: column;\n  transition: transform 520ms cubic-bezier(.34, 1.56, .64, 1);\n}\n.maito-warp-metric-cell { display: block; height: 1.15em; text-align: center; }\n.maito-warp-metric-sep { display: inline-block; }\n\n.maito-warp-metric-unit { font-size: 15px; font-weight: 500; color: var(--wm-ink-2); white-space: nowrap; }\n\n/* aurora: only while a new value lands */\n.maito-warp-metric-bar {\n  position: absolute;\n  left: 28px;\n  right: 28px;\n  bottom: 14px;\n  height: 2px;\n  border-radius: 999px;\n  background: linear-gradient(90deg, var(--wm-bg), var(--wm-haze), var(--wm-orchid), var(--wm-indigo));\n  opacity: 0;\n  transform: scaleX(.12);\n  transform-origin: 0 50%;\n  transition: opacity 700ms ease-in-out, transform 0s linear 700ms;\n}\n.maito-warp-metric-root[data-dir=\"down\"] .maito-warp-metric-bar {\n  transform-origin: 100% 50%;\n  background: linear-gradient(270deg, var(--wm-bg), var(--wm-haze), var(--wm-orchid), var(--wm-indigo));\n}\n.maito-warp-metric-root[data-phase=\"roll\"] .maito-warp-metric-bar {\n  opacity: 1;\n  transform: scaleX(1);\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 480ms cubic-bezier(.34, 1.56, .64, 1);\n}\n.maito-warp-metric-root[data-phase=\"rest\"] .maito-warp-metric-bar { transform: scaleX(1); }\n.maito-warp-metric-root[data-phase=\"prep\"] .maito-warp-metric-bar { transition: opacity 90ms linear, transform 0s linear 90ms; }\n\n.maito-warp-metric-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-warp-metric-root,\n  .maito-warp-metric-root .maito-warp-metric-num,\n  .maito-warp-metric-root .maito-warp-metric-strip,\n  .maito-warp-metric-root .maito-warp-metric-bar { transition: none; }\n  .maito-warp-metric-root:hover,\n  .maito-warp-metric-root[data-phase] .maito-warp-metric-num { transform: none; filter: none; }\n  .maito-warp-metric-root[data-phase] .maito-warp-metric-bar { opacity: 0; }\n}\n"
+    }
+  ],
+  "categories": [
+    "hover",
+    "metric",
+    "number",
+    "counter",
+    "dashboard"
+  ],
+  "docs": "Live: https://maito.dev/components/warp-metric\n\n```tsx\nimport { WarpMetric } from \"@/components/maito/warp-metric/WarpMetric\";\n\n<WarpMetric />\n```\n\nProps:\n\n- `value` (`number`): Current value; the digits roll to it. From 0 to 6000.\n- `label` (`string`): Short label above the number. Up to 20 characters.\n- `unit` (`string`): Unit after the number. Up to 10 characters.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/warp-metric",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/warp-metric.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "hover",
+    "changes": "Reduced to a single light metric readout whose digits roll to each new value; the voxel tunnel, alert light, peak tooltip and compact size are gone.",
+    "api": {
+      "export": "WarpMetric",
+      "files": [
+        "WarpMetric.tsx",
+        "WarpMetric.css"
+      ],
+      "props": {
+        "value": "number",
+        "label": "string",
+        "unit": "string",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

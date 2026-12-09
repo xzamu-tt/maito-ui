@@ -1,0 +1,74 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "title-bar-field",
+  "type": "registry:component",
+  "title": "Title Bar Field",
+  "description": "A text field for React whose label rises into a title bar when the field is focused.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/title-bar-field/TitleBarField.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/title-bar-field/TitleBarField.tsx",
+      "content": "\"use client\";\n\nimport { useId, useState } from \"react\";\nimport type { CSSProperties } from \"react\";\nimport \"./TitleBarField.css\";\nimport \"../maito-tokens.css\";\n\nconst s = {\n  root: \"maito-title-bar-field\",\n  bar: \"maito-title-bar-field-bar\",\n  label: \"maito-title-bar-field-label\",\n  text: \"maito-title-bar-field-text\",\n  box: \"maito-title-bar-field-box\",\n  input: \"maito-title-bar-field-input\",\n};\n\nexport type TitleBarFieldSize = \"md\" | \"lg\";\nexport type TitleBarFieldWidth = \"sm\" | \"md\" | \"full\";\n\nexport type TitleBarFieldProps = {\n  label?: string;\n  value?: string;\n  defaultValue?: string;\n  onChange?: (value: string) => void;\n  size?: TitleBarFieldSize;\n  width?: TitleBarFieldWidth;\n  type?: \"text\" | \"email\" | \"search\" | \"tel\" | \"url\";\n  name?: string;\n  id?: string;\n  autoComplete?: string;\n  className?: string;\n  style?: CSSProperties;\n};\n\nexport function TitleBarField({\n  label = \"Mix name\",\n  value: controlled,\n  defaultValue = \"\",\n  onChange,\n  size = \"md\",\n  width = \"md\",\n  type = \"text\",\n  name,\n  id,\n  autoComplete = \"off\",\n  className,\n  style,\n}: TitleBarFieldProps) {\n  const auto = useId();\n  const inputId = id ?? `${auto}-input`;\n\n  const [own, setOwn] = useState(defaultValue);\n  const value = controlled ?? own;\n  const [focused, setFocused] = useState(false);\n\n  // rest: label inside the box. open: title bar up. tab: bar folded, label stays above.\n  const phase = focused ? \"open\" : value ? \"tab\" : \"rest\";\n\n  return (\n    <div\n      className={[s.root, className].filter(Boolean).join(\" \")}\n      style={style}\n      data-phase={phase}\n      data-size={size}\n      data-width={width}\n    >\n      <span className={s.bar} aria-hidden=\"true\" />\n      <label htmlFor={inputId} className={s.label}>\n        <span className={s.text}>{label}</span>\n      </label>\n      <div className={s.box}>\n        <input\n          id={inputId}\n          className={s.input}\n          type={type}\n          name={name}\n          value={value}\n          autoComplete={autoComplete}\n          spellCheck={false}\n          onChange={(e) => {\n            if (controlled === undefined) setOwn(e.target.value);\n            onChange?.(e.target.value);\n          }}\n          onFocus={() => setFocused(true)}\n          onBlur={() => setFocused(false)}\n        />\n      </div>\n    </div>\n  );\n}\n\nexport default TitleBarField;\n"
+    },
+    {
+      "path": "components/title-bar-field/TitleBarField.css",
+      "type": "registry:file",
+      "target": "@components/maito/title-bar-field/TitleBarField.css",
+      "content": ".maito-title-bar-field{\n  --tbf-bg:var(--maito-surface,#ffffff);\n  --tbf-ink:var(--maito-ink,#121016);\n  --tbf-line:var(--maito-line,rgba(18,16,22,.08));\n  --tbf-haze:var(--maito-haze,#dccbf8);\n  --tbf-accent:var(--maito-accent,#8f3df2);\n  --tbf-indigo:var(--maito-indigo,#6b4cf6);\n  --tbf-orchid:var(--maito-orchid,#b25cf0);\n  --tbf-bar:26px;\n  --tbf-box:44px;\n  --tbf-spring:cubic-bezier(.34,1.56,.64,1);\n  --tbf-out:cubic-bezier(.22,1,.36,1);\n  position:relative;box-sizing:border-box;width:280px;max-width:100%;padding-top:var(--tbf-bar);border-radius:16px;\n  color:var(--tbf-ink);font-family:inherit;font-weight:500;letter-spacing:-.01em;\n  transform-origin:50% calc(100% - var(--tbf-box) / 2);\n  transition:transform 380ms var(--tbf-spring);\n}\n.maito-title-bar-field[data-width=\"sm\"]{width:160px}\n.maito-title-bar-field[data-width=\"full\"]{width:100%}\n.maito-title-bar-field[data-size=\"lg\"]{--tbf-box:52px}\n.maito-title-bar-field:focus-within{outline:2px solid var(--tbf-accent);outline-offset:3px}\n\n/* the title bar waits behind the box and rises out of its top edge */\n.maito-title-bar-field-bar{position:absolute;z-index:0;top:0;left:0;right:0;height:calc(var(--tbf-bar) + 16px);overflow:hidden;\n  border-radius:16px 16px 0 0;\n  background:linear-gradient(100deg,#ffffff 0%,var(--tbf-haze) 32%,var(--tbf-orchid) 76%,var(--tbf-indigo) 100%);\n  box-shadow:inset 0 0 0 1px var(--tbf-line);\n  opacity:0;transform:translateY(var(--tbf-bar));pointer-events:none;\n  transition:transform 200ms var(--tbf-out),opacity 80ms linear 120ms}\n.maito-title-bar-field[data-phase=\"open\"] .maito-title-bar-field-bar{opacity:1;transform:none;\n  transition:transform 460ms var(--tbf-spring) 50ms,opacity 60ms linear 50ms}\n.maito-title-bar-field-bar::after{content:\"\";position:absolute;top:0;bottom:0;left:0;width:36%;\n  background:linear-gradient(100deg,transparent,#ffffff 50%,transparent);opacity:0;transform:translateX(-110%)}\n.maito-title-bar-field[data-phase=\"open\"] .maito-title-bar-field-bar::after{animation:maito-title-bar-field-sheen 760ms ease-in-out 260ms 1 both}\n\n/* one label element: inside the box at rest, the window name when up */\n.maito-title-bar-field-label{position:absolute;z-index:2;top:0;left:14px;box-sizing:border-box;max-width:calc(100% - 28px);height:var(--tbf-bar);\n  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:var(--tbf-bar);\n  opacity:.62;transform-origin:0 50%;transform:translateY(calc(var(--tbf-bar) / 2 + var(--tbf-box) / 2));\n  cursor:text;pointer-events:none;\n  transition:transform 200ms var(--tbf-out),opacity 200ms var(--tbf-out)}\n.maito-title-bar-field[data-phase=\"tab\"] .maito-title-bar-field-label{transform:translateY(1px) scale(.86)}\n.maito-title-bar-field[data-phase=\"open\"] .maito-title-bar-field-label{opacity:1;transform:translateY(0) scale(.86);\n  transition:transform 460ms var(--tbf-spring) 90ms,opacity 160ms var(--tbf-out) 90ms}\n.maito-title-bar-field-text{display:inline-block}\n.maito-title-bar-field[data-phase=\"open\"] .maito-title-bar-field-text{animation:maito-title-bar-field-dip 240ms var(--tbf-out) 1 both}\n\n.maito-title-bar-field-box{position:relative;z-index:1;box-sizing:border-box;height:var(--tbf-box);border:1px solid var(--tbf-line);border-radius:16px;\n  background:var(--tbf-bg);box-shadow:0 1px 2px rgba(59,36,102,.08)}\n.maito-title-bar-field-box::before{content:\"\";position:absolute;inset:0;border-radius:inherit;box-shadow:0 10px 28px -10px rgba(59,36,102,.22);\n  pointer-events:none;transition:opacity 160ms var(--tbf-out)}\n.maito-title-bar-field-input{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;margin:0;padding:0 14px;border:0;border-radius:inherit;\n  background:none;outline:none;font:inherit;font-size:15px;letter-spacing:inherit;color:var(--tbf-ink);caret-color:var(--tbf-accent)}\n.maito-title-bar-field-input::-webkit-search-cancel-button{display:none}\n\n@media (hover:hover){\n  .maito-title-bar-field:hover{transform:translateY(-1px)}\n}\n.maito-title-bar-field:active{transform:scale(.97);transition:transform 140ms var(--tbf-out)}\n.maito-title-bar-field:active .maito-title-bar-field-box::before{opacity:.3}\n\n@keyframes maito-title-bar-field-dip{0%{transform:translateY(0)}38%{transform:translateY(2.5px)}100%{transform:translateY(0)}}\n@keyframes maito-title-bar-field-sheen{0%{opacity:0;transform:translateX(-110%)}25%{opacity:.75}100%{opacity:0;transform:translateX(300%)}}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-title-bar-field,\n  .maito-title-bar-field-bar,\n  .maito-title-bar-field[data-phase=\"open\"] .maito-title-bar-field-bar,\n  .maito-title-bar-field-label,\n  .maito-title-bar-field[data-phase=\"open\"] .maito-title-bar-field-label,\n  .maito-title-bar-field-box::before{transition:none}\n  .maito-title-bar-field:hover,.maito-title-bar-field:active{transform:none}\n  .maito-title-bar-field[data-phase=\"open\"] .maito-title-bar-field-bar::after,\n  .maito-title-bar-field[data-phase=\"open\"] .maito-title-bar-field-text{animation:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "input",
+    "text field",
+    "form",
+    "label",
+    "floating label",
+    "focus"
+  ],
+  "docs": "Live: https://maito.dev/components/title-bar-field\n\n```tsx\nimport { TitleBarField } from \"@/components/maito/title-bar-field/TitleBarField\";\n\n<TitleBarField />\n```\n\nProps:\n\n- `size` (`TitleBarFieldSize`): Field height. One of: md, lg.\n- `width` (`TitleBarFieldWidth`): Small, medium or full width. One of: sm, md, full.\n- `label` (`string`): Name of the field. Up to 24 characters.\n- `autoComplete` (`string`):\n- `className` (`string`):\n- `defaultValue` (`string`):\n- `id` (`string`):\n- `name` (`string`):\n- `onChange` (`(value: string) => void`):\n- `style` (`CSSProperties`):\n- `type` (`\"text\" | \"email\" | \"search\" | \"tel\" | \"url\"`):\n- `value` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/title-bar-field",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/title-bar-field.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the field and its rising title bar, restyled in the light purple base with a spring rise, label dip and one sheen.",
+    "api": {
+      "export": "TitleBarField",
+      "files": [
+        "TitleBarField.tsx",
+        "TitleBarField.css"
+      ],
+      "props": {
+        "size": "TitleBarFieldSize",
+        "width": "TitleBarFieldWidth",
+        "label": "string",
+        "autoComplete": "string",
+        "className": "string",
+        "defaultValue": "string",
+        "id": "string",
+        "name": "string",
+        "onChange": "(value: string) => void",
+        "style": "CSSProperties",
+        "type": "\"text\" | \"email\" | \"search\" | \"tel\" | \"url\"",
+        "value": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

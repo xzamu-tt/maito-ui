@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "odds-grid",
+  "type": "registry:component",
+  "title": "Odds Grid",
+  "description": "A pictogram grid for React: 10, 20 or 100 round pieces that fill to show a share, set by drag, tap or keyboard.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/odds-grid/OddsGrid.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/odds-grid/OddsGrid.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./OddsGrid.css\";\nimport \"../maito-tokens.css\";\n\nexport type OddsGridSize = \"10\" | \"20\" | \"100\";\n\nexport interface OddsGridProps {\n  /** How many pieces the grid shows: 10, 20 or 100. The share stays the same when it changes. */\n  size?: OddsGridSize;\n  /** Filled pieces. It sets the share whenever it changes, up to the grid size. */\n  count?: number;\n  className?: string;\n}\n\nconst COLS = 10;\nconst clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));\n/* past the edge the grid follows the pointer with growing resistance, 14px at most */\nconst band = (over: number) => Math.sign(over) * 14 * (1 - 1 / (Math.abs(over) / 90 + 1));\n\nexport function OddsGrid({ size = \"20\", count = 7, className = \"\" }: OddsGridProps) {\n  const n = Number(size);\n  /* the share is kept as a percentage so a new grid size keeps the same proportion */\n  const [p, setP] = useState(() => clamp(count, 0, n) * 100 / n);\n  /* the last change: cells between from and to switch one after another */\n  const [wave, setWave] = useState({ from: 0, to: 0, step: 0 });\n  const [pressed, setPressed] = useState(false);\n  const filled = Math.round(p * n / 100);\n  const live = useRef({ n, filled });\n  live.current = { n, filled };\n\n  const setFilled = (next: number, stagger: boolean) => {\n    const { n: total, filled: from } = live.current;\n    const to = clamp(Math.round(next), 0, total);\n    if (to === from) return;\n    const span = Math.abs(to - from);\n    setWave({ from, to, step: stagger && span > 1 ? Math.min(40, 360 / span) : 0 });\n    setP(to * 100 / total);\n  };\n\n  const seenCount = useRef(count);\n  useEffect(() => {\n    if (count === seenCount.current) return;\n    seenCount.current = count;\n    setFilled(count, true);\n  });\n\n  const delayOf = (i: number) => {\n    if (!wave.step || wave.to !== filled) return 0;\n    if (wave.to > wave.from) return i >= wave.from && i < wave.to ? (i - wave.from) * wave.step : 0;\n    return i >= wave.to && i < wave.from ? (wave.from - 1 - i) * wave.step : 0;\n  };\n\n  /* drag: the fill edge follows the pointer cell by cell */\n  const trackRef = useRef<HTMLDivElement>(null);\n  const drag = useRef<{ id: number; start: number; first: number; moved: boolean } | null>(null);\n\n  const read = (e: PointerEvent<HTMLDivElement>) => {\n    const box = trackRef.current!.getBoundingClientRect();\n    const rows = live.current.n / COLS;\n    const x = e.clientX - box.left, y = e.clientY - box.top;\n    const row = clamp(Math.floor(y / box.height * rows), 0, rows - 1);\n    const col = clamp(Math.floor(x / box.width * COLS), -1, COLS - 1);\n    const ox = x < 0 ? x : x > box.width ? x - box.width : 0;\n    const oy = y < 0 ? y : y > box.height ? y - box.height : 0;\n    return { value: row * COLS + col + 1, ox, oy };\n  };\n\n  const onDown = (e: PointerEvent<HTMLDivElement>) => {\n    if (e.button !== 0) return;\n    e.currentTarget.setPointerCapture?.(e.pointerId);\n    const { value } = read(e);\n    drag.current = { id: e.pointerId, start: live.current.filled, first: value, moved: false };\n    setPressed(true);\n    setFilled(value, true);\n  };\n\n  const onMove = (e: PointerEvent<HTMLDivElement>) => {\n    const d = drag.current;\n    if (!d || d.id !== e.pointerId) return;\n    const { value, ox, oy } = read(e);\n    if (value !== d.first) d.moved = true;\n    if (d.moved) setFilled(value, false);\n    const track = trackRef.current;\n    if (track && !matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      track.style.transition = ox || oy ? \"none\" : \"\";\n      track.style.transform = ox || oy ? `translate(${band(ox).toFixed(2)}px, ${band(oy).toFixed(2)}px)` : \"\";\n    }\n  };\n\n  const onUp = (e: PointerEvent<HTMLDivElement>) => {\n    const d = drag.current;\n    if (!d || d.id !== e.pointerId) return;\n    drag.current = null;\n    setPressed(false);\n    /* a tap on the last filled piece empties it */\n    if (e.type === \"pointerup\" && !d.moved && d.first === d.start) setFilled(d.first - 1, false);\n    const track = trackRef.current;\n    if (track) { track.style.transition = \"\"; track.style.transform = \"\"; }\n  };\n\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    const step: Record<string, number> = {\n      ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: COLS, PageDown: -COLS, Home: -n, End: n,\n    };\n    const by = step[e.key];\n    if (by === undefined) return;\n    e.preventDefault();\n    setFilled(filled + by, true);\n  };\n\n  const phrase = `${filled} of ${n}, ${Math.round(filled * 100 / n)} percent`;\n\n  return (\n    <div className={`maito-odds-grid ${className}`.trim()} data-size={size}>\n      <div\n        className=\"maito-odds-grid-grid\"\n        role=\"slider\"\n        tabIndex={0}\n        aria-label=\"Filled pieces\"\n        aria-valuemin={0}\n        aria-valuemax={n}\n        aria-valuenow={filled}\n        aria-valuetext={phrase}\n        data-press={pressed}\n        onPointerDown={onDown}\n        onPointerMove={onMove}\n        onPointerUp={onUp}\n        onPointerCancel={onUp}\n        onKeyDown={onKey}\n      >\n        <div ref={trackRef} className=\"maito-odds-grid-track\" aria-hidden=\"true\">\n          {Array.from({ length: n }, (_, i) => {\n            const delay = delayOf(i);\n            return (\n              <span key={i} className=\"maito-odds-grid-cell\" data-on={i < filled}>\n                <span className=\"maito-odds-grid-fill\" style={delay ? { transitionDelay: `${Math.round(delay)}ms` } : undefined} />\n              </span>\n            );\n          })}\n        </div>\n      </div>\n      <span className=\"maito-odds-grid-sr\" aria-live=\"polite\">{phrase}</span>\n    </div>\n  );\n}\n\nexport default OddsGrid;\n"
+    },
+    {
+      "path": "components/odds-grid/OddsGrid.css",
+      "type": "registry:file",
+      "target": "@components/maito/odds-grid/OddsGrid.css",
+      "content": ".maito-odds-grid{\n  --og-mist:var(--maito-mist, #fbfaff);\n  --og-line:var(--maito-line, rgba(18,16,22,.08));\n  --og-haze:var(--maito-haze, #dccbf8);\n  --og-accent:var(--maito-accent, #8f3df2);\n  --og-indigo:var(--maito-indigo, #6b4cf6);\n  --og-orchid:var(--maito-orchid, #b25cf0);\n  --og-gap:6px;\n  box-sizing:border-box;\n  position:relative;width:300px;max-width:100%;\n}\n.maito-odds-grid[data-size=\"100\"]{--og-gap:4px}\n\n/* the slider: press commits, release springs back */\n.maito-odds-grid-grid{\n  border-radius:16px;outline:none;cursor:pointer;\n  touch-action:pan-y;user-select:none;-webkit-user-select:none;\n  -webkit-tap-highlight-color:transparent;\n  transition:transform 460ms cubic-bezier(.34,1.56,.64,1);\n}\n.maito-odds-grid-grid[data-press=\"true\"]{\n  transform:scale(.97);\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-odds-grid-grid:focus-visible{outline:2px solid var(--og-accent);outline-offset:8px}\n\n/* the track rubber-bands past the edges and springs home */\n.maito-odds-grid-track{\n  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--og-gap);\n  transition:transform 480ms cubic-bezier(.34,1.56,.64,1);\n}\n\n.maito-odds-grid-cell{\n  box-sizing:border-box;\n  position:relative;display:block;aspect-ratio:1;border-radius:999px;\n  background:var(--og-mist);\n  box-shadow:inset 0 0 0 1px var(--og-line);\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n@media (hover:hover){\n  .maito-odds-grid-cell:hover{transform:translateY(-1px)}\n}\n\n/* a piece fills: small counter-move, spring out, overshoot, rest */\n.maito-odds-grid-fill{\n  position:absolute;inset:0;border-radius:inherit;\n  background:linear-gradient(140deg, #ffffff -35%, var(--og-haze) 6%, var(--og-orchid) 52%, var(--og-indigo) 100%);\n  box-shadow:0 1px 2px rgba(59,36,102,.08), 0 6px 14px -8px rgba(59,36,102,.22);\n  opacity:0;transform:scale(.36);\n  transition:\n    transform 480ms cubic-bezier(.36,-.3,.3,1.56),\n    opacity 180ms cubic-bezier(.22,1,.36,1);\n}\n.maito-odds-grid-cell[data-on=\"true\"] .maito-odds-grid-fill{opacity:1;transform:none}\n\n.maito-odds-grid-sr{\n  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;\n  clip-path:inset(50%);white-space:nowrap;border:0;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-odds-grid-grid,\n  .maito-odds-grid-grid[data-press=\"true\"],\n  .maito-odds-grid-track,\n  .maito-odds-grid-cell,\n  .maito-odds-grid-fill{transition:none}\n  .maito-odds-grid-grid[data-press=\"true\"],\n  .maito-odds-grid-cell:hover{transform:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "drag",
+    "chart",
+    "pictogram",
+    "slider",
+    "drag"
+  ],
+  "docs": "Live: https://maito.dev/components/odds-grid\n\n```tsx\nimport { OddsGrid } from \"@/components/maito/odds-grid/OddsGrid\";\n\n<OddsGrid />\n```\n\nProps:\n\n- `size` (`OddsGridSize`): How many pieces the grid shows; the share stays the same. One of: 10, 20, 100.\n- `count` (`number`): Sets how many pieces are filled, up to the grid size. From 0 to 100.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/odds-grid",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/odds-grid.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "drag",
+    "changes": "Reduced to the grid of pieces alone, now light and violet, set by drag, tap or keyboard with a staggered spring fill.",
+    "api": {
+      "export": "OddsGrid",
+      "files": [
+        "OddsGrid.tsx",
+        "OddsGrid.css"
+      ],
+      "props": {
+        "size": "OddsGridSize",
+        "count": "number",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trail-number",
+  "type": "registry:component",
+  "title": "Trail Number",
+  "description": "A number for React that springs to its new level and leaves faded copies of its earlier values behind.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/trail-number/TrailNumber.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/trail-number/TrailNumber.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport \"./TrailNumber.css\";\nimport \"../maito-tokens.css\";\n\nexport interface TrailNumberProps {\n  /** The number shown now, from 0 to 100. */\n  value?: number;\n  /** How many earlier values stay behind as faded copies, from 0 to 4. */\n  trail?: number;\n  /** Accessible name of the number. */\n  label?: string;\n  className?: string;\n}\n\nconst MAX_TRAIL = 4;\n/** Pixels between two points on the level scale. */\nconst UNIT = 1.8;\nconst FADE = [0.34, 0.2, 0.12, 0.07];\n/** Spring for the level: a little under-damped, so it overshoots once and rests. */\nconst STIFF = 170;\nconst DAMP = 18;\n/** How fast the digits roll toward the new value, per second. */\nconst ROLL = 9;\n\ntype Ghost = { id: number; v: number };\n\nconst clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));\nconst levelOf = (v: number) => (100 - v) * UNIT;\n\nexport function TrailNumber({ value = 72, trail = 3, label = \"Active users\", className }: TrailNumberProps) {\n  const now = clamp(Math.round(value), 0, 100);\n  const [first] = useState(now);\n  const [shown, setShown] = useState(now);\n  const [moving, setMoving] = useState(false);\n  const [ghosts, setGhosts] = useState<Ghost[]>([]);\n  const [said, setSaid] = useState(\"\");\n  const el = useRef<HTMLSpanElement>(null);\n  const last = useRef(now);\n  const serial = useRef(0);\n  const sim = useRef({ y: levelOf(now), v: 0, n: now, target: now, raf: 0, t: 0 });\n\n  /* Each change leaves the old value behind and springs the number to its new level. */\n  useEffect(() => {\n    const prev = last.current;\n    if (prev === now) return;\n    last.current = now;\n    serial.current += 1;\n    const id = serial.current;\n    setGhosts((g) => [{ id, v: prev }, ...g].slice(0, MAX_TRAIL));\n    setSaid(`${label} ${now}, was ${prev}`);\n\n    const s = sim.current;\n    const to = levelOf(now);\n    const place = () => {\n      if (el.current) el.current.style.transform = `translateY(${s.y.toFixed(2)}px)`;\n    };\n    s.target = now;\n\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      cancelAnimationFrame(s.raf);\n      s.raf = 0;\n      s.y = to;\n      s.v = 0;\n      s.n = now;\n      place();\n      setShown(now);\n      setMoving(false);\n      return;\n    }\n\n    /* Anticipation: a kick away from the goal, added to whatever speed it already has. */\n    const gap = to - s.y;\n    s.v -= Math.sign(gap) * Math.min(260, Math.abs(gap) * 12);\n    setMoving(true);\n    if (s.raf) return;\n\n    s.t = 0;\n    const tick = (time: number) => {\n      const dt = s.t ? Math.min(0.032, (time - s.t) / 1000) : 0.016;\n      s.t = time;\n      const goal = levelOf(s.target);\n      s.v += (STIFF * (goal - s.y) - DAMP * s.v) * dt;\n      s.y += s.v * dt;\n      s.n += (s.target - s.n) * (1 - Math.exp(-ROLL * dt));\n      const rolled = Math.abs(s.target - s.n) < 0.5;\n      const rested = Math.abs(goal - s.y) < 0.1 && Math.abs(s.v) < 2;\n      if (rolled && rested) {\n        s.y = goal;\n        s.v = 0;\n        s.n = s.target;\n        s.raf = 0;\n        place();\n        setShown(s.target);\n        setMoving(false);\n        return;\n      }\n      place();\n      setShown(Math.round(s.n));\n      s.raf = requestAnimationFrame(tick);\n    };\n    s.raf = requestAnimationFrame(tick);\n  }, [now, label]);\n\n  useEffect(() => {\n    const s = sim.current;\n    return () => {\n      cancelAnimationFrame(s.raf);\n      s.raf = 0;\n    };\n  }, []);\n\n  const kept = ghosts.slice(0, clamp(Math.round(trail), 0, MAX_TRAIL));\n  const cls = [\"maito-trail-number\", className].filter(Boolean).join(\" \");\n\n  return (\n    <div className={cls} role=\"group\" tabIndex={0} aria-label={`${label}: ${now}`}>\n      {kept.map((g, i) => (\n        <span\n          key={g.id}\n          className=\"maito-trail-number-ghost\"\n          aria-hidden=\"true\"\n          style={{ transform: `translateY(${levelOf(g.v)}px)` }}\n        >\n          <span className=\"maito-trail-number-fade\" style={{ \"--tn-o\": FADE[i] } as CSSProperties}>\n            {g.v}\n          </span>\n        </span>\n      ))}\n      <span\n        ref={el}\n        className=\"maito-trail-number-now\"\n        data-moving={moving ? \"true\" : undefined}\n        aria-hidden=\"true\"\n        style={{ transform: `translateY(${levelOf(first)}px)` }}\n      >\n        <span className=\"maito-trail-number-ink\">{shown}</span>\n        <span className=\"maito-trail-number-aurora\">{shown}</span>\n      </span>\n      <span className=\"maito-trail-number-sr\" aria-live=\"polite\">\n        {said}\n      </span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/trail-number/TrailNumber.css",
+      "type": "registry:file",
+      "target": "@components/maito/trail-number/TrailNumber.css",
+      "content": ".maito-trail-number{\n  --tn-bg:var(--maito-surface, #ffffff);\n  --tn-ink:var(--maito-ink, #121016);\n  --tn-haze:var(--maito-haze, #dccbf8);\n  --tn-accent:var(--maito-accent, #8f3df2);\n  --tn-indigo:var(--maito-indigo, #6b4cf6);\n  --tn-orchid:var(--maito-orchid, #b25cf0);\n  position:relative; box-sizing:border-box; display:block;\n  width:3ch; max-width:100%; height:244px; /* 100 points × 1.8px + 64px digit */\n  border-radius:16px; outline:none;\n  color:var(--tn-ink);\n  font-family:inherit; font-weight:600; font-size:64px; line-height:1;\n  letter-spacing:-0.01em; font-variant-numeric:tabular-nums;\n  -webkit-font-smoothing:antialiased;\n}\n.maito-trail-number:focus-visible{outline:2px solid var(--tn-accent); outline-offset:8px}\n\n.maito-trail-number-now,\n.maito-trail-number-ghost{position:absolute; left:0; top:0; white-space:nowrap}\n.maito-trail-number-now{pointer-events:none}\n\n/* Aurora only while the number travels; it settles back to ink at rest. */\n.maito-trail-number-ink,\n.maito-trail-number-aurora{display:block; transition:opacity 700ms ease-in-out}\n.maito-trail-number-aurora{\n  position:absolute; left:0; top:0; opacity:0;\n  background:linear-gradient(160deg, var(--tn-bg) -30%, var(--tn-haze) 5%, var(--tn-orchid) 50%, var(--tn-indigo) 100%);\n  -webkit-background-clip:text; background-clip:text;\n  color:transparent; -webkit-text-fill-color:transparent;\n}\n.maito-trail-number-now[data-moving] .maito-trail-number-ink{opacity:0; transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n.maito-trail-number-now[data-moving] .maito-trail-number-aurora{opacity:1; transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n\n.maito-trail-number-fade{\n  display:block; color:var(--tn-accent); opacity:var(--tn-o);\n  animation:maito-trail-number-in 480ms cubic-bezier(.34,1.56,.64,1) both;\n  transition:opacity 180ms cubic-bezier(.22,1,.36,1), transform 180ms cubic-bezier(.22,1,.36,1);\n}\n.maito-trail-number-ghost:hover .maito-trail-number-fade{opacity:.85; transform:translateX(2px)}\n\n@keyframes maito-trail-number-in{from{opacity:0; transform:scale(.94)}}\n\n.maito-trail-number-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-trail-number-ink,\n  .maito-trail-number-aurora,\n  .maito-trail-number-fade{animation:none; transition:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "hover",
+    "animation",
+    "number"
+  ],
+  "docs": "Live: https://maito.dev/components/trail-number\n\n```tsx\nimport { TrailNumber } from \"@/components/maito/trail-number/TrailNumber\";\n\n<TrailNumber />\n```\n\nProps:\n\n- `value` (`number`): The number shown now, from 0 to 100. From 0 to 100.\n- `trail` (`number`): How many earlier values stay behind. From 0 to 4.\n- `label` (`string`): Name read by screen readers. Up to 24 characters.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/trail-number",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/trail-number.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "hover",
+    "changes": "Reduced to the bare number and its trail of faded copies, restyled in the light purple base, with a spring move that winds up, overshoots and rests.",
+    "api": {
+      "export": "TrailNumber",
+      "files": [
+        "TrailNumber.tsx",
+        "TrailNumber.css"
+      ],
+      "props": {
+        "value": "number",
+        "trail": "number",
+        "label": "string",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

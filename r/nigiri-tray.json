@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nigiri-tray",
+  "type": "registry:component",
+  "title": "Nigiri Tray",
+  "description": "A segmented capacity meter for React: a row of pill slots you tap or drag across to fill, with a count that rolls.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/nigiri-tray/NigiriTray.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/nigiri-tray/NigiriTray.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from \"react\";\nimport \"./NigiriTray.css\";\nimport \"../maito-tokens.css\";\n\nconst s = {\n  root: \"maito-nigiri-tray-root\",\n  slots: \"maito-nigiri-tray-slots\",\n  slot: \"maito-nigiri-tray-slot\",\n  piece: \"maito-nigiri-tray-piece\",\n  full: \"maito-nigiri-tray-full\",\n  last: \"maito-nigiri-tray-last\",\n  pressed: \"maito-nigiri-tray-pressed\",\n  count: \"maito-nigiri-tray-count\",\n  window: \"maito-nigiri-tray-window\",\n  strip: \"maito-nigiri-tray-strip\",\n  total: \"maito-nigiri-tray-total\",\n};\n\nconst cx = (...a: (string | false | undefined)[]) => a.filter(Boolean).join(\" \");\nconst clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));\n\nexport type NigiriTrayProps = {\n  /** Number of seats taken. Later changes to the prop replace the internal count. */\n  value?: number;\n  onValueChange?: (value: number) => void;\n  /** Total seats. */\n  capacity?: number;\n  /** Accessible name of the meter. */\n  ariaLabel?: string;\n  className?: string;\n};\n\nexport function NigiriTray({\n  value = 3,\n  onValueChange,\n  capacity = 5,\n  ariaLabel = \"Seats taken\",\n  className,\n}: NigiriTrayProps) {\n  /* `from` is the count before the last change: it orders the stagger */\n  const [state, setState] = useState({ v: value, from: value });\n  useEffect(() => setState(p => (p.v === value ? p : { v: value, from: p.v })), [value]);\n  const cap = Math.max(1, Math.round(capacity));\n  const val = clamp(Math.round(state.v), 0, cap);\n  const from = clamp(Math.round(state.from), 0, cap);\n\n  const [pressed, setPressed] = useState(-1);\n  const slotsRef = useRef<HTMLDivElement>(null);\n  const drag = useRef(-2);\n  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);\n  useLayoutEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);\n\n  const setVal = (v: number) => {\n    const next = clamp(v, 0, cap);\n    if (next === val) return;\n    setState({ v: next, from: val });\n    onValueChange?.(next);\n  };\n\n  /* slot under the pointer; -1 left of the first one */\n  const hit = (x: number) => {\n    const r = slotsRef.current?.getBoundingClientRect();\n    if (!r || r.width === 0) return 0;\n    return clamp(Math.floor(((x - r.left) / r.width) * cap), -1, cap - 1);\n  };\n  const down = (e: React.PointerEvent<HTMLDivElement>) => {\n    if (e.button !== 0) return;\n    e.currentTarget.setPointerCapture?.(e.pointerId);\n    const i = Math.max(0, hit(e.clientX));\n    drag.current = i;\n    setPressed(i);\n    setVal(i === val - 1 ? i : i + 1);\n  };\n  const move = (e: React.PointerEvent<HTMLDivElement>) => {\n    if (drag.current === -2) return;\n    const i = hit(e.clientX);\n    if (i === drag.current) return;\n    drag.current = i;\n    setPressed(i);\n    setVal(i + 1);\n  };\n  const up = () => {\n    drag.current = -2;\n    setPressed(-1);\n  };\n  const keyDown = (e: React.KeyboardEvent) => {\n    const map: Record<string, number> = {\n      ArrowRight: val + 1, ArrowUp: val + 1, ArrowLeft: val - 1, ArrowDown: val - 1, Home: 0, End: cap,\n    };\n    if (!(e.key in map)) return;\n    e.preventDefault();\n    const next = clamp(map[e.key], 0, cap);\n    if (next === val) return;\n    setVal(next);\n    setPressed(Math.max(0, next - 1));\n    if (timer.current) clearTimeout(timer.current);\n    timer.current = setTimeout(() => setPressed(-1), 140);\n  };\n\n  return (\n    <div className={cx(s.root, className)}>\n      <div\n        ref={slotsRef}\n        className={s.slots}\n        role=\"slider\"\n        tabIndex={0}\n        aria-label={ariaLabel}\n        aria-valuemin={0}\n        aria-valuemax={cap}\n        aria-valuenow={val}\n        aria-valuetext={`${val} of ${cap}`}\n        onKeyDown={keyDown}\n        onPointerDown={down}\n        onPointerMove={move}\n        onPointerUp={up}\n        onPointerCancel={up}\n      >\n        {Array.from({ length: cap }, (_, i) => {\n          const full = i < val;\n          const order = full ? Math.max(0, i - from) : Math.max(0, from - 1 - i);\n          return (\n            <div\n              key={i}\n              className={cx(s.slot, full && s.full, full && i === val - 1 && s.last, pressed === i && s.pressed)}\n              style={{ \"--nt-d\": `${Math.min(order, 8) * 40}ms` } as CSSProperties}\n            >\n              <div className={s.piece} />\n            </div>\n          );\n        })}\n      </div>\n      <div className={s.count} role=\"status\" aria-live=\"polite\" aria-label={`${val} of ${cap}`}>\n        <span className={s.window} aria-hidden=\"true\">\n          <span className={s.strip} style={{ \"--nt-v\": val } as CSSProperties}>\n            {Array.from({ length: cap + 1 }, (_, n) => <span key={n}>{n}</span>)}\n          </span>\n        </span>\n        <span className={s.total} aria-hidden=\"true\">/{cap}</span>\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/nigiri-tray/NigiriTray.css",
+      "type": "registry:file",
+      "target": "@components/maito/nigiri-tray/NigiriTray.css",
+      "content": ".maito-nigiri-tray-root {\n  --nt-bg: var(--maito-surface, #ffffff);\n  --nt-mist: var(--maito-mist, #fbfaff);\n  --nt-ink: var(--maito-ink, #121016);\n  --nt-ink-2: var(--maito-ink-2, #6e6880);\n  --nt-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --nt-haze: var(--maito-haze, #dccbf8);\n  --nt-accent: var(--maito-accent, #8f3df2);\n  --nt-indigo: var(--maito-indigo, #6b4cf6);\n  --nt-orchid: var(--maito-orchid, #b25cf0);\n  --nt-spring: cubic-bezier(0.34, 1.56, 0.64, 1);\n  --nt-quick: cubic-bezier(0.22, 1, 0.36, 1);\n  box-sizing: border-box;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  width: min(100%, 360px);\n  padding: 12px 16px 12px 12px;\n  border: 1px solid var(--nt-line);\n  border-radius: 16px;\n  background: var(--nt-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  color: var(--nt-ink);\n  font: inherit;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n\n.maito-nigiri-tray-slots {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  border-radius: 999px;\n  cursor: pointer;\n  outline: none;\n  touch-action: pan-y;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-nigiri-tray-slots:focus-visible {\n  outline: 2px solid var(--nt-accent);\n  outline-offset: 4px;\n}\n\n/* the slot is the hit area; its ::before is the empty hole */\n.maito-nigiri-tray-slot {\n  --nt-d: 0ms;\n  position: relative;\n  flex: 1;\n  min-width: 0;\n  height: 48px;\n  padding: 0 3px;\n  box-sizing: border-box;\n  transition: transform 420ms var(--nt-spring);\n}\n.maito-nigiri-tray-slot::before,\n.maito-nigiri-tray-piece {\n  content: \"\";\n  position: absolute;\n  inset: 0 3px;\n  border-radius: 999px;\n}\n.maito-nigiri-tray-slot::before {\n  background: var(--nt-mist);\n  box-shadow: inset 0 0 0 1px var(--nt-line);\n}\n@media (hover: hover) {\n  .maito-nigiri-tray-slot:hover {\n    transform: translateY(-1px);\n  }\n}\n/* press: the slot sinks before the piece lands, then springs back on release */\n.maito-nigiri-tray-slot.maito-nigiri-tray-pressed {\n  transform: translateY(1px) scale(0.97);\n  transition: transform 140ms var(--nt-quick);\n}\n\n/* piece: lifted out when empty, drops in with overshoot when full */\n.maito-nigiri-tray-piece {\n  background: var(--nt-accent);\n  opacity: 0;\n  transform: translateY(-16px) scale(0.72);\n  transition: transform 180ms var(--nt-quick) var(--nt-d), opacity 160ms var(--nt-quick) var(--nt-d);\n}\n.maito-nigiri-tray-full .maito-nigiri-tray-piece {\n  opacity: 1;\n  transform: none;\n  transition: transform 460ms var(--nt-spring) var(--nt-d), opacity 140ms var(--nt-quick) var(--nt-d);\n}\n/* aurora only on the newest piece */\n.maito-nigiri-tray-piece::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  background: linear-gradient(165deg, var(--nt-bg) 0%, var(--nt-haze) 28%, var(--nt-orchid) 62%, var(--nt-indigo) 100%);\n  opacity: 0;\n  transition: opacity 600ms ease-in-out;\n}\n.maito-nigiri-tray-last .maito-nigiri-tray-piece::after {\n  opacity: 1;\n  transition: opacity 180ms var(--nt-quick) var(--nt-d);\n}\n\n.maito-nigiri-tray-count {\n  display: flex;\n  align-items: baseline;\n  flex: none;\n  font-size: 20px;\n  line-height: 24px;\n  font-variant-numeric: tabular-nums;\n}\n.maito-nigiri-tray-window {\n  display: block;\n  height: 24px;\n  overflow: hidden;\n  text-align: right;\n}\n.maito-nigiri-tray-strip {\n  --nt-v: 0;\n  display: flex;\n  flex-direction: column;\n  transform: translateY(calc(var(--nt-v) * -24px));\n  transition: transform 460ms var(--nt-spring);\n}\n.maito-nigiri-tray-total {\n  margin-left: 2px;\n  color: var(--nt-ink-2);\n  font-size: 14px;\n  font-weight: 500;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-nigiri-tray-slot,\n  .maito-nigiri-tray-slot.maito-nigiri-tray-pressed,\n  .maito-nigiri-tray-piece,\n  .maito-nigiri-tray-full .maito-nigiri-tray-piece,\n  .maito-nigiri-tray-piece::after,\n  .maito-nigiri-tray-last .maito-nigiri-tray-piece::after,\n  .maito-nigiri-tray-strip {\n    transition: none;\n  }\n  .maito-nigiri-tray-slot:hover,\n  .maito-nigiri-tray-slot.maito-nigiri-tray-pressed {\n    transform: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "slider",
+    "meter",
+    "segmented",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/nigiri-tray\n\n```tsx\nimport { NigiriTray } from \"@/components/maito/nigiri-tray/NigiriTray\";\n\n<NigiriTray />\n```\n\nProps:\n\n- `value` (`number`): How many seats are taken. From 0 to 8.\n- `capacity` (`number`): Total seats in the row. From 1 to 8.\n- `ariaLabel` (`string`): Name read by screen readers. Up to 24 characters.\n- `className` (`string`):\n- `onValueChange` (`(value: number) => void`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/nigiri-tray",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/nigiri-tray.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single segmented seat meter in the light purple base style, with pieces that drop in on a spring and a rolling count.",
+    "api": {
+      "export": "NigiriTray",
+      "files": [
+        "NigiriTray.tsx",
+        "NigiriTray.css"
+      ],
+      "props": {
+        "value": "number",
+        "capacity": "number",
+        "ariaLabel": "string",
+        "className": "string",
+        "onValueChange": "(value: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

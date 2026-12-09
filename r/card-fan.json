@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-fan",
+  "type": "registry:component",
+  "title": "Card Fan",
+  "description": "A plan picker for React that fans out pricing cards; the chosen card lifts, straightens and gets an aurora ring.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/card-fan/CardFan.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/card-fan/CardFan.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./CardFan.css\";\nimport \"../maito-tokens.css\";\n\nexport type PlanCard = {\n  name: string;\n  price: number;\n};\n\nexport type CardFanProps = {\n  cards?: PlanCard[];\n  /** Index of the selected card, starting at 0. */\n  selected?: number;\n  /** Called with the new index when the selection changes. */\n  onSelect?: (index: number) => void;\n  /** Currency symbol before the price. */\n  currency?: string;\n  /** Small text after the price. */\n  period?: string;\n  ariaLabel?: string;\n  className?: string;\n};\n\nexport const DEFAULT_CARDS: PlanCard[] = [\n  { name: \"Free\", price: 0 },\n  { name: \"Pro\", price: 12 },\n  { name: \"Team\", price: 29 },\n  { name: \"Business\", price: 79 },\n];\n\nexport function CardFan({\n  cards = DEFAULT_CARDS,\n  selected = 1,\n  onSelect = undefined,\n  currency = \"$\",\n  period = \"/mo\",\n  ariaLabel = \"Plan\",\n  className = \"\",\n}: CardFanProps) {\n  const n = cards.length;\n  const clamp = (i: number) => (n ? ((i % n) + n) % n : 0);\n  const [sel, setSel] = useState(() => clamp(selected));\n  const [announcement, setAnnouncement] = useState(\"\");\n  const refs = useRef<(HTMLButtonElement | null)[]>([]);\n\n  /* follow the prop when the parent changes it */\n  useEffect(() => { setSel(clamp(selected)); }, [selected, n]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  const label = (c: PlanCard) => `${c.name}, ${currency}${c.price}${period}`;\n\n  const choose = (i: number) => {\n    i = clamp(i);\n    if (i === sel) return i;\n    setSel(i);\n    setAnnouncement(label(cards[i]));\n    onSelect?.(i);\n    return i;\n  };\n\n  const onKey = (e: KeyboardEvent) => {\n    const step: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };\n    let target: number | null = null;\n    if (e.key in step) target = sel + step[e.key];\n    else if (e.key === \"Home\") target = 0;\n    else if (e.key === \"End\") target = n - 1;\n    if (target === null) return;\n    e.preventDefault();\n    refs.current[choose(target)]?.focus();\n  };\n\n  if (!n) return null;\n  const mid = (n - 1) / 2;\n\n  return (\n    <div className={className ? `maito-card-fan-cf ${className}` : \"maito-card-fan-cf\"}>\n      <div className=\"maito-card-fan-fan\" role=\"radiogroup\" aria-label={ariaLabel} onKeyDown={onKey}\n        style={{ \"--cf-nm1\": Math.max(1, n - 1) } as CSSProperties}>\n        {cards.map((c, i) => {\n          const d = i - mid, on = i === sel;\n          const vars = {\n            \"--cf-kx\": d,\n            \"--cf-y\": `${on ? -26 : Math.abs(d) * 8}px`,\n            \"--cf-r\": `${on ? 0 : d * 4}deg`,\n            \"--cf-d\": Math.abs(i - sel),\n            zIndex: on ? n + 1 : i + 1,\n          } as CSSProperties;\n          return (\n            <button\n              key={`${c.name}-${i}`}\n              ref={el => { refs.current[i] = el; }}\n              type=\"button\"\n              role=\"radio\"\n              className=\"maito-card-fan-card\"\n              aria-checked={on}\n              aria-label={label(c)}\n              tabIndex={on ? 0 : -1}\n              style={vars}\n              onClick={() => choose(i)}\n            >\n              <span className=\"maito-card-fan-face\">\n                <span className=\"maito-card-fan-title\">{c.name}</span>\n                <span className=\"maito-card-fan-dot\" aria-hidden=\"true\" />\n                <span className=\"maito-card-fan-price\">{currency}{c.price}<small>{period}</small></span>\n              </span>\n            </button>\n          );\n        })}\n      </div>\n      <p className=\"maito-card-fan-sr\" aria-live=\"polite\">{announcement}</p>\n    </div>\n  );\n}\n\nexport default CardFan;\n"
+    },
+    {
+      "path": "components/card-fan/CardFan.css",
+      "type": "registry:file",
+      "target": "@components/maito/card-fan/CardFan.css",
+      "content": ".maito-card-fan-cf{\n  --cf-bg:var(--maito-surface,#ffffff);\n  --cf-ink:var(--maito-ink,#121016);\n  --cf-ink-2:var(--maito-ink-2,#6e6880);\n  --cf-line:var(--maito-line,rgba(18,16,22,.08));\n  --cf-haze:var(--maito-haze,#dccbf8);\n  --cf-accent:var(--maito-accent,#8f3df2);\n  --cf-indigo:var(--maito-indigo,#6b4cf6);\n  --cf-orchid:var(--maito-orchid,#b25cf0);\n  --cf-aurora:linear-gradient(135deg,var(--cf-bg),var(--cf-haze) 30%,var(--cf-orchid) 65%,var(--cf-indigo));\n  --cf-spring:cubic-bezier(.34,1.56,.64,1);\n  --cf-feedback:cubic-bezier(.22,1,.36,1);\n  container:maito-card-fan / inline-size;\n  position:relative;width:100%;max-width:100%;\n  font-family:inherit;font-weight:600;font-size:16px;line-height:1;letter-spacing:-.01em;\n  color:var(--cf-ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;\n}\n.maito-card-fan-cf *,.maito-card-fan-cf *::before,.maito-card-fan-cf *::after{box-sizing:border-box}\n.maito-card-fan-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}\n\n.maito-card-fan-fan{\n  --cf-cw:150px;--cf-ch:204px;\n  position:relative;width:min(560px,100%);margin:0 auto;height:calc(var(--cf-ch) + 64px);\n  --cf-spread:min(calc(var(--cf-cw) * .74), calc((100cqw - var(--cf-cw) - 8px) / var(--cf-nm1)));\n}\n@container maito-card-fan (max-width:520px){\n  .maito-card-fan-fan{--cf-cw:112px;--cf-ch:158px}\n  .maito-card-fan-price{font-size:24px}\n  .maito-card-fan-title{font-size:14px}\n}\n\n/* the button carries the fan position; neighbours follow the chosen card in a short stagger */\n.maito-card-fan-card{\n  position:absolute;left:50%;top:40px;width:var(--cf-cw);height:var(--cf-ch);margin:0 0 0 calc(var(--cf-cw) / -2);\n  padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;border-radius:16px;\n  -webkit-tap-highlight-color:transparent;\n  transform:translate(calc(var(--cf-kx) * var(--cf-spread)),var(--cf-y)) rotate(var(--cf-r));\n  transition:transform 460ms var(--cf-spring);transition-delay:calc(var(--cf-d) * 35ms);\n}\n.maito-card-fan-card:focus-visible{outline:2px solid var(--cf-accent);outline-offset:3px}\n\n/* the face carries hover and press, so they never fight the fan position */\n.maito-card-fan-face{\n  position:absolute;inset:0;border-radius:16px;border:1px solid var(--cf-line);background:var(--cf-bg);\n  box-shadow:0 1px 2px rgba(59,36,102,.08);\n  padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;\n  transition:transform 420ms var(--cf-spring);\n}\n/* soft far shadow on its own layer: it tightens on press through opacity */\n.maito-card-fan-face::after{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;\n  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);\n  transition:opacity 160ms var(--cf-feedback);\n}\n/* aurora ring: only on the chosen card */\n.maito-card-fan-face::before{\n  content:\"\";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;\n  background:var(--cf-aurora);\n  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);\n  -webkit-mask-composite:xor;\n  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);\n  opacity:0;transition:opacity 180ms var(--cf-feedback);\n}\n.maito-card-fan-card[aria-checked=\"true\"] .maito-card-fan-face::before{opacity:1;transition-delay:120ms}\n\n@media (hover:hover){\n  .maito-card-fan-card:hover .maito-card-fan-face{transform:translateY(-2px)}\n}\n/* press: the card dips before it rises */\n.maito-card-fan-card:active .maito-card-fan-face{\n  transform:translateY(3px) scale(.97);transition:transform 120ms var(--cf-feedback);\n}\n.maito-card-fan-card:active .maito-card-fan-face::after{opacity:.35}\n\n.maito-card-fan-title{font-size:16px;font-weight:600;color:var(--cf-ink-2)}\n.maito-card-fan-card[aria-checked=\"true\"] .maito-card-fan-title{color:var(--cf-ink)}\n.maito-card-fan-price{font-size:32px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}\n.maito-card-fan-price small{font-size:12px;font-weight:500;letter-spacing:-.01em;color:var(--cf-ink-2);margin-left:2px}\n\n/* aurora dot: lands after the card, as the follow-through */\n.maito-card-fan-dot{\n  position:absolute;top:16px;right:16px;width:14px;height:14px;border-radius:999px;background:var(--cf-aurora);\n  opacity:0;transform:scale(.2);\n  transition:transform 160ms var(--cf-feedback),opacity 160ms var(--cf-feedback);\n}\n.maito-card-fan-card[aria-checked=\"true\"] .maito-card-fan-dot{\n  opacity:1;transform:scale(1);\n  transition:transform 420ms var(--cf-spring) 200ms,opacity 160ms var(--cf-feedback) 200ms;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-card-fan-cf *,.maito-card-fan-cf *::before,.maito-card-fan-cf *::after{transition:none!important}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "card",
+    "pricing",
+    "radio",
+    "spring"
+  ],
+  "docs": "Live: https://maito.dev/components/card-fan\n\n```tsx\nimport { CardFan } from \"@/components/maito/card-fan/CardFan\";\n\n<CardFan />\n```\n\nProps:\n\n- `selected` (`number`): Index of the chosen card, starting at 0. From 0 to 3.\n- `period` (`string`): Small text after each price. Up to 8 characters.\n- `currency` (`string`): Symbol before each price. Up to 3 characters.\n- `ariaLabel` (`string`):\n- `cards` (`PlanCard[]`):\n- `className` (`string`):\n- `onSelect` (`(index: number) => void`): Called with the new index when the selection changes.\n",
+  "meta": {
+    "url": "https://maito.dev/components/card-fan",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/card-fan.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single fan of white plan cards with a spring lift and an aurora ring on the chosen card.",
+    "api": {
+      "export": "CardFan",
+      "files": [
+        "CardFan.tsx",
+        "CardFan.css"
+      ],
+      "props": {
+        "selected": "number",
+        "period": "string",
+        "currency": "string",
+        "ariaLabel": "string",
+        "cards": "PlanCard[]",
+        "className": "string",
+        "onSelect": "(index: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

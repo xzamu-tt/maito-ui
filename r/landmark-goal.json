@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "landmark-goal",
+  "type": "registry:component",
+  "title": "Landmark Goal",
+  "description": "A goal meter for React where a landmark silhouette sharpens out of a violet haze as the saved amount grows.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/landmark-goal/LandmarkGoal.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/landmark-goal/LandmarkGoal.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState, type KeyboardEvent } from \"react\";\nimport \"./LandmarkGoal.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-landmark-goal\";\n\nexport type LandmarkGoalShape = \"tower\" | \"peak\" | \"home\";\n\nexport type LandmarkGoalProps = {\n  /** The landmark that sharpens out of the haze as the goal fills. */\n  landmark?: LandmarkGoalShape;\n  /** Target amount. */\n  goal?: number;\n  /** How many contributions from `amounts` have been made. */\n  count?: number;\n  /** Contribution amounts, in order. The sum is capped at the goal. */\n  amounts?: number[];\n  /** Currency symbol before amounts. */\n  currency?: string;\n  ariaLabel?: string;\n  className?: string;\n};\n\n/* landmarks drawn in a 100 × 160 box, base at y = 160 */\nconst LANDMARKS: Record<LandmarkGoalShape, { name: string; d: string }> = {\n  tower: {\n    name: \"Trip goal\",\n    d: \"M50,0 L52,16 L55,44 L60,72 L63,84 L69,84 L69,89 L65,89 L71,110 L81,138 L92,160 L74,160 C70,147 61,138 50,138 C39,138 30,147 26,160 L8,160 L19,138 L29,110 L35,89 L31,89 L31,84 L37,84 L40,72 L45,44 L48,16 Z\",\n  },\n  peak: {\n    name: \"Summit goal\",\n    d: \"M-6,160 L18,104 L28,112 L52,34 L60,46 L66,40 L106,160 Z\",\n  },\n  home: {\n    name: \"Home goal\",\n    d: \"M6,160 L6,96 L50,56 L66,70 L66,60 L76,60 L76,79 L94,96 L94,160 Z\",\n  },\n};\n\nconst DEFAULT_AMOUNTS = [2500, 1800, 3000, 1200, 2200, 900, 1600, 2400, 1500, 1300, 800, 1500, 1200, 800, 1500, 1200];\nconst VIEW = \"-10 -6 120 170\";\nconst SPRING = \"cubic-bezier(.34,1.56,.64,1)\";\nconst FEEDBACK = \"cubic-bezier(.22,1,.36,1)\";\n\nexport function LandmarkGoal({\n  landmark = \"tower\",\n  goal = 25000,\n  count = 10,\n  amounts = DEFAULT_AMOUNTS,\n  currency = \"$\",\n  ariaLabel = \"\",\n  className = \"\",\n}: LandmarkGoalProps) {\n  const uid = \"lg\" + useId().replace(/[^a-zA-Z0-9]/g, \"\");\n  const L = LANDMARKS[landmark] ?? LANDMARKS.tower;\n  const target = Math.max(1, goal);\n\n  let total = 0;\n  for (const a of amounts.slice(0, Math.max(0, Math.round(count)))) total = Math.min(target, total + Math.max(0, a));\n  const p = total / target;\n  const done = p >= 1;\n\n  const money = (n: number) => currency + Math.round(n).toLocaleString(\"en-US\");\n\n  const [shown, setShown] = useState(total);\n  const [peek, setPeek] = useState(false);\n  const [live, setLive] = useState(\"\");\n  const pulseRef = useRef<HTMLDivElement>(null);\n  const prev = useRef(total);\n  const shownRef = useRef(total);\n  const raf = useRef(0);\n\n  useEffect(() => {\n    const from = prev.current;\n    if (from === total) return;\n    prev.current = total;\n    setLive(done ? `Goal reached, ${money(total)}` : `${money(total)} of ${money(target)}`);\n    cancelAnimationFrame(raf.current);\n    if (typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      shownRef.current = total;\n      setShown(total);\n      return;\n    }\n\n    /* the number rolls from wherever it is */\n    const start = shownRef.current, t0 = performance.now();\n    const step = (t: number) => {\n      const k = Math.min(1, (t - t0) / 700);\n      shownRef.current = start + (total - start) * (1 - Math.pow(1 - k, 4));\n      setShown(shownRef.current);\n      if (k < 1) raf.current = requestAnimationFrame(step);\n    };\n    raf.current = requestAnimationFrame(step);\n\n    /* signature: dip, spring up past rest, settle. Starts from the live transform. */\n    const el = pulseRef.current;\n    if (el?.animate) {\n      const now = getComputedStyle(el).transform;\n      el.getAnimations().forEach((a) => a.cancel());\n      const up = total > from;\n      const peak = done ? \"translateY(-6px) scale(1.07)\" : up ? \"translateY(-3px) scale(1.035)\" : \"scale(1.01)\";\n      el.animate(\n        [\n          { transform: now === \"none\" ? \"translateY(0) scale(1)\" : now, easing: FEEDBACK },\n          { transform: up ? \"translateY(2px) scale(.96)\" : \"translateY(1px) scale(.98)\", offset: 0.2, easing: SPRING },\n          { transform: peak, offset: 0.62, easing: \"ease-in-out\" },\n          { transform: \"translateY(0) scale(1)\" },\n        ],\n        { duration: done ? 900 : 760 },\n      );\n    }\n  }, [total, target]);\n\n  useEffect(() => () => cancelAnimationFrame(raf.current), []);\n\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    if (e.key !== \"Enter\" && e.key !== \" \") return;\n    e.preventDefault();\n    if (!e.repeat) setPeek(true);\n  };\n  const release = () => setPeek(false);\n\n  const shape = (cls: string, fill: string) => (\n    <svg className={`${P}-shape ${P}-${cls}`} viewBox={VIEW} aria-hidden=\"true\">\n      <path d={L.d} fill={fill} />\n    </svg>\n  );\n\n  return (\n    <div\n      className={`${P} ${className}`.trim()}\n      data-done={done}\n      data-peek={peek}\n      tabIndex={0}\n      role=\"meter\"\n      aria-label={ariaLabel || L.name}\n      aria-valuemin={0}\n      aria-valuemax={target}\n      aria-valuenow={total}\n      aria-valuetext={`${money(total)} of ${money(target)}`}\n      style={{\n        [\"--lg-fog-o\" as string]: Math.pow(1 - p, 1.4).toFixed(3),\n        [\"--lg-sharp-o\" as string]: Math.pow(p, 1.3).toFixed(3),\n        [\"--lg-blur\" as string]: `${((1 - p) * 7).toFixed(2)}px`,\n      }}\n      onKeyDown={onKey}\n      onKeyUp={release}\n      onBlur={release}\n      onPointerDown={() => setPeek(true)}\n      onPointerUp={release}\n      onPointerCancel={release}\n      onPointerLeave={release}\n    >\n      <div className={`${P}-lift`}>\n        <div className={`${P}-pulse`} ref={pulseRef}>\n          {shape(\"fog\", \"currentColor\")}\n          {shape(\"sharp\", \"currentColor\")}\n          <svg className={`${P}-shape ${P}-aurora`} viewBox={VIEW} aria-hidden=\"true\">\n            <defs>\n              <linearGradient id={`${uid}a`} x1=\"0.2\" y1=\"-0.12\" x2=\"0.8\" y2=\"1\">\n                <stop offset=\"0\" className={`${P}-a0`} />\n                <stop offset=\".22\" className={`${P}-a1`} />\n                <stop offset=\".62\" className={`${P}-a2`} />\n                <stop offset=\"1\" className={`${P}-a3`} />\n              </linearGradient>\n            </defs>\n            <path d={L.d} fill={`url(#${uid}a)`} />\n          </svg>\n        </div>\n      </div>\n      <div className={`${P}-read`} aria-hidden=\"true\">\n        <span className={`${P}-num`}>{money(shown)}</span>\n        <span className={`${P}-of`}>of {money(target)}</span>\n      </div>\n      <span className={`${P}-sr`} aria-live=\"polite\">{live}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/landmark-goal/LandmarkGoal.css",
+      "type": "registry:file",
+      "target": "@components/maito/landmark-goal/LandmarkGoal.css",
+      "content": ".maito-landmark-goal {\n  --lg-bg: var(--maito-surface, #ffffff);\n  --lg-ink: var(--maito-ink, #121016);\n  --lg-ink-2: var(--maito-ink-2, #6e6880);\n  --lg-line: var(--maito-line, rgba(18,16,22,.08));\n  --lg-haze: var(--maito-haze, #dccbf8);\n  --lg-accent: var(--maito-accent, #8f3df2);\n  --lg-indigo: var(--maito-indigo, #6b4cf6);\n  --lg-orchid: var(--maito-orchid, #b25cf0);\n  --lg-fog-o: 1;\n  --lg-sharp-o: 0;\n  --lg-blur: 7px;\n  --lg-feedback: cubic-bezier(.22, 1, .36, 1);\n  --lg-spring: cubic-bezier(.34, 1.56, .64, 1);\n  position: relative;\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 18px;\n  width: 220px;\n  max-width: 100%;\n  padding: 28px 16px 20px;\n  border: 1px solid var(--lg-line);\n  border-radius: 16px;\n  background: var(--lg-bg);\n  box-shadow: 0 1px 2px rgba(59,36,102,.08), 0 10px 28px -10px rgba(59,36,102,.22);\n  color: var(--lg-ink);\n  font-family: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  outline: none;\n  user-select: none;\n  -webkit-user-select: none;\n  touch-action: manipulation;\n  cursor: pointer;\n}\n.maito-landmark-goal:focus-visible {\n  outline: 2px solid var(--lg-accent);\n  outline-offset: 2px;\n}\n\n/* hover whispers, press commits, release springs back */\n.maito-landmark-goal-lift {\n  width: 150px;\n  max-width: 100%;\n  transform-origin: 50% 100%;\n  transition: transform .44s var(--lg-spring);\n}\n.maito-landmark-goal:hover .maito-landmark-goal-lift { transform: translateY(-2px); }\n.maito-landmark-goal[data-peek=\"true\"] .maito-landmark-goal-lift {\n  transform: scale(.97);\n  transition: transform .14s var(--lg-feedback);\n}\n.maito-landmark-goal-pulse {\n  position: relative;\n  aspect-ratio: 120 / 170;\n  transform-origin: 50% 100%;\n}\n.maito-landmark-goal-shape {\n  position: absolute;\n  inset: 0;\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n\n/* the haze thins while the silhouette sharpens, just after the dip */\n.maito-landmark-goal-fog {\n  color: var(--lg-haze);\n  filter: blur(7px);\n  opacity: var(--lg-fog-o);\n  transition: opacity .8s ease-in-out .12s;\n}\n.maito-landmark-goal-sharp {\n  color: var(--lg-ink);\n  filter: blur(var(--lg-blur));\n  opacity: var(--lg-sharp-o);\n  transition: opacity .8s ease-in-out .12s, filter .8s ease-in-out .12s;\n}\n.maito-landmark-goal[data-peek=\"true\"] .maito-landmark-goal-fog {\n  opacity: 0;\n  transition: opacity .18s var(--lg-feedback);\n}\n.maito-landmark-goal[data-peek=\"true\"] .maito-landmark-goal-sharp {\n  filter: blur(0);\n  opacity: 1;\n  transition: opacity .18s var(--lg-feedback), filter .18s var(--lg-feedback);\n}\n\n/* aurora only when the goal is reached */\n.maito-landmark-goal-aurora {\n  opacity: 0;\n  transition: opacity .3s var(--lg-feedback);\n}\n.maito-landmark-goal[data-done=\"true\"] .maito-landmark-goal-aurora {\n  opacity: 1;\n  transition: opacity .7s ease-in-out .2s;\n}\n.maito-landmark-goal-a0 { stop-color: var(--lg-bg); }\n.maito-landmark-goal-a1 { stop-color: var(--lg-haze); }\n.maito-landmark-goal-a2 { stop-color: var(--lg-orchid); }\n.maito-landmark-goal-a3 { stop-color: var(--lg-indigo); }\n\n.maito-landmark-goal-read {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  font-variant-numeric: tabular-nums;\n  pointer-events: none;\n}\n.maito-landmark-goal-num {\n  font-size: 28px;\n  font-weight: 600;\n  line-height: 1.15;\n}\n.maito-landmark-goal-of {\n  font-size: 14px;\n  line-height: 1.4;\n  color: var(--lg-ink-2);\n}\n.maito-landmark-goal-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-landmark-goal-lift,\n  .maito-landmark-goal-fog,\n  .maito-landmark-goal-sharp,\n  .maito-landmark-goal-aurora,\n  .maito-landmark-goal[data-peek=\"true\"] .maito-landmark-goal-lift,\n  .maito-landmark-goal[data-peek=\"true\"] .maito-landmark-goal-fog,\n  .maito-landmark-goal[data-peek=\"true\"] .maito-landmark-goal-sharp,\n  .maito-landmark-goal[data-done=\"true\"] .maito-landmark-goal-aurora { transition: none; }\n  .maito-landmark-goal:hover .maito-landmark-goal-lift,\n  .maito-landmark-goal[data-peek=\"true\"] .maito-landmark-goal-lift { transform: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "progress",
+    "meter",
+    "goal",
+    "svg",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/landmark-goal\n\n```tsx\nimport { LandmarkGoal } from \"@/components/maito/landmark-goal/LandmarkGoal\";\n\n<LandmarkGoal />\n```\n\nProps:\n\n- `landmark` (`LandmarkGoalShape`): Shape that sharpens out of the haze. One of: tower, peak, home.\n- `count` (`number`): How many contributions have been made. From 0 to 16.\n- `goal` (`number`): Target amount. From 10000 to 50000.\n- `currency` (`string`): Symbol before amounts. Up to 3 characters.\n- `amounts` (`number[]`): Contribution amounts, in order. The sum is capped at the goal.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/landmark-goal",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/landmark-goal.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the landmark silhouette and its amount, restyled light and purple, with one dip-and-spring motion on each change.",
+    "api": {
+      "export": "LandmarkGoal",
+      "files": [
+        "LandmarkGoal.tsx",
+        "LandmarkGoal.css"
+      ],
+      "props": {
+        "landmark": "LandmarkGoalShape",
+        "count": "number",
+        "goal": "number",
+        "currency": "string",
+        "amounts": "number[]",
+        "ariaLabel": "string",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dot-rail-progress",
+  "type": "registry:component",
+  "title": "Dot Rail Progress",
+  "description": "A step progress rail for React: a row of dots on a thin line, where the line and dots fill up to the step you press.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/dot-rail-progress/DotRailProgress.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/dot-rail-progress/DotRailProgress.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport \"./DotRailProgress.css\";\nimport \"../maito-tokens.css\";\n\nexport interface DotRailProgressProps {\n  /** Number of steps on the rail, from 2 to 12. */\n  steps?: number;\n  /** Steps done so far, from 0 to the step count. */\n  done?: number;\n  className?: string;\n}\n\nconst clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));\nconst STAGGER = 40;\n\nexport function DotRailProgress({ steps = 6, done = 3, className }: DotRailProgressProps) {\n  const total = clamp(Math.round(steps), 2, 12);\n  const start = clamp(Math.round(done), 0, total);\n  /* `from` is the count before the last change: it sets the stagger of the dots in between. */\n  const [pos, setPos] = useState({ picked: start, from: start });\n  const [said, setSaid] = useState(\"\");\n  const first = useRef(true);\n\n  /* A new done count from the outside travels the rail like a click does. */\n  useEffect(() => {\n    if (first.current) {\n      first.current = false;\n      return;\n    }\n    setPos((p) => ({ picked: start, from: Math.min(p.picked, total) }));\n  }, [start, total]);\n\n  const picked = Math.min(pos.picked, total);\n  const from = Math.min(pos.from, total);\n  const span = Math.abs(picked - from);\n  const fill = Math.max(0, picked - 1) / (total - 1);\n\n  const choose = (i: number) => {\n    /* Pressing the head step again takes one step back, so zero is reachable. */\n    const next = i === picked ? i - 1 : i;\n    setPos({ picked: next, from: picked });\n    setSaid(`${next} of ${total} done`);\n  };\n\n  const style = {\n    \"--drp-n\": total,\n    \"--drp-f\": fill,\n    \"--drp-t\": `${260 + span * STAGGER}ms`,\n  } as CSSProperties;\n\n  return (\n    <div\n      className={[\"maito-dot-rail-progress\", className].filter(Boolean).join(\" \")}\n      role=\"group\"\n      aria-label=\"Progress steps\"\n      style={style}\n    >\n      <span className=\"maito-dot-rail-progress-track\" aria-hidden=\"true\">\n        <span className=\"maito-dot-rail-progress-fill\" />\n      </span>\n      {Array.from({ length: total }, (_, k) => {\n        const i = k + 1;\n        const head = i === picked;\n        const state = head ? \"head\" : i < picked ? \"done\" : \"todo\";\n        /* Forward: dots fill one after another up to the head. Back: they empty from the old head down. */\n        const forward = picked > from;\n        const inRange = forward ? i > from && i <= picked : i > picked && i <= from;\n        const delay = inRange ? (forward ? i - from - 1 : from - i) * STAGGER : !forward && head ? span * STAGGER : 0;\n        return (\n          <button\n            key={i}\n            type=\"button\"\n            className={`maito-dot-rail-progress-step maito-dot-rail-progress-${state}`}\n            aria-label={`Step ${i}, ${state === \"todo\" ? \"to do\" : \"done\"}`}\n            aria-current={head ? \"step\" : undefined}\n            style={{ \"--drp-d\": `${delay}ms` } as CSSProperties}\n            onClick={() => choose(i)}\n          >\n            <span className=\"maito-dot-rail-progress-dot\" aria-hidden=\"true\">\n              <span className=\"maito-dot-rail-progress-core\" />\n              <span className=\"maito-dot-rail-progress-aura\" />\n            </span>\n            {head && span > 0 ? (\n              <span key={`${from}-${picked}`} className=\"maito-dot-rail-progress-ring\" aria-hidden=\"true\" />\n            ) : null}\n          </button>\n        );\n      })}\n      <span className=\"maito-dot-rail-progress-sr\" aria-live=\"polite\">\n        {said}\n      </span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/dot-rail-progress/DotRailProgress.css",
+      "type": "registry:file",
+      "target": "@components/maito/dot-rail-progress/DotRailProgress.css",
+      "content": ".maito-dot-rail-progress {\n  --drp-bg: var(--maito-surface, #ffffff);\n  --drp-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --drp-haze: var(--maito-haze, #dccbf8);\n  --drp-accent: var(--maito-accent, #8f3df2);\n  --drp-indigo: var(--maito-indigo, #6b4cf6);\n  --drp-orchid: var(--maito-orchid, #b25cf0);\n  --drp-n: 6;\n  --drp-f: 0;\n  --drp-t: 260ms;\n  --drp-d: 0ms;\n  position: relative;\n  display: flex;\n  box-sizing: border-box;\n  width: 100%;\n  max-width: calc(var(--drp-n) * 56px);\n  margin: 0 auto;\n}\n\n/* The track runs between the centres of the first and last dot. */\n.maito-dot-rail-progress-track {\n  position: absolute;\n  top: 50%;\n  left: calc(50% / var(--drp-n));\n  right: calc(50% / var(--drp-n));\n  height: 2px;\n  margin-top: -1px;\n  border-radius: 999px;\n  background: var(--drp-line);\n  pointer-events: none;\n}\n\n.maito-dot-rail-progress-fill {\n  position: absolute;\n  inset: 0;\n  border-radius: 999px;\n  background: var(--drp-accent);\n  transform: scaleX(var(--drp-f));\n  transform-origin: 0 50%;\n  transition: transform var(--drp-t) cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-dot-rail-progress-step {\n  position: relative;\n  flex: 1 1 0;\n  min-width: 0;\n  height: 44px;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: none;\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n  outline: none;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n.maito-dot-rail-progress-step:hover {\n  transform: translateY(-1px);\n}\n\n/* Press commits: the dot pulls in before it springs out as the new head. */\n.maito-dot-rail-progress-step:active {\n  transform: scale(0.82);\n  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-dot-rail-progress-dot {\n  position: relative;\n  width: 14px;\n  height: 14px;\n  box-sizing: border-box;\n  border-radius: 999px;\n  border: 1px solid var(--drp-line);\n  background: var(--drp-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);\n  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--drp-d);\n}\n\n.maito-dot-rail-progress-head .maito-dot-rail-progress-dot {\n  transform: scale(1.45);\n  transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--drp-d);\n}\n\n.maito-dot-rail-progress-core,\n.maito-dot-rail-progress-aura {\n  position: absolute;\n  inset: -1px;\n  border-radius: 999px;\n  opacity: 0;\n  transform: scale(0.4);\n  transition:\n    transform 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--drp-d),\n    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--drp-d);\n}\n\n.maito-dot-rail-progress-core {\n  background: var(--drp-accent);\n}\n\n/* Aurora: only on the head step. */\n.maito-dot-rail-progress-aura {\n  background: linear-gradient(\n    140deg,\n    var(--drp-bg) 0%,\n    var(--drp-haze) 26%,\n    var(--drp-orchid) 62%,\n    var(--drp-indigo) 100%\n  );\n  box-shadow:\n    0 1px 2px rgba(59, 36, 102, 0.08),\n    0 6px 14px -6px rgba(59, 36, 102, 0.45);\n}\n\n.maito-dot-rail-progress-done .maito-dot-rail-progress-core,\n.maito-dot-rail-progress-head .maito-dot-rail-progress-core,\n.maito-dot-rail-progress-head .maito-dot-rail-progress-aura {\n  opacity: 1;\n  transform: scale(1);\n}\n\n/* Follow-through: one ring leaves the head when it lands. */\n.maito-dot-rail-progress-ring {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 20px;\n  height: 20px;\n  margin: -10px 0 0 -10px;\n  box-sizing: border-box;\n  border-radius: 999px;\n  border: 1.5px solid var(--drp-orchid);\n  opacity: 0;\n  pointer-events: none;\n  animation: maito-dot-rail-progress-ring 700ms ease-in-out calc(var(--drp-d) + 120ms) both;\n}\n\n@keyframes maito-dot-rail-progress-ring {\n  0% {\n    opacity: 0;\n    transform: scale(0.7);\n  }\n  25% {\n    opacity: 0.7;\n  }\n  100% {\n    opacity: 0;\n    transform: scale(2.1);\n  }\n}\n\n.maito-dot-rail-progress-step:focus-visible .maito-dot-rail-progress-dot {\n  outline: 2px solid var(--drp-accent);\n  outline-offset: 3px;\n}\n\n.maito-dot-rail-progress-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-dot-rail-progress-fill,\n  .maito-dot-rail-progress-step,\n  .maito-dot-rail-progress-step:active,\n  .maito-dot-rail-progress-dot,\n  .maito-dot-rail-progress-head .maito-dot-rail-progress-dot,\n  .maito-dot-rail-progress-core,\n  .maito-dot-rail-progress-aura {\n    transition: none;\n  }\n\n  .maito-dot-rail-progress-step:hover,\n  .maito-dot-rail-progress-step:active {\n    transform: none;\n  }\n\n  .maito-dot-rail-progress-ring {\n    display: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "progress",
+    "steps"
+  ],
+  "docs": "Live: https://maito.dev/components/dot-rail-progress\n\n```tsx\nimport { DotRailProgress } from \"@/components/maito/dot-rail-progress/DotRailProgress\";\n\n<DotRailProgress />\n```\n\nProps:\n\n- `steps` (`number`): Number of steps on the rail. From 2 to 12.\n- `done` (`number`): Steps finished so far. From 0 to 12.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/dot-rail-progress",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/dot-rail-progress.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the dot rail alone, in the light purple base style, with a staggered fill and a spring landing on the head step.",
+    "api": {
+      "export": "DotRailProgress",
+      "files": [
+        "DotRailProgress.tsx",
+        "DotRailProgress.css"
+      ],
+      "props": {
+        "steps": "number",
+        "done": "number",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

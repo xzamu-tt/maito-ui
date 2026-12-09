@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kickoff-checklist",
+  "type": "registry:component",
+  "title": "Kickoff Checklist",
+  "description": "A setup checklist for React whose circles bloom into an aurora tick while a line strikes through the finished step.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/kickoff-checklist/KickoffChecklist.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/kickoff-checklist/KickoffChecklist.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState, type KeyboardEvent } from \"react\";\nimport \"./KickoffChecklist.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-kickoff-checklist-\";\n\n/* simulated data */\nconst STEPS = [\"Create profile\", \"Connect calendar\", \"Invite team\", \"First project\", \"Turn on alerts\"];\nconst TOTAL = STEPS.length;\n\nexport interface KickoffChecklistProps {\n  /** Show every step or only the next one. */\n  mode?: \"list\" | \"next\";\n  /** Steps already done when it loads. */\n  done?: number;\n}\n\nexport function KickoffChecklist({ mode = \"list\", done: doneProp = 2 }: KickoffChecklistProps) {\n  const init = (n: number) => STEPS.map((_, i) => i < Math.max(0, Math.min(TOTAL, Math.round(n))));\n  const [checked, setChecked] = useState(() => init(doneProp));\n  const [seen, setSeen] = useState(doneProp);\n  if (seen !== doneProp) { setSeen(doneProp); setChecked(init(doneProp)); }\n  const [rove, setRove] = useState(0);\n  const rowRefs = useRef<(HTMLButtonElement | null)[]>([]);\n\n  const n = checked.filter(Boolean).length;\n  const next = checked.indexOf(false);\n  const compact = mode === \"next\";\n  // In the next view the last step stays on screen once everything is ticked.\n  const only = next < 0 ? TOTAL - 1 : next;\n  const visible = STEPS.map((_, i) => i).filter((i) => !compact || i === only);\n  const focusIdx = visible.includes(rove) ? rove : visible[0];\n\n  const toggle = (i: number) => setChecked((c) => c.map((v, k) => (k === i ? !v : v)));\n  const move = (i: number) => { setRove(i); rowRefs.current[i]?.focus(); };\n  const onKey = (e: KeyboardEvent) => {\n    const k = visible.indexOf(focusIdx);\n    if (k < 0) return;\n    const d = ({ ArrowDown: 1, ArrowUp: -1 } as Record<string, number>)[e.key];\n    if (d) { e.preventDefault(); move(visible[(k + d + visible.length) % visible.length]); }\n    else if (e.key === \"Home\") { e.preventDefault(); move(visible[0]); }\n    else if (e.key === \"End\") { e.preventDefault(); move(visible[visible.length - 1]); }\n  };\n\n  return (\n    <div className={P + \"root\" + (compact ? \" \" + P + \"compact\" : \"\")}>\n      <ul className={P + \"steps\"} aria-label=\"Setup steps\" onKeyDown={onKey}>\n        {STEPS.map((text, i) => (\n          <li key={text} className={P + \"item\"} hidden={!visible.includes(i)}>\n            <button\n              ref={(el) => { rowRefs.current[i] = el; }}\n              type=\"button\"\n              className={P + \"step\"}\n              role=\"checkbox\"\n              aria-checked={checked[i]}\n              tabIndex={i === focusIdx ? 0 : -1}\n              onClick={() => { setRove(i); toggle(i); }}\n            >\n              <span className={P + \"circ\"} aria-hidden=\"true\">\n                <span className={P + \"fill\"} />\n                <svg className={P + \"tick\"} viewBox=\"0 0 10 10\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.8\" strokeLinecap=\"round\" strokeLinejoin=\"round\"><path d=\"M2 5.2 4.2 7.4 8 2.8\" /></svg>\n              </span>\n              <span className={P + \"txt\"}>{text}</span>\n            </button>\n          </li>\n        ))}\n      </ul>\n      <p className={P + \"live\"} aria-live=\"polite\">{n === TOTAL ? \"All set\" : `${n} of ${TOTAL} done`}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/kickoff-checklist/KickoffChecklist.css",
+      "type": "registry:file",
+      "target": "@components/maito/kickoff-checklist/KickoffChecklist.css",
+      "content": ".maito-kickoff-checklist-root {\n  --kc-bg: var(--maito-surface, #ffffff);\n  --kc-ink: var(--maito-ink, #121016);\n  --kc-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --kc-haze: var(--maito-haze, #dccbf8);\n  --kc-accent: var(--maito-accent, #8f3df2);\n  --kc-indigo: var(--maito-indigo, #6b4cf6);\n  --kc-orchid: var(--maito-orchid, #b25cf0);\n  --kc-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --kc-feedback: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  box-sizing: border-box;\n  width: 320px;\n  max-width: 100%;\n  color: var(--kc-ink);\n  font: inherit;\n  font-size: 15px;\n  font-weight: 500;\n  line-height: 1.3;\n  letter-spacing: -0.01em;\n}\n\n.maito-kickoff-checklist-steps {\n  box-sizing: border-box;\n  list-style: none;\n  margin: 0;\n  padding: 6px;\n  border: 1px solid var(--kc-line);\n  border-radius: 16px;\n  background: var(--kc-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n}\n.maito-kickoff-checklist-item { margin: 0; padding: 0; }\n.maito-kickoff-checklist-item[hidden] { display: none; }\n\n.maito-kickoff-checklist-step {\n  box-sizing: border-box;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  min-height: 44px;\n  margin: 0;\n  padding: 8px 12px;\n  border: 0;\n  border-radius: 999px;\n  background: none;\n  color: inherit;\n  font: inherit;\n  letter-spacing: inherit;\n  text-align: left;\n  cursor: pointer;\n  touch-action: manipulation;\n  -webkit-tap-highlight-color: transparent;\n  /* release: springs back */\n  transition: transform 420ms var(--kc-spring);\n}\n.maito-kickoff-checklist-step:active { transform: scale(.97); transition: transform 140ms var(--kc-feedback); }\n.maito-kickoff-checklist-step:focus-visible { outline: 2px solid var(--kc-accent); outline-offset: -2px; }\n\n/* the circle: hairline ring at rest, aurora when ticked */\n.maito-kickoff-checklist-circ {\n  position: relative;\n  flex: none;\n  display: grid;\n  place-items: center;\n  width: 22px;\n  height: 22px;\n  border-radius: 999px;\n  box-shadow: inset 0 0 0 1.5px var(--kc-haze);\n  color: var(--kc-bg);\n  transition: transform 460ms var(--kc-spring);\n}\n.maito-kickoff-checklist-step:hover .maito-kickoff-checklist-circ { transform: translateY(-1px); }\n/* anticipation: the ring dips in before the fill blooms */\n.maito-kickoff-checklist-step:active .maito-kickoff-checklist-circ { transform: scale(.84); transition: transform 140ms var(--kc-feedback); }\n\n.maito-kickoff-checklist-fill {\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  background: radial-gradient(circle at 28% 22%, var(--kc-bg) 0%, var(--kc-haze) 26%, var(--kc-orchid) 62%, var(--kc-indigo) 100%);\n  box-shadow: 0 2px 6px -1px rgba(59, 36, 102, .35);\n  opacity: 0;\n  transform: scale(.3);\n  transition: transform 180ms var(--kc-feedback), opacity 160ms var(--kc-feedback);\n}\n.maito-kickoff-checklist-tick {\n  position: relative;\n  width: 11px;\n  height: 11px;\n  opacity: 0;\n  transform: scale(.3) rotate(-28deg);\n  transition: transform 160ms var(--kc-feedback), opacity 120ms var(--kc-feedback);\n}\n.maito-kickoff-checklist-step[aria-checked=\"true\"] .maito-kickoff-checklist-fill {\n  opacity: 1;\n  transform: scale(1);\n  transition: transform 460ms var(--kc-spring), opacity 160ms var(--kc-feedback);\n}\n/* follow-through: the tick lands a beat after the fill */\n.maito-kickoff-checklist-step[aria-checked=\"true\"] .maito-kickoff-checklist-tick {\n  opacity: 1;\n  transform: scale(1) rotate(0deg);\n  transition: transform 420ms var(--kc-spring) 50ms, opacity 140ms var(--kc-feedback) 50ms;\n}\n\n/* the label eases back and a line strikes through it */\n.maito-kickoff-checklist-txt {\n  position: relative;\n  min-width: 0;\n  overflow-wrap: anywhere;\n  transition: opacity 600ms ease-in-out;\n}\n.maito-kickoff-checklist-txt::after {\n  content: \"\";\n  position: absolute;\n  left: -2px;\n  right: -2px;\n  top: 50%;\n  height: 1.5px;\n  margin-top: -0.5px;\n  border-radius: 999px;\n  background: currentColor;\n  transform: scaleX(0);\n  transform-origin: 0 50%;\n  transition: transform 180ms var(--kc-feedback);\n}\n.maito-kickoff-checklist-step[aria-checked=\"true\"] .maito-kickoff-checklist-txt { opacity: .45; }\n.maito-kickoff-checklist-step[aria-checked=\"true\"] .maito-kickoff-checklist-txt::after {\n  transform: scaleX(1);\n  transition: transform 520ms var(--kc-feedback) 90ms;\n}\n\n/* next view: the single step arrives */\n.maito-kickoff-checklist-compact .maito-kickoff-checklist-step { animation: maito-kickoff-checklist-in 460ms var(--kc-spring) both; }\n@keyframes maito-kickoff-checklist-in {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n.maito-kickoff-checklist-live {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-kickoff-checklist-step,\n  .maito-kickoff-checklist-circ,\n  .maito-kickoff-checklist-fill,\n  .maito-kickoff-checklist-tick,\n  .maito-kickoff-checklist-txt,\n  .maito-kickoff-checklist-txt::after { transition: none !important; animation: none !important; }\n  .maito-kickoff-checklist-step:active,\n  .maito-kickoff-checklist-step:active .maito-kickoff-checklist-circ,\n  .maito-kickoff-checklist-step:hover .maito-kickoff-checklist-circ { transform: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "checklist",
+    "checkbox",
+    "onboarding",
+    "steps"
+  ],
+  "docs": "Live: https://maito.dev/components/kickoff-checklist\n\n```tsx\nimport { KickoffChecklist } from \"@/components/maito/kickoff-checklist/KickoffChecklist\";\n\n<KickoffChecklist />\n```\n\nProps:\n\n- `mode` (`\"next\" | \"list\"`): Show every step or only the next one. One of: list, next.\n- `done` (`number`): Steps already done when it loads. From 0 to 5.\n",
+  "meta": {
+    "url": "https://maito.dev/components/kickoff-checklist",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/kickoff-checklist.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the checklist alone in the light purple base style, with a crafted tick motion; the scoreboard, progress bar, title and the title prop are gone.",
+    "api": {
+      "export": "KickoffChecklist",
+      "files": [
+        "KickoffChecklist.tsx",
+        "KickoffChecklist.css"
+      ],
+      "props": {
+        "mode": "\"next\" | \"list\"",
+        "done": "number"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

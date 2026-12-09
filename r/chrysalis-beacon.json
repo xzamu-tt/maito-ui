@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chrysalis-beacon",
+  "type": "registry:component",
+  "title": "Chrysalis Beacon",
+  "description": "A hint beacon for React: a small white dot that hatches a hint card when you press it.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/chrysalis-beacon/ChrysalisBeacon.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/chrysalis-beacon/ChrysalisBeacon.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState } from \"react\";\nimport type { CSSProperties } from \"react\";\nimport \"./ChrysalisBeacon.css\";\nimport \"../maito-tokens.css\";\n\nexport type BeaconSize = \"compact\" | \"regular\" | \"large\";\n\nexport type ChrysalisBeaconProps = {\n  title?: string;\n  body?: string;\n  size?: BeaconSize;\n  /** Called the first time the hint opens. */\n  onSeen?: () => void;\n  className?: string;\n  style?: CSSProperties;\n};\n\nconst p = \"maito-chrysalis-beacon\";\n\nexport function ChrysalisBeacon({\n  title = \"Shared folder\",\n  body = \"Files here are visible to your team.\",\n  size = \"regular\",\n  onSeen = undefined,\n  className = \"\",\n  style = undefined,\n}: ChrysalisBeaconProps) {\n  const id = useId();\n  const rootRef = useRef<HTMLSpanElement>(null);\n  const [open, setOpen] = useState(false);\n  const [seen, setSeen] = useState(false);\n\n  const toggle = () => {\n    if (!open && !seen) {\n      setSeen(true);\n      onSeen?.();\n    }\n    setOpen(!open);\n  };\n\n  useEffect(() => {\n    if (!open) return;\n    const onDown = (e: PointerEvent) => {\n      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);\n    };\n    document.addEventListener(\"pointerdown\", onDown);\n    return () => document.removeEventListener(\"pointerdown\", onDown);\n  }, [open]);\n\n  return (\n    <span\n      ref={rootRef}\n      className={className ? `${p}-root ${className}` : `${p}-root`}\n      data-size={size}\n      data-open={open || undefined}\n      data-seen={seen || undefined}\n      style={style}\n      onKeyDown={(e) => {\n        if (e.key === \"Escape\" && open) {\n          e.stopPropagation();\n          setOpen(false);\n        }\n      }}\n    >\n      <button\n        type=\"button\"\n        className={`${p}-dot`}\n        aria-label={`Hint: ${title}`}\n        aria-expanded={open}\n        aria-controls={`${id}-card`}\n        onClick={toggle}\n      >\n        <span className={`${p}-core`} aria-hidden=\"true\" />\n        <span className={`${p}-aurora`} aria-hidden=\"true\" />\n      </button>\n      <span id={`${id}-card`} className={`${p}-card`} role=\"note\" aria-hidden={!open}>\n        <span className={`${p}-title`}>{title}</span>\n        {body && <span className={`${p}-body`}>{body}</span>}\n      </span>\n      <span className={`${p}-sr`} aria-live=\"polite\">\n        {open ? `${title}. ${body}` : \"\"}\n      </span>\n    </span>\n  );\n}\n\nexport default ChrysalisBeacon;\n"
+    },
+    {
+      "path": "components/chrysalis-beacon/ChrysalisBeacon.css",
+      "type": "registry:file",
+      "target": "@components/maito/chrysalis-beacon/ChrysalisBeacon.css",
+      "content": ".maito-chrysalis-beacon-root {\n  --cb-bg: var(--maito-surface, #ffffff);\n  --cb-ink: var(--maito-ink, #121016);\n  --cb-ink-2: var(--maito-ink-2, #6e6880);\n  --cb-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --cb-haze: var(--maito-haze, #dccbf8);\n  --cb-accent: var(--maito-accent, #8f3df2);\n  --cb-indigo: var(--maito-indigo, #6b4cf6);\n  --cb-orchid: var(--maito-orchid, #b25cf0);\n  --cb-d: 32px;\n  --cb-w: 240px;\n  --cb-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --cb-out: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  display: inline-flex;\n  font-family: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  -webkit-font-smoothing: antialiased;\n}\n.maito-chrysalis-beacon-root[data-size=\"compact\"] { --cb-d: 24px; --cb-w: 208px; }\n.maito-chrysalis-beacon-root[data-size=\"large\"] { --cb-d: 40px; --cb-w: 272px; }\n\n/* the beacon */\n.maito-chrysalis-beacon-dot {\n  position: relative;\n  display: grid;\n  place-items: center;\n  box-sizing: border-box;\n  width: var(--cb-d);\n  height: var(--cb-d);\n  margin: 0;\n  padding: 0;\n  border: 1px solid var(--cb-line);\n  border-radius: 999px;\n  background: var(--cb-bg);\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 420ms var(--cb-spring);\n}\n.maito-chrysalis-beacon-dot::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  pointer-events: none;\n  transition: opacity 160ms var(--cb-out), transform 160ms var(--cb-out);\n}\n.maito-chrysalis-beacon-dot:hover { transform: translateY(-1px); }\n.maito-chrysalis-beacon-dot:active {\n  transform: scale(.97);\n  transition: transform 140ms var(--cb-out);\n}\n.maito-chrysalis-beacon-dot:active::before { opacity: .45; transform: scale(.9); }\n.maito-chrysalis-beacon-dot:focus-visible {\n  outline: 2px solid var(--cb-accent);\n  outline-offset: 3px;\n}\n\n/* resting core: full when new, small when read */\n.maito-chrysalis-beacon-core,\n.maito-chrysalis-beacon-aurora {\n  grid-area: 1 / 1;\n  border-radius: 999px;\n}\n.maito-chrysalis-beacon-core {\n  width: 37.5%;\n  height: 37.5%;\n  background: var(--cb-accent);\n  transition: transform 700ms ease-in-out, opacity 700ms ease-in-out;\n}\n.maito-chrysalis-beacon-root[data-seen] .maito-chrysalis-beacon-core {\n  transform: scale(.5);\n  opacity: .55;\n}\n.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-core {\n  transform: scale(.2);\n  opacity: 0;\n  transition: transform 160ms var(--cb-out), opacity 160ms var(--cb-out);\n}\n\n/* aurora: only while the hint is open */\n.maito-chrysalis-beacon-aurora {\n  width: 100%;\n  height: 100%;\n  background: linear-gradient(140deg, var(--cb-bg) 4%, var(--cb-haze) 30%, var(--cb-orchid) 64%, var(--cb-indigo) 96%);\n  opacity: 0;\n  transform: scale(.3);\n  transition: transform 180ms var(--cb-out), opacity 180ms var(--cb-out);\n}\n.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-aurora {\n  opacity: 1;\n  transform: scale(1);\n  transition: transform 460ms var(--cb-spring), opacity 160ms var(--cb-out);\n}\n\n/* the hint hatches out of the beacon */\n.maito-chrysalis-beacon-card {\n  position: absolute;\n  top: calc(100% + 12px);\n  left: 50%;\n  display: grid;\n  gap: 4px;\n  box-sizing: border-box;\n  width: min(var(--cb-w), calc(100vw - 32px));\n  margin-left: calc(min(var(--cb-w), calc(100vw - 32px)) / -2);\n  padding: 14px 16px;\n  border: 1px solid var(--cb-line);\n  border-radius: 16px;\n  background: var(--cb-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  text-align: left;\n  pointer-events: none;\n  opacity: 0;\n  transform-origin: 50% calc(var(--cb-d) / -2 - 12px);\n  transform: translateY(-6px) scale(.2);\n  transition: transform 180ms var(--cb-out), opacity 140ms var(--cb-out);\n}\n.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-card {\n  pointer-events: auto;\n  opacity: 1;\n  transform: none;\n  transition: transform 480ms var(--cb-spring) 70ms, opacity 160ms var(--cb-out) 70ms;\n}\n\n.maito-chrysalis-beacon-title,\n.maito-chrysalis-beacon-body {\n  display: block;\n  opacity: 0;\n  transform: translateY(5px);\n  transition: transform 140ms var(--cb-out), opacity 140ms var(--cb-out);\n}\n.maito-chrysalis-beacon-title {\n  color: var(--cb-ink);\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 20px;\n}\n.maito-chrysalis-beacon-body {\n  color: var(--cb-ink-2);\n  font-size: 13px;\n  line-height: 18px;\n}\n.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-title,\n.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-body {\n  opacity: 1;\n  transform: none;\n  transition: transform 420ms var(--cb-spring) 170ms, opacity 180ms var(--cb-out) 170ms;\n}\n.maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-body { transition-delay: 210ms; }\n\n.maito-chrysalis-beacon-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-chrysalis-beacon-dot,\n  .maito-chrysalis-beacon-dot::before,\n  .maito-chrysalis-beacon-core,\n  .maito-chrysalis-beacon-aurora,\n  .maito-chrysalis-beacon-card,\n  .maito-chrysalis-beacon-title,\n  .maito-chrysalis-beacon-body,\n  .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-core,\n  .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-aurora,\n  .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-card,\n  .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-title,\n  .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-body { transition: none; }\n  .maito-chrysalis-beacon-dot:hover,\n  .maito-chrysalis-beacon-dot:active { transform: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "hint",
+    "beacon",
+    "popover",
+    "onboarding"
+  ],
+  "docs": "Live: https://maito.dev/components/chrysalis-beacon\n\n```tsx\nimport { ChrysalisBeacon } from \"@/components/maito/chrysalis-beacon/ChrysalisBeacon\";\n\n<ChrysalisBeacon />\n```\n\nProps:\n\n- `title` (`string`): First line of the hint. Up to 28 characters.\n- `body` (`string`): Second line of the hint. Up to 60 characters.\n- `size` (`BeaconSize`): Size of the beacon and the card. One of: compact, regular, large.\n- `className` (`string`):\n- `onSeen` (`() => void`): Called the first time the hint opens.\n- `style` (`CSSProperties`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/chrysalis-beacon",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/chrysalis-beacon.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single beacon that hatches one hint card, restyled to the light purple base.",
+    "api": {
+      "export": "ChrysalisBeacon",
+      "files": [
+        "ChrysalisBeacon.tsx",
+        "ChrysalisBeacon.css"
+      ],
+      "props": {
+        "title": "string",
+        "body": "string",
+        "size": "BeaconSize",
+        "className": "string",
+        "onSeen": "() => void",
+        "style": "CSSProperties"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

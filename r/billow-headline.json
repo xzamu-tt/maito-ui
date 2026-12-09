@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "billow-headline",
+  "type": "registry:component",
+  "title": "Billow Headline",
+  "description": "A hero headline for React where a short word is cut out of a near-black wedge; a click swaps in the next word on a spring with an aurora flash.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/billow-headline/BillowHeadline.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/billow-headline/BillowHeadline.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./BillowHeadline.css\";\nimport \"../maito-tokens.css\";\n\nconst p = \"maito-billow-headline\";\nconst FONT = \"Inter\";\nconst VW = 360;\nconst VH = 340;\nconst W = { x: 30, y: 27, w: 300, h: 286 };\nconst POINTS = `${W.x},${W.y + W.h * 0.31} ${W.x + W.w},${W.y} ${W.x + W.w * 0.68},${W.y + W.h * 0.76} ${W.x},${W.y + W.h}`;\nconst AURORA = [\"bg\", \"haze\", \"orchid\", \"indigo\"];\n\nexport type BillowHeadlineProps = {\n  words?: string[];\n  index?: number;\n  as?: \"h1\" | \"h2\";\n  onIndexChange?: (index: number) => void;\n  className?: string;\n};\n\nlet ruler: CanvasRenderingContext2D | null = null;\nfunction measure(word: string, ready: number) {\n  if (!ready) return word.length * 60;\n  ruler ??= document.createElement(\"canvas\").getContext(\"2d\");\n  if (!ruler) return word.length * 60;\n  ruler.font = `600 100px ${FONT}, system-ui, sans-serif`;\n  return ruler.measureText(word).width - 2 * Math.max(0, word.length - 1);\n}\n\nfunction fit(word: string, ready: number): CSSProperties {\n  const size = Math.min(W.h * 0.56, (W.w * 0.55 * 100) / Math.max(1, measure(word, ready)));\n  return { fontSize: size, letterSpacing: size * -0.02 };\n}\n\nexport function BillowHeadline({\n  words = [\"79\", \"2027\", \"New\", \"Hello\"],\n  index = 0,\n  as: Heading = \"h2\",\n  onIndexChange,\n  className,\n}: BillowHeadlineProps) {\n  const n = Math.max(1, words.length);\n  const wrap = (i: number) => ((i % n) + n) % n;\n  const [i, setI] = useState(wrap(index));\n  const [gen, setGen] = useState(0);\n  const [ready, setReady] = useState(0);\n  const glow = useRef<SVGPolygonElement>(null);\n  const first = useRef(true);\n\n  useEffect(() => setI(wrap(index)), [index, n]);\n\n  useEffect(() => {\n    let live = true;\n    setReady(1);\n    document.fonts?.load(`600 100px ${FONT}`).then(() => live && setReady(2));\n    return () => void (live = false);\n  }, []);\n\n  // Aurora flash behind the cut letters: starts from wherever the last flash is.\n  useEffect(() => {\n    if (first.current) return void (first.current = false);\n    const el = glow.current;\n    if (!el || window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    const from = getComputedStyle(el).opacity;\n    el.getAnimations().forEach((a) => a.cancel());\n    el.animate(\n      [\n        { opacity: from, easing: \"cubic-bezier(.22,1,.36,1)\" },\n        { opacity: 1, offset: 0.18, easing: \"ease-in-out\" },\n        { opacity: 0 },\n      ],\n      { duration: 900 },\n    );\n  }, [i]);\n\n  const step = (d: number) => {\n    const next = wrap(i + d);\n    setI(next);\n    setGen((g) => g + 1);\n    onIndexChange?.(next);\n  };\n\n  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {\n    if (e.key === \"ArrowRight\" || e.key === \"ArrowDown\") step(1);\n    else if (e.key === \"ArrowLeft\" || e.key === \"ArrowUp\") step(-1);\n    else return;\n    e.preventDefault();\n  };\n\n  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, \"\");\n  const cut = `${p}-cut${uid}`;\n  const aurora = `${p}-aurora${uid}`;\n  const word = words[i] ?? \"\";\n\n  return (\n    <div className={[p, className].filter(Boolean).join(\" \")}>\n      <Heading className={`${p}-sr`}>{word}</Heading>\n      <button type=\"button\" className={`${p}-button`} aria-label=\"Next word\" onClick={() => step(1)} onKeyDown={onKey}>\n        <svg className={`${p}-svg`} viewBox={`0 0 ${VW} ${VH}`} aria-hidden=\"true\">\n          <defs>\n            <linearGradient id={aurora} x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\">\n              {AURORA.map((c, k) => (\n                <stop key={c} offset={k / 3} style={{ stopColor: `var(--bh-${c})` }} />\n              ))}\n            </linearGradient>\n            <mask id={cut} maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width={VW} height={VH}>\n              <rect width={VW} height={VH} fill=\"white\" />\n              {words.map((w, k) => {\n                const d = wrap(k - i);\n                return (\n                  <text\n                    key={k}\n                    className={`${p}-word`}\n                    data-at={d === 0 ? \"now\" : d <= n / 2 ? \"next\" : \"prev\"}\n                    x={W.x + W.w * 0.08}\n                    y={W.y + W.h * 0.79}\n                    fill=\"black\"\n                    style={fit(w, ready)}\n                  >\n                    {w}\n                  </text>\n                );\n              })}\n            </mask>\n          </defs>\n          <g className={`${p}-wedge`}>\n            <polygon className={`${p}-ring`} points={POINTS} />\n            <polygon className={`${p}-back`} points={POINTS} />\n            <polygon ref={glow} className={`${p}-glow`} points={POINTS} fill={`url(#${aurora})`} />\n            <polygon className={`${p}-face`} points={POINTS} mask={`url(#${cut})`} />\n          </g>\n        </svg>\n      </button>\n      <span className={`${p}-sr`} aria-live=\"polite\">{gen > 0 ? word : \"\"}</span>\n    </div>\n  );\n}\n\nexport default BillowHeadline;\n"
+    },
+    {
+      "path": "components/billow-headline/BillowHeadline.css",
+      "type": "registry:file",
+      "target": "@components/maito/billow-headline/BillowHeadline.css",
+      "content": ".maito-billow-headline{\n  --bh-bg:var(--maito-surface, #ffffff);\n  --bh-ink:var(--maito-ink, #121016);\n  --bh-haze:var(--maito-haze, #dccbf8);\n  --bh-accent:var(--maito-accent, #8f3df2);\n  --bh-indigo:var(--maito-indigo, #6b4cf6);\n  --bh-orchid:var(--maito-orchid, #b25cf0);\n  --bh-spring:cubic-bezier(.34,1.56,.64,1);\n  --bh-feedback:cubic-bezier(.22,1,.36,1);\n  position:relative;width:100%;max-width:340px;\n  font-family:inherit;color:var(--bh-ink);\n}\n.maito-billow-headline-button{\n  display:block;width:100%;padding:0;margin:0;border:0;background:none;\n  cursor:pointer;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;\n}\n.maito-billow-headline-svg{display:block;width:100%;height:auto;overflow:visible}\n\n/* press commits, release springs back */\n.maito-billow-headline-wedge{\n  transform-box:fill-box;transform-origin:50% 60%;\n  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 14px rgba(59,36,102,.22));\n  transition:transform .44s var(--bh-spring), filter .44s var(--bh-feedback);\n}\n.maito-billow-headline-button:hover .maito-billow-headline-wedge{transform:translateY(-2px)}\n.maito-billow-headline-button:active .maito-billow-headline-wedge{\n  transform:scale(.97) rotate(-.6deg);\n  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 3px 5px rgba(59,36,102,.22));\n  transition-duration:.14s;transition-timing-function:var(--bh-feedback);\n}\n\n.maito-billow-headline-face{fill:var(--bh-ink);stroke:var(--bh-ink);stroke-width:10px;stroke-linejoin:round}\n.maito-billow-headline-back{fill:var(--bh-bg);stroke:var(--bh-bg);stroke-width:16px;stroke-linejoin:round}\n.maito-billow-headline-glow{opacity:0}\n.maito-billow-headline-ring{fill:none;stroke:var(--bh-accent);stroke-width:22px;stroke-linejoin:round;opacity:0;transition:opacity .16s var(--bh-feedback)}\n.maito-billow-headline-button:focus-visible .maito-billow-headline-ring{opacity:1}\n\n/* words travel along the wedge's diagonal: leave fast, arrive on a spring */\n.maito-billow-headline-word{\n  font-family:inherit;font-weight:600;font-variant-numeric:tabular-nums;\n  opacity:0;\n  transition:transform .18s var(--bh-feedback), opacity .16s var(--bh-feedback);\n}\n.maito-billow-headline-word[data-at=\"next\"]{transform:translate(-30px,13px)}\n.maito-billow-headline-word[data-at=\"prev\"]{transform:translate(30px,-13px)}\n.maito-billow-headline-word[data-at=\"now\"]{\n  opacity:1;transform:translate(0,0);\n  transition:transform .46s var(--bh-spring) .04s, opacity .2s var(--bh-feedback) .04s;\n}\n\n.maito-billow-headline-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n@media (prefers-reduced-motion: reduce){\n  .maito-billow-headline-wedge,\n  .maito-billow-headline-ring,\n  .maito-billow-headline-word,\n  .maito-billow-headline-word[data-at=\"now\"]{transition:none}\n  .maito-billow-headline-word[data-at]{transform:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "headline",
+    "hero",
+    "text",
+    "number",
+    "rotator",
+    "cutout"
+  ],
+  "docs": "Live: https://maito.dev/components/billow-headline\n\n```tsx\nimport { BillowHeadline } from \"@/components/maito/billow-headline/BillowHeadline\";\n\n<BillowHeadline />\n```\n\nProps:\n\n- `as` (`\"h1\" | \"h2\"`):\n- `className` (`string`):\n- `index` (`number`):\n- `onIndexChange` (`(index: number) => void`):\n- `words` (`string[]`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/billow-headline",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/billow-headline.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the cut-out wedge alone, restyled to the light purple base, with a spring word swap and an aurora flash.",
+    "api": {
+      "export": "BillowHeadline",
+      "files": [
+        "BillowHeadline.tsx",
+        "BillowHeadline.css"
+      ],
+      "props": {
+        "as": "\"h1\" | \"h2\"",
+        "className": "string",
+        "index": "number",
+        "onIndexChange": "(index: number) => void",
+        "words": "string[]"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

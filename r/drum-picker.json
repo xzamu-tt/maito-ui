@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drum-picker",
+  "type": "registry:component",
+  "title": "Drum Picker",
+  "description": "A time or day picker for React whose values turn around a drum as you drag, scroll or press arrows.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/drum-picker/DrumPicker.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/drum-picker/DrumPicker.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./DrumPicker.css\";\nimport \"../maito-tokens.css\";\n\nexport type DrumPickerScale = \"hour\" | \"day\";\n\nexport type DrumPickerProps = {\n  /** Half-hour slots or days. */\n  scale?: DrumPickerScale;\n  /** Called with the chosen option. */\n  onChange?: (option: string) => void;\n  className?: string;\n};\n\ntype Option = { short: string; long: string };\nconst STEP = (34 * Math.PI) / 180;\nconst DAYS = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"];\n\nconst OPTIONS: Record<DrumPickerScale, Option[]> = {\n  hour: Array.from({ length: 29 }, (_, i) => {\n    const m = 7 * 60 + i * 30;\n    const t = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, \"0\")}`;\n    return { short: t, long: t };\n  }),\n  day: Array.from({ length: 17 }, (_, i) => ({\n    short: `${DAYS[i % 7].slice(0, 3)} ${i + 1}`,\n    long: `${DAYS[i % 7]} ${i + 1}`,\n  })),\n};\nconst INITIAL: Record<DrumPickerScale, number> = { hour: 4, day: 3 };\n\nconst reducedMotion = () =>\n  typeof window !== \"undefined\" && window.matchMedia?.(\"(prefers-reduced-motion: reduce)\").matches;\n\nexport function DrumPicker({\n  scale = \"hour\",\n  onChange,\n  className,\n}: DrumPickerProps) {\n  const list = OPTIONS[scale] ?? OPTIONS.hour;\n  const n = list.length;\n  const [value, setValue] = useState(INITIAL[scale] ?? 0);\n\n  const drum = useRef<HTMLDivElement>(null);\n  const items = useRef<(HTMLSpanElement | null)[]>([]);\n  const pos = useRef(value);\n  const vel = useRef(0);\n  const raf = useRef(0);\n  const target = useRef(value);\n  const drag = useRef<{ x: number; pos: number; t: number; v: number } | null>(null);\n  const lastWheel = useRef(0);\n\n  target.current = value;\n\n  const paint = () => {\n    const el = drum.current;\n    if (!el) return;\n    const R = el.clientWidth * 0.44;\n    items.current.forEach((e, i) => {\n      if (!e) return;\n      const d = i - pos.current, th = d * STEP;\n      if (Math.abs(th) >= Math.PI / 2) { e.style.opacity = \"0\"; return; }\n      const c = Math.cos(th), focus = Math.max(0, 1 - Math.abs(d));\n      const sy = 0.52 + 0.48 * focus, sx = sy * c;\n      e.style.transform = `translate(calc(-50% + ${R * Math.sin(th)}px), -50%) scale(${sx}, ${sy})`;\n      e.style.opacity = String(Math.pow(c, 1.6) * (0.4 + 0.6 * focus));\n    });\n  };\n\n  /* the marker folds to a dot while the drum turns and springs open when it lands */\n  const spin = (on: boolean) => {\n    const el = drum.current;\n    if (!el) return;\n    if (on) el.setAttribute(\"data-spin\", \"\"); else el.removeAttribute(\"data-spin\");\n  };\n\n  const loop = () => {\n    if (!drag.current) {\n      vel.current = (vel.current + (target.current - pos.current) * 0.16) * 0.68;\n      pos.current += vel.current;\n      if (Math.abs(target.current - pos.current) < 0.001 && Math.abs(vel.current) < 0.001) {\n        pos.current = target.current;\n        paint();\n        raf.current = 0;\n        spin(false);\n        return;\n      }\n    }\n    paint();\n    raf.current = requestAnimationFrame(loop);\n  };\n  const settle = () => {\n    if (reducedMotion() && !drag.current) { pos.current = target.current; vel.current = 0; paint(); spin(false); return; }\n    if (!raf.current) { spin(true); raf.current = requestAnimationFrame(loop); }\n  };\n\n  const go = (v: number) => {\n    const next = Math.max(0, Math.min(n - 1, v));\n    if (next !== value) { setValue(next); onChange?.(list[next].long); }\n    else settle();\n  };\n\n  const wheelStep = useRef<(d: number) => void>(() => undefined);\n  wheelStep.current = (d: number) => go(value + d);\n\n  /* new scale: reset and spin in once */\n  useLayoutEffect(() => {\n    const v = INITIAL[scale] ?? 0;\n    setValue(v);\n    target.current = v;\n    pos.current = v + (reducedMotion() ? 0 : 2.5);\n    vel.current = 0;\n    paint();\n    settle();\n  }, [scale]);\n\n  useEffect(() => { settle(); }, [value]);\n\n  useEffect(() => {\n    const el = drum.current;\n    if (!el) return;\n    const ro = new ResizeObserver(() => paint());\n    ro.observe(el);\n    const onWheel = (e: WheelEvent) => {\n      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;\n      e.preventDefault();\n      const now = performance.now();\n      if (Math.abs(d) < 4 || now - lastWheel.current < 140) return;\n      lastWheel.current = now;\n      wheelStep.current(Math.sign(d));\n    };\n    el.addEventListener(\"wheel\", onWheel, { passive: false });\n    return () => { ro.disconnect(); el.removeEventListener(\"wheel\", onWheel); cancelAnimationFrame(raf.current); raf.current = 0; };\n  }, []);\n\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    const map: Record<string, number> = {\n      ArrowRight: value + 1, ArrowUp: value + 1, ArrowLeft: value - 1, ArrowDown: value - 1,\n      Home: 0, End: n - 1, PageUp: value + 4, PageDown: value - 4,\n    };\n    if (!(e.key in map)) return;\n    e.preventDefault();\n    go(map[e.key]);\n  };\n\n  const down = (e: PointerEvent<HTMLDivElement>) => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    drag.current = { x: e.clientX, pos: pos.current, t: performance.now(), v: 0 };\n    vel.current = 0;\n    spin(true);\n  };\n  const move = (e: PointerEvent<HTMLDivElement>) => {\n    const d = drag.current, el = drum.current;\n    if (!d || !el) return;\n    const p = d.pos - (e.clientX - d.x) / (el.clientWidth * 0.44 * STEP);\n    const now = performance.now();\n    d.v = ((p - pos.current) / Math.max(1, now - d.t)) * 16;\n    d.t = now;\n    /* past either end the drum gives way at a third of the pointer's travel */\n    pos.current = p < 0 ? p * 0.3 : p > n - 1 ? n - 1 + (p - (n - 1)) * 0.3 : p;\n    paint();\n  };\n  const up = () => {\n    const d = drag.current;\n    if (!d) return;\n    vel.current = d.v;\n    drag.current = null;\n    go(Math.round(pos.current + d.v * 6));\n  };\n\n  return (\n    <div className={[\"maito-drum-picker\", className].filter(Boolean).join(\" \")}>\n      <div\n        ref={drum}\n        className=\"maito-drum-picker-roll\"\n        tabIndex={0}\n        role=\"slider\"\n        aria-label={scale === \"day\" ? \"Day\" : \"Time\"}\n        aria-valuemin={0}\n        aria-valuemax={n - 1}\n        aria-valuenow={value}\n        aria-valuetext={list[value]?.long}\n        onKeyDown={onKey}\n        onPointerDown={down}\n        onPointerMove={move}\n        onPointerUp={up}\n        onPointerCancel={up}\n      >\n        {list.map((o, i) => (\n          <span key={`${scale}-${i}`} ref={(el) => { items.current[i] = el; }} className=\"maito-drum-picker-item\" aria-hidden=\"true\">\n            {o.short}\n          </span>\n        ))}\n        <span className=\"maito-drum-picker-mark\" aria-hidden=\"true\" />\n      </div>\n      <div className=\"maito-drum-picker-sr\" aria-live=\"polite\">{list[value]?.long}</div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/drum-picker/DrumPicker.css",
+      "type": "registry:file",
+      "target": "@components/maito/drum-picker/DrumPicker.css",
+      "content": ".maito-drum-picker {\n  --dp-bg: var(--maito-surface, #ffffff);\n  --dp-ink: var(--maito-ink, #121016);\n  --dp-line: var(--maito-line, rgba(18,16,22,.08));\n  --dp-haze: var(--maito-haze, #dccbf8);\n  --dp-accent: var(--maito-accent, #8f3df2);\n  --dp-indigo: var(--maito-indigo, #6b4cf6);\n  --dp-orchid: var(--maito-orchid, #b25cf0);\n  --dp-feedback: cubic-bezier(.22, 1, .36, 1);\n  --dp-spring: cubic-bezier(.34, 1.56, .64, 1);\n  position: relative;\n  box-sizing: border-box;\n  width: min(320px, 100%);\n  color: var(--dp-ink);\n  font-family: inherit;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  -webkit-font-smoothing: antialiased;\n}\n\n/* the drum: one white surface, values turn around it */\n.maito-drum-picker-roll {\n  position: relative;\n  box-sizing: border-box;\n  height: 112px;\n  border: 1px solid var(--dp-line);\n  border-radius: 16px;\n  background: var(--dp-bg);\n  box-shadow: 0 1px 2px rgba(59,36,102,.08);\n  cursor: grab;\n  touch-action: pan-y;\n  user-select: none;\n  -webkit-user-select: none;\n  outline: none;\n  transition: transform 460ms var(--dp-spring);\n}\n/* the soft far shadow lives on its own layer so a press can tighten it with opacity */\n.maito-drum-picker-roll::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 10px 28px -10px rgba(59,36,102,.22);\n  pointer-events: none;\n  transition: opacity 460ms var(--dp-spring);\n}\n.maito-drum-picker-roll:hover { transform: translateY(-1px); }\n.maito-drum-picker-roll:active {\n  cursor: grabbing;\n  transform: scale(.97);\n  transition-duration: 160ms;\n  transition-timing-function: var(--dp-feedback);\n}\n.maito-drum-picker-roll:active::before {\n  opacity: .35;\n  transition-duration: 160ms;\n  transition-timing-function: var(--dp-feedback);\n}\n.maito-drum-picker-roll:focus-visible { outline: 2px solid var(--dp-accent); outline-offset: 3px; }\n\n.maito-drum-picker-item {\n  position: absolute;\n  left: 50%;\n  top: 46%;\n  white-space: nowrap;\n  will-change: transform, opacity;\n  font-size: 40px;\n  line-height: 1;\n  font-variant-numeric: tabular-nums;\n  opacity: 0;\n  pointer-events: none;\n}\n\n/* aurora marker: a dot while the drum turns, a bar when a value is chosen */\n.maito-drum-picker-mark {\n  position: absolute;\n  left: 50%;\n  bottom: 16px;\n  width: 36px;\n  height: 4px;\n  margin-left: -18px;\n  border-radius: 999px;\n  background: linear-gradient(90deg, var(--dp-bg), var(--dp-haze) 22%, var(--dp-orchid) 62%, var(--dp-indigo));\n  pointer-events: none;\n  transition: transform 480ms var(--dp-spring), opacity 480ms var(--dp-spring);\n}\n.maito-drum-picker-roll[data-spin] .maito-drum-picker-mark {\n  transform: scaleX(.11);\n  opacity: .45;\n  transition-duration: 160ms;\n  transition-timing-function: var(--dp-feedback);\n}\n\n.maito-drum-picker-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-drum-picker-roll,\n  .maito-drum-picker-roll::before,\n  .maito-drum-picker-mark { transition: none; }\n  .maito-drum-picker-roll:hover,\n  .maito-drum-picker-roll:active { transform: none; }\n  .maito-drum-picker-roll[data-spin] .maito-drum-picker-mark { transform: none; opacity: 1; }\n}\n"
+    }
+  ],
+  "categories": [
+    "drag",
+    "picker",
+    "slider",
+    "schedule",
+    "drag"
+  ],
+  "docs": "Live: https://maito.dev/components/drum-picker\n\n```tsx\nimport { DrumPicker } from \"@/components/maito/drum-picker/DrumPicker\";\n\n<DrumPicker />\n```\n\nProps:\n\n- `scale` (`DrumPickerScale`): Half-hour slots or days. One of: hour, day.\n- `className` (`string`):\n- `onChange` (`(option: string) => void`): Called with the chosen option.\n",
+  "meta": {
+    "url": "https://maito.dev/components/drum-picker",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/drum-picker.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "drag",
+    "changes": "Reduced to the drum alone in the light purple base style, with an aurora marker that folds while the drum turns and springs open on the chosen value.",
+    "api": {
+      "export": "DrumPicker",
+      "files": [
+        "DrumPicker.tsx",
+        "DrumPicker.css"
+      ],
+      "props": {
+        "scale": "DrumPickerScale",
+        "className": "string",
+        "onChange": "(option: string) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

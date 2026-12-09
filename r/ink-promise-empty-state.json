@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink-promise-empty-state",
+  "type": "registry:component",
+  "title": "Ink Promise Empty State",
+  "description": "An empty-state slot for React: a tilted dashed outline that closes into a solid, straight row holding the first item when pressed.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/ink-promise-empty-state/InkPromiseEmptyState.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/ink-promise-empty-state/InkPromiseEmptyState.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport \"./InkPromiseEmptyState.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-ink-promise-empty-state-\";\nconst c = (name: string) => P + name;\n\nexport type InkPromiseEmptyStateProps = {\n  /** What the empty slot promises. Shown while nothing is there. */\n  title?: string;\n  /** The first item. It takes the place of the promise when the slot closes. */\n  item?: string;\n  onCreate?: () => void;\n  className?: string;\n  style?: CSSProperties;\n};\n\n/** promise = open dashed slot, wind = counter-move while the outline closes, kept = solid and straight */\ntype Phase = \"promise\" | \"wind\" | \"kept\";\n\nconst WIND = 110;\n\nexport function InkPromiseEmptyState({\n  title = \"Your first note goes here\",\n  item = \"Call the plumber at nine\",\n  onCreate,\n  className,\n  style,\n}: InkPromiseEmptyStateProps) {\n  const [phase, setPhase] = useState<Phase>(\"promise\");\n  const [news, setNews] = useState(\"\");\n  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);\n  const created = useRef(onCreate);\n  created.current = onCreate;\n\n  useEffect(() => () => {\n    if (timer.current) clearTimeout(timer.current);\n  }, []);\n\n  const press = () => {\n    if (timer.current) clearTimeout(timer.current);\n    timer.current = null;\n    if (phase !== \"promise\") {\n      // Mid-move or kept: go back from wherever the slot is now.\n      setPhase(\"promise\");\n      if (phase === \"kept\") setNews(\"Item removed\");\n      return;\n    }\n    setPhase(\"wind\");\n    timer.current = setTimeout(() => {\n      timer.current = null;\n      setPhase(\"kept\");\n      setNews(\"Item added\");\n      created.current?.();\n    }, WIND);\n  };\n\n  const kept = phase === \"kept\";\n\n  return (\n    <div className={[c(\"root\"), className].filter(Boolean).join(\" \")} style={style}>\n      <button type=\"button\" className={c(\"slot\")} data-phase={phase} onClick={press}>\n        <span className={c(\"glow\")} aria-hidden=\"true\" />\n        <span className={c(\"dash\")} aria-hidden=\"true\" />\n        <span className={c(\"solid\")} aria-hidden=\"true\" />\n        <span className={c(\"mark\")} aria-hidden=\"true\">\n          <span className={c(\"plus\")} />\n          <span className={c(\"done\")}>\n            <svg className={c(\"check\")} viewBox=\"0 0 20 20\">\n              <path d=\"M5.6 10.4 8.7 13.4 14.4 7\" />\n            </svg>\n          </span>\n        </span>\n        <span className={c(\"label\")}>\n          <span className={c(\"promise\")} aria-hidden={kept || undefined}>{title}</span>\n          <span className={c(\"item\")} aria-hidden={!kept || undefined}>{item}</span>\n        </span>\n      </button>\n      <span className={c(\"sr\")} role=\"status\" aria-live=\"polite\">{news}</span>\n    </div>\n  );\n}\n\nexport default InkPromiseEmptyState;\n"
+    },
+    {
+      "path": "components/ink-promise-empty-state/InkPromiseEmptyState.css",
+      "type": "registry:file",
+      "target": "@components/maito/ink-promise-empty-state/InkPromiseEmptyState.css",
+      "content": ".maito-ink-promise-empty-state-root{\n  --ipes-bg:var(--maito-surface,#ffffff);\n  --ipes-ink:var(--maito-ink,#121016);\n  --ipes-ink-2:var(--maito-ink-2,#6e6880);\n  --ipes-line:var(--maito-line,rgba(18,16,22,.08));\n  --ipes-haze:var(--maito-haze,#dccbf8);\n  --ipes-accent:var(--maito-accent,#8f3df2);\n  --ipes-indigo:var(--maito-indigo,#6b4cf6);\n  --ipes-orchid:var(--maito-orchid,#b25cf0);\n  --ipes-aurora:linear-gradient(120deg,var(--ipes-bg),var(--ipes-haze) 28%,var(--ipes-orchid) 62%,var(--ipes-indigo));\n  --ipes-spring:cubic-bezier(.34,1.56,.64,1);\n  --ipes-soft:cubic-bezier(.22,1,.36,1);\n  position:relative;box-sizing:border-box;width:100%;\n  display:grid;place-items:center;padding:24px 16px;\n  font-family:inherit;font-weight:500;letter-spacing:-.01em;color:var(--ipes-ink);\n}\n.maito-ink-promise-empty-state-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n/* The slot: one transform, driven by three numbers, so every state change continues from where it is. */\n.maito-ink-promise-empty-state-slot{\n  --ipes-y:0px;--ipes-r:-2deg;--ipes-s:1;\n  position:relative;box-sizing:border-box;display:flex;align-items:center;gap:12px;\n  width:min(100%,328px);height:60px;padding:0 20px 0 18px;margin:0;\n  border:0;border-radius:16px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;\n  cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;\n  transform:translateY(var(--ipes-y)) rotate(var(--ipes-r)) scale(var(--ipes-s));\n  transition:transform .42s var(--ipes-soft);\n}\n.maito-ink-promise-empty-state-slot:hover{--ipes-y:-1px}\n.maito-ink-promise-empty-state-slot[data-phase=\"wind\"]{--ipes-r:-3.4deg;--ipes-s:.97;transition:transform .11s var(--ipes-soft)}\n.maito-ink-promise-empty-state-slot[data-phase=\"kept\"]{--ipes-r:0deg;transition:transform .48s var(--ipes-spring)}\n.maito-ink-promise-empty-state-slot:active{--ipes-y:0px;--ipes-s:.97;transition:transform .14s var(--ipes-soft)}\n.maito-ink-promise-empty-state-slot:focus-visible{outline:2px solid var(--ipes-accent);outline-offset:4px}\n\n/* Outline: dashed promise, solid surface, and the aurora that lights only while the stroke closes. */\n.maito-ink-promise-empty-state-dash,\n.maito-ink-promise-empty-state-solid,\n.maito-ink-promise-empty-state-glow{position:absolute;inset:0;border-radius:16px;box-sizing:border-box;pointer-events:none}\n.maito-ink-promise-empty-state-dash{border:1.5px dashed var(--ipes-haze);background:var(--ipes-bg);transition:opacity .3s var(--ipes-soft)}\n.maito-ink-promise-empty-state-solid{\n  border:1px solid var(--ipes-line);background:var(--ipes-bg);opacity:0;\n  box-shadow:0 1px 2px rgba(59,36,102,.08);transition:opacity .3s var(--ipes-soft);\n}\n.maito-ink-promise-empty-state-solid::before{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;\n  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);transition:opacity .14s var(--ipes-soft);\n}\n.maito-ink-promise-empty-state-slot:active .maito-ink-promise-empty-state-solid::before{opacity:.35}\n.maito-ink-promise-empty-state-glow{inset:-1px;background:var(--ipes-aurora);filter:blur(7px);opacity:0;transition:opacity .3s var(--ipes-soft)}\n.maito-ink-promise-empty-state-slot:not([data-phase=\"promise\"]) .maito-ink-promise-empty-state-dash{opacity:0;transition-duration:.12s}\n.maito-ink-promise-empty-state-slot:not([data-phase=\"promise\"]) .maito-ink-promise-empty-state-solid{opacity:1;transition-duration:.12s}\n.maito-ink-promise-empty-state-slot[data-phase=\"wind\"] .maito-ink-promise-empty-state-glow{opacity:.85;transition:opacity .11s var(--ipes-soft)}\n.maito-ink-promise-empty-state-slot[data-phase=\"kept\"] .maito-ink-promise-empty-state-glow{opacity:0;transition:opacity .8s ease-in-out}\n\n/* Mark: a dashed plus that becomes the aurora check. */\n.maito-ink-promise-empty-state-mark{position:relative;flex:none;width:22px;height:22px}\n.maito-ink-promise-empty-state-plus,\n.maito-ink-promise-empty-state-done{position:absolute;inset:0;border-radius:999px;box-sizing:border-box}\n.maito-ink-promise-empty-state-plus{border:1.5px dashed var(--ipes-ink-2);opacity:.7;transition:opacity .2s var(--ipes-soft),transform .2s var(--ipes-soft)}\n.maito-ink-promise-empty-state-plus::before,\n.maito-ink-promise-empty-state-plus::after{\n  content:\"\";position:absolute;left:50%;top:50%;width:8px;height:1.5px;margin:-.75px 0 0 -4px;border-radius:999px;background:var(--ipes-ink-2);\n}\n.maito-ink-promise-empty-state-plus::after{transform:rotate(90deg)}\n.maito-ink-promise-empty-state-done{background:var(--ipes-aurora);opacity:0;transform:scale(.4);transition:opacity .16s var(--ipes-soft),transform .2s var(--ipes-soft)}\n.maito-ink-promise-empty-state-check{display:block;width:100%;height:100%;fill:none;stroke:var(--ipes-bg);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round}\n.maito-ink-promise-empty-state-slot[data-phase=\"kept\"] .maito-ink-promise-empty-state-plus{opacity:0;transform:scale(.6) rotate(90deg)}\n.maito-ink-promise-empty-state-slot[data-phase=\"kept\"] .maito-ink-promise-empty-state-done{\n  opacity:1;transform:scale(1);\n  transition:opacity .16s var(--ipes-soft) .04s,transform .44s var(--ipes-spring) .04s;\n}\n\n/* Label: the promise rolls up and out, the item rolls in behind it. */\n.maito-ink-promise-empty-state-label{position:relative;flex:1;min-width:0;display:grid;overflow:hidden;font-size:15px;line-height:28px}\n.maito-ink-promise-empty-state-promise,\n.maito-ink-promise-empty-state-item{grid-area:1/1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.maito-ink-promise-empty-state-promise{color:var(--ipes-ink-2);transition:opacity .18s var(--ipes-soft),transform .3s var(--ipes-soft)}\n.maito-ink-promise-empty-state-item{font-weight:600;opacity:0;transform:translateY(70%);transition:opacity .18s var(--ipes-soft),transform .3s var(--ipes-soft)}\n.maito-ink-promise-empty-state-slot[data-phase=\"kept\"] .maito-ink-promise-empty-state-promise{opacity:0;transform:translateY(-70%)}\n.maito-ink-promise-empty-state-slot[data-phase=\"kept\"] .maito-ink-promise-empty-state-item{\n  opacity:1;transform:none;\n  transition:opacity .2s var(--ipes-soft) .08s,transform .46s var(--ipes-spring) .08s;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-ink-promise-empty-state-slot,\n  .maito-ink-promise-empty-state-slot *,\n  .maito-ink-promise-empty-state-slot *::before{transition:none!important}\n  .maito-ink-promise-empty-state-slot[data-phase=\"wind\"]{--ipes-r:-2deg;--ipes-s:1}\n  .maito-ink-promise-empty-state-slot[data-phase=\"wind\"] .maito-ink-promise-empty-state-glow{opacity:0}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "empty state",
+    "onboarding",
+    "placeholder",
+    "first item",
+    "button",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/ink-promise-empty-state\n\n```tsx\nimport { InkPromiseEmptyState } from \"@/components/maito/ink-promise-empty-state/InkPromiseEmptyState\";\n\n<InkPromiseEmptyState />\n```\n\nProps:\n\n- `title` (`string`): What the empty slot promises. Up to 32 characters.\n- `item` (`string`): The first item that fills the slot. Up to 32 characters.\n- `className` (`string`):\n- `onCreate` (`() => void`):\n- `style` (`CSSProperties`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/ink-promise-empty-state",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/ink-promise-empty-state.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one dashed slot that closes into a solid row when pressed, in the light purple base style.",
+    "api": {
+      "export": "InkPromiseEmptyState",
+      "files": [
+        "InkPromiseEmptyState.tsx",
+        "InkPromiseEmptyState.css"
+      ],
+      "props": {
+        "title": "string",
+        "item": "string",
+        "className": "string",
+        "onCreate": "() => void",
+        "style": "CSSProperties"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

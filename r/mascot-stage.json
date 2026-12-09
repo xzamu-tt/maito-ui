@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mascot-stage",
+  "type": "registry:component",
+  "title": "Mascot Stage",
+  "description": "A mascot button for React whose eyes follow the pointer and that crouches, hops and winks when pressed.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/mascot-stage/MascotStage.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/mascot-stage/MascotStage.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useRef, type CSSProperties } from \"react\";\nimport \"./MascotStage.css\";\nimport \"../maito-tokens.css\";\n\nexport type MascotStageProps = {\n  /** Width of the mascot in px. */\n  size?: number;\n  /** Accessible name of the button. */\n  label?: string;\n  className?: string;\n};\n\nconst GRAVITY = 2600; // px/s²\nconst CROUCH = -0.14; // squash held while pressed\nconst CROUCH_MS = 100; // shortest anticipation before the launch\n\nexport function MascotStage({ size = 120, label = \"Mascot\", className }: MascotStageProps) {\n  const btnRef = useRef<HTMLButtonElement>(null);\n  const bodyRef = useRef<HTMLSpanElement>(null);\n  const auroraRef = useRef<HTMLSpanElement>(null);\n  const shadowRef = useRef<HTMLSpanElement>(null);\n  const eyesRef = useRef<HTMLSpanElement>(null);\n  const sizeRef = useRef(size);\n  sizeRef.current = size;\n\n  /* one physics state: hop height, squash spring, aurora glow, pupil offset */\n  const s = useRef({\n    y: 0, vy: 0, sq: 0, sv: 0, glow: 0, air: false, crouch: false,\n    px: 0, py: 0, tx: 0, ty: 0,\n    raf: 0, last: 0, downAt: 0, timer: 0, reduced: false,\n  });\n\n  const paint = useCallback(() => {\n    const st = s.current, body = bodyRef.current, eyes = eyesRef.current;\n    if (!body || !eyes) return;\n    const stretch = st.air ? Math.min(0.12, Math.abs(st.vy) / 5000) : 0;\n    const d = st.sq + stretch;\n    body.style.transform = `translate3d(0,${-st.y}px,0) scale(${1 - d * 0.6},${1 + d})`;\n    if (auroraRef.current) auroraRef.current.style.opacity = String(st.glow);\n    if (shadowRef.current) {\n      const lift = Math.min(1, st.y / sizeRef.current);\n      shadowRef.current.style.transform = `scale(${1 - lift * 0.5 - d * 0.3})`;\n      shadowRef.current.style.opacity = String(1 - lift * 0.7);\n    }\n    const pupil = `translate3d(${st.px}px,${st.py}px,0)`;\n    const [a, b] = Array.from(eyes.children) as HTMLElement[];\n    (a.firstElementChild as HTMLElement).style.transform = pupil;\n    (b.firstElementChild as HTMLElement).style.transform = pupil;\n    b.style.transform = st.air ? \"scaleY(.12)\" : \"\"; // wink while in the air\n  }, []);\n\n  const step = useCallback((t: number) => {\n    const st = s.current;\n    const dt = Math.min(0.032, (t - st.last) / 1000 || 0.016);\n    st.last = t;\n    /* squash spring: firm while crouching, loose for the landing wobble */\n    const target = st.crouch ? CROUCH : 0;\n    st.sv += (-(st.crouch ? 620 : 380) * (st.sq - target) - (st.crouch ? 40 : 14) * st.sv) * dt;\n    st.sq += st.sv * dt;\n    if (st.air) {\n      st.vy -= GRAVITY * dt;\n      st.y += st.vy * dt;\n      if (st.y <= 0) { // landing: the fall speed becomes squash\n        st.sv = Math.max(-6, (st.vy / sizeRef.current) * 0.9);\n        st.y = 0; st.vy = 0; st.air = false;\n      }\n      st.glow += (1 - st.glow) * Math.min(1, dt * 30);\n    } else if (st.glow > 0) {\n      st.glow = Math.max(0, st.glow - dt / 0.7);\n    }\n    const k = 1 - Math.exp(-dt * 16);\n    st.px += (st.tx - st.px) * k;\n    st.py += (st.ty - st.py) * k;\n    const rest = !st.air && st.glow === 0 && Math.abs(st.sq - target) < 0.001 && Math.abs(st.sv) < 0.01\n      && Math.abs(st.tx - st.px) < 0.05 && Math.abs(st.ty - st.py) < 0.05;\n    if (rest) { st.sq = target; st.sv = 0; st.px = st.tx; st.py = st.ty; st.raf = 0; }\n    paint();\n    if (!rest) st.raf = requestAnimationFrame(step);\n  }, [paint]);\n\n  const run = useCallback(() => {\n    const st = s.current;\n    if (st.raf) return;\n    st.last = performance.now();\n    st.raf = requestAnimationFrame(step);\n  }, [step]);\n\n  /* pupils follow the pointer */\n  useEffect(() => {\n    const st = s.current;\n    st.reduced = matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    const move = (e: PointerEvent) => {\n      const eyes = eyesRef.current;\n      if (!eyes) return;\n      const r = eyes.getBoundingClientRect();\n      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);\n      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 120) * r.height * 0.22;\n      st.tx = (dx / d) * k; st.ty = (dy / d) * k;\n      if (st.reduced) { st.px = st.tx; st.py = st.ty; paint(); } else run();\n    };\n    addEventListener(\"pointermove\", move);\n    addEventListener(\"pointerdown\", move);\n    return () => {\n      removeEventListener(\"pointermove\", move);\n      removeEventListener(\"pointerdown\", move);\n      cancelAnimationFrame(st.raf); st.raf = 0;\n      clearTimeout(st.timer);\n    };\n  }, [paint, run]);\n\n  const press = () => {\n    const st = s.current;\n    if (st.reduced) return;\n    st.crouch = true; st.downAt = performance.now();\n    run();\n  };\n  const release = () => {\n    const st = s.current;\n    if (!st.crouch || st.timer) return;\n    st.crouch = false;\n    run();\n  };\n  const hop = () => {\n    const st = s.current;\n    clearTimeout(st.timer);\n    if (st.reduced) { // static: show the confirmed state, then clear it\n      st.glow = 1; paint();\n      st.timer = window.setTimeout(() => { st.timer = 0; st.glow = 0; paint(); }, 700);\n      return;\n    }\n    const wait = st.crouch ? Math.max(0, CROUCH_MS - (performance.now() - st.downAt)) : CROUCH_MS;\n    st.crouch = true;\n    run();\n    st.timer = window.setTimeout(() => {\n      st.timer = 0;\n      st.crouch = false; st.air = true;\n      st.vy = Math.sqrt(2 * GRAVITY * sizeRef.current * 0.5); // a second click mid-air jumps again from there\n      run();\n    }, wait);\n  };\n\n  return (\n    <div className={[\"maito-mascot-stage-root\", className].filter(Boolean).join(\" \")} style={{ \"--ms-size\": `${size}px` } as CSSProperties}>\n      <button\n        ref={btnRef}\n        type=\"button\"\n        className=\"maito-mascot-stage-m\"\n        aria-label={label}\n        onPointerDown={press}\n        onPointerLeave={release}\n        onPointerCancel={release}\n        onClick={hop}\n      >\n        <span ref={shadowRef} className=\"maito-mascot-stage-shadow\" aria-hidden=\"true\" />\n        <span ref={bodyRef} className=\"maito-mascot-stage-body\" aria-hidden=\"true\">\n          <span ref={auroraRef} className=\"maito-mascot-stage-aurora\" />\n          <span ref={eyesRef} className=\"maito-mascot-stage-eyes\">\n            <span className=\"maito-mascot-stage-eye\"><span className=\"maito-mascot-stage-pupil\" /></span>\n            <span className=\"maito-mascot-stage-eye\"><span className=\"maito-mascot-stage-pupil\" /></span>\n          </span>\n        </span>\n      </button>\n    </div>\n  );\n}\n\nexport default MascotStage;\n"
+    },
+    {
+      "path": "components/mascot-stage/MascotStage.css",
+      "type": "registry:file",
+      "target": "@components/maito/mascot-stage/MascotStage.css",
+      "content": ".maito-mascot-stage-root{\n  --ms-bg:var(--maito-surface,#ffffff);\n  --ms-ink:var(--maito-ink,#121016);\n  --ms-haze:var(--maito-haze,#dccbf8);\n  --ms-accent:var(--maito-accent,#8f3df2);\n  --ms-indigo:var(--maito-indigo,#6b4cf6);\n  --ms-orchid:var(--maito-orchid,#b25cf0);\n  --ms-size:120px;\n  display:flex;align-items:center;justify-content:center;width:100%;\n  padding-top:calc(var(--ms-size) * .5);\n}\n\n/* the button keeps its place; the body inside does the moving */\n.maito-mascot-stage-m{\n  position:relative;display:block;box-sizing:border-box;\n  width:var(--ms-size);height:calc(var(--ms-size) * 1.12);max-width:100%;\n  padding:0;border:0;background:none;cursor:pointer;\n  border-radius:999px 999px 16px 16px;\n  touch-action:manipulation;-webkit-tap-highlight-color:transparent;\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-mascot-stage-m:hover{transform:translateY(-1px)}\n.maito-mascot-stage-m:focus-visible{outline:2px solid var(--ms-accent);outline-offset:6px}\n\n.maito-mascot-stage-shadow{\n  position:absolute;left:8%;right:8%;bottom:calc(var(--ms-size) * -.05);height:calc(var(--ms-size) * .1);\n  border-radius:50%;background:rgba(59,36,102,.22);filter:blur(6px);\n  pointer-events:none;\n}\n\n.maito-mascot-stage-body{\n  position:absolute;inset:0;overflow:hidden;\n  border-radius:999px 999px 16px 16px;background:var(--ms-ink);\n  transform-origin:50% 100%;will-change:transform;\n}\n/* aurora: shown only while the mascot is in the air */\n.maito-mascot-stage-aurora{\n  position:absolute;inset:0;opacity:0;\n  background:linear-gradient(0deg,var(--ms-bg) 0%,var(--ms-haze) 22%,var(--ms-orchid) 58%,var(--ms-indigo) 100%);\n}\n\n.maito-mascot-stage-eyes{\n  position:absolute;left:50%;top:36%;display:flex;gap:calc(var(--ms-size) * .085);\n  height:calc(var(--ms-size) * .24);margin:calc(var(--ms-size) * -.12) 0 0 calc(var(--ms-size) * -.2825);\n}\n.maito-mascot-stage-eye{\n  position:relative;width:calc(var(--ms-size) * .24);height:calc(var(--ms-size) * .24);\n  border-radius:50%;background:var(--ms-bg);\n  transition:transform 120ms cubic-bezier(.22,1,.36,1);\n}\n.maito-mascot-stage-pupil{\n  position:absolute;left:24%;top:24%;width:52%;height:52%;\n  border-radius:50%;background:var(--ms-ink);\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-mascot-stage-m,.maito-mascot-stage-eye{transition:none}\n  .maito-mascot-stage-m:hover{transform:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "character",
+    "pointer tracking",
+    "spring"
+  ],
+  "docs": "Live: https://maito.dev/components/mascot-stage\n\n```tsx\nimport { MascotStage } from \"@/components/maito/mascot-stage/MascotStage\";\n\n<MascotStage />\n```\n\nProps:\n\n- `size` (`number`): Width of the mascot in pixels. From 64 to 200.\n- `label` (`string`): Accessible name of the button. Up to 24 characters.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/mascot-stage",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/mascot-stage.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single mascot button with pointer-following eyes and a physical hop; the title, scenes, tips and toggle are gone.",
+    "api": {
+      "export": "MascotStage",
+      "files": [
+        "MascotStage.tsx",
+        "MascotStage.css"
+      ],
+      "props": {
+        "size": "number",
+        "label": "string",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

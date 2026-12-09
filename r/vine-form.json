@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vine-form",
+  "type": "registry:component",
+  "title": "Vine Field",
+  "description": "A text field for React that grows a vine from its edge when the value becomes valid.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/vine-form/VineForm.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/vine-form/VineForm.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState } from \"react\";\nimport \"./VineForm.css\";\nimport \"../maito-tokens.css\";\n\nexport type VineFormProps = {\n  /** Thin or thick vine strokes. */\n  stroke?: \"fine\" | \"bold\";\n  /** Counter: each change fills the field with a sample handle. */\n  fill?: number;\n  /** Counter: each change clears the field. */\n  clear?: number;\n};\n\nconst P = \"maito-vine-form\";\nconst VALID = /^[a-z0-9_]{3,}$/;\nconst SAMPLE = \"alexk\";\n\ntype V = [number, number];\nconst SEGS: [V, V, V, V][] = [\n  [[26, 86], [26, 50], [60, 36], [104, 44]],\n  [[104, 44], [148, 52], [180, 58], [222, 38]],\n  [[222, 38], [246, 26], [262, 22], [276, 20]],\n];\nconst STEM = SEGS.map((s, i) => `${i ? \"\" : `M${s[0][0]} ${s[0][1]}`}C${s[1][0]} ${s[1][1]} ${s[2][0]} ${s[2][1]} ${s[3][0]} ${s[3][1]}`).join(\"\");\nconst at = (s: [V, V, V, V], t: number, a: 0 | 1) => {\n  const u = 1 - t;\n  return u * u * u * s[0][a] + 3 * u * u * t * s[1][a] + 3 * u * t * t * s[2][a] + t * t * t * s[3][a];\n};\nconst leafPath = (L: number) => `M0 0C${L * 0.28} ${-L * 0.4} ${L * 0.72} ${-L * 0.34} ${L} 0C${L * 0.68} ${L * 0.3} ${L * 0.3} ${L * 0.34} 0 0Z`;\n\n/* [segment, t, length] — leaves alternate sides along the stem */\nconst SPOTS: [number, number, number][] = [[0, 0.5, 17], [0, 0.88, 13], [1, 0.3, 19], [1, 0.68, 13], [2, 0.15, 16], [2, 0.7, 11]];\nconst LEAVES = SPOTS.map(([si, t, L], i) => {\n  const s = SEGS[si];\n  const x = at(s, t, 0), y = at(s, t, 1);\n  const tan = (Math.atan2(at(s, t + 0.02, 1) - y, at(s, t + 0.02, 0) - x) * 180) / Math.PI;\n  return { x: x.toFixed(1), y: y.toFixed(1), rot: (tan + (i % 2 ? 46 : -50)).toFixed(1), d: leafPath(L), delay: Math.round(150 + (x / 300) * 420) + i * 25 };\n});\nconst TIP = { x: 276, y: 20, rot: -34, d: leafPath(27), delay: 640 };\n\nexport function VineForm({ stroke = \"fine\", fill = 0, clear = 0 }: VineFormProps) {\n  const uid = \"vf\" + useId().replace(/[^a-zA-Z0-9]/g, \"\");\n  const [value, setValue] = useState(\"\");\n  const f = useRef(fill), c = useRef(clear);\n  useEffect(() => { if (fill !== f.current) { f.current = fill; setValue(SAMPLE); } }, [fill]);\n  useEffect(() => { if (clear !== c.current) { c.current = clear; setValue(\"\"); } }, [clear]);\n\n  const ok = VALID.test(value);\n  const cls = P + (ok ? ` ${P}-on` : \"\") + (stroke === \"bold\" ? ` ${P}-bold` : \"\");\n\n  return (\n    <div className={cls}>\n      <div className={`${P}-wrap`}>\n        <div className={`${P}-clip`} aria-hidden=\"true\">\n          <svg className={`${P}-vine`} viewBox=\"0 0 300 86\">\n            <defs>\n              <linearGradient id={`${uid}-a`} x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\">\n                <stop offset=\"0\" className={`${P}-s0`} />\n                <stop offset=\".3\" className={`${P}-s1`} />\n                <stop offset=\".68\" className={`${P}-s2`} />\n                <stop offset=\"1\" className={`${P}-s3`} />\n              </linearGradient>\n            </defs>\n            <path className={`${P}-stem`} d={STEM} />\n            {LEAVES.map((l, i) => (\n              <g key={i} transform={`translate(${l.x} ${l.y}) rotate(${l.rot})`}>\n                <path className={`${P}-leaf`} d={l.d} style={{ [\"--vf-d\" as string]: `${l.delay}ms` }} />\n              </g>\n            ))}\n          </svg>\n        </div>\n        <div className={`${P}-field`}>\n          <label className={`${P}-label`} htmlFor={`${uid}-i`}>Handle</label>\n          <input\n            className={`${P}-input`}\n            id={`${uid}-i`}\n            type=\"text\"\n            value={value}\n            onChange={(e) => setValue(e.target.value)}\n            autoComplete=\"off\"\n            autoCapitalize=\"none\"\n            spellCheck={false}\n            maxLength={20}\n            aria-invalid={value !== \"\" && !ok}\n          />\n        </div>\n        <svg className={`${P}-tipbox`} viewBox=\"0 0 300 86\" aria-hidden=\"true\">\n          <g transform={`translate(${TIP.x} ${TIP.y}) rotate(${TIP.rot})`}>\n            <path className={`${P}-leaf ${P}-tip`} d={TIP.d} fill={`url(#${uid}-a)`} style={{ [\"--vf-d\" as string]: `${TIP.delay}ms` }} />\n          </g>\n        </svg>\n      </div>\n      <div className={`${P}-live`} aria-live=\"polite\">{ok ? \"Handle is valid\" : \"\"}</div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/vine-form/VineForm.css",
+      "type": "registry:file",
+      "target": "@components/maito/vine-form/VineForm.css",
+      "content": ".maito-vine-form {\n  --vf-bg: var(--maito-surface, #ffffff);\n  --vf-ink: var(--maito-ink, #121016);\n  --vf-ink-2: var(--maito-ink-2, #6e6880);\n  --vf-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --vf-haze: var(--maito-haze, #dccbf8);\n  --vf-accent: var(--maito-accent, #8f3df2);\n  --vf-indigo: var(--maito-indigo, #6b4cf6);\n  --vf-orchid: var(--maito-orchid, #b25cf0);\n  --vf-d: 0ms;\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 100%;\n  height: 100%;\n  min-height: 240px;\n  box-sizing: border-box;\n  padding: 24px 16px;\n  overflow: hidden;\n  background: var(--vf-bg);\n  color: var(--vf-ink);\n  font: inherit;\n  letter-spacing: -0.01em;\n}\n.maito-vine-form-wrap {\n  position: relative;\n  width: min(300px, 100%);\n  margin-top: 56px;\n}\n\n/* the vine: a transform-only wipe (clip slides in, drawing slides back) */\n.maito-vine-form-clip,\n.maito-vine-form-tipbox {\n  position: absolute;\n  left: 0;\n  bottom: calc(100% - 6px);\n  width: 100%;\n  pointer-events: none;\n}\n.maito-vine-form-clip {\n  overflow: hidden;\n  transform: translateX(-101%);\n  transition: transform 260ms cubic-bezier(.22, 1, .36, 1) 80ms;\n}\n.maito-vine-form-vine {\n  display: block;\n  width: 100%;\n  height: auto;\n  transform: translateX(101%);\n  transition: transform 260ms cubic-bezier(.22, 1, .36, 1) 80ms;\n}\n.maito-vine-form-tipbox {\n  height: auto;\n  overflow: visible;\n}\n.maito-vine-form-on .maito-vine-form-clip,\n.maito-vine-form-on .maito-vine-form-vine {\n  transform: translateX(0);\n  transition: transform 640ms ease-in-out 110ms;\n}\n.maito-vine-form-stem {\n  fill: none;\n  stroke: var(--vf-accent);\n  stroke-width: 1.5;\n  stroke-linecap: round;\n}\n.maito-vine-form-leaf {\n  fill: var(--vf-haze);\n  stroke: var(--vf-accent);\n  stroke-width: 1.25;\n  stroke-linejoin: round;\n  transform-origin: 0 0;\n  transform: scale(0) rotate(-28deg);\n  transition: transform 160ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-vine-form-on .maito-vine-form-leaf {\n  transform: scale(1) rotate(0deg);\n  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1) var(--vf-d);\n}\n.maito-vine-form-tip {\n  stroke: var(--vf-orchid);\n  stroke-width: 1;\n}\n.maito-vine-form-on .maito-vine-form-tip {\n  transition-duration: 520ms;\n}\n.maito-vine-form-bold .maito-vine-form-stem { stroke-width: 2.75; }\n.maito-vine-form-bold .maito-vine-form-leaf { stroke-width: 2; }\n.maito-vine-form-s0 { stop-color: var(--vf-bg); }\n.maito-vine-form-s1 { stop-color: var(--vf-haze); }\n.maito-vine-form-s2 { stop-color: var(--vf-orchid); }\n.maito-vine-form-s3 { stop-color: var(--vf-indigo); }\n\n/* the field */\n.maito-vine-form-field {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  height: 52px;\n  padding: 0 20px;\n  box-sizing: border-box;\n  border: 1px solid var(--vf-line);\n  border-radius: 999px;\n  background: var(--vf-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-vine-form-field::after {\n  content: \"\";\n  position: absolute;\n  inset: -1px;\n  border: 1.5px solid var(--vf-accent);\n  border-radius: 999px;\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-vine-form-on .maito-vine-form-field::after {\n  opacity: 1;\n  transition-delay: 110ms;\n}\n.maito-vine-form-field:hover { transform: translateY(-1px); }\n.maito-vine-form-field:active {\n  transform: scale(.97);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .12), 0 4px 10px -6px rgba(59, 36, 102, .22);\n}\n.maito-vine-form-on .maito-vine-form-field {\n  animation: maito-vine-form-nod 480ms cubic-bezier(.34, 1.56, .64, 1);\n}\n.maito-vine-form-field:has(.maito-vine-form-input:focus-visible) {\n  outline: 2px solid var(--vf-accent);\n  outline-offset: 3px;\n}\n.maito-vine-form-label {\n  flex: none;\n  color: var(--vf-ink-2);\n  font-size: 14px;\n  font-weight: 500;\n}\n.maito-vine-form-input {\n  flex: 1;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  border: 0;\n  outline: 0;\n  background: transparent;\n  color: var(--vf-ink);\n  font: inherit;\n  font-size: 16px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  font-variant-numeric: tabular-nums;\n}\n.maito-vine-form-live {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n/* anticipation: the field dips before the vine leaves it */\n@keyframes maito-vine-form-nod {\n  0% { transform: scale(1); }\n  24% { transform: scale(.972); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }\n  100% { transform: scale(1); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-vine-form-clip,\n  .maito-vine-form-vine,\n  .maito-vine-form-leaf,\n  .maito-vine-form-field,\n  .maito-vine-form-field::after,\n  .maito-vine-form-on .maito-vine-form-clip,\n  .maito-vine-form-on .maito-vine-form-vine,\n  .maito-vine-form-on .maito-vine-form-leaf,\n  .maito-vine-form-on .maito-vine-form-field,\n  .maito-vine-form-on .maito-vine-form-field::after {\n    transition: none;\n    animation: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "input",
+    "validation",
+    "svg",
+    "form"
+  ],
+  "docs": "Live: https://maito.dev/components/vine-form\n\n```tsx\nimport { VineForm } from \"@/components/maito/vine-form/VineForm\";\n\n<VineForm />\n```\n\nProps:\n\n- `stroke` (`\"bold\" | \"fine\"`): Thin or thick vine strokes. One of: fine, bold.\n- `fill` (`number`): Fill the field with a sample handle. A counter. Each increase runs the action once.\n- `clear` (`number`): Clear the field. A counter. Each increase runs the action once.\n",
+  "meta": {
+    "url": "https://maito.dev/components/vine-form",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/vine-form.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single handle field that grows a vine when the value is valid, restyled in the light purple base.",
+    "api": {
+      "export": "VineForm",
+      "files": [
+        "VineForm.tsx",
+        "VineForm.css"
+      ],
+      "props": {
+        "stroke": "\"bold\" | \"fine\"",
+        "fill": "number",
+        "clear": "number"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "evaporating-trial",
+  "type": "registry:component",
+  "title": "Evaporating Trial",
+  "description": "A trial countdown word for React that evaporates as days pass: its letters drift apart, rise and blur, and holding it springs them back solid.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/evaporating-trial/EvaporatingTrial.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/evaporating-trial/EvaporatingTrial.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./EvaporatingTrial.css\";\nimport \"../maito-tokens.css\";\n\nexport interface EvaporatingTrialProps {\n  /** Length of the trial in days. */\n  days?: number;\n  /** Days left, from 0 to `days`. */\n  daysLeft?: number;\n  /** What is on trial. It evaporates as the days pass. */\n  name?: string;\n  /** Change this number to replay the evaporation from yesterday. */\n  replay?: number;\n}\n\nconst clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));\n\nexport function EvaporatingTrial({ days = 7, daysLeft = 4, name = \"Pro\", replay = 0 }: EvaporatingTrialProps) {\n  const total = Math.max(1, Math.round(days));\n  const left = clamp(Math.round(daysLeft), 0, total);\n  const target = 1 - left / total;\n  const yesterday = 1 - Math.min(total, left + 1) / total;\n\n  const [shown, setShown] = useState(target);\n  const [holding, setHolding] = useState(false);\n  const [snap, setSnap] = useState(false);\n\n  // Evaporate from yesterday's state to today's on mount, on change and on replay.\n  useEffect(() => {\n    setSnap(true);\n    setShown(yesterday);\n    let id = requestAnimationFrame(() => {\n      id = requestAnimationFrame(() => {\n        setSnap(false);\n        setShown(target);\n      });\n    });\n    return () => {\n      cancelAnimationFrame(id);\n      setSnap(false);\n      setShown(target);\n    };\n  }, [target, yesterday, replay]);\n\n  const letters = Array.from(name.slice(0, 12));\n  const mid = (letters.length - 1) / 2;\n\n  const press = () => setHolding(true);\n  const release = () => setHolding(false);\n  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {\n    if ((e.key === \" \" || e.key === \"Enter\") && !e.repeat) {\n      e.preventDefault();\n      press();\n    }\n  };\n  const onKeyUp = (e: KeyboardEvent<HTMLButtonElement>) => {\n    if (e.key === \" \" || e.key === \"Enter\") release();\n  };\n\n  return (\n    <div\n      className={`maito-evaporating-trial-root${holding ? \" maito-evaporating-trial-holding\" : \"\"}${snap ? \" maito-evaporating-trial-snap\" : \"\"}`}\n      style={{ [\"--et-p\" as string]: holding ? 0 : shown, [\"--et-len\" as string]: Math.max(3, letters.length) } as CSSProperties}\n    >\n      <button\n        type=\"button\"\n        className=\"maito-evaporating-trial-name\"\n        aria-label={`Hold to read ${name}`}\n        onPointerDown={(e) => {\n          e.currentTarget.setPointerCapture(e.pointerId);\n          press();\n        }}\n        onPointerUp={release}\n        onPointerCancel={release}\n        onKeyDown={onKeyDown}\n        onKeyUp={onKeyUp}\n        onBlur={release}\n        onContextMenu={(e) => e.preventDefault()}\n      >\n        <span className=\"maito-evaporating-trial-word\" aria-hidden=\"true\">\n          {letters.map((ch, i) => (\n            <span\n              key={i}\n              className=\"maito-evaporating-trial-ch\"\n              style={{ [\"--et-o\" as string]: i - mid, [\"--et-d\" as string]: Math.abs(i - mid) } as CSSProperties}\n            >\n              <span className=\"maito-evaporating-trial-ink\">{ch === \" \" ? \" \" : ch}</span>\n              <span className=\"maito-evaporating-trial-aurora\">{ch === \" \" ? \" \" : ch}</span>\n            </span>\n          ))}\n        </span>\n      </button>\n      <p className=\"maito-evaporating-trial-sr\" aria-live=\"polite\">\n        {`${left} ${left === 1 ? \"day\" : \"days\"} left in your ${name} trial`}\n      </p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/evaporating-trial/EvaporatingTrial.css",
+      "type": "registry:file",
+      "target": "@components/maito/evaporating-trial/EvaporatingTrial.css",
+      "content": ".maito-evaporating-trial-root {\n  --et-bg: var(--maito-surface, #ffffff);\n  --et-ink: var(--maito-ink, #121016);\n  --et-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --et-haze: var(--maito-haze, #dccbf8);\n  --et-accent: var(--maito-accent, #8f3df2);\n  --et-indigo: var(--maito-indigo, #6b4cf6);\n  --et-orchid: var(--maito-orchid, #b25cf0);\n  --et-p: 0;\n  --et-len: 3;\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 100%;\n  max-width: 100%;\n  padding: 24px 16px;\n  box-sizing: border-box;\n  font-family: inherit;\n}\n\n/* The one element: a word that evaporates with the trial. Hold to condense it. */\n.maito-evaporating-trial-name {\n  appearance: none;\n  margin: 0;\n  max-width: 100%;\n  box-sizing: border-box;\n  padding: 28px 56px;\n  border: 1px solid var(--et-line);\n  border-radius: 16px;\n  background: var(--et-bg);\n  color: var(--et-ink);\n  font: inherit;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  font-size: clamp(28px, calc(264px / var(--et-len)), 84px);\n  line-height: 1.1;\n  cursor: pointer;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-touch-callout: none;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  /* release: spring back */\n  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 440ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-evaporating-trial-name:hover {\n  transform: translateY(-1px);\n}\n\n.maito-evaporating-trial-name:focus-visible {\n  outline: 2px solid var(--et-accent);\n  outline-offset: 3px;\n}\n\n/* press commits: the surface tucks in before the letters gather */\n.maito-evaporating-trial-holding .maito-evaporating-trial-name {\n  transform: scale(0.97);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 3px 10px -6px rgba(59, 36, 102, 0.24);\n  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-evaporating-trial-word {\n  display: inline-flex;\n  white-space: nowrap;\n}\n\n/* each letter drifts out from the centre, rises, swells and blurs as p grows */\n.maito-evaporating-trial-ch {\n  position: relative;\n  display: inline-block;\n  transform: translate(\n      calc(var(--et-o) * var(--et-p) * 0.2em),\n      calc(var(--et-p) * -0.14em)\n    )\n    scale(calc(1 + var(--et-p) * 0.08));\n  filter: blur(calc(var(--et-p) * 0.07em));\n  opacity: calc(1 - var(--et-p) * 0.72);\n  /* settle: slow evaporation */\n  transition: transform 800ms ease-in-out, filter 800ms ease-in-out, opacity 800ms ease-in-out;\n}\n\n/* arrival: letters spring back solid, centre first */\n.maito-evaporating-trial-holding .maito-evaporating-trial-ch {\n  transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 300ms cubic-bezier(0.22, 1, 0.36, 1),\n    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);\n  transition-delay: calc(60ms + var(--et-d) * 35ms);\n}\n\n.maito-evaporating-trial-ink {\n  display: block;\n  transition: opacity 700ms ease-in-out;\n}\n\n/* aurora only while the word is held solid */\n.maito-evaporating-trial-aurora {\n  position: absolute;\n  inset: 0;\n  display: block;\n  color: transparent;\n  background: linear-gradient(180deg, var(--et-haze) 0%, var(--et-orchid) 46%, var(--et-indigo) 100%);\n  -webkit-background-clip: text;\n  background-clip: text;\n  opacity: 0;\n  transition: opacity 700ms ease-in-out;\n}\n\n.maito-evaporating-trial-holding .maito-evaporating-trial-ink {\n  opacity: 0;\n  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);\n  transition-delay: calc(140ms + var(--et-d) * 35ms);\n}\n\n.maito-evaporating-trial-holding .maito-evaporating-trial-aurora {\n  opacity: 1;\n  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);\n  transition-delay: calc(140ms + var(--et-d) * 35ms);\n}\n\n.maito-evaporating-trial-snap .maito-evaporating-trial-ch {\n  transition: none;\n}\n\n.maito-evaporating-trial-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n\n@media (max-width: 420px) {\n  .maito-evaporating-trial-name {\n    padding: 24px 40px;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-evaporating-trial-name,\n  .maito-evaporating-trial-holding .maito-evaporating-trial-name,\n  .maito-evaporating-trial-ch,\n  .maito-evaporating-trial-holding .maito-evaporating-trial-ch,\n  .maito-evaporating-trial-ink,\n  .maito-evaporating-trial-aurora,\n  .maito-evaporating-trial-holding .maito-evaporating-trial-ink,\n  .maito-evaporating-trial-holding .maito-evaporating-trial-aurora {\n    transition: none;\n  }\n  .maito-evaporating-trial-name:hover,\n  .maito-evaporating-trial-holding .maito-evaporating-trial-name {\n    transform: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "status",
+    "text",
+    "animation",
+    "progress"
+  ],
+  "docs": "Live: https://maito.dev/components/evaporating-trial\n\n```tsx\nimport { EvaporatingTrial } from \"@/components/maito/evaporating-trial/EvaporatingTrial\";\n\n<EvaporatingTrial />\n```\n\nProps:\n\n- `daysLeft` (`number`): How much of the trial remains. From 0 to 30.\n- `days` (`number`): Length of the trial in days. From 3 to 30.\n- `name` (`string`): The word that evaporates. Up to 12 characters.\n- `replay` (`number`): Evaporate again from yesterday. A counter. Each increase runs the action once.\n",
+  "meta": {
+    "url": "https://maito.dev/components/evaporating-trial",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/evaporating-trial.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the evaporating word alone, restyled in the light purple base style, with a hold-to-condense spring.",
+    "api": {
+      "export": "EvaporatingTrial",
+      "files": [
+        "EvaporatingTrial.tsx",
+        "EvaporatingTrial.css"
+      ],
+      "props": {
+        "daysLeft": "number",
+        "days": "number",
+        "name": "string",
+        "replay": "number"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

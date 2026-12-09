@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "misregister",
+  "type": "registry:component",
+  "title": "Misregister",
+  "description": "A number for React that hides its earlier value underneath; drag it sideways and the old value slides out like a print pulled out of register.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/misregister/Misregister.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/misregister/Misregister.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./Misregister.css\";\nimport \"../maito-tokens.css\";\n\nconst p = \"maito-misregister\";\nconst SEP = 128; /* px between the two passes when pulled apart */\nconst K = 260, C = 19; /* spring: stiffness, damping (slightly under-damped) */\n\nexport type MisregisterBase = \"month\" | \"year\";\n\nexport type MisregisterProps = {\n  /** The earlier version the current number is compared against. */\n  base?: MisregisterBase;\n  /** Start with the two passes pulled apart. */\n  separated?: boolean;\n  className?: string;\n};\n\nconst NOW = 1410;\nconst BEFORE: Record<MisregisterBase, number> = { month: 1240, year: 1120 };\n\nconst fmt = (v: number) => String(Math.round(v)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\nconst clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));\n/* past the limits the drag follows with rising resistance */\nconst band = (t: number) => (t < 0 ? -(-t / (1 - 3 * t)) : t > 1 ? 1 + (t - 1) / (1 + 3 * (t - 1)) : t);\nconst reduced = () => window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\nconst beforeStyle = (x: number) => ({ transform: `translate3d(${(-x * SEP).toFixed(2)}px,0,0)`, opacity: clamp(x * 3, 0, 1).toFixed(3) });\nconst nowStyle = (x: number) => ({ transform: `translate3d(${(Math.max(0, -x) * SEP).toFixed(2)}px,0,0)` });\nconst barStyle = (x: number) => ({ transform: `scaleX(${Math.max(0, x).toFixed(4)})`, opacity: clamp(x * 3, 0, 1).toFixed(3) });\n\nexport function Misregister({ base = \"month\", separated = false, className }: MisregisterProps) {\n  const init = useRef(separated ? 1 : 0).current;\n  const [open, setOpen] = useState(separated);\n  const [dragging, setDragging] = useState(false);\n  const [shown, setShown] = useState(BEFORE[base]);\n  const shownRef = useRef(shown);\n  const beforeEl = useRef<HTMLSpanElement>(null);\n  const nowEl = useRef<HTMLSpanElement>(null);\n  const barEl = useRef<HTMLSpanElement>(null);\n  const sim = useRef({ x: init, v: 0, target: init, raf: 0, last: 0 });\n  const drag = useRef<{ x0: number; t0: number; moved: boolean; lt: number; v: number } | null>(null);\n\n  const paint = (x: number) => {\n    const b = beforeEl.current, n = nowEl.current, r = barEl.current;\n    if (!b || !n || !r) return;\n    Object.assign(b.style, beforeStyle(x));\n    Object.assign(n.style, nowStyle(x));\n    Object.assign(r.style, barStyle(x));\n  };\n\n  const tick = (ts: number) => {\n    const s = sim.current;\n    const dt = s.last ? Math.min(0.032, (ts - s.last) / 1000) / 2 : 0.008;\n    s.last = ts;\n    for (let i = 0; i < 2; i++) {\n      s.v += (-K * (s.x - s.target) - C * s.v) * dt;\n      s.x += s.v * dt;\n    }\n    if (Math.abs(s.x - s.target) < 0.002 && Math.abs(s.v) < 0.02) {\n      s.x = s.target; s.v = 0; s.raf = 0;\n      paint(s.x);\n      return;\n    }\n    paint(s.x);\n    s.raf = requestAnimationFrame(tick);\n  };\n\n  /* spring to a pass position from wherever it is; kick = extra starting velocity */\n  const go = (target: number, kick = 0) => {\n    const s = sim.current;\n    s.target = target;\n    setOpen(target === 1);\n    if (reduced()) { cancelAnimationFrame(s.raf); s.raf = 0; s.x = target; s.v = 0; paint(target); return; }\n    s.v += kick;\n    if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(tick); }\n  };\n  /* a tap or key first leans the other way, then goes */\n  const flip = (target: number) => { if (target !== sim.current.target) go(target, target === 1 ? -2.4 : 2.4); };\n\n  useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);\n\n  const first = useRef(true);\n  useEffect(() => {\n    if (first.current) { first.current = false; return; }\n    go(separated ? 1 : 0);\n  }, [separated]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  /* a new base rolls the earlier number from the value on screen */\n  useEffect(() => {\n    const from = shownRef.current, to = BEFORE[base];\n    if (from === to) return;\n    if (reduced()) { shownRef.current = to; setShown(to); return; }\n    let raf = 0, t0 = 0;\n    const step = (ts: number) => {\n      if (!t0) t0 = ts;\n      const q = Math.min(1, (ts - t0) / 600), e = 1 - Math.pow(1 - q, 3);\n      shownRef.current = from + (to - from) * e;\n      setShown(shownRef.current);\n      if (q < 1) raf = requestAnimationFrame(step);\n    };\n    raf = requestAnimationFrame(step);\n    return () => cancelAnimationFrame(raf);\n  }, [base]);\n\n  const onDown = (e: PointerEvent<HTMLDivElement>) => {\n    if (e.button > 0) return;\n    const s = sim.current;\n    cancelAnimationFrame(s.raf);\n    s.raf = 0; s.v = 0;\n    drag.current = { x0: e.clientX, t0: s.x, moved: false, lt: e.timeStamp, v: 0 };\n    e.currentTarget.setPointerCapture(e.pointerId);\n    setDragging(true);\n  };\n  const onMove = (e: PointerEvent<HTMLDivElement>) => {\n    const d = drag.current, s = sim.current;\n    if (!d) return;\n    const dx = d.x0 - e.clientX;\n    if (Math.abs(dx) > 3) d.moved = true;\n    if (!d.moved) return;\n    const x = band(d.t0 + dx / SEP), dt = (e.timeStamp - d.lt) / 1000;\n    if (dt > 0) d.v = 0.6 * ((x - s.x) / dt) + 0.4 * d.v;\n    d.lt = e.timeStamp;\n    s.x = x;\n    paint(x);\n  };\n  const onUp = (e: PointerEvent<HTMLDivElement>) => {\n    const d = drag.current, s = sim.current;\n    if (!d) return;\n    drag.current = null;\n    setDragging(false);\n    if (!d.moved && e.type === \"pointerup\") { flip(s.target === 1 ? 0 : 1); return; }\n    const v = e.timeStamp - d.lt > 80 ? 0 : clamp(d.v, -8, 8);\n    go(s.x + v * 0.12 > 0.5 ? 1 : 0, reduced() ? 0 : v);\n  };\n\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    const k = e.key, t = sim.current.target;\n    if (k === \" \" || k === \"Enter\") flip(t === 1 ? 0 : 1);\n    else if (k === \"ArrowLeft\" || k === \"ArrowUp\" || k === \"End\") flip(1);\n    else if (k === \"ArrowRight\" || k === \"ArrowDown\" || k === \"Home\") flip(0);\n    else return;\n    e.preventDefault();\n  };\n\n  return (\n    <div className={[p, className].filter(Boolean).join(\" \")}>\n      <div\n        className={dragging ? `${p}-card ${p}-dragging` : `${p}-card`}\n        role=\"switch\"\n        tabIndex={0}\n        aria-checked={open}\n        aria-label=\"Show earlier value\"\n        onPointerDown={onDown}\n        onPointerMove={onMove}\n        onPointerUp={onUp}\n        onPointerCancel={onUp}\n        onKeyDown={onKey}\n      >\n        <span className={`${p}-label`}>Attendees</span>\n        <span className={`${p}-value`} aria-hidden=\"true\">\n          <span ref={barEl} className={`${p}-bar`} style={barStyle(init)} />\n          <span ref={beforeEl} className={`${p}-before`} style={beforeStyle(init)}>{fmt(shown)}</span>\n          <span ref={nowEl} className={`${p}-now`} style={nowStyle(init)}>{fmt(NOW)}</span>\n        </span>\n      </div>\n      <div className={`${p}-sr`} aria-live=\"polite\">\n        {open ? `Before ${fmt(BEFORE[base])}, now ${fmt(NOW)}` : `Now ${fmt(NOW)}`}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/misregister/Misregister.css",
+      "type": "registry:file",
+      "target": "@components/maito/misregister/Misregister.css",
+      "content": ".maito-misregister{\n  --mr-bg:var(--maito-surface, #ffffff);\n  --mr-ink:var(--maito-ink, #121016);\n  --mr-ink-2:var(--maito-ink-2, #6e6880);\n  --mr-line:var(--maito-line, rgba(18,16,22,.08));\n  --mr-haze:var(--maito-haze, #dccbf8);\n  --mr-accent:var(--maito-accent, #8f3df2);\n  --mr-indigo:var(--maito-indigo, #6b4cf6);\n  --mr-orchid:var(--maito-orchid, #b25cf0);\n  --mr-sep:128px;\n  position:relative;box-sizing:border-box;width:100%;max-width:320px;margin:0 auto;\n  font-family:inherit;font-weight:500;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;\n}\n.maito-misregister-card{\n  position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;\n  padding:18px 24px 26px;border-radius:16px;background:var(--mr-bg);color:var(--mr-ink);\n  border:1px solid var(--mr-line);box-shadow:0 1px 2px rgba(59,36,102,.08);\n  cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;\n  transition:transform .42s cubic-bezier(.34,1.56,.64,1);\n}\n/* the soft far shadow lives on its own layer so a press can tighten it with opacity */\n.maito-misregister-card::after{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;pointer-events:none;\n  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);\n  transition:opacity .16s cubic-bezier(.22,1,.36,1);\n}\n@media (hover:hover){\n  .maito-misregister-card:hover{transform:translateY(-1px)}\n}\n.maito-misregister-card.maito-misregister-dragging{\n  cursor:grabbing;transform:scale(.97);transition:transform .16s cubic-bezier(.22,1,.36,1);\n}\n.maito-misregister-card.maito-misregister-dragging::after{opacity:.35}\n.maito-misregister-card:focus-visible{outline:2px solid var(--mr-accent);outline-offset:3px}\n\n.maito-misregister-label{font-size:13px;line-height:1;color:var(--mr-ink-2)}\n.maito-misregister-value{\n  position:relative;display:block;height:40px;\n  font-size:40px;line-height:40px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;\n}\n.maito-misregister-before,.maito-misregister-now{position:absolute;right:0;top:0;white-space:nowrap;will-change:transform}\n.maito-misregister-now{color:var(--mr-ink)}\n.maito-misregister-before{color:var(--mr-accent)}\n/* aurora rule spanning the gap between the two passes, only while they are apart */\n.maito-misregister-bar{\n  position:absolute;right:0;bottom:-9px;width:var(--mr-sep);height:3px;border-radius:999px;\n  transform-origin:100% 50%;\n  background:linear-gradient(90deg,var(--mr-indigo),var(--mr-orchid) 45%,var(--mr-haze) 80%,var(--mr-bg));\n}\n.maito-misregister-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-misregister-card,.maito-misregister-card::after{transition:none}\n  .maito-misregister-card:hover,.maito-misregister-card.maito-misregister-dragging{transform:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "slide",
+    "number",
+    "slider",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/misregister\n\n```tsx\nimport { Misregister } from \"@/components/maito/misregister/Misregister\";\n\n<Misregister />\n```\n\nProps:\n\n- `base` (`MisregisterBase`): The earlier version to compare against. One of: month, year.\n- `separated` (`boolean`): Start with the two passes pulled apart. True or false.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/misregister",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/misregister.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "slide",
+    "changes": "Reduced to a single number whose earlier value you drag out from under it, restyled to the light purple base.",
+    "api": {
+      "export": "Misregister",
+      "files": [
+        "Misregister.tsx",
+        "Misregister.css"
+      ],
+      "props": {
+        "base": "MisregisterBase",
+        "separated": "boolean",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ball-in-court",
+  "type": "registry:component",
+  "title": "Ball In Court",
+  "description": "A whose-turn pill for React where a ball leaps in an arc to the side that owes the next reply.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/ball-in-court/BallInCourt.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/ball-in-court/BallInCourt.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport \"./BallInCourt.css\";\nimport \"../maito-tokens.css\";\n\nconst SEAT = 28; // seat centre, measured from each end of the pill\nconst LEAP = 480; // launch speed, px/s\nconst G = 2600; // gravity, px/s²\n\ntype Spring = { v: number; vel: number };\n\nexport interface BallInCourtProps {\n  /** Name of the first side. */\n  you?: string;\n  /** Name of the second side. */\n  them?: string;\n  /** Increment to pass the ball. */\n  hit?: number;\n}\n\nexport function BallInCourt({ you = \"You\", them = \"Legal\", hit = 0 }: BallInCourtProps) {\n  const [turn, setTurn] = useState(0);\n  const [said, setSaid] = useState(\"\");\n  const people = [you, them];\n\n  const pillRef = useRef<HTMLButtonElement>(null);\n  const ballRef = useRef<HTMLSpanElement>(null);\n  const shadeRef = useRef<HTMLSpanElement>(null);\n  const S = useRef({\n    turn: 0, span: 0, reduce: false, raf: 0, last: 0,\n    x: 0, vx: 0, y: 0, vy: 0, air: false, crouch: 0,\n    sq: { v: 0, vel: 0 } as Spring,\n  });\n\n  const spring = (o: Spring, target: number, dt: number, k: number, d: number) => {\n    o.vel += (k * (target - o.v) - d * o.vel) * dt;\n    o.v += o.vel * dt;\n    return Math.abs(target - o.v) > 0.002 || Math.abs(o.vel) > 0.02;\n  };\n\n  const paint = () => {\n    const s = S.current, sy = 1 + s.sq.v, sx = 1 - s.sq.v * 0.6, h = Math.min(1, -s.y / 70);\n    if (ballRef.current) ballRef.current.style.transform = `translate(${s.x}px,${s.y}px) scale(${sx},${sy})`;\n    if (shadeRef.current) {\n      shadeRef.current.style.transform = `translateX(${s.x}px) scale(${1 - h * 0.55})`;\n      shadeRef.current.style.opacity = String(1 - h * 0.7);\n    }\n  };\n\n  const tick = (t: number) => {\n    const s = S.current, dt = Math.min(0.033, (t - s.last) / 1000), tx = s.turn ? s.span : 0;\n    s.last = t;\n    let moving = true;\n    if (s.crouch > 0) {\n      // anticipation: sink into the seat, then leap\n      s.crouch -= dt;\n      spring(s.sq, -0.3, dt, 900, 42);\n      if (s.crouch <= 0) { s.air = true; s.vy = -LEAP; s.sq.vel = 8; }\n    } else if (s.air) {\n      s.vy += G * dt;\n      s.y += s.vy * dt;\n      // steer so the ball lands on the target seat, from wherever it is now\n      const rem = (-s.vy + Math.sqrt(Math.max(0, s.vy * s.vy - 2 * G * s.y))) / G;\n      const want = rem > 0.02 ? (tx - s.x) / rem : 0;\n      s.vx += (want - s.vx) * Math.min(1, dt * 18);\n      s.x += s.vx * dt;\n      spring(s.sq, Math.min(0.16, (Math.abs(s.vy) / LEAP) * 0.16), dt, 420, 22);\n      if (s.y >= 0 && s.vy > 0) {\n        s.y = 0;\n        s.sq.vel = (-8 * s.vy) / LEAP; // landing squash\n        if (s.vy > 140) s.vy = -s.vy * 0.32; // follow-through bounce\n        else { s.vy = 0; s.air = false; }\n      }\n    } else {\n      s.vx += (220 * (tx - s.x) - 26 * s.vx) * dt;\n      s.x += s.vx * dt;\n      const m = spring(s.sq, 0, dt, 420, 22);\n      moving = m || Math.abs(tx - s.x) > 0.1 || Math.abs(s.vx) > 1;\n      if (!moving) { s.x = tx; s.vx = 0; s.sq.v = 0; s.sq.vel = 0; }\n    }\n    paint();\n    s.raf = moving ? requestAnimationFrame(tick) : 0;\n  };\n\n  const wake = () => {\n    const s = S.current;\n    if (!s.raf) { s.last = performance.now(); s.raf = requestAnimationFrame(tick); }\n  };\n\n  const pass = () => {\n    const s = S.current;\n    s.turn = 1 - s.turn;\n    setTurn(s.turn);\n    setSaid(`${people[s.turn]}'s turn.`);\n    if (s.reduce) { s.x = s.turn ? s.span : 0; paint(); return; }\n    if (s.air) s.vy = -LEAP; // struck mid-air: turns back from where it is\n    else if (s.crouch <= 0) s.crouch = 0.09;\n    wake();\n  };\n\n  useEffect(() => {\n    const s = S.current, el = pillRef.current;\n    if (!el) return;\n    s.reduce = matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    const measure = () => {\n      s.span = Math.max(0, el.clientWidth - SEAT * 2);\n      if (!s.air && s.crouch <= 0) { s.x = s.turn ? s.span : 0; s.vx = 0; paint(); }\n    };\n    const ro = new ResizeObserver(measure);\n    ro.observe(el);\n    measure();\n    return () => { ro.disconnect(); cancelAnimationFrame(s.raf); s.raf = 0; };\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, []);\n\n  const firstHit = useRef(hit);\n  useEffect(() => { if (hit !== firstHit.current) { firstHit.current = hit; pass(); } /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [hit]);\n\n  const p = \"maito-ball-in-court-\";\n  return (\n    <span className={`${p}root`}>\n      <button ref={pillRef} className={`${p}pill`} type=\"button\" aria-label={`Pass turn to ${people[1 - turn]}`} onClick={pass}>\n        {[0, 1].map((i) => (\n          <span key={i} className={`${p}name${i === turn ? ` ${p}on` : \"\"}`}>{people[i]}</span>\n        ))}\n        <span ref={shadeRef} className={`${p}shade`} aria-hidden=\"true\" />\n        <span ref={ballRef} className={`${p}ball`} aria-hidden=\"true\" />\n      </button>\n      <span className={`${p}sr`} aria-live=\"polite\">{said}</span>\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "components/ball-in-court/BallInCourt.css",
+      "type": "registry:file",
+      "target": "@components/maito/ball-in-court/BallInCourt.css",
+      "content": ".maito-ball-in-court-root {\n  --bic-bg: var(--maito-surface, #ffffff);\n  --bic-ink: var(--maito-ink, #121016);\n  --bic-line: var(--maito-line, rgba(18,16,22,.08));\n  --bic-haze: var(--maito-haze, #dccbf8);\n  --bic-accent: var(--maito-accent, #8f3df2);\n  --bic-indigo: var(--maito-indigo, #6b4cf6);\n  --bic-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 280px;\n}\n\n.maito-ball-in-court-pill {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  box-sizing: border-box;\n  width: 100%;\n  height: 56px;\n  margin: 0;\n  padding: 0 50px;\n  border: 1px solid var(--bic-line);\n  border-radius: 999px;\n  background: var(--bic-bg);\n  color: var(--bic-ink);\n  box-shadow: 0 1px 2px rgba(59,36,102,.08);\n  font: inherit;\n  font-size: 15px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  cursor: pointer;\n  touch-action: manipulation;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  transition: transform 420ms cubic-bezier(.34,1.56,.64,1);\n}\n.maito-ball-in-court-pill::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 10px 28px -10px rgba(59,36,102,.22);\n  pointer-events: none;\n  transition: opacity 420ms cubic-bezier(.22,1,.36,1);\n}\n@media (hover: hover) {\n  .maito-ball-in-court-pill:hover { transform: translateY(-1px); }\n}\n.maito-ball-in-court-pill:active { transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22,1,.36,1); }\n.maito-ball-in-court-pill:active::before { opacity: .35; transition-duration: 140ms; }\n.maito-ball-in-court-pill:focus { outline: none; }\n.maito-ball-in-court-pill:focus-visible { outline: 2px solid var(--bic-accent); outline-offset: 3px; }\n\n.maito-ball-in-court-name {\n  position: relative;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  opacity: .42;\n  transition: opacity 200ms cubic-bezier(.22,1,.36,1);\n}\n.maito-ball-in-court-name.maito-ball-in-court-on { opacity: 1; }\n\n.maito-ball-in-court-ball {\n  position: absolute;\n  left: 17px;\n  top: 50%;\n  width: 22px;\n  height: 22px;\n  margin-top: -11px;\n  border-radius: 999px;\n  background: radial-gradient(circle at 32% 26%, var(--bic-bg) 0%, var(--bic-haze) 26%, var(--bic-orchid) 62%, var(--bic-indigo) 100%);\n  box-shadow: 0 1px 2px rgba(59,36,102,.08);\n  transform-origin: 50% 100%;\n  pointer-events: none;\n  will-change: transform;\n}\n.maito-ball-in-court-shade {\n  position: absolute;\n  left: 19px;\n  top: 50%;\n  width: 18px;\n  height: 5px;\n  margin-top: 9px;\n  border-radius: 999px;\n  background: rgba(59,36,102,.22);\n  filter: blur(2px);\n  pointer-events: none;\n}\n\n.maito-ball-in-court-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-ball-in-court-pill, .maito-ball-in-court-pill::before, .maito-ball-in-court-name { transition: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "status",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/ball-in-court\n\n```tsx\nimport { BallInCourt } from \"@/components/maito/ball-in-court/BallInCourt\";\n\n<BallInCourt />\n```\n\nProps:\n\n- `hit` (`number`): Passes the ball to the other side. A counter. Each increase runs the action once.\n- `you` (`string`): Name of the first side. Up to 12 characters.\n- `them` (`string`): Name of the second side. Up to 12 characters.\n",
+  "meta": {
+    "url": "https://maito.dev/components/ball-in-court",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/ball-in-court.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single pill where the ball leaps to the side whose turn it is, in the light purple base style.",
+    "api": {
+      "export": "BallInCourt",
+      "files": [
+        "BallInCourt.tsx",
+        "BallInCourt.css"
+      ],
+      "props": {
+        "hit": "number",
+        "you": "string",
+        "them": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

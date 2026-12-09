@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "canopy-focus-text",
+  "type": "registry:component",
+  "title": "Canopy Focus Text",
+  "description": "A React headline that comes into focus piece by piece: each word springs up out of a blur, lit by a purple aurora that drains to ink.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/canopy-focus-text/CanopyFocusText.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/canopy-focus-text/CanopyFocusText.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState } from \"react\";\nimport type { CSSProperties, KeyboardEvent } from \"react\";\nimport \"./CanopyFocusText.css\";\nimport \"../maito-tokens.css\";\n\nconst p = \"maito-canopy-focus-text\";\n\nexport type CanopyFocusTextProps = {\n  text?: string;\n  split?: \"word\" | \"letter\";\n  replayable?: boolean;\n};\n\ntype Phase = \"far\" | \"away\" | \"in\" | \"settled\";\n\nconst UNIT_MS = 480;\nconst TOTAL_MS = 1600;\nconst AWAY_MS = 180;\nconst STAGGER = { word: 45, letter: 25 };\n\nexport function CanopyFocusText({\n  text = \"Light finds the forest floor\",\n  split = \"word\",\n  replayable = true,\n}: CanopyFocusTextProps) {\n  const mode = split === \"letter\" && text.length > 200 ? \"word\" : split;\n  const [phase, setPhase] = useState<Phase>(\"far\");\n  const root = useRef<HTMLDivElement>(null);\n  const timer = useRef(0);\n  const srId = useId();\n\n  const words = text.split(/\\s+/).filter(Boolean);\n  const count = mode === \"letter\" ? words.reduce((n, w) => n + Array.from(w).length, 0) : words.length;\n  const last = Math.max(0, count - 1);\n  const step = last ? Math.min(STAGGER[mode], (TOTAL_MS - UNIT_MS) / last) : 0;\n  const total = Math.round(last * step) + UNIT_MS;\n\n  const play = () => {\n    window.clearTimeout(timer.current);\n    setPhase(\"in\");\n    timer.current = window.setTimeout(() => setPhase(\"settled\"), total + 40);\n  };\n  const playRef = useRef(play);\n  playRef.current = play;\n\n  useEffect(() => {\n    const el = root.current;\n    if (!el) return;\n    let frame = 0;\n    setPhase(\"far\");\n    const io = new IntersectionObserver(\n      ([entry]) => {\n        if (!entry.isIntersecting) return;\n        io.disconnect();\n        frame = requestAnimationFrame(() => playRef.current());\n      },\n      { threshold: 0.3 }\n    );\n    io.observe(el);\n    return () => {\n      io.disconnect();\n      cancelAnimationFrame(frame);\n      window.clearTimeout(timer.current);\n    };\n  }, [text, mode]);\n\n  const refocus = () => {\n    if (!replayable) return;\n    window.clearTimeout(timer.current);\n    setPhase(\"away\");\n    timer.current = window.setTimeout(() => playRef.current(), AWAY_MS);\n  };\n\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    if (e.key === \"Enter\" || e.key === \" \") {\n      e.preventDefault();\n      refocus();\n    }\n  };\n\n  let n = 0;\n  const unit = (content: string, key: number) => (\n    <span\n      key={key}\n      className={`${p}-u`}\n      style={{ \"--cft-d\": `${Math.round(n++ * step)}ms` } as CSSProperties}\n    >\n      {content}\n      <span className={`${p}-aurora`}>{content}</span>\n    </span>\n  );\n\n  return (\n    <div\n      ref={root}\n      className={p}\n      data-split={mode}\n      data-phase={phase}\n      {...(replayable\n        ? {\n            role: \"button\",\n            tabIndex: 0,\n            \"aria-label\": \"Replay text entrance\",\n            \"aria-describedby\": srId,\n            onClick: refocus,\n            onKeyDown: onKey,\n          }\n        : {})}\n    >\n      <span id={srId} className={`${p}-sr`}>{text}</span>\n      <span className={`${p}-vis`} aria-hidden=\"true\">\n        {words.map((w, i) => (\n          <span key={i}>\n            {mode === \"letter\" ? (\n              <span className={`${p}-word`}>{Array.from(w).map((ch, j) => unit(ch, j))}</span>\n            ) : (\n              unit(w, i)\n            )}\n            {i < words.length - 1 ? \" \" : \"\"}\n          </span>\n        ))}\n      </span>\n    </div>\n  );\n}\n\nexport default CanopyFocusText;\n"
+    },
+    {
+      "path": "components/canopy-focus-text/CanopyFocusText.css",
+      "type": "registry:file",
+      "target": "@components/maito/canopy-focus-text/CanopyFocusText.css",
+      "content": ".maito-canopy-focus-text{\n  --cft-bg:var(--maito-surface, #ffffff);\n  --cft-ink:var(--maito-ink, #121016);\n  --cft-haze:var(--maito-haze, #dccbf8);\n  --cft-accent:var(--maito-accent, #8f3df2);\n  --cft-indigo:var(--maito-indigo, #6b4cf6);\n  --cft-orchid:var(--maito-orchid, #b25cf0);\n  --cft-spring:cubic-bezier(.34,1.56,.64,1);\n  --cft-feedback:cubic-bezier(.22,1,.36,1);\n  --cft-blur:10px;\n  --cft-d:0ms;\n  box-sizing:border-box;\n  position:relative;\n  max-width:min(20ch,100%);\n  margin:0;\n  padding:4px 8px;\n  color:var(--cft-ink);\n  font:inherit;\n  font-weight:600;\n  font-size:clamp(30px,5vw,56px);\n  line-height:1.08;\n  letter-spacing:-.01em;\n  -webkit-font-smoothing:antialiased;\n  border-radius:16px;\n  outline:none;\n}\n.maito-canopy-focus-text[data-split=\"letter\"]{--cft-blur:6px}\n.maito-canopy-focus-text[role=\"button\"]{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}\n.maito-canopy-focus-text:focus-visible{outline:2px solid var(--cft-accent);outline-offset:4px}\n\n.maito-canopy-focus-text-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n\n/* Hover whispers, press commits, release springs back. */\n.maito-canopy-focus-text-vis{display:block;transition:transform 420ms var(--cft-spring)}\n.maito-canopy-focus-text[role=\"button\"]:active .maito-canopy-focus-text-vis{\n  transform:scale(.97);\n  transition:transform 140ms var(--cft-feedback);\n}\n@media (hover:hover) and (pointer:fine){\n  .maito-canopy-focus-text[role=\"button\"]:hover:not(:active) .maito-canopy-focus-text-vis{transform:translateY(-1px)}\n}\n\n.maito-canopy-focus-text-word{display:inline-block;white-space:nowrap}\n.maito-canopy-focus-text-u{\n  position:relative;\n  display:inline-block;\n  color:var(--cft-ink);\n}\n/* The aurora copy sits on the ink and shows only while a piece lands. */\n.maito-canopy-focus-text-aurora{\n  position:absolute;\n  inset:0;\n  color:transparent;\n  background:linear-gradient(100deg,var(--cft-bg) -30%,var(--cft-haze) 0%,var(--cft-orchid) 48%,var(--cft-indigo) 100%);\n  -webkit-background-clip:text;\n  background-clip:text;\n  pointer-events:none;\n  opacity:0;\n}\n\n/* far: first paint, out of focus, no transition. */\n.maito-canopy-focus-text[data-phase=\"far\"] .maito-canopy-focus-text-u,\n.maito-canopy-focus-text[data-phase=\"away\"] .maito-canopy-focus-text-u{\n  opacity:0;\n  transform:translateY(10px) scale(.96);\n  filter:blur(var(--cft-blur));\n}\n.maito-canopy-focus-text[data-phase=\"far\"] .maito-canopy-focus-text-aurora,\n.maito-canopy-focus-text[data-phase=\"away\"] .maito-canopy-focus-text-aurora,\n.maito-canopy-focus-text[data-phase=\"in\"] .maito-canopy-focus-text-aurora{opacity:1}\n\n/* away: pull out of focus from wherever each piece is now. */\n.maito-canopy-focus-text[data-phase=\"away\"] .maito-canopy-focus-text-u{\n  transition:opacity 180ms var(--cft-feedback),transform 180ms var(--cft-feedback),filter 180ms var(--cft-feedback);\n}\n.maito-canopy-focus-text[data-phase=\"away\"] .maito-canopy-focus-text-aurora{transition:opacity 180ms var(--cft-feedback)}\n\n/* in: each piece springs into focus in its turn, lit by the aurora. */\n.maito-canopy-focus-text[data-phase=\"in\"] .maito-canopy-focus-text-u{\n  will-change:transform,opacity,filter;\n  transition:\n    opacity 320ms var(--cft-feedback) var(--cft-d),\n    filter 480ms var(--cft-feedback) var(--cft-d),\n    transform 480ms var(--cft-spring) var(--cft-d);\n}\n\n/* settled: the aurora drains to ink, full rest. */\n.maito-canopy-focus-text[data-phase=\"settled\"] .maito-canopy-focus-text-aurora{\n  transition:opacity 760ms ease-in-out var(--cft-d);\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-canopy-focus-text .maito-canopy-focus-text-vis,\n  .maito-canopy-focus-text[data-phase] .maito-canopy-focus-text-u{\n    opacity:1;transform:none;filter:none;transition:none;\n  }\n  .maito-canopy-focus-text[data-phase] .maito-canopy-focus-text-aurora{opacity:0;transition:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "text",
+    "animation",
+    "blur",
+    "headline",
+    "entrance",
+    "stagger"
+  ],
+  "docs": "Live: https://maito.dev/components/canopy-focus-text\n\n```tsx\nimport { CanopyFocusText } from \"@/components/maito/canopy-focus-text/CanopyFocusText\";\n\n<CanopyFocusText />\n```\n\nProps:\n\n- `text` (`string`): The text to bring into focus. Up to 200 characters.\n- `split` (`\"word\" | \"letter\"`): Which piece comes into focus at a time. One of: word, letter.\n- `replayable` (`boolean`): Press the text to play it again. True or false.\n",
+  "meta": {
+    "url": "https://maito.dev/components/canopy-focus-text",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/canopy-focus-text.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one headline that springs into focus piece by piece with an aurora landing, in the light purple base style.",
+    "api": {
+      "export": "CanopyFocusText",
+      "files": [
+        "CanopyFocusText.tsx",
+        "CanopyFocusText.css"
+      ],
+      "props": {
+        "text": "string",
+        "split": "\"word\" | \"letter\"",
+        "replayable": "boolean"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

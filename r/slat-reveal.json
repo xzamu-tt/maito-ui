@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slat-reveal",
+  "type": "registry:component",
+  "title": "Slat Reveal",
+  "description": "A privacy cover for React that hides a balance behind vertical slats, which swing open from the middle outward on press.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/slat-reveal/SlatReveal.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/slat-reveal/SlatReveal.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport type { CSSProperties } from \"react\";\nimport \"./SlatReveal.css\";\nimport \"../maito-tokens.css\";\n\nconst s = {\n  root: \"maito-slat-reveal-root\",\n  veil: \"maito-slat-reveal-veil\",\n  face: \"maito-slat-reveal-face\",\n  value: \"maito-slat-reveal-value\",\n  label: \"maito-slat-reveal-label\",\n  amount: \"maito-slat-reveal-amount\",\n  slats: \"maito-slat-reveal-slats\",\n  slat: \"maito-slat-reveal-slat\",\n  cap: \"maito-slat-reveal-cap\",\n  live: \"maito-slat-reveal-live\",\n};\n\nexport interface SlatRevealProps {\n  /** Number of slats covering the value, 5 to 9. */\n  slats?: number;\n  /** Action counter: each increase covers the value again. */\n  cover?: number;\n  className?: string;\n}\n\nconst MIN = 5, MAX = 9, STAGGER = 35, SPREAD = 8;\n\nexport function SlatReveal({ slats: slatsProp = 5, cover = 0, className }: SlatRevealProps) {\n  const count = Math.min(MAX, Math.max(MIN, Math.round(slatsProp)));\n  const [open, setOpen] = useState(false);\n\n  /* a new slat count covers the value again */\n  const [lastCount, setLastCount] = useState(count);\n  if (count !== lastCount) { setLastCount(count); setOpen(false); }\n\n  /* \"cover again\" action */\n  const lastCover = useRef(cover);\n  useEffect(() => {\n    if (cover === lastCover.current) return;\n    lastCover.current = cover;\n    setOpen(false);\n  }, [cover]);\n\n  const mid = (count - 1) / 2;\n\n  return (\n    <div className={[s.root, className].filter(Boolean).join(\" \")}>\n      <button\n        className={s.veil}\n        type=\"button\"\n        aria-pressed={open}\n        aria-label={open ? \"Hide balance\" : \"Show balance\"}\n        {...(open ? { \"data-open\": \"\" } : {})}\n        onClick={() => setOpen((v) => !v)}\n        onKeyDown={(e) => { if (e.key === \"Escape\" && open) { e.preventDefault(); setOpen(false); } }}\n      >\n        <span className={s.face} aria-hidden=\"true\">\n          <span className={s.value}>\n            <span className={s.label}>Balance</span>\n            <span className={s.amount}>$24,580.00</span>\n          </span>\n          <span className={s.slats}>\n            {Array.from({ length: count }, (_, i) => {\n              const dist = Math.abs(i - mid);\n              const style = {\n                \"--sr-x\": `${(i - mid) * SPREAD}px`,\n                \"--sr-turn\": `${i < mid ? -80 : 80}deg`,\n                \"--sr-out\": `${dist * STAGGER}ms`,\n                \"--sr-in\": `${(mid - dist) * STAGGER}ms`,\n              } as CSSProperties;\n              return <span key={i} className={s.slat} style={style} />;\n            })}\n          </span>\n          <span className={s.cap}>\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.75\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n              <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" />\n              <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" />\n              <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" />\n              <path d=\"m2 2 20 20\" />\n            </svg>\n          </span>\n        </span>\n      </button>\n      <span className={s.live} aria-live=\"polite\">{open ? \"Balance $24,580.00\" : \"Balance hidden\"}</span>\n    </div>\n  );\n}\n\nexport default SlatReveal;\n"
+    },
+    {
+      "path": "components/slat-reveal/SlatReveal.css",
+      "type": "registry:file",
+      "target": "@components/maito/slat-reveal/SlatReveal.css",
+      "content": ".maito-slat-reveal-root{\n  --sr-bg:var(--maito-surface,#ffffff);\n  --sr-mist:var(--maito-mist,#fbfaff);\n  --sr-ink:var(--maito-ink,#121016);\n  --sr-ink-2:var(--maito-ink-2,#6e6880);\n  --sr-line:var(--maito-line,rgba(18,16,22,.08));\n  --sr-haze:var(--maito-haze,#dccbf8);\n  --sr-accent:var(--maito-accent,#8f3df2);\n  --sr-indigo:var(--maito-indigo,#6b4cf6);\n  --sr-orchid:var(--maito-orchid,#b25cf0);\n  --sr-spring:cubic-bezier(.34,1.56,.64,1);\n  --sr-feedback:cubic-bezier(.22,1,.36,1);\n  /* dips below 0 first (anticipation), passes 1 (follow-through), then rests */\n  --sr-swing:cubic-bezier(.5,-.35,.3,1.25);\n  --sr-x:0px;--sr-turn:80deg;--sr-out:0ms;--sr-in:0ms;\n  box-sizing:border-box;\n  position:relative;\n  width:100%;max-width:320px;\n  font-family:inherit;font-weight:500;letter-spacing:-.01em;\n  color:var(--sr-ink);\n  -webkit-font-smoothing:antialiased;\n}\n.maito-slat-reveal-root *,.maito-slat-reveal-root *::before,.maito-slat-reveal-root *::after{box-sizing:border-box}\n\n/* the whole surface is the control */\n.maito-slat-reveal-veil{\n  position:relative;display:block;\n  width:100%;aspect-ratio:16/10;\n  padding:0;border:0;margin:0;\n  font:inherit;letter-spacing:inherit;color:inherit;\n  background:var(--sr-bg);\n  border-radius:16px;\n  box-shadow:0 0 0 1px var(--sr-line),0 1px 2px rgba(59,36,102,.08);\n  cursor:pointer;\n  -webkit-tap-highlight-color:transparent;\n  transition:transform 420ms var(--sr-spring);\n}\n.maito-slat-reveal-veil::before{\n  content:\"\";position:absolute;inset:0;z-index:-1;\n  border-radius:inherit;\n  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);\n  transition:opacity 420ms var(--sr-feedback);\n}\n.maito-slat-reveal-veil:hover{transform:translateY(-1px)}\n.maito-slat-reveal-veil:active{transform:scale(.97);transition-duration:140ms;transition-timing-function:var(--sr-feedback)}\n.maito-slat-reveal-veil:active::before{opacity:.35;transition-duration:140ms}\n.maito-slat-reveal-veil:focus{outline:none}\n.maito-slat-reveal-veil:focus-visible{outline:2px solid var(--sr-accent);outline-offset:3px}\n\n.maito-slat-reveal-face{\n  position:absolute;inset:0;\n  border-radius:inherit;overflow:hidden;\n  perspective:900px;\n  pointer-events:none;\n}\n\n/* hidden value */\n.maito-slat-reveal-value{\n  position:absolute;inset:0;\n  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;\n  opacity:0;transform:translateY(6px) scale(.98);\n  transition:opacity 120ms var(--sr-feedback),transform 160ms var(--sr-feedback);\n}\n.maito-slat-reveal-label{font-size:13px;line-height:1;color:var(--sr-ink-2)}\n.maito-slat-reveal-amount{font-size:32px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}\n.maito-slat-reveal-veil[data-open] .maito-slat-reveal-value{\n  opacity:1;transform:none;\n  transition:opacity 200ms var(--sr-feedback) 240ms,transform 460ms var(--sr-spring) 240ms;\n}\n\n/* slats */\n.maito-slat-reveal-slats{\n  position:absolute;inset:6px;\n  display:flex;gap:4px;\n  transform-style:preserve-3d;\n}\n.maito-slat-reveal-slat{\n  position:relative;flex:1 1 0;min-width:0;\n  border-radius:10px;overflow:hidden;\n  background:var(--sr-mist);\n  box-shadow:inset 0 0 0 1px var(--sr-line);\n  will-change:transform,opacity;\n  transition:transform 520ms var(--sr-swing) var(--sr-in),opacity 140ms linear var(--sr-in);\n}\n/* aurora shows only while a slat is turned */\n.maito-slat-reveal-slat::before{\n  content:\"\";position:absolute;inset:0;\n  background:linear-gradient(180deg,var(--sr-bg),var(--sr-haze) 30%,var(--sr-orchid) 68%,var(--sr-indigo));\n  opacity:0;\n  transition:opacity 260ms linear calc(var(--sr-in) + 120ms);\n}\n.maito-slat-reveal-veil[data-open] .maito-slat-reveal-slat{\n  transform:translateX(var(--sr-x)) rotateY(var(--sr-turn));\n  opacity:0;\n  transition:transform 520ms var(--sr-swing) var(--sr-out),opacity 200ms linear calc(var(--sr-out) + 320ms);\n}\n.maito-slat-reveal-veil[data-open] .maito-slat-reveal-slat::before{\n  opacity:1;\n  transition:opacity 220ms linear calc(var(--sr-out) + 80ms);\n}\n\n/* closed-state badge */\n.maito-slat-reveal-cap{\n  position:absolute;left:50%;top:50%;\n  width:44px;height:32px;margin:-16px 0 0 -22px;\n  border-radius:999px;\n  background:var(--sr-bg);color:var(--sr-ink);\n  box-shadow:0 0 0 1px var(--sr-line),0 1px 2px rgba(59,36,102,.08);\n  display:grid;place-items:center;\n  transition:opacity 200ms var(--sr-feedback) 300ms,transform 420ms var(--sr-spring) 300ms;\n}\n.maito-slat-reveal-cap svg{width:16px;height:16px}\n.maito-slat-reveal-veil[data-open] .maito-slat-reveal-cap{\n  opacity:0;transform:scale(.8);\n  transition:opacity 140ms var(--sr-feedback),transform 140ms var(--sr-feedback);\n}\n\n.maito-slat-reveal-live{\n  position:absolute;width:1px;height:1px;overflow:hidden;\n  clip-path:inset(50%);white-space:nowrap;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-slat-reveal-veil,.maito-slat-reveal-veil::before,\n  .maito-slat-reveal-value,.maito-slat-reveal-veil[data-open] .maito-slat-reveal-value,\n  .maito-slat-reveal-slat,.maito-slat-reveal-veil[data-open] .maito-slat-reveal-slat,\n  .maito-slat-reveal-slat::before,.maito-slat-reveal-veil[data-open] .maito-slat-reveal-slat::before,\n  .maito-slat-reveal-cap,.maito-slat-reveal-veil[data-open] .maito-slat-reveal-cap{transition:none}\n  .maito-slat-reveal-veil:hover,.maito-slat-reveal-veil:active{transform:none}\n  .maito-slat-reveal-veil[data-open] .maito-slat-reveal-slat{transform:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "animation",
+    "3d"
+  ],
+  "docs": "Live: https://maito.dev/components/slat-reveal\n\n```tsx\nimport { SlatReveal } from \"@/components/maito/slat-reveal/SlatReveal\";\n\n<SlatReveal />\n```\n\nProps:\n\n- `slats` (`number`): How many slats cover the balance, from five to nine. From 5 to 9.\n- `cover` (`number`): Closes the slats if the balance is showing. A counter. Each increase runs the action once.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/slat-reveal",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/slat-reveal.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one white surface whose slats swing open from the middle to show a balance, in the light purple base style.",
+    "api": {
+      "export": "SlatReveal",
+      "files": [
+        "SlatReveal.tsx",
+        "SlatReveal.css"
+      ],
+      "props": {
+        "slats": "number",
+        "cover": "number",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

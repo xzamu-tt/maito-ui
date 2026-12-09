@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "watchful-login",
+  "type": "registry:component",
+  "title": "Watchful Login",
+  "description": "A password field for React with a pair of eyes that shut while you type and open to follow the caret when you show the password.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/watchful-login/WatchfulLogin.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/watchful-login/WatchfulLogin.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport \"./WatchfulLogin.css\";\nimport \"../maito-tokens.css\";\n\nexport type WatchfulLoginProps = {\n  /** Let the eyes work as the button that shows the password. */\n  reveal?: boolean;\n  className?: string;\n};\n\nconst STIFF = 340, DAMP = 21, ANTICIPATE_MS = 90;\nconst LOOK_FROM = -4, LOOK_SPAN = 6;\n\nexport function WatchfulLogin({ reveal = true, className }: WatchfulLoginProps) {\n  const [value, setValue] = useState(\"\");\n  const [focus, setFocus] = useState(false);\n  const [show, setShow] = useState(false);\n  const [gaze, setGaze] = useState(0);\n  const rootRef = useRef<HTMLDivElement>(null);\n  const inputRef = useRef<HTMLInputElement>(null);\n  const canvas = useRef<CanvasRenderingContext2D | null>(null);\n  const sim = useRef({ x: 0, vx: 0, tx: 0, lid: 1, vl: 0, tl: 1, raf: 0, last: 0 });\n  const first = useRef(true);\n\n  const open = show && reveal;\n  const closed = focus && !open;\n  const targetX = open && focus ? LOOK_FROM + gaze * LOOK_SPAN : 0;\n\n  /* one spring loop for pupils and lids; it stops when both rest */\n  const drive = () => {\n    const s = sim.current, el = rootRef.current;\n    if (!el) return;\n    const paint = () => {\n      el.style.setProperty(\"--wl-x\", `${s.x.toFixed(2)}px`);\n      el.style.setProperty(\"--wl-lid\", Math.max(0.04, s.lid).toFixed(3));\n    };\n    if (window.matchMedia?.(\"(prefers-reduced-motion: reduce)\").matches) {\n      cancelAnimationFrame(s.raf); s.raf = 0;\n      s.x = s.tx; s.lid = s.tl; s.vx = s.vl = 0;\n      paint();\n      return;\n    }\n    if (s.raf) return;\n    s.last = 0;\n    const tick = (now: number) => {\n      const dt = Math.min(0.032, s.last ? (now - s.last) / 1000 : 0.016);\n      s.last = now;\n      s.vx += ((s.tx - s.x) * STIFF - s.vx * DAMP) * dt; s.x += s.vx * dt;\n      s.vl += ((s.tl - s.lid) * STIFF - s.vl * DAMP) * dt; s.lid += s.vl * dt;\n      const still =\n        Math.abs(s.tx - s.x) < 0.02 && Math.abs(s.vx) < 0.2 &&\n        Math.abs(s.tl - s.lid) < 0.002 && Math.abs(s.vl) < 0.02;\n      if (still) { s.x = s.tx; s.lid = s.tl; s.vx = s.vl = 0; s.raf = 0; paint(); return; }\n      paint();\n      s.raf = requestAnimationFrame(tick);\n    };\n    s.raf = requestAnimationFrame(tick);\n  };\n\n  useEffect(() => { sim.current.tx = targetX; drive(); }, [targetX]);\n\n  /* the lids wind up the other way first, then commit */\n  useEffect(() => {\n    if (first.current) { first.current = false; return; }\n    const s = sim.current;\n    s.tl = closed ? 1.16 : 0;\n    drive();\n    const t = setTimeout(() => { s.tl = closed ? 0.1 : 1; drive(); }, ANTICIPATE_MS);\n    return () => { clearTimeout(t); s.tl = closed ? 0.1 : 1; };\n  }, [closed]);\n\n  useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);\n\n  /* the pupils follow the text caret */\n  const followCaret = (el: HTMLInputElement) => {\n    if (!canvas.current) canvas.current = document.createElement(\"canvas\").getContext(\"2d\");\n    const ctx = canvas.current;\n    if (!ctx) return;\n    const cs = getComputedStyle(el);\n    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;\n    const upto = el.value.slice(0, el.selectionStart ?? el.value.length);\n    const room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);\n    setGaze(Math.min(1, ctx.measureText(upto).width / Math.max(1, room)));\n  };\n\n  const eyes = (\n    <>\n      {[0, 1].map((i) => (\n        <span key={i} className=\"maito-watchful-login-socket\">\n          <span className=\"maito-watchful-login-eye\">\n            <span className=\"maito-watchful-login-pupil\" />\n          </span>\n          <span className=\"maito-watchful-login-lash\" />\n        </span>\n      ))}\n    </>\n  );\n\n  return (\n    <div\n      ref={rootRef}\n      className={[\"maito-watchful-login\", className].filter(Boolean).join(\" \")}\n      data-open={open || undefined}\n    >\n      <div className=\"maito-watchful-login-field\">\n        <input\n          ref={inputRef}\n          className=\"maito-watchful-login-input\"\n          name=\"password\"\n          type={open ? \"text\" : \"password\"}\n          autoComplete=\"current-password\"\n          spellCheck={false}\n          placeholder=\"Password\"\n          aria-label=\"Password\"\n          value={value}\n          onChange={(e) => { setValue(e.target.value); followCaret(e.target); }}\n          onFocus={(e) => { setFocus(true); followCaret(e.target); }}\n          onBlur={() => setFocus(false)}\n          onKeyUp={(e) => followCaret(e.currentTarget)}\n          onClick={(e) => followCaret(e.currentTarget)}\n          onSelect={(e) => followCaret(e.currentTarget)}\n          onKeyDown={(e) => { if (e.key === \"Escape\") setShow(false); }}\n        />\n        {reveal ? (\n          <button\n            type=\"button\"\n            className=\"maito-watchful-login-eyes maito-watchful-login-peek\"\n            aria-pressed={show}\n            aria-label=\"Show password\"\n            onPointerDown={(e) => e.preventDefault()}\n            onClick={() => { setShow((s) => !s); inputRef.current?.focus(); }}\n          >\n            {eyes}\n          </button>\n        ) : (\n          <span className=\"maito-watchful-login-eyes\" aria-hidden=\"true\">{eyes}</span>\n        )}\n      </div>\n      <div className=\"maito-watchful-login-sr\" aria-live=\"polite\">\n        {open ? \"Password shown\" : focus ? \"Password hidden\" : \"\"}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/watchful-login/WatchfulLogin.css",
+      "type": "registry:file",
+      "target": "@components/maito/watchful-login/WatchfulLogin.css",
+      "content": ".maito-watchful-login {\n  --wl-bg: var(--maito-surface, #ffffff);\n  --wl-ink: var(--maito-ink, #121016);\n  --wl-ink-2: var(--maito-ink-2, #6e6880);\n  --wl-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --wl-haze: var(--maito-haze, #dccbf8);\n  --wl-accent: var(--maito-accent, #8f3df2);\n  --wl-indigo: var(--maito-indigo, #6b4cf6);\n  --wl-orchid: var(--maito-orchid, #b25cf0);\n  --wl-x: 0px;\n  --wl-lid: 1;\n  box-sizing: border-box;\n  display: grid;\n  place-items: center;\n  width: 100%;\n  padding: 16px;\n  font-family: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--wl-ink);\n}\n\n.maito-watchful-login-field {\n  position: relative;\n  box-sizing: border-box;\n  display: flex;\n  align-items: center;\n  width: min(320px, 100%);\n  height: 56px;\n  padding: 0 8px 0 22px;\n  border-radius: 999px;\n  background: var(--wl-bg);\n  border: 1px solid var(--wl-line);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n}\n\n/* focus ring fades in on its own layer */\n.maito-watchful-login-field::after {\n  content: \"\";\n  position: absolute;\n  inset: -1px;\n  border-radius: inherit;\n  box-shadow: 0 0 0 2px var(--wl-accent);\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-watchful-login-field:has(.maito-watchful-login-input:focus-visible)::after { opacity: 1; }\n\n.maito-watchful-login-input {\n  flex: 1;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  border: 0;\n  outline: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  font-size: 16px;\n  font-weight: 600;\n  letter-spacing: inherit;\n}\n.maito-watchful-login-input::placeholder { color: var(--wl-ink-2); font-weight: 500; opacity: 1; }\n\n.maito-watchful-login-eyes {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 9px;\n  width: 64px;\n  height: 40px;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  border-radius: 999px;\n  background: linear-gradient(135deg, var(--wl-haze) 0%, var(--wl-orchid) 58%, var(--wl-indigo) 100%);\n}\n.maito-watchful-login-peek {\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);\n}\n.maito-watchful-login-peek:hover { transform: translateY(-1px); }\n.maito-watchful-login-peek:active {\n  transform: scale(.97);\n  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-watchful-login-peek:focus-visible { outline: 2px solid var(--wl-accent); outline-offset: 2px; }\n\n.maito-watchful-login-socket {\n  position: relative;\n  display: block;\n  width: 7px;\n  height: 7px;\n}\n/* each eye is one small solid pixel; the lid squashes it */\n.maito-watchful-login-eye {\n  position: absolute;\n  inset: 0;\n  transform: scaleY(var(--wl-lid));\n  opacity: calc((var(--wl-lid) - .08) * 8);\n}\n.maito-watchful-login-pupil {\n  position: absolute;\n  inset: 0;\n  border-radius: 1.5px;\n  background: var(--wl-ink);\n  transform: translateX(var(--wl-x));\n}\n.maito-watchful-login-lash {\n  position: absolute;\n  left: -1px;\n  right: -1px;\n  top: 3px;\n  height: 1.5px;\n  border-radius: 999px;\n  background: var(--wl-ink);\n  opacity: calc((.45 - var(--wl-lid)) * 4);\n}\n\n.maito-watchful-login-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-watchful-login-field::after,\n  .maito-watchful-login-peek,\n  .maito-watchful-login-peek:active { transition: none; }\n  .maito-watchful-login-peek:hover { transform: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "form",
+    "input",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/watchful-login\n\n```tsx\nimport { WatchfulLogin } from \"@/components/maito/watchful-login/WatchfulLogin\";\n\n<WatchfulLogin />\n```\n\nProps:\n\n- `reveal` (`boolean`): The eyes work as the button that shows the password. True or false.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/watchful-login",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/watchful-login.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single password field whose eyes close while you type and open to follow the caret when the password is shown.",
+    "api": {
+      "export": "WatchfulLogin",
+      "files": [
+        "WatchfulLogin.tsx",
+        "WatchfulLogin.css"
+      ],
+      "props": {
+        "reveal": "boolean",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

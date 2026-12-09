@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "relay-pillars",
+  "type": "registry:component",
+  "title": "Relay Pillars",
+  "description": "Three agent pillars for React with a baton that hops from one to the next to show who holds the task.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/relay-pillars/RelayPillars.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/relay-pillars/RelayPillars.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type KeyboardEvent } from \"react\";\nimport \"./RelayPillars.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-relay-pillars-\";\n\nconst AGENTS = [\"Scout\", \"Writer\", \"Editor\"];\nconst HEIGHTS = [104, 128, 112];\nconst TALLEST = 128;\nconst PITCH = 92; /* pillar width 72 + gap 20, matches the css */\nconst LIFT = 24;\nconst clampIdx = (n: number) => Math.max(0, Math.min(AGENTS.length - 1, Math.round(n)));\n\n/* the baton's whole pose is a function of its x position, so any interruption continues from where it is */\nfunction pose(x: number, v: number, dips: number[]) {\n  const u = x / PITCH;\n  const c = Math.max(0, Math.min(AGENTS.length - 1, u));\n  const i = Math.min(AGENTS.length - 2, Math.floor(c));\n  const top = HEIGHTS[i] + (HEIGHTS[i + 1] - HEIGHTS[i]) * (c - i);\n  const arc = Math.abs(Math.sin(Math.PI * u));\n  const y = TALLEST - top - LIFT * arc + dips[clampIdx(u)] * (1 - arc);\n  const sx = 1 + Math.min(Math.abs(v) / 3200, 0.16);\n  return `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${sx.toFixed(3)}, ${(1 / sx).toFixed(3)})`;\n}\n\nexport interface RelayPillarsProps {\n  /** Index of the agent that holds the task. */\n  holder?: number;\n  /** Each change sends the task back to the previous agent. */\n  sendBack?: number;\n}\n\nexport function RelayPillars({ holder: holderProp = 1, sendBack = 0 }: RelayPillarsProps) {\n  const [start] = useState(() => clampIdx(holderProp));\n  const [holder, setHolder] = useState(start);\n  const [focusIdx, setFocusIdx] = useState(start);\n  const [log, setLog] = useState(\"\");\n\n  const rowRef = useRef<HTMLDivElement>(null);\n  const batonRef = useRef<HTMLSpanElement>(null);\n  const colRefs = useRef<(HTMLSpanElement | null)[]>([]);\n  const sim = useRef({ x: start * PITCH, v: 0, target: start, prev: null as number | null, dips: [0, 0, 0], dv: [0, 0, 0], raf: 0, last: 0 });\n  const seen = useRef({ holderProp, sendBack });\n\n  const paint = () => {\n    const s = sim.current;\n    if (batonRef.current) batonRef.current.style.transform = pose(s.x, s.v, s.dips);\n    colRefs.current.forEach((el, i) => { if (el) el.style.transform = `scaleY(${(1 - s.dips[i] / HEIGHTS[i]).toFixed(4)})`; });\n  };\n\n  const tick = (now: number) => {\n    const s = sim.current;\n    let left = Math.min(0.05, (now - s.last) / 1000);\n    s.last = now;\n    while (left > 0) {\n      const dt = Math.min(left, 0.004);\n      left -= dt;\n      const before = s.x / PITCH;\n      s.v += (170 * (s.target * PITCH - s.x) - 18 * s.v) * dt;\n      s.x += s.v * dt;\n      const after = s.x / PITCH;\n      /* touching a pillar top presses it down */\n      const hit = s.v > 0 ? Math.floor(after) : Math.ceil(after);\n      if (Math.floor(before) !== Math.floor(after) && hit >= 0 && hit < AGENTS.length) s.dv[hit] += Math.min(Math.abs(s.v), 700) * 0.16;\n      for (let i = 0; i < AGENTS.length; i++) {\n        s.dv[i] += (-420 * s.dips[i] - 20 * s.dv[i]) * dt;\n        s.dips[i] += s.dv[i] * dt;\n      }\n    }\n    const still = Math.abs(s.v) < 2 && Math.abs(s.target * PITCH - s.x) < 0.2 && s.dips.every((d, i) => Math.abs(d) < 0.05 && Math.abs(s.dv[i]) < 1);\n    if (still) {\n      s.x = s.target * PITCH;\n      s.v = 0;\n      s.dips = [0, 0, 0];\n      s.dv = [0, 0, 0];\n      s.raf = 0;\n    } else s.raf = requestAnimationFrame(tick);\n    paint();\n  };\n\n  useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);\n\n  const move = (to: number, back: boolean) => {\n    const s = sim.current;\n    const from = s.target;\n    s.prev = back ? null : from;\n    s.target = to;\n    setHolder(to);\n    setLog(back ? `${AGENTS[from]} sent the task back to ${AGENTS[to]}` : `${AGENTS[from]} passed the task to ${AGENTS[to]}`);\n    if (typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      cancelAnimationFrame(s.raf);\n      Object.assign(s, { x: to * PITCH, v: 0, dips: [0, 0, 0], dv: [0, 0, 0], raf: 0 });\n      paint();\n      return;\n    }\n    /* anticipation: from rest, a short kick away from the target */\n    if (!s.raf) {\n      s.v = to * PITCH > s.x ? -420 : 420;\n      s.last = performance.now();\n      s.raf = requestAnimationFrame(tick);\n    }\n  };\n  const pass = (to: number) => { if (to !== sim.current.target) move(to, false); };\n  const reject = () => { const p = sim.current.prev; if (p !== null) move(p, true); };\n\n  /* prop changes drive the same actions */\n  useEffect(() => {\n    const was = seen.current;\n    seen.current = { holderProp, sendBack };\n    if (was.holderProp !== holderProp) pass(clampIdx(holderProp));\n    else if (was.sendBack !== sendBack) reject();\n  }, [holderProp, sendBack]);\n\n  const onKey = (e: KeyboardEvent) => {\n    const n = AGENTS.length, i = focusIdx;\n    const to = ({ ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i + n - 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 } as Record<string, number>)[e.key];\n    if (to === undefined) return;\n    e.preventDefault();\n    setFocusIdx(to);\n    (rowRef.current?.children[to] as HTMLElement | undefined)?.focus();\n  };\n\n  return (\n    <div className={P + \"relay\"}>\n      <div ref={rowRef} className={P + \"pillars\"} role=\"group\" aria-label=\"Agents\" onKeyDown={onKey}>\n        {AGENTS.map((name, i) => (\n          <button\n            key={name}\n            type=\"button\"\n            className={P + \"pillar\" + (i === holder ? \" \" + P + \"on\" : \"\")}\n            tabIndex={i === focusIdx ? 0 : -1}\n            aria-pressed={i === holder}\n            aria-label={`${name}, ${i === holder ? \"has the task\" : \"waiting\"}`}\n            onFocus={() => setFocusIdx(i)}\n            onClick={() => pass(i)}\n          >\n            <span className={P + \"press\"}>\n              <span ref={(el) => { colRefs.current[i] = el; }} className={P + \"column\"} style={{ height: HEIGHTS[i] }} />\n            </span>\n            <span className={P + \"name\"}>{name}</span>\n          </button>\n        ))}\n      </div>\n      <span ref={batonRef} className={P + \"baton\"} style={{ transform: pose(start * PITCH, 0, [0, 0, 0]) }} aria-hidden=\"true\" />\n      <div className={P + \"sr\"} role=\"log\" aria-live=\"polite\">{log}</div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/relay-pillars/RelayPillars.css",
+      "type": "registry:file",
+      "target": "@components/maito/relay-pillars/RelayPillars.css",
+      "content": ".maito-relay-pillars-relay {\n  --rp-bg: var(--maito-surface, #ffffff);\n  --rp-ink: var(--maito-ink, #121016);\n  --rp-ink-2: var(--maito-ink-2, #6e6880);\n  --rp-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --rp-haze: var(--maito-haze, #dccbf8);\n  --rp-accent: var(--maito-accent, #8f3df2);\n  --rp-indigo: var(--maito-indigo, #6b4cf6);\n  --rp-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  display: inline-block;\n  width: 256px;\n  max-width: 100%;\n  padding-top: 62px;\n  font: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--rp-ink);\n  -webkit-tap-highlight-color: transparent;\n}\n\n.maito-relay-pillars-pillars {\n  display: flex;\n  align-items: flex-end;\n  gap: 20px;\n}\n\n.maito-relay-pillars-pillar {\n  all: unset;\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 10px;\n  width: 72px;\n  flex: none;\n  cursor: pointer;\n  border-radius: 16px;\n}\n.maito-relay-pillars-pillar:focus-visible {\n  outline: 2px solid var(--rp-accent);\n  outline-offset: 6px;\n}\n.maito-relay-pillars-on {\n  cursor: default;\n}\n\n/* hover and press live on a wrapper, the landing dip on the column inside */\n.maito-relay-pillars-press {\n  display: block;\n  width: 100%;\n  transform-origin: 50% 100%;\n  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 160ms cubic-bezier(0.22, 1, 0.36, 1);\n  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.08)) drop-shadow(0 10px 14px rgba(59, 36, 102, 0.12));\n}\n.maito-relay-pillars-pillar:not(.maito-relay-pillars-on):hover .maito-relay-pillars-press {\n  transform: translateY(-1px);\n}\n.maito-relay-pillars-pillar:not(.maito-relay-pillars-on):active .maito-relay-pillars-press {\n  transform: scale(0.97);\n  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, 0.1)) drop-shadow(0 3px 5px rgba(59, 36, 102, 0.12));\n  transition-duration: 140ms;\n  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-relay-pillars-column {\n  display: block;\n  box-sizing: border-box;\n  width: 100%;\n  background: var(--rp-bg);\n  border: 1px solid var(--rp-line);\n  border-radius: 16px;\n  transform-origin: 50% 100%;\n}\n\n.maito-relay-pillars-name {\n  font-size: 13px;\n  line-height: 18px;\n  font-weight: 600;\n  opacity: 0.5;\n  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-relay-pillars-on .maito-relay-pillars-name {\n  opacity: 1;\n}\n\n/* the baton: the only aurora, resting on the holder's pillar */\n.maito-relay-pillars-baton {\n  position: absolute;\n  left: 22px;\n  top: 32px;\n  width: 28px;\n  height: 28px;\n  border-radius: 999px;\n  background: radial-gradient(circle at 32% 26%, #ffffff 0%, var(--rp-haze) 30%, var(--rp-orchid) 66%, var(--rp-indigo) 100%);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  transform-origin: 50% 100%;\n  pointer-events: none;\n  will-change: transform;\n}\n\n.maito-relay-pillars-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-relay-pillars-press,\n  .maito-relay-pillars-name {\n    transition: none;\n  }\n  .maito-relay-pillars-pillar:not(.maito-relay-pillars-on):hover .maito-relay-pillars-press,\n  .maito-relay-pillars-pillar:not(.maito-relay-pillars-on):active .maito-relay-pillars-press {\n    transform: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "agents",
+    "handoff",
+    "spring",
+    "selection"
+  ],
+  "docs": "Live: https://maito.dev/components/relay-pillars\n\n```tsx\nimport { RelayPillars } from \"@/components/maito/relay-pillars/RelayPillars\";\n\n<RelayPillars />\n```\n\nProps:\n\n- `holder` (`number`): Agent that holds the task, starting at 0. From 0 to 2.\n- `sendBack` (`number`): Return the task to the previous agent. A counter. Each increase runs the action once.\n",
+  "meta": {
+    "url": "https://maito.dev/components/relay-pillars",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/relay-pillars.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to three plain pillars and one baton that hops between them on a spring; the dark room, mosaics, trails, tooltip and context list are gone.",
+    "api": {
+      "export": "RelayPillars",
+      "files": [
+        "RelayPillars.tsx",
+        "RelayPillars.css"
+      ],
+      "props": {
+        "holder": "number",
+        "sendBack": "number"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

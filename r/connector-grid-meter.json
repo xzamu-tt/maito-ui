@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "connector-grid-meter",
+  "type": "registry:component",
+  "title": "Connector Grid Meter",
+  "description": "A capacity meter for React: a grid of four-armed connector pieces that turn from a plus into a lit cross, one per unit.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/connector-grid-meter/ConnectorGridMeter.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/connector-grid-meter/ConnectorGridMeter.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./ConnectorGridMeter.css\";\nimport \"../maito-tokens.css\";\n\nexport type ConnectorGridMeterProps = {\n  /** Pieces switched on. */\n  value?: number;\n  /** Total pieces: 12 or 24. */\n  capacity?: number;\n  onChange?: (value: number) => void;\n  ariaLabel?: string;\n};\n\nconst GRID: Record<number, [number, number]> = { 12: [4, 3], 24: [6, 4] };\nconst CELL = 104;\nconst STAGGER = 30;\n/* four round-ended arms as one outline */\nconst ARMS =\n  \"M37 17a13 13 0 0 1 26 0V37H83a13 13 0 0 1 0 26H63V83a13 13 0 0 1-26 0V63H17a13 13 0 0 1 0-26H37Z\";\n\nexport function ConnectorGridMeter({\n  value = 7,\n  capacity = 12,\n  onChange,\n  ariaLabel = \"Seats taken\",\n}: ConnectorGridMeterProps) {\n  const uid = \"maito-connector-grid-meter-\" + useId().replace(/[^a-zA-Z0-9]/g, \"\");\n  capacity = capacity > 12 ? 24 : 12;\n  const clamp = (n: number) => Math.max(0, Math.min(capacity, Math.round(n)));\n  /* `from` is the count before the last change: it orders the stagger */\n  const [{ v, from }, setS] = useState(() => ({ v: clamp(value), from: clamp(value) }));\n  const [said, setSaid] = useState(\"\");\n  const dragAt = useRef(-1);\n\n  useEffect(() => {\n    setS((s) => ({ v: clamp(value), from: s.v }));\n  }, [value, capacity]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  const set = (n: number) => {\n    const nv = clamp(n);\n    if (nv === v) return;\n    setS({ v: nv, from: v });\n    setSaid(`${nv} of ${capacity}`);\n    onChange?.(nv);\n  };\n\n  const [cols, rows] = GRID[capacity] ?? GRID[12];\n\n  const indexAt = (e: PointerEvent<SVGSVGElement>) => {\n    const r = e.currentTarget.getBoundingClientRect();\n    const cell = (p: number, size: number, n: number) =>\n      Math.max(0, Math.min(n - 1, Math.floor((-4 + (p / size) * n * CELL) / CELL)));\n    return cell(e.clientY - r.top, r.height, rows) * cols + cell(e.clientX - r.left, r.width, cols);\n  };\n\n  const onDown = (e: PointerEvent<SVGSVGElement>) => {\n    if (e.button !== 0) return;\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const i = indexAt(e);\n    dragAt.current = i;\n    set(v === i + 1 ? i : i + 1);\n  };\n  const onMove = (e: PointerEvent<SVGSVGElement>) => {\n    if (dragAt.current < 0) return;\n    const i = indexAt(e);\n    if (i === dragAt.current) return;\n    dragAt.current = i;\n    set(i + 1);\n  };\n  const onUp = () => { dragAt.current = -1; };\n\n  const onKey = (e: KeyboardEvent<SVGSVGElement>) => {\n    const step = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[e.key];\n    if (step) { e.preventDefault(); set(v + step); }\n    else if (e.key === \"Home\") { e.preventDefault(); set(0); }\n    else if (e.key === \"End\") { e.preventDefault(); set(capacity); }\n    else if (e.key === \"Escape\") e.currentTarget.blur();\n  };\n\n  return (\n    <div className=\"maito-connector-grid-meter\">\n      <svg\n        key={capacity}\n        className=\"maito-connector-grid-meter-grid\"\n        viewBox={`-4 -4 ${cols * CELL} ${rows * CELL}`}\n        role=\"slider\"\n        tabIndex={0}\n        aria-label={ariaLabel}\n        aria-valuemin={0}\n        aria-valuemax={capacity}\n        aria-valuenow={v}\n        aria-valuetext={`${v} of ${capacity}`}\n        onKeyDown={onKey}\n        onPointerDown={onDown}\n        onPointerMove={onMove}\n        onPointerUp={onUp}\n        onPointerCancel={onUp}\n      >\n        <defs>\n          <linearGradient id={uid} gradientUnits=\"userSpaceOnUse\" x1=\"14\" y1=\"8\" x2=\"86\" y2=\"92\">\n            <stop offset=\"0\" className=\"maito-connector-grid-meter-stop-1\" />\n            <stop offset=\".24\" className=\"maito-connector-grid-meter-stop-2\" />\n            <stop offset=\".62\" className=\"maito-connector-grid-meter-stop-3\" />\n            <stop offset=\"1\" className=\"maito-connector-grid-meter-stop-4\" />\n          </linearGradient>\n        </defs>\n        {Array.from({ length: capacity }, (_, i) => {\n          const on = i < v;\n          const wait = Math.max(0, on ? i - from : from - 1 - i) * STAGGER;\n          return (\n            <g key={i} transform={`translate(${(i % cols) * CELL} ${Math.floor(i / cols) * CELL})`}>\n              <rect className=\"maito-connector-grid-meter-hit\" width=\"100\" height=\"100\" />\n              <g className=\"maito-connector-grid-meter-piece\">\n                <g\n                  className=\"maito-connector-grid-meter-turn\"\n                  data-on={on ? \"1\" : \"0\"}\n                  style={{ \"--cgm-wait\": `${wait}ms` } as CSSProperties}\n                >\n                  <path className=\"maito-connector-grid-meter-off\" d={ARMS} />\n                  <g className=\"maito-connector-grid-meter-on\">\n                    <path d={ARMS} fill={`url(#${uid})`} />\n                  </g>\n                  <circle className=\"maito-connector-grid-meter-core\" cx=\"50\" cy=\"50\" r=\"7\" />\n                </g>\n              </g>\n            </g>\n          );\n        })}\n      </svg>\n      <span className=\"maito-connector-grid-meter-sr\" aria-live=\"polite\">{said}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/connector-grid-meter/ConnectorGridMeter.css",
+      "type": "registry:file",
+      "target": "@components/maito/connector-grid-meter/ConnectorGridMeter.css",
+      "content": ".maito-connector-grid-meter {\n  --cgm-bg: var(--maito-surface, #ffffff);\n  --cgm-mist: var(--maito-mist, #fbfaff);\n  --cgm-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --cgm-haze: var(--maito-haze, #dccbf8);\n  --cgm-accent: var(--maito-accent, #8f3df2);\n  --cgm-indigo: var(--maito-indigo, #6b4cf6);\n  --cgm-orchid: var(--maito-orchid, #b25cf0);\n  --cgm-wait: 0ms;\n  position: relative;\n  box-sizing: border-box;\n  width: min(100%, 420px);\n  margin: 0 auto;\n  padding: 12px;\n}\n\n.maito-connector-grid-meter-grid {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n  border-radius: 16px;\n  outline: none;\n  cursor: pointer;\n  touch-action: pan-y;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-connector-grid-meter-grid:focus-visible {\n  outline: 2px solid var(--cgm-accent);\n  outline-offset: 6px;\n}\n\n.maito-connector-grid-meter-hit { fill: transparent; }\n\n/* hover whispers, press commits, release springs back */\n.maito-connector-grid-meter-piece {\n  transform-origin: 50px 50px;\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);\n}\n@media (hover: hover) {\n  .maito-connector-grid-meter-hit:hover + .maito-connector-grid-meter-piece { transform: translateY(-1.5px); }\n}\n.maito-connector-grid-meter-hit:active + .maito-connector-grid-meter-piece {\n  transform: scale(.97);\n  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);\n}\n\n/* signature: a free plus winds back, turns into a lit cross, overshoots and rests */\n.maito-connector-grid-meter-turn {\n  pointer-events: none;\n  transform-origin: 50px 50px;\n  transform: rotate(0deg) scale(.86);\n  transition: transform 520ms cubic-bezier(.5, -.4, .3, 1.45) var(--cgm-wait);\n}\n.maito-connector-grid-meter-turn[data-on=\"1\"] { transform: rotate(135deg) scale(1); }\n\n.maito-connector-grid-meter-off {\n  fill: var(--cgm-mist);\n  stroke: var(--cgm-haze);\n  stroke-width: 1.5;\n  stroke-linejoin: round;\n}\n.maito-connector-grid-meter-on {\n  opacity: 0;\n  filter: drop-shadow(0 1px 1.5px rgba(59, 36, 102, .08)) drop-shadow(0 7px 7px rgba(59, 36, 102, .22));\n  transition: opacity 200ms cubic-bezier(.22, 1, .36, 1) var(--cgm-wait);\n}\n.maito-connector-grid-meter-turn[data-on=\"1\"] .maito-connector-grid-meter-on { opacity: 1; }\n\n.maito-connector-grid-meter-core {\n  fill: var(--cgm-bg);\n  stroke: var(--cgm-line);\n  stroke-width: 1.5;\n}\n\n.maito-connector-grid-meter-stop-1 { stop-color: var(--cgm-bg); }\n.maito-connector-grid-meter-stop-2 { stop-color: var(--cgm-haze); }\n.maito-connector-grid-meter-stop-3 { stop-color: var(--cgm-orchid); }\n.maito-connector-grid-meter-stop-4 { stop-color: var(--cgm-indigo); }\n\n.maito-connector-grid-meter-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-connector-grid-meter-piece,\n  .maito-connector-grid-meter-turn,\n  .maito-connector-grid-meter-on { transition: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "slide",
+    "progress",
+    "counter",
+    "grid",
+    "svg",
+    "slider"
+  ],
+  "docs": "Live: https://maito.dev/components/connector-grid-meter\n\n```tsx\nimport { ConnectorGridMeter } from \"@/components/maito/connector-grid-meter/ConnectorGridMeter\";\n\n<ConnectorGridMeter />\n```\n\nProps:\n\n- `value` (`number`): Pieces switched on. From 0 to 24.\n- `capacity` (`number`): Total pieces: 12 or 24. From 12 to 24.\n- `ariaLabel` (`string`):\n- `onChange` (`(value: number) => void`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/connector-grid-meter",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/connector-grid-meter.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "slide",
+    "changes": "Reduced to the connector grid alone, in the light purple base style, with a wind-back turn as pieces switch.",
+    "api": {
+      "export": "ConnectorGridMeter",
+      "files": [
+        "ConnectorGridMeter.tsx",
+        "ConnectorGridMeter.css"
+      ],
+      "props": {
+        "value": "number",
+        "capacity": "number",
+        "ariaLabel": "string",
+        "onChange": "(value: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

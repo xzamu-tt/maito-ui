@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shadowbox-card",
+  "type": "registry:component",
+  "title": "Shadowbox Card",
+  "description": "A toggle card for React: a flat pane floats in a 3D wireframe box, tilts with the pointer and springs out of the box when selected.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/shadowbox-card/ShadowboxCard.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/shadowbox-card/ShadowboxCard.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type PointerEvent } from \"react\";\nimport \"./ShadowboxCard.css\";\nimport \"../maito-tokens.css\";\n\nexport interface ShadowboxCardProps {\n  /** Label on the pane. */\n  title?: string;\n}\n\n/* resting lean of the box, and how far the pointer can turn it (deg) */\nconst BASE_X = -12;\nconst BASE_Y = 22;\nconst RANGE_X = 9;\nconst RANGE_Y = 14;\nconst STIFFNESS = 170;\nconst DAMPING = 16;\n\nexport function ShadowboxCard({ title = \"Analytics\" }: ShadowboxCardProps) {\n  const boxRef = useRef<HTMLSpanElement>(null);\n  const [selected, setSelected] = useState(false);\n  /* tilt spring: position, velocity, target per axis; the loop stops when settled */\n  const sim = useRef({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0, last: 0 });\n\n  const run = () => {\n    const m = sim.current;\n    if (m.raf) return;\n    m.last = 0;\n    const step = (now: number) => {\n      const dt = m.last ? Math.min((now - m.last) / 1000, 1 / 30) : 1 / 60;\n      m.last = now;\n      m.vx += (STIFFNESS * (m.tx - m.x) - DAMPING * m.vx) * dt;\n      m.vy += (STIFFNESS * (m.ty - m.y) - DAMPING * m.vy) * dt;\n      m.x += m.vx * dt;\n      m.y += m.vy * dt;\n      const still = Math.abs(m.vx) + Math.abs(m.vy) < 0.05 && Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) < 0.02;\n      if (still) { m.x = m.tx; m.y = m.ty; m.vx = 0; m.vy = 0; }\n      if (boxRef.current) {\n        boxRef.current.style.transform = `rotateX(${(BASE_X + m.x).toFixed(2)}deg) rotateY(${(BASE_Y + m.y).toFixed(2)}deg)`;\n      }\n      m.raf = still ? 0 : requestAnimationFrame(step);\n    };\n    m.raf = requestAnimationFrame(step);\n  };\n\n  useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);\n\n  const calm = () => window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\n  const onMove = (e: PointerEvent<HTMLButtonElement>) => {\n    if (e.pointerType !== \"mouse\" || calm()) return;\n    const r = e.currentTarget.getBoundingClientRect();\n    sim.current.ty = (((e.clientX - r.left) / r.width) * 2 - 1) * RANGE_Y;\n    sim.current.tx = -(((e.clientY - r.top) / r.height) * 2 - 1) * RANGE_X;\n    run();\n  };\n\n  const onLeave = () => {\n    sim.current.tx = 0;\n    sim.current.ty = 0;\n    run();\n  };\n\n  const toggle = () => {\n    const next = !selected;\n    setSelected(next);\n    if (calm()) return;\n    /* follow-through: the frame takes the recoil of the pane and settles */\n    sim.current.vy += next ? 90 : -55;\n    sim.current.vx += next ? 40 : -25;\n    run();\n  };\n\n  return (\n    <button\n      type=\"button\"\n      className={`maito-shadowbox-card${selected ? \" maito-shadowbox-card-is-selected\" : \"\"}`}\n      aria-pressed={selected}\n      aria-label={title}\n      onClick={toggle}\n      onPointerMove={onMove}\n      onPointerLeave={onLeave}\n    >\n      <span ref={boxRef} className=\"maito-shadowbox-card-box\" aria-hidden=\"true\">\n        <span className=\"maito-shadowbox-card-face maito-shadowbox-card-back\" />\n        <span className=\"maito-shadowbox-card-side maito-shadowbox-card-left\" />\n        <span className=\"maito-shadowbox-card-side maito-shadowbox-card-right\" />\n        <span className=\"maito-shadowbox-card-shadow\" />\n        <span className=\"maito-shadowbox-card-pane\">\n          <span className=\"maito-shadowbox-card-aurora\" />\n          <span className=\"maito-shadowbox-card-title\">{title}</span>\n        </span>\n        <span className=\"maito-shadowbox-card-face maito-shadowbox-card-front\" />\n      </span>\n    </button>\n  );\n}\n\nexport default ShadowboxCard;\n"
+    },
+    {
+      "path": "components/shadowbox-card/ShadowboxCard.css",
+      "type": "registry:file",
+      "target": "@components/maito/shadowbox-card/ShadowboxCard.css",
+      "content": ".maito-shadowbox-card {\n  --sbx-bg: var(--maito-surface, #ffffff);\n  --sbx-ink: var(--maito-ink, #121016);\n  --sbx-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --sbx-haze: var(--maito-haze, #dccbf8);\n  --sbx-accent: var(--maito-accent, #8f3df2);\n  --sbx-indigo: var(--maito-indigo, #6b4cf6);\n  --sbx-orchid: var(--maito-orchid, #b25cf0);\n  --sbx-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --sbx-feedback: cubic-bezier(.22, 1, .36, 1);\n\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: min(100%, 300px);\n  aspect-ratio: 3 / 4;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  border-radius: 16px;\n  background: none;\n  color: var(--sbx-ink);\n  font: inherit;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  cursor: pointer;\n  perspective: 900px;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n}\n.maito-shadowbox-card:focus-visible {\n  outline: 2px solid var(--sbx-accent);\n  outline-offset: 2px;\n}\n\n/* the wireframe box: 200 x 240 x 120 */\n.maito-shadowbox-card-box {\n  position: relative;\n  display: block;\n  width: 200px;\n  height: 240px;\n  transform: rotateX(-12deg) rotateY(22deg);\n  transform-style: preserve-3d;\n  pointer-events: none;\n}\n.maito-shadowbox-card-face,\n.maito-shadowbox-card-side {\n  position: absolute;\n  box-sizing: border-box;\n  border: 1px solid var(--sbx-ink);\n  opacity: .3;\n}\n.maito-shadowbox-card-face { inset: 0; }\n.maito-shadowbox-card-back { transform: translateZ(-60px); opacity: .16; }\n.maito-shadowbox-card-front { transform: translateZ(60px); }\n.maito-shadowbox-card-side {\n  top: 0;\n  left: 40px;\n  width: 120px;\n  height: 240px;\n  border-width: 1px 0;\n  opacity: .2;\n}\n.maito-shadowbox-card-left { transform: translateX(-100px) rotateY(90deg); }\n.maito-shadowbox-card-right { transform: translateX(100px) rotateY(90deg); }\n\n/* shadow the pane casts on the back wall */\n.maito-shadowbox-card-shadow {\n  position: absolute;\n  top: 28px;\n  left: 28px;\n  width: 144px;\n  height: 184px;\n  border-radius: 16px;\n  background: rgba(59, 36, 102, .22);\n  filter: blur(12px);\n  opacity: .55;\n  transform: translateZ(-59px);\n  transition: transform 460ms var(--sbx-spring), opacity 460ms var(--sbx-feedback);\n}\n\n/* the flat pane that floats in the box */\n.maito-shadowbox-card-pane {\n  position: absolute;\n  top: 28px;\n  left: 28px;\n  box-sizing: border-box;\n  width: 144px;\n  height: 184px;\n  display: flex;\n  align-items: flex-end;\n  padding: 14px;\n  overflow: hidden;\n  border: 1px solid var(--sbx-line);\n  border-radius: 16px;\n  background: var(--sbx-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  transform: translateZ(0);\n  transition: transform 460ms var(--sbx-spring);\n}\n.maito-shadowbox-card-aurora {\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(40deg, var(--sbx-bg) 18%, var(--sbx-haze) 46%, var(--sbx-orchid) 76%, var(--sbx-indigo) 100%);\n  opacity: 0;\n  transition: opacity 180ms var(--sbx-feedback);\n}\n.maito-shadowbox-card-title {\n  position: relative;\n  min-width: 0;\n  overflow: hidden;\n  font-size: 15px;\n  line-height: 1.2;\n  text-align: left;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* hover: a whisper */\n@media (hover: hover) and (pointer: fine) {\n  .maito-shadowbox-card:hover .maito-shadowbox-card-pane { transform: translateZ(6px); }\n}\n\n/* selected: the pane springs out past the front of the box */\n.maito-shadowbox-card-is-selected .maito-shadowbox-card-pane,\n.maito-shadowbox-card-is-selected:hover .maito-shadowbox-card-pane { transform: translateZ(84px); }\n.maito-shadowbox-card-is-selected .maito-shadowbox-card-aurora {\n  opacity: 1;\n  transition: opacity 520ms ease-in-out 40ms;\n}\n.maito-shadowbox-card-is-selected .maito-shadowbox-card-shadow {\n  opacity: .32;\n  transform: translateZ(-59px) scale(1.14);\n}\n\n/* press: the pane sinks toward the back wall and its shadow tightens */\n.maito-shadowbox-card:active .maito-shadowbox-card-pane {\n  transform: translateZ(-34px) scale(.97);\n  transition: transform 150ms var(--sbx-feedback);\n}\n.maito-shadowbox-card-is-selected:active .maito-shadowbox-card-pane { transform: translateZ(58px) scale(.97); }\n.maito-shadowbox-card:active .maito-shadowbox-card-shadow {\n  opacity: .8;\n  transform: translateZ(-59px) scale(.93);\n  transition: transform 150ms var(--sbx-feedback), opacity 150ms var(--sbx-feedback);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-shadowbox-card-pane,\n  .maito-shadowbox-card-shadow,\n  .maito-shadowbox-card-aurora,\n  .maito-shadowbox-card-is-selected .maito-shadowbox-card-aurora { transition: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "card",
+    "3d",
+    "toggle",
+    "pointer tracking",
+    "spring"
+  ],
+  "docs": "Live: https://maito.dev/components/shadowbox-card\n\n```tsx\nimport { ShadowboxCard } from \"@/components/maito/shadowbox-card/ShadowboxCard\";\n\n<ShadowboxCard />\n```\n\nProps:\n\n- `title` (`string`): Label on the pane. Up to 24 characters.\n",
+  "meta": {
+    "url": "https://maito.dev/components/shadowbox-card",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/shadowbox-card.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the wireframe box and its pane, which now toggles: press sinks it, release springs it out of the box.",
+    "api": {
+      "export": "ShadowboxCard",
+      "files": [
+        "ShadowboxCard.tsx",
+        "ShadowboxCard.css"
+      ],
+      "props": {
+        "title": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

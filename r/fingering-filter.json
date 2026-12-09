@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fingering-filter",
+  "type": "registry:component",
+  "title": "Fingering Filter",
+  "description": "A filter chip group for React: each pressed key fills with an aurora and the result count rolls to its new value.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/fingering-filter/FingeringFilter.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/fingering-filter/FingeringFilter.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./FingeringFilter.css\";\nimport \"../maito-tokens.css\";\n\nconst p = \"maito-fingering-filter\";\n\nexport type FingeringFilterProps = {\n  /** Change this number to release every key. */\n  release?: number;\n  /** Change this number to press every key. */\n  pressAll?: number;\n  /** One word beside the count. */\n  unit?: string;\n  /** Called with the result count after every change. */\n  onChange?: (count: number) => void;\n  className?: string;\n};\n\n/* simulated catalog, seeded so counts are stable */\ntype Product = { ship: boolean; stock: boolean; price: number; rating: number; sale: boolean };\nconst PRODUCTS: Product[] = (() => {\n  let seed = 7;\n  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;\n  const list = Array.from({ length: 640 }, () => ({\n    ship: rnd() < 0.52, stock: rnd() < 0.68, price: Math.round(Math.exp(3.4 + rnd() * 3.9)),\n    rating: Math.round((2.6 + rnd() * 2.4) * 10) / 10, sale: rnd() < 0.24,\n  }));\n  /* sale items never ship free: one combination leaves nothing */\n  list.forEach(x => { if (x.sale) x.ship = false; });\n  return list;\n})();\n\nconst KEYS: { id: string; label: string; test: (x: Product) => boolean }[] = [\n  { id: \"ship\", label: \"Free ship\", test: x => x.ship },\n  { id: \"stock\", label: \"In stock\", test: x => x.stock },\n  { id: \"price\", label: \"Under $500\", test: x => x.price < 500 },\n  { id: \"rating\", label: \"Rated 4+\", test: x => x.rating >= 4 },\n  { id: \"sale\", label: \"On sale\", test: x => x.sale },\n];\nconst countFor = (on: boolean[]) => PRODUCTS.filter(x => KEYS.every((k, i) => !on[i] || k.test(x))).length;\nconst START = [false, true, false, false, false];\n\nexport function FingeringFilter({\n  release = 0,\n  pressAll = 0,\n  unit = \"Products\",\n  onChange,\n  className,\n}: FingeringFilterProps) {\n  const [on, setOn] = useState<boolean[]>(START);\n  const [shown, setShown] = useState(() => countFor(START));\n  const [pop, setPop] = useState(-1);\n  const [bulk, setBulk] = useState(false);\n  const [say, setSay] = useState(\"\");\n  const btns = useRef<(HTMLButtonElement | null)[]>([]);\n  const reduce = useRef(false);\n  const raf = useRef(0);\n  const shownRef = useRef(shown);\n  const onRef = useRef(on);\n\n  useEffect(() => { reduce.current = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches; }, []);\n  useEffect(() => () => cancelAnimationFrame(raf.current), []);\n\n  /* the count rolls from wherever it is now, and the loop stops on arrival */\n  const rollTo = (n: number) => {\n    cancelAnimationFrame(raf.current);\n    const from = shownRef.current, t0 = performance.now(), D = reduce.current ? 0 : 420;\n    const step = (now: number) => {\n      const t = D ? Math.min(1, (now - t0) / D) : 1, e = 1 - Math.pow(1 - t, 4);\n      shownRef.current = Math.round(from + (n - from) * e);\n      setShown(shownRef.current);\n      if (t < 1) raf.current = requestAnimationFrame(step);\n    };\n    raf.current = requestAnimationFrame(step);\n  };\n\n  const apply = (next: boolean[]) => {\n    const was = countFor(onRef.current), n = countFor(next);\n    onRef.current = next;\n    setOn(next);\n    if (n === was) return;\n    rollTo(n);\n    onChange?.(n);\n    setSay(n ? `${n} ${unit.toLowerCase()}` : `No ${unit.toLowerCase()}`);\n  };\n\n  const firstRelease = useRef(true);\n  useEffect(() => {\n    if (firstRelease.current) { firstRelease.current = false; return; }\n    setBulk(true); setPop(-1);\n    apply(KEYS.map(() => false));\n  }, [release]); // eslint-disable-line react-hooks/exhaustive-deps\n  const firstAll = useRef(true);\n  useEffect(() => {\n    if (firstAll.current) { firstAll.current = false; return; }\n    setBulk(true); setPop(-1);\n    apply(KEYS.map(() => true));\n  }, [pressAll]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  const toggle = (i: number, solo: boolean) => {\n    const cur = onRef.current;\n    const next = solo ? cur.map((_, j) => j === i) : cur.map((v, j) => (j === i ? !v : v));\n    setBulk(false);\n    setPop(next[i] ? i : -1);\n    apply(next);\n  };\n\n  const onKey = (i: number) => (e: KeyboardEvent<HTMLButtonElement>) => {\n    const n = KEYS.length;\n    if (e.key === \"ArrowDown\" || e.key === \"ArrowRight\") { e.preventDefault(); btns.current[(i + 1) % n]?.focus(); }\n    if (e.key === \"ArrowUp\" || e.key === \"ArrowLeft\") { e.preventDefault(); btns.current[(i - 1 + n) % n]?.focus(); }\n  };\n\n  return (\n    <section className={[p, className].filter(Boolean).join(\" \")} role=\"group\" aria-label=\"Product filters\">\n      <div className={shown === 0 ? `${p}-count ${p}-zero` : `${p}-count`} aria-hidden=\"true\">\n        <span className={`${p}-num`}>{shown}</span>\n        <span className={`${p}-unit`}>{unit}</span>\n      </div>\n      <div className={bulk ? `${p}-keys ${p}-bulk` : `${p}-keys`}>\n        {KEYS.map((k, i) => (\n          <button\n            key={k.id}\n            ref={el => { btns.current[i] = el; }}\n            type=\"button\"\n            role=\"checkbox\"\n            aria-checked={on[i]}\n            className={pop === i ? `${p}-key ${p}-pop` : `${p}-key`}\n            style={{ \"--ff-i\": i } as CSSProperties}\n            onClick={e => toggle(i, e.shiftKey)}\n            onKeyDown={onKey(i)}\n          >\n            <span className={`${p}-cap`} aria-hidden=\"true\">\n              <span className={`${p}-fill`} />\n              <span className={`${p}-ring`} onAnimationEnd={() => setPop(x => (x === i ? -1 : x))} />\n            </span>\n            <span className={`${p}-lab`}>{k.label}</span>\n          </button>\n        ))}\n      </div>\n      <p className={`${p}-sr`} aria-live=\"polite\">{say}</p>\n    </section>\n  );\n}\n"
+    },
+    {
+      "path": "components/fingering-filter/FingeringFilter.css",
+      "type": "registry:file",
+      "target": "@components/maito/fingering-filter/FingeringFilter.css",
+      "content": ".maito-fingering-filter {\n  --ff-bg: var(--maito-surface, #ffffff);\n  --ff-mist: var(--maito-mist, #fbfaff);\n  --ff-ink: var(--maito-ink, #121016);\n  --ff-ink-2: var(--maito-ink-2, #6e6880);\n  --ff-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --ff-haze: var(--maito-haze, #dccbf8);\n  --ff-accent: var(--maito-accent, #8f3df2);\n  --ff-indigo: var(--maito-indigo, #6b4cf6);\n  --ff-orchid: var(--maito-orchid, #b25cf0);\n  --ff-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --ff-snap: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  box-sizing: border-box;\n  width: min(100%, 300px);\n  padding: 20px;\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  background: var(--ff-bg);\n  border: 1px solid var(--ff-line);\n  border-radius: 16px;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  color: var(--ff-ink);\n  font: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n}\n\n.maito-fingering-filter-count { display: flex; align-items: baseline; gap: 8px; }\n.maito-fingering-filter-num { font-size: 40px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }\n.maito-fingering-filter-unit { font-size: 14px; color: var(--ff-ink-2); }\n.maito-fingering-filter-zero .maito-fingering-filter-num { color: var(--ff-ink-2); }\n\n.maito-fingering-filter-keys { display: flex; flex-wrap: wrap; gap: 8px; }\n\n.maito-fingering-filter-key {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  height: 40px;\n  margin: 0;\n  padding: 0 14px 0 8px;\n  background: var(--ff-bg);\n  border: 1px solid var(--ff-line);\n  border-radius: 999px;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);\n  color: var(--ff-ink-2);\n  font: inherit;\n  font-size: 14px;\n  font-weight: 500;\n  letter-spacing: inherit;\n  cursor: pointer;\n  touch-action: manipulation;\n  -webkit-tap-highlight-color: transparent;\n  /* release springs back */\n  transition: transform 420ms var(--ff-spring);\n}\n.maito-fingering-filter-key[aria-checked=\"true\"] { color: var(--ff-ink); }\n.maito-fingering-filter-key:hover { transform: translateY(-1px); }\n/* press commits */\n.maito-fingering-filter-key:active { transform: scale(.97); transition: transform 140ms var(--ff-snap); }\n.maito-fingering-filter-key:focus-visible { outline: 2px solid var(--ff-accent); outline-offset: 2px; }\n\n.maito-fingering-filter-cap {\n  position: relative;\n  flex: none;\n  width: 24px;\n  height: 24px;\n  border-radius: 999px;\n  background: var(--ff-mist);\n  box-shadow: inset 0 0 0 1px var(--ff-line);\n  transition: transform 460ms var(--ff-spring);\n}\n/* anticipation: the key cap sinks under the finger */\n.maito-fingering-filter-key:active .maito-fingering-filter-cap { transform: scale(.8); transition: transform 140ms var(--ff-snap); }\n\n/* main move: the aurora blooms from the centre of the cap */\n.maito-fingering-filter-fill {\n  position: absolute;\n  inset: 0;\n  border-radius: 999px;\n  background: linear-gradient(135deg, var(--ff-bg) 0%, var(--ff-haze) 30%, var(--ff-orchid) 66%, var(--ff-indigo) 100%);\n  opacity: 0;\n  transform: scale(.3);\n  transition: transform 180ms var(--ff-snap), opacity 180ms var(--ff-snap);\n}\n.maito-fingering-filter-key[aria-checked=\"true\"] .maito-fingering-filter-fill {\n  opacity: 1;\n  transform: scale(1);\n  transition: transform 480ms var(--ff-spring), opacity 160ms var(--ff-snap);\n}\n.maito-fingering-filter-bulk .maito-fingering-filter-fill { transition-delay: calc(var(--ff-i) * 40ms); }\n\n/* follow-through: one ring leaves the cap */\n.maito-fingering-filter-ring {\n  position: absolute;\n  inset: 0;\n  border-radius: 999px;\n  box-shadow: 0 0 0 2px var(--ff-orchid);\n  opacity: 0;\n  pointer-events: none;\n}\n.maito-fingering-filter-pop .maito-fingering-filter-ring { animation: maito-fingering-filter-ring 640ms var(--ff-snap) 120ms 1 both; }\n@keyframes maito-fingering-filter-ring {\n  0% { opacity: .55; transform: scale(1); }\n  100% { opacity: 0; transform: scale(1.9); }\n}\n\n.maito-fingering-filter-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-fingering-filter-key,\n  .maito-fingering-filter-cap,\n  .maito-fingering-filter-fill,\n  .maito-fingering-filter-key[aria-checked=\"true\"] .maito-fingering-filter-fill { transition: none; }\n  .maito-fingering-filter-key:hover,\n  .maito-fingering-filter-key:active,\n  .maito-fingering-filter-key:active .maito-fingering-filter-cap { transform: none; }\n  .maito-fingering-filter-pop .maito-fingering-filter-ring { animation: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "filter",
+    "checkbox",
+    "chip",
+    "number",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/fingering-filter\n\n```tsx\nimport { FingeringFilter } from \"@/components/maito/fingering-filter/FingeringFilter\";\n\n<FingeringFilter />\n```\n\nProps:\n\n- `release` (`number`): Release every key. A counter. Each increase runs the action once.\n- `pressAll` (`number`): Press every key. A counter. Each increase runs the action once.\n- `unit` (`string`): One word beside the count. Up to 12 characters.\n- `className` (`string`):\n- `onChange` (`(count: number) => void`): Called with the result count after every change.\n",
+  "meta": {
+    "url": "https://maito.dev/components/fingering-filter",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/fingering-filter.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the filter keys and their rolling count, in the light purple base style.",
+    "api": {
+      "export": "FingeringFilter",
+      "files": [
+        "FingeringFilter.tsx",
+        "FingeringFilter.css"
+      ],
+      "props": {
+        "release": "number",
+        "pressAll": "number",
+        "unit": "string",
+        "className": "string",
+        "onChange": "(count: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

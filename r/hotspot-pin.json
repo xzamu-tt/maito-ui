@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hotspot-pin",
+  "type": "registry:component",
+  "title": "Hotspot Pin",
+  "description": "A hotspot pin for React that dips, springs open and releases a short label above it, with one ripple and an aurora-filled dot while open.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/hotspot-pin/HotspotPin.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/hotspot-pin/HotspotPin.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport \"./HotspotPin.css\";\nimport \"../maito-tokens.css\";\n\nexport type HotspotPinProps = {\n  /** Text shown in the label when the pin is open. */\n  label?: string;\n  /** Opens or closes the pin from outside. */\n  open?: boolean;\n  className?: string;\n};\n\nexport function HotspotPin({ label = \"Sales peak\", open = false, className }: HotspotPinProps) {\n  const [on, setOn] = useState(open);\n  const rootRef = useRef<HTMLDivElement>(null);\n\n  /* the prop acts like a command, skipping the first run */\n  const lastOpen = useRef(open);\n  useEffect(() => {\n    if (open === lastOpen.current) return;\n    lastOpen.current = open;\n    setOn(open);\n  }, [open]);\n\n  /* Escape and outside press close the pin */\n  useEffect(() => {\n    if (!on) return;\n    const onKey = (e: KeyboardEvent) => {\n      if (e.key === \"Escape\") setOn(false);\n    };\n    const onDown = (e: PointerEvent) => {\n      if (!rootRef.current?.contains(e.target as Node)) setOn(false);\n    };\n    document.addEventListener(\"keydown\", onKey);\n    document.addEventListener(\"pointerdown\", onDown);\n    return () => {\n      document.removeEventListener(\"keydown\", onKey);\n      document.removeEventListener(\"pointerdown\", onDown);\n    };\n  }, [on]);\n\n  const cls = [\"maito-hotspot-pin-root\", on && \"maito-hotspot-pin-on\", className].filter(Boolean).join(\" \");\n\n  return (\n    <div className={cls} ref={rootRef}>\n      <span className=\"maito-hotspot-pin-label\" aria-hidden=\"true\">\n        <span className=\"maito-hotspot-pin-text\">{label}</span>\n      </span>\n      <button\n        type=\"button\"\n        className=\"maito-hotspot-pin-pin\"\n        aria-expanded={on}\n        aria-label=\"Show detail\"\n        onClick={() => setOn((v) => !v)}\n      >\n        <span className=\"maito-hotspot-pin-ring\" />\n        <span className=\"maito-hotspot-pin-dot\">\n          <span className=\"maito-hotspot-pin-core\" />\n          <span className=\"maito-hotspot-pin-aurora\" />\n        </span>\n      </button>\n      <span className=\"maito-hotspot-pin-sr\" aria-live=\"polite\">{on ? label : \"\"}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/hotspot-pin/HotspotPin.css",
+      "type": "registry:file",
+      "target": "@components/maito/hotspot-pin/HotspotPin.css",
+      "content": ".maito-hotspot-pin-root {\n  --hp-bg: var(--maito-surface, #ffffff);\n  --hp-ink: var(--maito-ink, #121016);\n  --hp-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --hp-haze: var(--maito-haze, #dccbf8);\n  --hp-accent: var(--maito-accent, #8f3df2);\n  --hp-indigo: var(--maito-indigo, #6b4cf6);\n  --hp-orchid: var(--maito-orchid, #b25cf0);\n  --hp-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --hp-feedback: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  display: inline-flex;\n  font: inherit;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n\n/* the pin: hover whispers, press commits, release springs back */\n.maito-hotspot-pin-pin {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 44px;\n  height: 44px;\n  padding: 0;\n  border: 0;\n  border-radius: 999px;\n  background: none;\n  cursor: pointer;\n  outline: none;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 420ms var(--hp-spring);\n}\n.maito-hotspot-pin-pin:hover { transform: translateY(-1px); }\n.maito-hotspot-pin-pin:active { transform: scale(.97); transition: transform 140ms var(--hp-feedback); }\n\n.maito-hotspot-pin-dot {\n  position: relative;\n  grid-area: 1 / 1;\n  display: grid;\n  place-items: center;\n  width: 24px;\n  height: 24px;\n  border-radius: 999px;\n  background: var(--hp-bg);\n  box-shadow: 0 0 0 1px var(--hp-line), 0 1px 2px rgba(59, 36, 102, .08);\n  /* closing: quick and plain */\n  transition: transform 180ms var(--hp-feedback);\n}\n.maito-hotspot-pin-dot::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22), 0 6px 14px -6px rgba(59, 36, 102, .28);\n  transition: opacity 160ms var(--hp-feedback);\n}\n.maito-hotspot-pin-pin:active .maito-hotspot-pin-dot::before { opacity: .35; }\n.maito-hotspot-pin-pin:focus-visible .maito-hotspot-pin-dot {\n  outline: 2px solid var(--hp-accent);\n  outline-offset: 3px;\n}\n/* opening: dips first, then overshoots and rests */\n.maito-hotspot-pin-on .maito-hotspot-pin-dot {\n  transform: scale(1.16);\n  transition: transform 520ms cubic-bezier(.68, -0.55, .27, 1.55);\n}\n\n.maito-hotspot-pin-core,\n.maito-hotspot-pin-aurora {\n  grid-area: 1 / 1;\n  border-radius: 999px;\n}\n.maito-hotspot-pin-core {\n  width: 8px;\n  height: 8px;\n  background: var(--hp-accent);\n}\n/* aurora fills the dot only while the pin is open */\n.maito-hotspot-pin-aurora {\n  width: 18px;\n  height: 18px;\n  background: linear-gradient(135deg, var(--hp-bg) 0%, var(--hp-haze) 24%, var(--hp-orchid) 62%, var(--hp-indigo) 100%);\n  opacity: 0;\n  transform: scale(.45);\n  transition: opacity 140ms var(--hp-feedback), transform 180ms var(--hp-feedback);\n}\n.maito-hotspot-pin-on .maito-hotspot-pin-aurora {\n  opacity: 1;\n  transform: none;\n  transition: opacity 200ms var(--hp-feedback) 120ms, transform 460ms var(--hp-spring) 120ms;\n}\n\n/* one ripple leaves the pin when it opens */\n.maito-hotspot-pin-ring {\n  grid-area: 1 / 1;\n  width: 24px;\n  height: 24px;\n  border-radius: 999px;\n  border: 1.5px solid var(--hp-accent);\n  opacity: 0;\n  pointer-events: none;\n}\n.maito-hotspot-pin-on .maito-hotspot-pin-ring {\n  animation: maito-hotspot-pin-ripple 760ms cubic-bezier(.22, 1, .36, 1) 160ms 1 both;\n}\n@keyframes maito-hotspot-pin-ripple {\n  0% { opacity: 0; transform: scale(.8); }\n  18% { opacity: .5; }\n  100% { opacity: 0; transform: scale(2.3); }\n}\n\n/* the label springs out of the pin */\n.maito-hotspot-pin-label {\n  position: absolute;\n  left: 50%;\n  bottom: calc(100% + 4px);\n  display: flex;\n  align-items: center;\n  height: 34px;\n  padding: 0 14px;\n  border-radius: 999px;\n  border: 1px solid var(--hp-line);\n  background: var(--hp-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  color: var(--hp-ink);\n  font-size: 13px;\n  line-height: 1;\n  white-space: nowrap;\n  pointer-events: none;\n  opacity: 0;\n  transform: translate(-50%, 14px) scale(.5);\n  transform-origin: 50% 100%;\n  transition: transform 180ms var(--hp-feedback), opacity 120ms var(--hp-feedback);\n}\n.maito-hotspot-pin-on .maito-hotspot-pin-label {\n  opacity: 1;\n  transform: translate(-50%, 0) scale(1);\n  transition: transform 480ms var(--hp-spring) 110ms, opacity 160ms var(--hp-feedback) 110ms;\n}\n.maito-hotspot-pin-text {\n  opacity: 0;\n  transform: translateY(4px);\n  transition: transform 140ms var(--hp-feedback), opacity 100ms var(--hp-feedback);\n}\n.maito-hotspot-pin-on .maito-hotspot-pin-text {\n  opacity: 1;\n  transform: none;\n  transition: transform 420ms var(--hp-spring) 150ms, opacity 180ms var(--hp-feedback) 150ms;\n}\n\n.maito-hotspot-pin-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-hotspot-pin-pin,\n  .maito-hotspot-pin-dot,\n  .maito-hotspot-pin-dot::before,\n  .maito-hotspot-pin-aurora,\n  .maito-hotspot-pin-label,\n  .maito-hotspot-pin-text {\n    transition: none;\n  }\n  .maito-hotspot-pin-on .maito-hotspot-pin-ring { animation: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "tooltip",
+    "button",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/hotspot-pin\n\n```tsx\nimport { HotspotPin } from \"@/components/maito/hotspot-pin/HotspotPin\";\n\n<HotspotPin />\n```\n\nProps:\n\n- `label` (`string`): Text shown above the pin when it is open. Up to 24 characters.\n- `open` (`boolean`): Open or close the pin. True or false.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/hotspot-pin",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/hotspot-pin.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single pin that opens one label, restyled in the light purple base style.",
+    "api": {
+      "export": "HotspotPin",
+      "files": [
+        "HotspotPin.tsx",
+        "HotspotPin.css"
+      ],
+      "props": {
+        "label": "string",
+        "open": "boolean",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

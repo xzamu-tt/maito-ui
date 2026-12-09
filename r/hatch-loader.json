@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hatch-loader",
+  "type": "registry:component",
+  "title": "Hatch Loader",
+  "description": "A three-step progress loader for React that fills one plate with three crossing hatching passes and turns them aurora when the task is done.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/hatch-loader/HatchLoader.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/hatch-loader/HatchLoader.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef } from \"react\";\nimport \"./HatchLoader.css\";\nimport \"../maito-tokens.css\";\n\nexport interface HatchLoaderProps {\n  /** Run a simulated three-pass task on its own. */\n  auto?: boolean;\n  /** Progress from 0 to 3 when auto is off: one unit per pass. */\n  value?: number;\n  /** Break the pass in progress. */\n  fail?: boolean;\n  /** Increment to restart the simulated task. */\n  replay?: number;\n  /** Stage names, one per pass. */\n  stages?: [string, string, string];\n  className?: string;\n}\n\nconst P = \"maito-hatch-loader\";\nconst W = 360, H = 225, CX = W / 2, CY = H / 2, D = Math.hypot(W, H) / 2 + 6;\nconst PASSES = [\n  { angle: 45, gap: 9 },\n  { angle: -45, gap: 9 },\n  { angle: 0, gap: 6 },\n];\n\ntype Status = \"idle\" | \"running\" | \"done\" | \"error\";\nconst reduced = () => typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\nexport function HatchLoader({ auto = true, value = 1.5, fail = false, replay = 0, stages = [\"Uploading\", \"Processing\", \"Optimizing\"], className }: HatchLoaderProps) {\n  const uid = \"hl\" + useId().replace(/[^A-Za-z0-9_-]/g, \"\");\n  const rootRef = useRef<HTMLDivElement>(null);\n  const store = useRef({ step: 0, frac: 0, status: \"idle\" as Status });\n  const api = useRef<{ set: (p: Partial<typeof store.current>) => void } | null>(null);\n  const stagesRef = useRef(stages);\n  stagesRef.current = stages;\n  const manual = useRef(false);\n\n  useEffect(() => {\n    const root = rootRef.current!;\n    const $ = <T extends Element>(s: string) => [...root.querySelectorAll(s)] as T[];\n    const sweeps = $<SVGRectElement>(\"[data-sweep]\"), edges = $<SVGLineElement>(\"[data-edge]\"), passes = $<SVGRectElement>(\"[data-pass]\");\n    const s = store.current;\n    const shown = [0, 0, 0];\n    let lastFrac = -1, lastMove = 0, last = 0, raf = 0, confirmed = false;\n    /* a failed pass retracts: its target falls back to zero */\n    const target = (k: number) => (k < s.step ? 1 : k === s.step && s.status !== \"error\" ? s.frac : 0);\n\n    const frame = (now: number) => {\n      raf = 0;\n      const dt = last ? Math.min(64, now - last) : 16;\n      last = now;\n      const ease = reduced() ? 1 : 1 - Math.exp(-dt / 120);\n      let moving = false;\n      PASSES.forEach((_, k) => {\n        const t = target(k);\n        shown[k] += (t - shown[k]) * ease;\n        if (Math.abs(t - shown[k]) < .001) shown[k] = t;\n        if (shown[k] !== t) moving = true;\n        const tf = `translate(${shown[k] * 2 * D} 0)`;\n        sweeps[k].setAttribute(\"transform\", tf);\n        edges[k].setAttribute(\"transform\", tf);\n        edges[k].classList.toggle(`${P}-edge-on`, shown[k] > .002 && shown[k] < .998);\n      });\n      if (s.frac !== lastFrac) { lastFrac = s.frac; lastMove = now; }\n      const stalled = s.status === \"running\" && now - lastMove > 900;\n      passes.forEach((l, k) => l.classList.toggle(`${P}-stall`, stalled && k === s.step));\n      if (!moving && s.status === \"done\" && !confirmed) {\n        confirmed = true;\n        root.classList.add(`${P}-done`);\n        /* dip, spring past, rest; it always plays out, so nothing snaps */\n        if (!reduced()) root.animate([\n          { transform: \"scale(1)\", easing: \"cubic-bezier(.22,1,.36,1)\" },\n          { transform: \"scale(.96)\", offset: .24, easing: \"cubic-bezier(.34,1.56,.64,1)\" },\n          { transform: \"scale(1)\" },\n        ], { duration: 520 });\n      }\n      /* keep watching for a stall only while the store says it is running */\n      if (moving || (s.status === \"running\" && !stalled)) raf = requestAnimationFrame(frame);\n      else last = 0;\n    };\n\n    const paint = () => {\n      const { step, status } = s;\n      if (status !== \"done\") { confirmed = false; root.classList.remove(`${P}-done`); }\n      root.classList.toggle(`${P}-error`, status === \"error\");\n      const name = status === \"done\" ? \"Done\" : status === \"error\" ? \"Failed\" : status === \"idle\" ? \"Queued\" : stagesRef.current[step];\n      root.setAttribute(\"aria-valuenow\", String(status === \"done\" ? 3 : step));\n      root.setAttribute(\"aria-valuetext\", status === \"done\" ? \"done\" : `pass ${step + 1} of 3, ${name}`);\n      if (!raf) raf = requestAnimationFrame(frame);\n    };\n    api.current = { set: p => { Object.assign(s, p); paint(); } };\n    paint();\n    return () => { cancelAnimationFrame(raf); api.current = null; };\n  }, []);\n\n  /* controlled progress */\n  useEffect(() => {\n    if (auto) return;\n    manual.current = true;\n    const v = Math.max(0, Math.min(3, value));\n    const step = Math.min(2, Math.floor(v)), frac = v - step;\n    api.current?.set({ step, frac: v >= 3 ? 1 : frac, status: v >= 3 ? \"done\" : fail ? \"error\" : v > 0 ? \"running\" : \"idle\" });\n  }, [auto, value, fail]);\n\n  /* simulated task with a slow middle pass */\n  useEffect(() => {\n    if (!auto) return;\n    const st = store.current;\n    /* at mount the plate fills once and rests; the full task runs on Replay or when Simulate is turned on */\n    if (replay === 0 && !manual.current) { api.current?.set({ step: 2, frac: 1, status: \"done\" }); return; }\n    api.current?.set({ step: 0, frac: 0, status: \"idle\" });\n    const plan = [{ ms: 1700 }, { ms: 2400, stallAt: .55, stallMs: 1800 }, { ms: 1500 }];\n    let timer = 0, t0 = 0, stalled = 0;\n    const start = window.setTimeout(() => {\n      api.current?.set({ step: 0, frac: 0, status: \"running\" });\n      t0 = performance.now();\n      timer = window.setInterval(() => {\n        if (st.status !== \"running\") return;\n        const p = plan[st.step], now = performance.now();\n        let frac = (now - t0 - stalled) / p.ms;\n        if (p.stallAt && frac >= p.stallAt && stalled < (p.stallMs ?? 0)) { stalled = Math.min(p.stallMs ?? 0, stalled + 100); frac = p.stallAt; }\n        if (frac >= 1) {\n          if (st.step === 2) { clearInterval(timer); api.current?.set({ frac: 1, status: \"done\" }); return; }\n          t0 = now; stalled = 0;\n          api.current?.set({ step: st.step + 1, frac: 0 });\n        } else if (Math.abs(frac - st.frac) > .001) api.current?.set({ frac });\n      }, 100);\n    }, reduced() ? 0 : 400);\n    return () => { clearTimeout(start); clearInterval(timer); };\n  }, [auto, replay]);\n\n  useEffect(() => {\n    if (!auto) return;\n    const st = store.current;\n    if (fail && st.status === \"running\") api.current?.set({ status: \"error\" });\n  }, [auto, fail]);\n\n  return (\n    <div ref={rootRef} className={[P, className].filter(Boolean).join(\" \")} role=\"progressbar\" aria-label=\"Progress\" aria-valuemin={0} aria-valuemax={3} aria-valuenow={0}>\n      <svg className={`${P}-plate`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\">\n        <defs>\n          {PASSES.map((p, k) => (\n            <pattern key={k} id={`${uid}p${k}`} width={p.gap} height={p.gap} patternUnits=\"userSpaceOnUse\" patternTransform={`rotate(${p.angle + 90})`}>\n              <line x1=\"0\" y1=\"0\" x2=\"0\" y2={p.gap} className={`${P}-hatch`} />\n            </pattern>\n          ))}\n          {PASSES.map((p, k) => (\n            <mask key={k} id={`${uid}m${k}`} maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width={W} height={H}>\n              <g transform={`rotate(${p.angle} ${CX} ${CY})`}><rect data-sweep=\"\" x={CX - 3 * D} y={CY - D} width={2 * D} height={2 * D} fill=\"#fff\" /></g>\n            </mask>\n          ))}\n        </defs>\n        {PASSES.map((_, k) => (\n          <g key={k} mask={`url(#${uid}m${k})`}><rect data-pass=\"\" className={`${P}-pass`} width={W} height={H} fill={`url(#${uid}p${k})`} /></g>\n        ))}\n        {PASSES.map((p, k) => (\n          <g key={k} transform={`rotate(${p.angle} ${CX} ${CY})`}>\n            <line data-edge=\"\" className={`${P}-edge`} x1={CX - D} y1={CY - D} x2={CX - D} y2={CY + D} />\n          </g>\n        ))}\n      </svg>\n      <div className={`${P}-aurora`} />\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/hatch-loader/HatchLoader.css",
+      "type": "registry:file",
+      "target": "@components/maito/hatch-loader/HatchLoader.css",
+      "content": ".maito-hatch-loader {\n  --hl-bg: var(--maito-surface, #ffffff);\n  --hl-ink: var(--maito-ink, #121016);\n  --hl-line: var(--maito-line, rgba(18,16,22,.08));\n  --hl-haze: var(--maito-haze, #dccbf8);\n  --hl-accent: var(--maito-accent, #8f3df2);\n  --hl-indigo: var(--maito-indigo, #6b4cf6);\n  --hl-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  box-sizing: border-box;\n  width: min(100%, 280px);\n  aspect-ratio: 8 / 5;\n  margin: 0 auto;\n  border: 1px solid var(--hl-line);\n  border-radius: 16px;\n  background: var(--hl-bg);\n  box-shadow: 0 1px 2px rgba(59,36,102,.08), 0 10px 28px -10px rgba(59,36,102,.22);\n}\n.maito-hatch-loader-plate {\n  display: block;\n  width: 100%;\n  height: 100%;\n  transition: opacity 700ms ease-in-out;\n}\n.maito-hatch-loader-hatch { stroke: var(--hl-ink); stroke-width: 1; }\n.maito-hatch-loader-pass { transition: opacity 700ms ease-in-out; }\n.maito-hatch-loader-stall { opacity: .4; }\n.maito-hatch-loader-edge {\n  stroke: var(--hl-accent);\n  stroke-width: 2;\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-hatch-loader-edge-on { opacity: 1; }\n.maito-hatch-loader-error .maito-hatch-loader-plate { opacity: .35; }\n/* screen blend: the ink lines take the aurora, the white stays white */\n.maito-hatch-loader-aurora {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  background: linear-gradient(135deg, var(--hl-bg) -45%, var(--hl-haze) -5%, var(--hl-orchid) 45%, var(--hl-indigo) 100%);\n  mix-blend-mode: screen;\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-hatch-loader-done .maito-hatch-loader-aurora {\n  opacity: 1;\n  transition: opacity 700ms ease-in-out;\n}\n@media (prefers-reduced-motion: reduce) {\n  .maito-hatch-loader-plate,\n  .maito-hatch-loader-pass,\n  .maito-hatch-loader-edge,\n  .maito-hatch-loader-aurora,\n  .maito-hatch-loader-done .maito-hatch-loader-aurora { transition: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "loader",
+    "progress",
+    "steps",
+    "svg"
+  ],
+  "docs": "Live: https://maito.dev/components/hatch-loader\n\n```tsx\nimport { HatchLoader } from \"@/components/maito/hatch-loader/HatchLoader\";\n\n<HatchLoader />\n```\n\nProps:\n\n- `auto` (`boolean`): Run a simulated task on its own. True or false.\n- `value` (`number`): Progress from 0 to 3 when Simulate is off. From 0 to 3.\n- `fail` (`boolean`): Break the pass in progress. True or false.\n- `replay` (`number`): Restarts the simulated task. A counter. Each increase runs the action once.\n- `className` (`string`):\n- `stages` (`[string, string, string]`): Stage names, one per pass.\n",
+  "meta": {
+    "url": "https://maito.dev/components/hatch-loader",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/hatch-loader.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single hatched progress plate in the light purple base style with a spring confirmation.",
+    "api": {
+      "export": "HatchLoader",
+      "files": [
+        "HatchLoader.tsx",
+        "HatchLoader.css"
+      ],
+      "props": {
+        "auto": "boolean",
+        "value": "number",
+        "fail": "boolean",
+        "replay": "number",
+        "className": "string",
+        "stages": "[string, string, string]"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

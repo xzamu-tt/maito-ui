@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heat-share-pill",
+  "type": "registry:component",
+  "title": "Heat Share Pill",
+  "description": "A copy-link pill for React: one press copies the link and sends a wave through a row of dots.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/heat-share-pill/HeatSharePill.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/heat-share-pill/HeatSharePill.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useRef, useState } from \"react\";\nimport type { CSSProperties } from \"react\";\nimport \"./HeatSharePill.css\";\nimport \"../maito-tokens.css\";\n\nconst s = {\n  root: \"maito-heat-share-pill\",\n  button: \"maito-heat-share-pill-button\",\n  label: \"maito-heat-share-pill-label\",\n  link: \"maito-heat-share-pill-link\",\n  copied: \"maito-heat-share-pill-copied\",\n  dots: \"maito-heat-share-pill-dots\",\n  dot: \"maito-heat-share-pill-dot\",\n  badge: \"maito-heat-share-pill-badge\",\n  aurora: \"maito-heat-share-pill-aurora\",\n  icon: \"maito-heat-share-pill-icon\",\n  check: \"maito-heat-share-pill-check\",\n  sr: \"maito-heat-share-pill-sr\",\n};\n\nexport type HeatSharePillSize = \"regular\" | \"compact\";\n\nexport type HeatSharePillProps = {\n  link?: string;\n  size?: HeatSharePillSize;\n  onCopy?: (link: string) => void;\n  className?: string;\n  style?: CSSProperties;\n};\n\nconst DOTS = [0, 1, 2, 3, 4, 5, 6, 7, 8];\nconst STAGGER = 35;\nconst PULSE = 620;\nconst HOLD = 1600;\n\nfunction shortLink(url: string) {\n  const bare = url.replace(/^https?:\\/\\//, \"\");\n  return bare.length <= 20 ? bare : `${bare.slice(0, 13)}…${bare.slice(-4)}`;\n}\n\n/** One dot's pulse, t in 0..1: a small dip, a swell that overshoots, a damped settle. */\nfunction pulse(t: number) {\n  if (t <= 0 || t >= 1) return 0;\n  if (t < 0.16) return -0.3 * Math.sin((Math.PI * t) / 0.16);\n  const u = (t - 0.16) / 0.84;\n  return 1.9 * Math.exp(-4.2 * u) * Math.sin(2.2 * Math.PI * u) * (1 - u);\n}\n\nexport function HeatSharePill({\n  link = \"https://floorplan.app/s/x7k\",\n  size = \"regular\",\n  onCopy,\n  className,\n  style,\n}: HeatSharePillProps) {\n  const [copied, setCopied] = useState(false);\n  const dotsRef = useRef<HTMLSpanElement>(null);\n  const waves = useRef<number[]>([]);\n  const raf = useRef(0);\n  const timer = useRef(0);\n\n  // Each copy adds a wave; waves sum, so a new one continues from where the dots are.\n  const frame = useCallback((now: number) => {\n    const dots = dotsRef.current?.children;\n    const last = (DOTS.length - 1) * STAGGER + PULSE;\n    waves.current = waves.current.filter((t0) => now - t0 < last);\n    if (dots) {\n      for (let i = 0; i < dots.length; i++) {\n        const delay = (dots.length - 1 - i) * STAGGER;\n        let v = 0;\n        for (const t0 of waves.current) v += pulse((now - t0 - delay) / PULSE);\n        const el = dots[i] as HTMLElement;\n        el.style.transform = v ? `scale(${Math.max(0.4, 1 + v * 1.25).toFixed(3)})` : \"\";\n        el.style.setProperty(\"--hsp-glow\", Math.min(1, Math.max(0, v * 1.5)).toFixed(3));\n      }\n    }\n    raf.current = waves.current.length ? requestAnimationFrame(frame) : 0;\n  }, []);\n\n  useEffect(() => () => {\n    cancelAnimationFrame(raf.current);\n    window.clearTimeout(timer.current);\n  }, []);\n\n  const copy = () => {\n    navigator.clipboard?.writeText(link).catch(() => {});\n    onCopy?.(link);\n    setCopied(true);\n    window.clearTimeout(timer.current);\n    timer.current = window.setTimeout(() => setCopied(false), HOLD);\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    waves.current.push(performance.now());\n    if (!raf.current) raf.current = requestAnimationFrame(frame);\n  };\n\n  return (\n    <div className={[s.root, className].filter(Boolean).join(\" \")} data-size={size} data-copied={copied || undefined} style={style}>\n      <button type=\"button\" className={s.button} aria-label=\"Copy link\" onClick={copy}>\n        <span className={s.label} aria-hidden=\"true\">\n          <span className={s.link}>{shortLink(link)}</span>\n          <span className={s.copied}>Link copied</span>\n        </span>\n        <span ref={dotsRef} className={s.dots} aria-hidden=\"true\">\n          {DOTS.map((i) => <span key={i} className={s.dot} />)}\n        </span>\n        <span className={s.badge} aria-hidden=\"true\">\n          <span className={s.aurora} />\n          <svg className={s.icon} width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n            <rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"3\" /><path d=\"M5 15V6a3 3 0 0 1 3-3h7\" />\n          </svg>\n          <svg className={s.check} width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2.6\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n            <path d=\"M5 12.5l4.5 4.5L19 7.5\" />\n          </svg>\n        </span>\n      </button>\n      <span className={s.sr} aria-live=\"polite\">{copied ? \"Link copied\" : \"\"}</span>\n    </div>\n  );\n}\n\nexport default HeatSharePill;\n"
+    },
+    {
+      "path": "components/heat-share-pill/HeatSharePill.css",
+      "type": "registry:file",
+      "target": "@components/maito/heat-share-pill/HeatSharePill.css",
+      "content": ".maito-heat-share-pill {\n  --hsp-bg: var(--maito-surface, #ffffff);\n  --hsp-ink: var(--maito-ink, #121016);\n  --hsp-ink-2: var(--maito-ink-2, #6e6880);\n  --hsp-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --hsp-haze: var(--maito-haze, #dccbf8);\n  --hsp-accent: var(--maito-accent, #8f3df2);\n  --hsp-indigo: var(--maito-indigo, #6b4cf6);\n  --hsp-orchid: var(--maito-orchid, #b25cf0);\n  --hsp-aurora: linear-gradient(135deg, var(--hsp-bg) -10%, var(--hsp-haze) 14%, var(--hsp-orchid) 52%, var(--hsp-indigo) 100%);\n  --hsp-spring: cubic-bezier(0.34, 1.56, 0.64, 1);\n  --hsp-snap: cubic-bezier(0.22, 1, 0.36, 1);\n  --hsp-h: 44px;\n  --hsp-badge: 28px;\n  --hsp-glow: 0;\n  position: relative;\n  display: inline-flex;\n  max-width: 100%;\n  font: inherit;\n  font-weight: 500;\n  font-size: 14px;\n  letter-spacing: -0.01em;\n  color: var(--hsp-ink);\n}\n.maito-heat-share-pill[data-size=\"compact\"] {\n  --hsp-h: 36px;\n  --hsp-badge: 24px;\n  font-size: 13px;\n}\n\n.maito-heat-share-pill-button {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 12px;\n  max-width: 100%;\n  height: var(--hsp-h);\n  margin: 0;\n  padding: 0 calc((var(--hsp-h) - var(--hsp-badge)) / 2) 0 16px;\n  border: 1px solid var(--hsp-line);\n  border-radius: 999px;\n  background: var(--hsp-bg);\n  color: inherit;\n  font: inherit;\n  letter-spacing: inherit;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  transition: transform 420ms var(--hsp-spring), box-shadow 420ms var(--hsp-snap);\n}\n.maito-heat-share-pill-button:hover {\n  transform: translateY(-1px);\n}\n.maito-heat-share-pill-button:active {\n  transform: scale(0.97);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 3px 8px -4px rgba(59, 36, 102, 0.22);\n  transition-duration: 140ms;\n  transition-timing-function: var(--hsp-snap);\n}\n.maito-heat-share-pill-button:focus-visible {\n  outline: 2px solid var(--hsp-accent);\n  outline-offset: 3px;\n}\n\n/* label: the link rolls up and out, \"Link copied\" springs in from below */\n.maito-heat-share-pill-label {\n  display: grid;\n  min-width: 0;\n  overflow: hidden;\n  line-height: 20px;\n  text-align: left;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n.maito-heat-share-pill-link,\n.maito-heat-share-pill-copied {\n  grid-area: 1 / 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  transition: transform 180ms var(--hsp-snap), opacity 180ms var(--hsp-snap);\n}\n.maito-heat-share-pill-link {\n  color: var(--hsp-ink-2);\n}\n.maito-heat-share-pill-copied {\n  font-weight: 600;\n  opacity: 0;\n  transform: translateY(100%);\n}\n.maito-heat-share-pill[data-copied] .maito-heat-share-pill-link {\n  opacity: 0;\n  transform: translateY(-100%);\n}\n.maito-heat-share-pill[data-copied] .maito-heat-share-pill-copied {\n  opacity: 1;\n  transform: translateY(0);\n  transition: transform 440ms var(--hsp-spring) 60ms, opacity 180ms var(--hsp-snap) 60ms;\n}\n\n/* dots: the wave runs through them, scale and aurora opacity are driven from the script */\n.maito-heat-share-pill-dots {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 4px;\n}\n.maito-heat-share-pill-dot {\n  position: relative;\n  width: 4px;\n  height: 4px;\n  border-radius: 999px;\n  background: var(--hsp-haze);\n}\n.maito-heat-share-pill-dot::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  background: var(--hsp-aurora);\n  opacity: var(--hsp-glow);\n}\n\n/* badge: copy icon at rest, aurora and a check while copied */\n.maito-heat-share-pill-badge {\n  position: relative;\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: var(--hsp-badge);\n  height: var(--hsp-badge);\n  border-radius: 999px;\n  box-shadow: inset 0 0 0 1px var(--hsp-line);\n  color: var(--hsp-ink);\n  transition: transform 460ms var(--hsp-spring);\n}\n.maito-heat-share-pill-aurora {\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  background: var(--hsp-aurora);\n  opacity: 0;\n  transform: scale(0.6);\n  transition: opacity 700ms ease-in-out, transform 700ms ease-in-out;\n}\n.maito-heat-share-pill-icon,\n.maito-heat-share-pill-check {\n  grid-area: 1 / 1;\n  position: relative;\n  transition: transform 180ms var(--hsp-snap), opacity 180ms var(--hsp-snap);\n}\n.maito-heat-share-pill-check {\n  color: var(--hsp-bg);\n  opacity: 0;\n  transform: scale(0.4) rotate(-30deg);\n}\n.maito-heat-share-pill-button:active .maito-heat-share-pill-badge {\n  transform: scale(0.88);\n  transition: transform 140ms var(--hsp-snap);\n}\n.maito-heat-share-pill[data-copied] .maito-heat-share-pill-aurora {\n  opacity: 1;\n  transform: scale(1);\n  transition: opacity 160ms var(--hsp-snap), transform 460ms var(--hsp-spring);\n}\n.maito-heat-share-pill[data-copied] .maito-heat-share-pill-icon {\n  opacity: 0;\n  transform: scale(0.4) rotate(30deg);\n}\n.maito-heat-share-pill[data-copied] .maito-heat-share-pill-check {\n  opacity: 1;\n  transform: scale(1) rotate(0deg);\n  transition: transform 460ms var(--hsp-spring) 60ms, opacity 160ms var(--hsp-snap) 60ms;\n}\n\n.maito-heat-share-pill-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-heat-share-pill .maito-heat-share-pill-button,\n  .maito-heat-share-pill .maito-heat-share-pill-link,\n  .maito-heat-share-pill .maito-heat-share-pill-copied,\n  .maito-heat-share-pill .maito-heat-share-pill-badge,\n  .maito-heat-share-pill .maito-heat-share-pill-aurora,\n  .maito-heat-share-pill .maito-heat-share-pill-icon,\n  .maito-heat-share-pill .maito-heat-share-pill-check {\n    transition: none;\n  }\n  .maito-heat-share-pill .maito-heat-share-pill-button:hover,\n  .maito-heat-share-pill .maito-heat-share-pill-button:active {\n    transform: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "share",
+    "copy link",
+    "pill",
+    "button",
+    "clipboard",
+    "dots",
+    "wave"
+  ],
+  "docs": "Live: https://maito.dev/components/heat-share-pill\n\n```tsx\nimport { HeatSharePill } from \"@/components/maito/heat-share-pill/HeatSharePill\";\n\n<HeatSharePill />\n```\n\nProps:\n\n- `size` (`HeatSharePillSize`): Regular or compact pill. One of: regular, compact.\n- `link` (`string`): The link to copy. Up to 80 characters.\n- `className` (`string`):\n- `onCopy` (`(link: string) => void`):\n- `style` (`CSSProperties`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/heat-share-pill",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/heat-share-pill.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single copy-link pill in the light purple base style, with a dot wave on copy.",
+    "api": {
+      "export": "HeatSharePill",
+      "files": [
+        "HeatSharePill.tsx",
+        "HeatSharePill.css"
+      ],
+      "props": {
+        "size": "HeatSharePillSize",
+        "link": "string",
+        "className": "string",
+        "onCopy": "(link: string) => void",
+        "style": "CSSProperties"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

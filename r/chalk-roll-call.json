@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chalk-roll-call",
+  "type": "registry:component",
+  "title": "Chalk Roll Call",
+  "description": "A sign-in field for React: press Enter and the typed letters peel off and fly into a counter that rolls up by one.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/chalk-roll-call/ChalkRollCall.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/chalk-roll-call/ChalkRollCall.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from \"react\";\nimport \"./ChalkRollCall.css\";\nimport \"../maito-tokens.css\";\n\nexport interface ChalkRollCallProps {\n  /** People who signed before. */\n  count?: number;\n  /** Text in the empty field. */\n  placeholder?: string;\n}\n\ntype Batch = { id: number; text: string };\n\nconst useIsoLayoutEffect = typeof document !== \"undefined\" ? useLayoutEffect : useEffect;\n\n/** One batch of letters that peel off the field and fly into the counter. */\nfunction Flight({ text, target, onLand, onDone }: { text: string; target: () => HTMLElement | null; onLand: () => void; onDone: () => void }) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const cb = useRef({ onLand, onDone });\n  cb.current = { onLand, onDone };\n\n  useIsoLayoutEffect(() => {\n    const host = ref.current, goal = target();\n    if (!host || !goal) { cb.current.onLand(); cb.current.onDone(); return; }\n    const g = goal.getBoundingClientRect();\n    const gx = g.left + g.width / 2, gy = g.top + g.height / 2;\n    const letters = Array.from(host.children) as HTMLElement[];\n    const step = Math.min(40, 240 / Math.max(letters.length, 1));\n    let landed = false;\n    const anims = letters.map((el, i) => {\n      const r = el.getBoundingClientRect();\n      const dx = gx - (r.left + r.width / 2), dy = gy - (r.top + r.height / 2);\n      const a = el.animate(\n        [\n          { transform: \"translate(0,0) scale(1)\", opacity: 1, filter: \"blur(0)\", easing: \"cubic-bezier(.22,1,.36,1)\" },\n          { transform: \"translate(0,3px) scale(1.06)\", opacity: 1, filter: \"blur(0)\", offset: 0.2, easing: \"cubic-bezier(.5,0,.3,1)\" },\n          { transform: `translate(${(dx * 0.55).toFixed(1)}px,${(dy - 18).toFixed(1)}px) scale(.86)`, opacity: 1, filter: \"blur(0)\", offset: 0.68, easing: \"cubic-bezier(.4,0,.6,1)\" },\n          { transform: `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(.3)`, opacity: 0, filter: \"blur(2px)\" },\n        ],\n        { duration: 460, delay: i * step, fill: \"both\" },\n      );\n      if (i === 0) a.finished.then(() => { landed = true; cb.current.onLand(); }, () => {});\n      return a;\n    });\n    const last = anims[anims.length - 1];\n    last?.finished.then(() => cb.current.onDone(), () => {});\n    return () => { anims.forEach((a) => a.cancel()); if (!landed) cb.current.onLand(); };\n  }, [target]);\n\n  return (\n    <span ref={ref} className=\"maito-chalk-roll-call-flight\" aria-hidden=\"true\">\n      {Array.from(text).map((ch, i) => <span key={i} className=\"maito-chalk-roll-call-letter\">{ch}</span>)}\n    </span>\n  );\n}\n\nexport function ChalkRollCall({ count = 128, placeholder = \"Your name\" }: ChalkRollCallProps) {\n  const id = useId();\n  const [value, setValue] = useState(\"\");\n  const [signed, setSigned] = useState(0);\n  const [batches, setBatches] = useState<Batch[]>([]);\n  const seq = useRef(0);\n  const badge = useRef<HTMLSpanElement>(null);\n  const target = useRef(() => badge.current).current;\n\n  const total = Math.max(0, Math.round(count)) + signed;\n  const digits = Array.from(String(total));\n\n  function sign(e: FormEvent) {\n    e.preventDefault();\n    const text = value.trim();\n    if (!text) return;\n    setValue(\"\");\n    const still = typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    if (still) setSigned((s) => s + 1);\n    else setBatches((b) => [...b, { id: ++seq.current, text }]);\n  }\n\n  return (\n    <div className=\"maito-chalk-roll-call\">\n      <form className=\"maito-chalk-roll-call-field\" onSubmit={sign}>\n        <input\n          id={id}\n          className=\"maito-chalk-roll-call-input\"\n          type=\"text\"\n          value={value}\n          maxLength={20}\n          autoComplete=\"off\"\n          spellCheck={false}\n          enterKeyHint=\"done\"\n          placeholder={placeholder}\n          aria-label=\"Sign your name\"\n          onChange={(e) => setValue(e.target.value)}\n        />\n        {batches.map((b) => (\n          <Flight\n            key={b.id}\n            text={b.text}\n            target={target}\n            onLand={() => setSigned((s) => s + 1)}\n            onDone={() => setBatches((list) => list.filter((x) => x.id !== b.id))}\n          />\n        ))}\n        <span ref={badge} className=\"maito-chalk-roll-call-count\" aria-hidden=\"true\">\n          {signed > 0 && <span key={signed} className=\"maito-chalk-roll-call-aurora\" />}\n          <span className=\"maito-chalk-roll-call-digits\">\n            {digits.map((d, i) => {\n              const place = digits.length - 1 - i;\n              return (\n                <span key={place} className=\"maito-chalk-roll-call-digit\">\n                  <span className=\"maito-chalk-roll-call-strip\" style={{ transform: `translateY(${-Number(d) * 10}%)`, transitionDelay: `${place * 40}ms` }}>\n                    {\"0123456789\".split(\"\").map((n) => <span key={n} className=\"maito-chalk-roll-call-num\">{n}</span>)}\n                  </span>\n                </span>\n              );\n            })}\n          </span>\n        </span>\n        <span className=\"maito-chalk-roll-call-live\" role=\"status\" aria-live=\"polite\">{total} signed</span>\n      </form>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/chalk-roll-call/ChalkRollCall.css",
+      "type": "registry:file",
+      "target": "@components/maito/chalk-roll-call/ChalkRollCall.css",
+      "content": ".maito-chalk-roll-call {\n  --crc-bg: var(--maito-surface, #ffffff);\n  --crc-mist: var(--maito-mist, #fbfaff);\n  --crc-ink: var(--maito-ink, #121016);\n  --crc-ink-2: var(--maito-ink-2, #6e6880);\n  --crc-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --crc-haze: var(--maito-haze, #dccbf8);\n  --crc-accent: var(--maito-accent, #8f3df2);\n  --crc-indigo: var(--maito-indigo, #6b4cf6);\n  --crc-orchid: var(--maito-orchid, #b25cf0);\n  display: grid;\n  place-items: center;\n  width: 100%;\n  height: 100%;\n  min-height: 120px;\n  padding: 16px;\n  box-sizing: border-box;\n  font-family: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--crc-ink);\n}\n\n.maito-chalk-roll-call-field {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: min(100%, 320px);\n  height: 52px;\n  margin: 0;\n  padding: 0 8px 0 20px;\n  box-sizing: border-box;\n  border-radius: 999px;\n  background: var(--crc-bg);\n  box-shadow: 0 0 0 1px var(--crc-line), 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-chalk-roll-call-field:hover {\n  transform: translateY(-1px);\n}\n\n.maito-chalk-roll-call-field:has(.maito-chalk-roll-call-input:focus-visible) {\n  transform: none;\n  box-shadow: 0 0 0 2px var(--crc-accent), 0 1px 2px rgba(59, 36, 102, 0.08), 0 6px 18px -10px rgba(59, 36, 102, 0.22);\n}\n\n.maito-chalk-roll-call-input,\n.maito-chalk-roll-call-flight {\n  font: inherit;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 24px;\n  letter-spacing: -0.01em;\n  color: var(--crc-ink);\n}\n\n.maito-chalk-roll-call-input {\n  flex: 1 1 auto;\n  min-width: 0;\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  outline: none;\n  background: transparent;\n  caret-color: var(--crc-accent);\n  appearance: none;\n}\n\n.maito-chalk-roll-call-input:focus-visible {\n  outline: none;\n}\n\n.maito-chalk-roll-call-input::placeholder {\n  color: var(--crc-ink-2);\n  opacity: 1;\n}\n\n.maito-chalk-roll-call-flight {\n  position: absolute;\n  left: 20px;\n  top: 50%;\n  margin-top: -12px;\n  white-space: pre;\n  pointer-events: none;\n  z-index: 2;\n}\n\n.maito-chalk-roll-call-letter {\n  display: inline-block;\n  color: var(--crc-accent);\n  will-change: transform, opacity;\n}\n\n.maito-chalk-roll-call-count {\n  position: relative;\n  flex: none;\n  display: grid;\n  place-items: center;\n  min-width: 36px;\n  height: 36px;\n  padding: 0 12px;\n  box-sizing: border-box;\n  border-radius: 999px;\n  background: var(--crc-mist);\n  box-shadow: inset 0 0 0 1px var(--crc-line);\n  font-size: 14px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.maito-chalk-roll-call-aurora {\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  background: linear-gradient(120deg, #ffffff 0%, var(--crc-haze) 30%, var(--crc-orchid) 68%, var(--crc-indigo) 100%);\n  opacity: 0;\n  animation: maito-chalk-roll-call-bloom 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both;\n}\n\n.maito-chalk-roll-call-digits {\n  position: relative;\n  display: flex;\n}\n\n.maito-chalk-roll-call-digit {\n  display: block;\n  height: 20px;\n  overflow: hidden;\n}\n\n.maito-chalk-roll-call-strip {\n  display: block;\n  transition: transform 700ms cubic-bezier(0.34, 1.3, 0.5, 1);\n}\n\n.maito-chalk-roll-call-num {\n  display: block;\n  height: 20px;\n  line-height: 20px;\n  text-align: center;\n}\n\n.maito-chalk-roll-call-live {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@keyframes maito-chalk-roll-call-bloom {\n  0% { opacity: 0; transform: scale(0.94); }\n  22% { opacity: 1; transform: scale(1.14); }\n  48% { opacity: 1; transform: scale(1); }\n  100% { opacity: 0; transform: scale(1); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-chalk-roll-call-field,\n  .maito-chalk-roll-call-strip {\n    transition: none;\n  }\n  .maito-chalk-roll-call-field:hover {\n    transform: none;\n  }\n  .maito-chalk-roll-call-aurora {\n    animation: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "form",
+    "input",
+    "counter",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/chalk-roll-call\n\n```tsx\nimport { ChalkRollCall } from \"@/components/maito/chalk-roll-call/ChalkRollCall\";\n\n<ChalkRollCall />\n```\n\nProps:\n\n- `count` (`number`): People who signed before. From 0 to 999.\n- `placeholder` (`string`): Text in the empty field. Up to 20 characters.\n",
+  "meta": {
+    "url": "https://maito.dev/components/chalk-roll-call",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/chalk-roll-call.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the sign-in field and its rolling count in the shared light purple style; the board, portrait, name ring, title and the title, chalk and board props are gone.",
+    "api": {
+      "export": "ChalkRollCall",
+      "files": [
+        "ChalkRollCall.tsx",
+        "ChalkRollCall.css"
+      ],
+      "props": {
+        "count": "number",
+        "placeholder": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "water-level-meter",
+  "type": "registry:component",
+  "title": "Water Level Meter",
+  "description": "A vertical level slider for React: a card that fills with a purple liquid whose wavy surface springs to the percent you drag to.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/water-level-meter/WaterLevelMeter.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/water-level-meter/WaterLevelMeter.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./WaterLevelMeter.css\";\nimport \"../maito-tokens.css\";\n\nexport type WaterLevelMeterSize = \"tall\" | \"short\";\n\nconst reduced = () => typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nconst clamp = (v: number) => Math.max(0, Math.min(100, Math.round(v)));\n/* past a limit the drag gives way, up to 8 points */\nconst give = (o: number) => (o * 8) / (o + 16);\nconst band = (raw: number) => (raw > 100 ? 100 + give(raw - 100) : raw < 0 ? -give(-raw) : raw);\n\nconst PERIOD = 320;\nconst HEAD = 14;\n/* one fixed wave, surface at y = 0; only its transform ever changes */\nconst WAVE = (() => {\n  let d = \"\";\n  for (let x = -PERIOD; x <= 1280; x += 8) {\n    const k = (x / PERIOD) * Math.PI * 2;\n    d += (d ? \"L\" : \"M\") + x + \",\" + (-9 * (0.5 * Math.sin(k + 1.6) + 0.18 * Math.sin(2 * k + 0.4))).toFixed(1);\n  }\n  return d + \"L1280,2400L\" + -PERIOD + \",2400Z\";\n})();\n\nexport function WaterLevelMeter({\n  value = 68,\n  size = \"tall\",\n  label = \"Storage\",\n}: {\n  value?: number;\n  size?: WaterLevelMeterSize;\n  label?: string;\n}) {\n  const uid = \"maito-wlm\" + useId().replace(/[^a-zA-Z0-9]/g, \"\");\n  const [level, setLevel] = useState(clamp(value));\n  const [shown, setShown] = useState(clamp(value));\n  const [pressed, setPressed] = useState(false);\n  const box = useRef<HTMLDivElement>(null);\n  const wave = useRef<SVGPathElement>(null);\n  const body = useRef<SVGGElement>(null);\n  const sim = useRef({ seen: clamp(value), vel: 0, goal: clamp(value), slosh: 0, phase: 0, t0: 0, raf: 0, H: 0, drag: false, first: true, top: 0 });\n\n  useEffect(() => setLevel(clamp(value)), [value]);\n\n  const draw = () => {\n    const s = sim.current;\n    if (!s.H) return;\n    const y = (s.H - (s.seen / 100) * (s.H - HEAD)).toFixed(2);\n    const amp = (s.H < 220 ? 0.7 : 1) * (0.3 + 0.7 * s.slosh);\n    wave.current?.setAttribute(\"transform\", `translate(${(-(s.phase % PERIOD)).toFixed(2)} ${y}) scale(1 ${amp.toFixed(3)})`);\n    body.current?.setAttribute(\"transform\", `translate(0 ${y})`);\n    setShown(clamp(s.seen));\n  };\n\n  /* one frame: spring the level, let the surface slosh with its speed, then calm */\n  const frame = (t: number) => {\n    const s = sim.current;\n    let dt = Math.min(0.05, (t - s.t0) / 1000);\n    s.t0 = t;\n    if (reduced()) {\n      s.seen = s.goal; s.vel = 0; s.slosh = 0; s.raf = 0;\n      draw();\n      return;\n    }\n    /* held: a stiff, critically damped follow (1:1, keeps velocity); free: one soft overshoot */\n    const k = s.drag ? 900 : 120, c = s.drag ? 60 : 13;\n    const want = Math.min(1, Math.abs(s.vel) / 70);\n    s.slosh += (want - s.slosh) * (want > s.slosh ? 14 : 3.5) * dt;\n    s.phase += dt * s.slosh * 110;\n    while (dt > 0) {\n      const h = Math.min(dt, 0.008);\n      s.vel += ((s.goal - s.seen) * k - s.vel * c) * h;\n      s.seen += s.vel * h;\n      dt -= h;\n    }\n    const rest = !s.drag && Math.abs(s.goal - s.seen) < 0.05 && Math.abs(s.vel) < 0.05 && s.slosh < 0.01;\n    if (rest) { s.seen = s.goal; s.vel = 0; s.slosh = 0; }\n    draw();\n    s.raf = rest ? 0 : requestAnimationFrame(frame);\n  };\n\n  const kick = () => {\n    const s = sim.current;\n    if (s.raf) return;\n    s.t0 = performance.now();\n    s.raf = requestAnimationFrame(frame);\n  };\n\n  useEffect(() => {\n    const s = sim.current;\n    if (s.first) { s.first = false; return; }\n    if (s.drag) return;\n    const d = level - s.goal;\n    s.goal = level;\n    /* anticipation: from rest, a small counter-move before the main one */\n    if (Math.abs(s.vel) < 2 && !reduced()) s.vel -= Math.sign(d) * Math.min(Math.abs(d), 30) * 1.4;\n    kick();\n  }, [level]);\n\n  useEffect(() => {\n    const el = box.current;\n    if (!el) return;\n    const read = () => {\n      const H = el.clientHeight;\n      if (H === sim.current.H) return;\n      sim.current.H = H;\n      draw();\n    };\n    read();\n    const ro = typeof ResizeObserver !== \"undefined\" ? new ResizeObserver(read) : null;\n    ro?.observe(el);\n    return () => { ro?.disconnect(); cancelAnimationFrame(sim.current.raf); sim.current.raf = 0; };\n  }, []);\n\n  const follow = (clientY: number) => {\n    const s = sim.current;\n    const raw = ((s.top + s.H - clientY) / (s.H - HEAD)) * 100;\n    s.goal = band(raw);\n    setLevel(clamp(raw));\n    kick();\n  };\n  const onDown = (e: PointerEvent<HTMLDivElement>) => {\n    const s = sim.current;\n    const r = e.currentTarget.getBoundingClientRect();\n    s.top = r.top + (r.height - s.H) / 2;\n    s.drag = true;\n    e.currentTarget.setPointerCapture(e.pointerId);\n    setPressed(true);\n    follow(e.clientY);\n  };\n  const onUp = () => {\n    const s = sim.current;\n    if (!s.drag) return;\n    s.drag = false;\n    s.goal = Math.max(0, Math.min(100, Math.round(s.goal)));\n    s.vel = Math.max(-400, Math.min(400, s.vel));\n    setPressed(false);\n    kick();\n  };\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    const steps: Record<string, number> = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10 };\n    if (e.key in steps) setLevel(v => clamp(v + steps[e.key]));\n    else if (e.key === \"Home\") setLevel(0);\n    else if (e.key === \"End\") setLevel(100);\n    else return;\n    e.preventDefault();\n  };\n\n  const text = (cls: string) => (\n    <g className={cls}>\n      <text className=\"maito-water-level-meter-title\" x=\"20\" y=\"34\">{label}</text>\n      <text className=\"maito-water-level-meter-figure\" x=\"20\" y=\"72\">{shown}<tspan className=\"maito-water-level-meter-unit\" dx=\"3\">%</tspan></text>\n    </g>\n  );\n\n  return (\n    <div\n      ref={box}\n      className={\"maito-water-level-meter\" + (size === \"short\" ? \" maito-water-level-meter-short\" : \"\") + (pressed ? \" maito-water-level-meter-press\" : \"\")}\n      tabIndex={0}\n      role=\"slider\"\n      aria-label={label}\n      aria-orientation=\"vertical\"\n      aria-valuemin={0}\n      aria-valuemax={100}\n      aria-valuenow={level}\n      aria-valuetext={`${level}%`}\n      onPointerDown={onDown}\n      onPointerMove={e => { if (sim.current.drag) follow(e.clientY); }}\n      onPointerUp={onUp}\n      onPointerCancel={onUp}\n      onKeyDown={onKey}\n    >\n      <svg className=\"maito-water-level-meter-svg\" aria-hidden=\"true\">\n        <defs>\n          <linearGradient id={`${uid}g`} gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"0\" y1=\"-10\" y2=\"380\">\n            <stop className=\"maito-water-level-meter-stop-a\" offset=\"0\" />\n            <stop className=\"maito-water-level-meter-stop-b\" offset=\".42\" />\n            <stop className=\"maito-water-level-meter-stop-c\" offset=\".86\" />\n            <stop className=\"maito-water-level-meter-stop-d\" offset=\"1\" />\n          </linearGradient>\n          <clipPath id={`${uid}c`}><path ref={wave} d={WAVE} transform=\"translate(0 4000)\" /></clipPath>\n        </defs>\n        {text(\"maito-water-level-meter-above\")}\n        <g clipPath={`url(#${uid}c)`}>\n          <g ref={body} transform=\"translate(0 4000)\">\n            <rect x=\"0\" y=\"-20\" width=\"100%\" height=\"2400\" fill={`url(#${uid}g)`} />\n          </g>\n          {text(\"maito-water-level-meter-below\")}\n        </g>\n      </svg>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/water-level-meter/WaterLevelMeter.css",
+      "type": "registry:file",
+      "target": "@components/maito/water-level-meter/WaterLevelMeter.css",
+      "content": ".maito-water-level-meter {\n  --wlm-bg: var(--maito-surface, #ffffff);\n  --wlm-ink: var(--maito-ink, #121016);\n  --wlm-ink-2: var(--maito-ink-2, #6e6880);\n  --wlm-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --wlm-haze: var(--maito-haze, #dccbf8);\n  --wlm-accent: var(--maito-accent, #8f3df2);\n  --wlm-indigo: var(--maito-indigo, #6b4cf6);\n  --wlm-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  box-sizing: border-box;\n  width: min(340px, 100%);\n  height: 320px;\n  overflow: hidden;\n  border: 1px solid var(--wlm-line);\n  border-radius: 16px;\n  background: var(--wlm-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  color: var(--wlm-ink);\n  font: inherit;\n  letter-spacing: -0.01em;\n  cursor: ns-resize;\n  touch-action: none;\n  outline: none;\n  -webkit-user-select: none;\n  user-select: none;\n  /* release springs back */\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 420ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-water-level-meter-short {\n  height: 180px;\n}\n\n@media (hover: hover) {\n  .maito-water-level-meter:hover {\n    transform: translateY(-1px);\n    transition-duration: 160ms;\n    transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n  }\n}\n\n.maito-water-level-meter.maito-water-level-meter-press {\n  transform: scale(.985);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .10), 0 4px 10px -6px rgba(59, 36, 102, .22);\n  transition-duration: 160ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-water-level-meter:focus-visible {\n  outline: 2px solid var(--wlm-accent);\n  outline-offset: 3px;\n}\n\n.maito-water-level-meter-svg {\n  position: absolute;\n  inset: 0;\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.maito-water-level-meter-stop-a { stop-color: var(--wlm-indigo); }\n.maito-water-level-meter-stop-b { stop-color: var(--wlm-orchid); }\n.maito-water-level-meter-stop-c { stop-color: var(--wlm-haze); }\n.maito-water-level-meter-stop-d { stop-color: var(--wlm-bg); }\n\n.maito-water-level-meter-title {\n  font-size: 14px;\n  font-weight: 500;\n}\n\n.maito-water-level-meter-figure {\n  font-size: 32px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.maito-water-level-meter-unit {\n  font-size: 16px;\n  font-weight: 500;\n}\n\n.maito-water-level-meter-above .maito-water-level-meter-figure {\n  fill: var(--wlm-ink);\n}\n\n.maito-water-level-meter-above .maito-water-level-meter-title,\n.maito-water-level-meter-above .maito-water-level-meter-unit {\n  fill: var(--wlm-ink-2);\n}\n\n.maito-water-level-meter-below {\n  fill: var(--wlm-bg);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-water-level-meter,\n  .maito-water-level-meter:hover,\n  .maito-water-level-meter.maito-water-level-meter-press {\n    transform: none;\n    transition: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "slide",
+    "slider",
+    "progress",
+    "svg",
+    "spring"
+  ],
+  "docs": "Live: https://maito.dev/components/water-level-meter\n\n```tsx\nimport { WaterLevelMeter } from \"@/components/maito/water-level-meter/WaterLevelMeter\";\n\n<WaterLevelMeter />\n```\n\nProps:\n\n- `value` (`number`): Percent filled. From 0 to 100.\n- `size` (`WaterLevelMeterSize`): Tall card or a short one. One of: tall, short.\n- `label` (`string`): Text above the percent. Up to 16 characters.\n",
+  "meta": {
+    "url": "https://maito.dev/components/water-level-meter",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/water-level-meter.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "slide",
+    "changes": "Reduced to the liquid level slider alone, restyled light and purple, with a spring and slosh on every level change.",
+    "api": {
+      "export": "WaterLevelMeter",
+      "files": [
+        "WaterLevelMeter.tsx",
+        "WaterLevelMeter.css"
+      ],
+      "props": {
+        "value": "number",
+        "size": "WaterLevelMeterSize",
+        "label": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

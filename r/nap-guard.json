@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nap-guard",
+  "type": "registry:component",
+  "title": "Nap Guard",
+  "description": "A session timeout pill for React: digits roll down as idle time runs out, any activity refills the clock, and it locks to Signed out at zero.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/nap-guard/NapGuard.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/nap-guard/NapGuard.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport \"./NapGuard.css\";\nimport \"../maito-tokens.css\";\n\nexport type NapGuardProps = {\n  /** Seconds of inactivity before the session closes. */\n  timeout?: number;\n  /** Small corner badge or a large kiosk badge. */\n  size?: \"corner\" | \"kiosk\";\n  /** Counter: each change restarts the countdown or signs back in. */\n  restart?: number;\n};\n\nconst P = \"maito-nap-guard\";\nconst DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\nconst ACTIVITY = [\"pointermove\", \"pointerdown\", \"wheel\", \"touchstart\", \"keydown\"] as const;\n\nfunction Digit({ value, index }: { value: number; index: number }) {\n  return (\n    <span className={`${P}-digit`}>\n      <span className={`${P}-reel`} style={{ transform: `translateY(${-value * 10}%)`, \"--i\": index } as CSSProperties}>\n        {DIGITS.map((d) => <span key={d}>{d}</span>)}\n      </span>\n    </span>\n  );\n}\n\nexport function NapGuard({ timeout = 30, size = \"corner\", restart = 0 }: NapGuardProps) {\n  const total = Math.max(5, Math.round(timeout));\n  const [left, setLeft] = useState(total);\n  const [off, setOff] = useState(false);\n  const [kick, setKick] = useState(false);\n  /* the clock stays full and still until the first activity arms it */\n  const [armed, setArmed] = useState(false);\n  const [live, setLive] = useState(\"\");\n  const s = useRef({ deadline: 0, total, left: total, off: false, said: 0, kickTimer: 0 });\n\n  /* refill the clock; the pill dips and springs only when it had visibly run down */\n  const refill = useRef((force: boolean) => {\n    const st = s.current;\n    setArmed(true);\n    const low = st.left / st.total < 0.62;\n    if (!force && st.left === st.total) { st.deadline = performance.now() + st.total * 1000; return; }\n    st.deadline = performance.now() + st.total * 1000;\n    st.left = st.total; st.said = 0;\n    setLeft(st.total);\n    if (force || low) {\n      setKick(true);\n      clearTimeout(st.kickTimer);\n      st.kickTimer = window.setTimeout(() => setKick(false), 150);\n    }\n  }).current;\n\n  const signIn = useRef(() => {\n    s.current.off = false;\n    setOff(false);\n    setLive(\"Session restored\");\n    refill(true);\n  }).current;\n\n  useEffect(() => {\n    const st = s.current;\n    st.total = total;\n    if (!st.off) { st.left = total; st.said = 0; st.deadline = performance.now() + total * 1000; setLeft(total); }\n  }, [total]);\n\n  /* tick only while the session is open and armed */\n  useEffect(() => {\n    if (off) return;\n    const st = s.current;\n    const iv = !armed ? 0 : window.setInterval(() => {\n      const secs = Math.max(0, Math.ceil((st.deadline - performance.now()) / 1000));\n      if (secs === st.left) return;\n      st.left = secs;\n      setLeft(secs);\n      const r = secs / st.total;\n      const mark = r <= 0.15 ? 2 : r <= 0.5 ? 1 : 0;\n      if (secs === 0) { st.off = true; setOff(true); setLive(\"Signed out\"); }\n      else if (mark > st.said) { st.said = mark; setLive(`Session ends in ${secs} seconds`); }\n    }, 200);\n    const onActivity = () => { if (!st.off) refill(false); };\n    ACTIVITY.forEach((ev) => window.addEventListener(ev, onActivity, { passive: true }));\n    return () => {\n      clearInterval(iv);\n      ACTIVITY.forEach((ev) => window.removeEventListener(ev, onActivity));\n    };\n  }, [off, armed, refill]);\n\n  useEffect(() => () => clearTimeout(s.current.kickTimer), []);\n\n  const r = useRef(restart);\n  useEffect(() => {\n    if (restart === r.current) return;\n    r.current = restart;\n    if (s.current.off) signIn(); else refill(true);\n  }, [restart, signIn, refill]);\n\n  const m = Math.floor(left / 60), sec = left % 60;\n  const cls = [P, off && `${P}-off`, kick && `${P}-kick`, !off && left / total <= 0.15 && `${P}-low`].filter(Boolean).join(\" \");\n  return (\n    <div className={cls} data-size={size}>\n      <button\n        type=\"button\"\n        className={`${P}-pill`}\n        aria-label={off ? \"Signed out, sign back in\" : `Session timer, ${left} seconds left`}\n        onClick={() => (off ? signIn() : refill(true))}\n      >\n        <span className={`${P}-aura`} aria-hidden=\"true\" />\n        <span className={`${P}-face`} aria-hidden=\"true\" />\n        <svg className={`${P}-lock`} viewBox=\"0 0 12 12\" aria-hidden=\"true\" focusable=\"false\">\n          <path className={`${P}-shackle`} d=\"M3.8 5.6V4a2.2 2.2 0 0 1 4.4 0v1.6\" stroke=\"currentColor\" strokeWidth=\"1.4\" strokeLinecap=\"round\" fill=\"none\" />\n          <rect x=\"2\" y=\"5.2\" width=\"8\" height=\"5.8\" rx=\"1.6\" fill=\"currentColor\" />\n        </svg>\n        <span className={`${P}-label`} aria-hidden=\"true\">\n          <span className={`${P}-time`}>\n            <Digit value={m} index={0} />:<Digit value={Math.floor(sec / 10)} index={1} /><Digit value={sec % 10} index={2} />\n          </span>\n          <span className={`${P}-out`}>Signed out</span>\n        </span>\n      </button>\n      <span className={`${P}-live`} role=\"status\" aria-live=\"polite\">{live}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/nap-guard/NapGuard.css",
+      "type": "registry:file",
+      "target": "@components/maito/nap-guard/NapGuard.css",
+      "content": ".maito-nap-guard {\n  --ng-bg: var(--maito-surface, #ffffff);\n  --ng-ink: var(--maito-ink, #121016);\n  --ng-ink-2: var(--maito-ink-2, #6e6880);\n  --ng-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --ng-haze: var(--maito-haze, #dccbf8);\n  --ng-accent: var(--maito-accent, #8f3df2);\n  --ng-indigo: var(--maito-indigo, #6b4cf6);\n  --ng-orchid: var(--maito-orchid, #b25cf0);\n  --ng-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --ng-feedback: cubic-bezier(.22, 1, .36, 1);\n  --ng-windup: cubic-bezier(.5, -.6, .3, 1.5);\n  position: relative;\n  display: inline-flex;\n  padding: 16px;\n  font-family: inherit;\n  font-size: 15px;\n  font-weight: 600;\n  line-height: 1.2;\n  letter-spacing: -.01em;\n  color: var(--ng-ink);\n  -webkit-font-smoothing: antialiased;\n}\n.maito-nap-guard[data-size=\"kiosk\"] { font-size: 24px; }\n\n.maito-nap-guard-pill {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  margin: 0;\n  padding: .6em 1em .6em .85em;\n  border: 0;\n  border-radius: 999px;\n  background: none;\n  color: inherit;\n  font: inherit;\n  letter-spacing: inherit;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 10px 14px rgba(59, 36, 102, .14));\n  transition: transform 460ms var(--ng-spring), filter 460ms var(--ng-feedback);\n}\n.maito-nap-guard-pill:hover { transform: translateY(-1px); }\n/* press and the refill dip share one commit pose; release springs back */\n.maito-nap-guard-pill:active,\n.maito-nap-guard-kick .maito-nap-guard-pill {\n  transform: scale(.97);\n  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, .1)) drop-shadow(0 3px 5px rgba(59, 36, 102, .12));\n  transition-duration: 140ms;\n  transition-timing-function: var(--ng-feedback);\n}\n.maito-nap-guard-pill:focus-visible { outline: 2px solid var(--ng-accent); outline-offset: 4px; }\n\n/* aurora rim: shows only at the refill / sign-in moment, then fades */\n.maito-nap-guard-aura {\n  position: absolute;\n  inset: -2px;\n  border-radius: 999px;\n  background: linear-gradient(100deg, var(--ng-bg), var(--ng-haze) 30%, var(--ng-orchid) 65%, var(--ng-indigo));\n  opacity: 0;\n  transition: opacity 800ms ease-in-out;\n}\n.maito-nap-guard-kick .maito-nap-guard-aura { opacity: 1; transition: opacity 140ms var(--ng-feedback); }\n.maito-nap-guard-face {\n  position: absolute;\n  inset: 0;\n  border-radius: 999px;\n  background: var(--ng-bg);\n  box-shadow: inset 0 0 0 1px var(--ng-line);\n}\n\n.maito-nap-guard-lock {\n  position: relative;\n  width: .85em;\n  height: .85em;\n  flex: none;\n  overflow: visible;\n  color: var(--ng-ink-2);\n}\n/* open while the session lives; winds up, then drops shut at sign-out */\n.maito-nap-guard-shackle {\n  transform-box: fill-box;\n  transform-origin: 100% 100%;\n  transform: translateY(-1.4px) rotate(24deg);\n  transition: transform 480ms var(--ng-spring);\n}\n.maito-nap-guard-off .maito-nap-guard-shackle { transform: none; transition: transform 520ms var(--ng-windup); }\n\n.maito-nap-guard-label { position: relative; display: grid; overflow: hidden; }\n.maito-nap-guard-time,\n.maito-nap-guard-out {\n  grid-area: 1 / 1;\n  display: inline-flex;\n  justify-content: center;\n  white-space: nowrap;\n  transition: transform 480ms var(--ng-spring), opacity 180ms var(--ng-feedback);\n}\n.maito-nap-guard-time { font-variant-numeric: tabular-nums; }\n.maito-nap-guard-low .maito-nap-guard-time { color: var(--ng-accent); }\n.maito-nap-guard-out { color: var(--ng-ink-2); font-weight: 500; transform: translateY(110%); opacity: 0; }\n.maito-nap-guard-off .maito-nap-guard-time { transform: translateY(-110%); opacity: 0; }\n.maito-nap-guard-off .maito-nap-guard-out { transform: none; opacity: 1; transition-delay: 40ms; }\n\n/* rolling digits */\n.maito-nap-guard-digit { display: inline-block; height: 1.2em; overflow: hidden; }\n.maito-nap-guard-reel {\n  display: flex;\n  flex-direction: column;\n  transition: transform 520ms var(--ng-feedback);\n  transition-delay: calc(var(--i, 0) * 40ms);\n}\n.maito-nap-guard-reel > span { display: block; height: 1.2em; }\n\n.maito-nap-guard-live {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-nap-guard-pill,\n  .maito-nap-guard-aura,\n  .maito-nap-guard-shackle,\n  .maito-nap-guard-time,\n  .maito-nap-guard-out,\n  .maito-nap-guard-reel { transition: none; }\n  .maito-nap-guard-pill:hover,\n  .maito-nap-guard-pill:active,\n  .maito-nap-guard-kick .maito-nap-guard-pill { transform: none; }\n  .maito-nap-guard-kick .maito-nap-guard-aura { opacity: 0; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "status",
+    "timer",
+    "session",
+    "pill"
+  ],
+  "docs": "Live: https://maito.dev/components/nap-guard\n\n```tsx\nimport { NapGuard } from \"@/components/maito/nap-guard/NapGuard\";\n\n<NapGuard />\n```\n\nProps:\n\n- `timeout` (`number`): Seconds of inactivity before the session closes. From 10 to 120.\n- `size` (`\"corner\" | \"kiosk\"`): Small corner pill or a large kiosk pill. One of: corner, kiosk.\n- `restart` (`number`): Restart the countdown, or sign back in. A counter. Each increase runs the action once.\n",
+  "meta": {
+    "url": "https://maito.dev/components/nap-guard",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/nap-guard.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single session countdown pill in the light purple base style, with rolling digits and a spring refill.",
+    "api": {
+      "export": "NapGuard",
+      "files": [
+        "NapGuard.tsx",
+        "NapGuard.css"
+      ],
+      "props": {
+        "timeout": "number",
+        "size": "\"corner\" | \"kiosk\"",
+        "restart": "number"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

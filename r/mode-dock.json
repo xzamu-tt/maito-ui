@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mode-dock",
+  "type": "registry:component",
+  "title": "Mode Dock",
+  "description": "A mode switcher for React: a dock of three icon buttons where the active one pours out into a gradient pill showing its name.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/mode-dock/ModeDock.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/mode-dock/ModeDock.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from \"react\";\nimport \"./ModeDock.css\";\nimport \"../maito-tokens.css\";\n\nexport type ModeDockProps = {\n  /** Which mode is active: 1 reads, 2 listens, 3 watches. */\n  active?: number;\n  ariaLabel?: string;\n  /** Called with the mode id when the active mode changes. */\n  onModeChange?: (mode: string) => void;\n  className?: string;\n};\n\nconst MODES = [\n  { id: \"read\", label: \"Read\" },\n  { id: \"listen\", label: \"Listen\" },\n  { id: \"watch\", label: \"Watch\" },\n];\n\nconst ICON: Record<string, ReactNode> = {\n  read: <><path d=\"M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z\" /><path d=\"M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z\" /></>,\n  listen: <><path d=\"M3 18v-6a9 9 0 0 1 18 0v6\" /><path d=\"M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z\" /><path d=\"M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z\" /></>,\n  watch: <><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\" /><path d=\"M10 9l5 3-5 3z\" /></>,\n};\n\nconst indexAt = (n: number) => Math.max(0, Math.min(MODES.length - 1, Math.round(n) - 1));\n\nexport function ModeDock({\n  active = 1,\n  ariaLabel = \"Content format\",\n  onModeChange,\n  className,\n}: ModeDockProps) {\n  const [at, setAt] = useState(() => indexAt(active));\n  const [notice, setNotice] = useState(\"\");\n  const items = useRef<(HTMLButtonElement | null)[]>([]);\n  const cb = useRef(onModeChange);\n  cb.current = onModeChange;\n  const mounted = useRef(false);\n\n  useEffect(() => { if (mounted.current) setAt(indexAt(active)); }, [active]);\n  useEffect(() => {\n    if (mounted.current) { setNotice(MODES[at].label); cb.current?.(MODES[at].id); }\n  }, [at]);\n  useEffect(() => { mounted.current = true; }, []);\n\n  const move = (i: number) => { setAt(i); items.current[i]?.focus(); };\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    const k = e.key, n = MODES.length;\n    if (k === \"ArrowDown\" || k === \"ArrowRight\") { e.preventDefault(); move((at + 1) % n); }\n    else if (k === \"ArrowUp\" || k === \"ArrowLeft\") { e.preventDefault(); move((at - 1 + n) % n); }\n    else if (k === \"Home\") { e.preventDefault(); move(0); }\n    else if (k === \"End\") { e.preventDefault(); move(n - 1); }\n  };\n\n  return (\n    <div className={className ? `maito-mode-dock-root ${className}` : \"maito-mode-dock-root\"}>\n      <div className=\"maito-mode-dock-dock\" role=\"radiogroup\" aria-label={ariaLabel} onKeyDown={onKey}>\n        {MODES.map((m, i) => (\n          <button\n            key={m.id}\n            ref={(el) => { items.current[i] = el; }}\n            type=\"button\"\n            className=\"maito-mode-dock-mode\"\n            role=\"radio\"\n            aria-label={m.label}\n            aria-checked={i === at}\n            tabIndex={i === at ? 0 : -1}\n            style={{ \"--md-i\": i, \"--md-shift\": i > at ? 1 : 0 } as CSSProperties}\n            onClick={() => setAt(i)}\n          >\n            <span className=\"maito-mode-dock-clip\">\n              <span className=\"maito-mode-dock-pill\"><span className=\"maito-mode-dock-aurora\" /></span>\n            </span>\n            <span className=\"maito-mode-dock-knob\" />\n            <span className=\"maito-mode-dock-icon\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth={2} strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\">{ICON[m.id]}</svg>\n            </span>\n            <span className=\"maito-mode-dock-label\" aria-hidden=\"true\">{m.label}</span>\n          </button>\n        ))}\n      </div>\n      <div className=\"maito-mode-dock-sr\" aria-live=\"polite\">{notice}</div>\n    </div>\n  );\n}\n\nexport default ModeDock;\n"
+    },
+    {
+      "path": "components/mode-dock/ModeDock.css",
+      "type": "registry:file",
+      "target": "@components/maito/mode-dock/ModeDock.css",
+      "content": ".maito-mode-dock-root{\n  --md-bg:var(--maito-surface,#ffffff);--md-ink-2:var(--maito-ink-2,#6e6880);--md-line:var(--maito-line,rgba(18,16,22,.08));\n  --md-haze:var(--maito-haze,#dccbf8);--md-accent:var(--maito-accent,#8f3df2);--md-indigo:var(--maito-indigo,#6b4cf6);--md-orchid:var(--maito-orchid,#b25cf0);\n  --md-size:38px;--md-ext:58px;--md-gap:6px;--md-pad:8px;\n  --md-spring:cubic-bezier(.34,1.56,.64,1);--md-quick:cubic-bezier(.22,1,.36,1);\n  box-sizing:border-box;position:relative;display:flex;justify-content:center;max-width:100%;\n  font-weight:600;font-size:13px;line-height:1;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;\n}\n.maito-mode-dock-root *{box-sizing:border-box}\n.maito-mode-dock-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n/* the surface never resizes: the pill pours inside it and pushes the other modes along */\n.maito-mode-dock-dock{\n  position:relative;flex:none;\n  width:calc(var(--md-size) * 3 + var(--md-ext) + var(--md-gap) * 2 + var(--md-pad) * 2);\n  height:calc(var(--md-size) + var(--md-pad) * 2);\n  background:var(--md-bg);border:1px solid var(--md-line);border-radius:999px;\n  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);\n}\n.maito-mode-dock-mode{\n  --md-i:0;--md-shift:0;\n  position:absolute;top:calc(var(--md-pad) - 1px);left:calc(var(--md-pad) - 1px);\n  width:var(--md-size);height:var(--md-size);padding:0;border:0;background:none;\n  color:var(--md-ink-2);font:inherit;letter-spacing:inherit;cursor:pointer;border-radius:999px;\n  -webkit-tap-highlight-color:transparent;\n  transform:translateX(calc(var(--md-i) * (var(--md-size) + var(--md-gap)) + var(--md-shift) * var(--md-ext)));\n  transition:transform 460ms var(--md-spring),scale 420ms var(--md-spring),translate 160ms var(--md-quick);\n}\n.maito-mode-dock-mode[aria-checked=\"true\"]{width:calc(var(--md-size) + var(--md-ext))}\n.maito-mode-dock-mode:focus{outline:none}\n.maito-mode-dock-mode:focus-visible{outline:2px solid var(--md-accent);outline-offset:2px}\n@media (hover:hover){\n  .maito-mode-dock-mode[aria-checked=\"false\"]:hover{translate:0 -1px}\n}\n/* press: the small counter-move before the pill pours out */\n.maito-mode-dock-mode:active{scale:.94;transition:transform 460ms var(--md-spring),scale 120ms var(--md-quick),translate 160ms var(--md-quick)}\n\n/* two nested clips: the outer one keeps the round left end, the inner one slides to open the right end */\n.maito-mode-dock-clip{\n  position:absolute;top:0;left:0;height:var(--md-size);width:calc(var(--md-size) + var(--md-ext) + 12px);\n  overflow:hidden;border-radius:999px 0 0 999px;pointer-events:none;\n}\n.maito-mode-dock-pill{\n  position:absolute;top:0;left:0;height:100%;width:calc(var(--md-size) + var(--md-ext));\n  overflow:hidden;border-radius:999px;opacity:0;transform:translateX(calc(var(--md-ext) * -1));\n  transition:transform 460ms var(--md-spring),opacity 160ms var(--md-quick) 200ms;\n}\n.maito-mode-dock-aurora{\n  position:absolute;inset:0;transform:translateX(var(--md-ext));\n  background:linear-gradient(100deg,var(--md-bg) -12%,var(--md-haze) 10%,var(--md-orchid) 54%,var(--md-indigo) 100%);\n  transition:transform 460ms var(--md-spring);\n}\n.maito-mode-dock-mode[aria-checked=\"true\"] .maito-mode-dock-pill{opacity:1;transform:none;transition-delay:0ms}\n.maito-mode-dock-mode[aria-checked=\"true\"] .maito-mode-dock-aurora{transform:none}\n\n.maito-mode-dock-knob{\n  position:absolute;top:4px;left:4px;width:calc(var(--md-size) - 8px);height:calc(var(--md-size) - 8px);border-radius:50%;\n  background:var(--md-bg);box-shadow:0 1px 2px rgba(59,36,102,.22);opacity:0;transform:scale(.5);pointer-events:none;\n  transition:transform 200ms var(--md-quick),opacity 160ms var(--md-quick);\n}\n.maito-mode-dock-mode[aria-checked=\"true\"] .maito-mode-dock-knob{opacity:1;transform:none;transition:transform 460ms var(--md-spring) 40ms,opacity 140ms var(--md-quick) 40ms}\n\n.maito-mode-dock-icon{\n  position:absolute;top:0;left:0;width:var(--md-size);height:var(--md-size);display:grid;place-items:center;pointer-events:none;\n  transition:color 200ms var(--md-quick);\n}\n.maito-mode-dock-icon svg{width:18px;height:18px}\n.maito-mode-dock-mode[aria-checked=\"true\"] .maito-mode-dock-icon{color:var(--md-accent)}\n\n/* follow-through: the label arrives a beat after the pill */\n.maito-mode-dock-label{\n  position:absolute;top:0;left:calc(var(--md-size) - 3px);width:calc(var(--md-ext) - 8px);height:var(--md-size);\n  display:flex;align-items:center;justify-content:center;white-space:nowrap;color:var(--md-bg);pointer-events:none;\n  opacity:0;transform:translateX(-10px);\n  transition:opacity 100ms var(--md-quick),transform 200ms var(--md-quick);\n}\n.maito-mode-dock-mode[aria-checked=\"true\"] .maito-mode-dock-label{\n  opacity:1;transform:none;transition:opacity 200ms var(--md-quick) 90ms,transform 460ms var(--md-spring) 90ms;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-mode-dock-root *{transition:none!important}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "animation",
+    "switch"
+  ],
+  "docs": "Live: https://maito.dev/components/mode-dock\n\n```tsx\nimport { ModeDock } from \"@/components/maito/mode-dock/ModeDock\";\n\n<ModeDock />\n```\n\nProps:\n\n- `active` (`number`): Active mode: 1 reads, 2 listens, 3 watches. From 1 to 3.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `onModeChange` (`(mode: string) => void`): Called with the mode id when the active mode changes.\n",
+  "meta": {
+    "url": "https://maito.dev/components/mode-dock",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/mode-dock.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the dock alone, restyled light and purple, with a spring pill that pours out of the pressed mode.",
+    "api": {
+      "export": "ModeDock",
+      "files": [
+        "ModeDock.tsx",
+        "ModeDock.css"
+      ],
+      "props": {
+        "active": "number",
+        "ariaLabel": "string",
+        "className": "string",
+        "onModeChange": "(mode: string) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

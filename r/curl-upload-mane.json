@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "curl-upload-mane",
+  "type": "registry:component",
+  "title": "Curl Upload",
+  "description": "An upload button for React with a curl that rolls up as the file uploads and turns to an aurora gradient when it lands.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/curl-upload-mane/CurlUploadMane.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/curl-upload-mane/CurlUploadMane.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState } from \"react\";\nimport \"./CurlUploadMane.css\";\nimport \"../maito-tokens.css\";\n\nconst p = \"maito-curl-upload-mane\";\nconst SPRING = \"cubic-bezier(.34,1.56,.64,1)\";\nconst UP = 1 / 3.2; /* progress per second while it uploads */\nconst DOWN = -2.6; /* progress per second while it unrolls */\n\nexport type CurlUploadManeProps = {\n  /** Name of the file on the button. */\n  title?: string;\n  /** Change this number to replay the upload. */\n  replay?: number;\n  className?: string;\n};\n\n/* the curl: a short stem that rolls into a tightening spiral */\nconst CURL_PTS = (() => {\n  const pts: [number, number][] = [[0, 16], [0, 8]];\n  const n = 46, turns = 1.35;\n  for (let i = 1; i <= n; i++) {\n    const t = i / n, ph = Math.PI / 2 + t * turns * 2 * Math.PI, rho = 12 * (1 - 0.72 * t);\n    pts.push([Number((rho * Math.cos(ph)).toFixed(2)), Number((-4 + rho * Math.sin(ph)).toFixed(2))]);\n  }\n  return pts;\n})();\nconst CURL = \"M\" + CURL_PTS.map(q => `${q[0]} ${q[1]}`).join(\" L\");\n/* one short line per step, so the curl draws with opacity only */\nconst SEGS = CURL_PTS.slice(1).map((q, i) => {\n  const a = CURL_PTS[i];\n  return { x1: a[0], y1: a[1], x2: q[0], y2: q[1], len: Math.hypot(q[0] - a[0], q[1] - a[1]), at: 0 };\n});\nconst CURL_LEN = SEGS.reduce((s, g) => { g.at = s; return s + g.len; }, 0);\n\nexport function CurlUploadMane({\n  title = \"brief.pdf\",\n  replay = 0,\n  className,\n}: CurlUploadManeProps) {\n  const [prog, setProg] = useState(0);\n  const [goal, setGoal] = useState<\"up\" | \"down\">(\"down\");\n  const [say, setSay] = useState(\"\");\n  const sim = useRef({ p: 0, v: 0, goal: \"down\" as \"up\" | \"down\", again: false });\n  const raf = useRef(0);\n  const last = useRef(0);\n  const reduce = useRef(false);\n  const first = useRef(true);\n  const swayRef = useRef<SVGGElement>(null);\n  const titleRef = useRef(title);\n  titleRef.current = title;\n  const grad = `cum${useId().replace(/[^a-zA-Z0-9_-]/g, \"\")}`;\n\n  /* one-shot moves on the curl: the tip back before it rolls, the pop when it lands */\n  const sway = (frames: Keyframe[], ms: number, easing: string) => {\n    if (!reduce.current) swayRef.current?.animate(frames, { duration: ms, easing });\n  };\n\n  const step = (now: number) => {\n    const s = sim.current;\n    const dt = last.current ? Math.min(0.05, (now - last.current) / 1000) : 0;\n    last.current = now;\n    /* speed eases toward its target, so a change of mind keeps the current position and speed */\n    s.v += ((s.goal === \"up\" ? UP : DOWN) - s.v) * Math.min(1, dt * 9);\n    s.p += s.v * dt;\n    let rest = false;\n    if (s.goal === \"up\" && s.p >= 1) {\n      s.p = 1; s.v = 0; rest = true;\n      setSay(`${titleRef.current} uploaded`);\n      sway([{ transform: \"none\" }, { transform: \"rotate(9deg) scale(1.16)\", offset: 0.34 }, { transform: \"none\" }], 500, SPRING);\n    } else if (s.goal === \"down\" && s.p <= 0) {\n      s.p = 0; s.v = 0;\n      if (s.again) { s.again = false; begin(); } else rest = true;\n    }\n    setProg(s.p);\n    if (rest) { raf.current = 0; last.current = 0; } else raf.current = requestAnimationFrame(step);\n  };\n  const kick = () => { if (!raf.current) { last.current = 0; raf.current = requestAnimationFrame(step); } };\n\n  const begin = () => {\n    const s = sim.current;\n    s.goal = \"up\"; setGoal(\"up\");\n    if (reduce.current) { s.p = 1; setProg(1); setSay(`${titleRef.current} uploaded`); return; }\n    if (s.p < 0.02) sway([{ transform: \"none\" }, { transform: \"rotate(-18deg) scale(.86)\", offset: 0.38 }, { transform: \"none\" }], 440, SPRING);\n    kick();\n  };\n  const unroll = (again: boolean) => {\n    const s = sim.current;\n    s.goal = \"down\"; s.again = again; setGoal(\"down\");\n    if (reduce.current) { s.p = 0; setProg(0); if (again) begin(); return; }\n    kick();\n  };\n\n  useEffect(() => {\n    reduce.current = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    return () => cancelAnimationFrame(raf.current);\n  }, []);\n\n  /* plays once on mount, and again when replay changes */\n  useEffect(() => {\n    if (first.current) { first.current = false; begin(); return; }\n    if (sim.current.p > 0) unroll(true); else begin();\n  }, [replay]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  const done = goal === \"up\" && prog >= 1;\n  const state = done ? \"done\" : goal === \"up\" ? \"up\" : \"idle\";\n\n  const press = () => {\n    if (state === \"up\") { setSay(\"Upload canceled\"); unroll(false); }\n    else if (state === \"done\") { setSay(\"\"); unroll(true); }\n    else begin();\n  };\n\n  const drawn = prog * CURL_LEN;\n\n  return (\n    <div className={[p, className].filter(Boolean).join(\" \")}>\n      <button\n        type=\"button\"\n        className={`${p}-btn`}\n        data-s={state}\n        aria-label={state === \"up\" ? \"Cancel upload\" : state === \"done\" ? \"Upload again\" : \"Start upload\"}\n        onClick={press}\n      >\n        <svg className={`${p}-svg`} viewBox=\"-18 -20 36 40\" aria-hidden=\"true\">\n          <defs>\n            <linearGradient id={grad} gradientUnits=\"userSpaceOnUse\" x1=\"-12\" y1=\"16\" x2=\"12\" y2=\"-16\">\n              <stop offset=\"0\" className={`${p}-g0`} />\n              <stop offset=\".2\" className={`${p}-g1`} />\n              <stop offset=\".6\" className={`${p}-g2`} />\n              <stop offset=\"1\" className={`${p}-g3`} />\n            </linearGradient>\n          </defs>\n          <g ref={swayRef} className={`${p}-sway`}>\n            <g className={`${p}-roll`} style={{ transform: `rotate(${((1 - prog) * -35).toFixed(2)}deg) scale(${(0.86 + 0.14 * prog).toFixed(3)})` }}>\n              <path d={CURL} className={`${p}-track`} />\n              {SEGS.map((g, i) => (\n                <line\n                  key={i}\n                  className={`${p}-seg`}\n                  x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2}\n                  style={{ opacity: Number(Math.max(0, Math.min(1, (drawn - g.at) / g.len)).toFixed(3)) }}\n                />\n              ))}\n              <path d={CURL} className={`${p}-aurora`} stroke={`url(#${grad})`} />\n            </g>\n          </g>\n        </svg>\n        <span className={`${p}-title`}>{title}</span>\n        <span className={`${p}-value`}>{Math.round(prog * 100)}%</span>\n      </button>\n      <p className={`${p}-sr`} aria-live=\"polite\">{say}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/curl-upload-mane/CurlUploadMane.css",
+      "type": "registry:file",
+      "target": "@components/maito/curl-upload-mane/CurlUploadMane.css",
+      "content": ".maito-curl-upload-mane {\n  --cum-bg: var(--maito-surface, #ffffff);\n  --cum-ink: var(--maito-ink, #121016);\n  --cum-ink-2: var(--maito-ink-2, #6e6880);\n  --cum-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --cum-haze: var(--maito-haze, #dccbf8);\n  --cum-accent: var(--maito-accent, #8f3df2);\n  --cum-indigo: var(--maito-indigo, #6b4cf6);\n  --cum-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  display: inline-flex;\n  max-width: 100%;\n  font: inherit;\n  letter-spacing: -0.01em;\n}\n\n.maito-curl-upload-mane-btn {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 12px;\n  max-width: 100%;\n  height: 64px;\n  margin: 0;\n  padding: 0 24px 0 14px;\n  border: 1px solid var(--cum-line);\n  border-radius: 999px;\n  background: var(--cum-bg);\n  color: var(--cum-ink);\n  font: inherit;\n  font-weight: 600;\n  font-size: 16px;\n  letter-spacing: inherit;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);\n}\n\n/* the shadow lives on its own layer, so pressing only changes opacity and transform */\n.maito-curl-upload-mane-btn::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  border-radius: inherit;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 160ms cubic-bezier(.22, 1, .36, 1);\n  pointer-events: none;\n}\n\n@media (hover: hover) {\n  .maito-curl-upload-mane-btn:hover { transform: translateY(-1px); }\n}\n\n.maito-curl-upload-mane-btn:active {\n  transform: scale(.97);\n  transition-duration: 140ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-curl-upload-mane-btn:active::before {\n  opacity: .45;\n  transform: translateY(-3px) scale(.96);\n}\n\n.maito-curl-upload-mane-btn:focus-visible {\n  outline: 2px solid var(--cum-accent);\n  outline-offset: 3px;\n}\n\n.maito-curl-upload-mane-svg {\n  flex: none;\n  width: 40px;\n  height: 44px;\n  overflow: visible;\n}\n\n/* both layers swing from the root of the stem */\n.maito-curl-upload-mane-sway,\n.maito-curl-upload-mane-roll {\n  transform-origin: 0px 16px;\n}\n\n.maito-curl-upload-mane-track,\n.maito-curl-upload-mane-seg,\n.maito-curl-upload-mane-aurora {\n  fill: none;\n  stroke-width: 3.4;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.maito-curl-upload-mane-track { stroke: var(--cum-line); }\n.maito-curl-upload-mane-seg { stroke: var(--cum-ink); }\n\n.maito-curl-upload-mane-aurora {\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-curl-upload-mane-btn[data-s=\"done\"] .maito-curl-upload-mane-aurora {\n  opacity: 1;\n  transition: opacity 700ms ease-in-out;\n}\n\n.maito-curl-upload-mane-g0 { stop-color: var(--cum-bg); }\n.maito-curl-upload-mane-g1 { stop-color: var(--cum-haze); }\n.maito-curl-upload-mane-g2 { stop-color: var(--cum-orchid); }\n.maito-curl-upload-mane-g3 { stop-color: var(--cum-indigo); }\n\n.maito-curl-upload-mane-title {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.maito-curl-upload-mane-value {\n  flex: none;\n  min-width: 4ch;\n  color: var(--cum-ink-2);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  text-align: right;\n}\n\n.maito-curl-upload-mane-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-curl-upload-mane-btn,\n  .maito-curl-upload-mane-btn::before,\n  .maito-curl-upload-mane-aurora,\n  .maito-curl-upload-mane-btn[data-s=\"done\"] .maito-curl-upload-mane-aurora {\n    transition: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "upload",
+    "progress",
+    "button",
+    "svg",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/curl-upload-mane\n\n```tsx\nimport { CurlUploadMane } from \"@/components/maito/curl-upload-mane/CurlUploadMane\";\n\n<CurlUploadMane />\n```\n\nProps:\n\n- `title` (`string`): Name of the file on the button. Up to 24 characters.\n- `replay` (`number`): Play the upload again. A counter. Each increase runs the action once.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/curl-upload-mane",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/curl-upload-mane.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one upload button whose curl rolls up with the progress, in the light purple base style.",
+    "api": {
+      "export": "CurlUploadMane",
+      "files": [
+        "CurlUploadMane.tsx",
+        "CurlUploadMane.css"
+      ],
+      "props": {
+        "title": "string",
+        "replay": "number",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

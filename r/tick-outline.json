@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tick-outline",
+  "type": "registry:component",
+  "title": "Tick Outline",
+  "description": "A document outline for React drawn as a column of small ticks, one per heading, with a gradient thumb that travels to the chosen tick.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/tick-outline/TickOutline.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/tick-outline/TickOutline.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./TickOutline.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-tick-outline-\";\nconst c = (...n: (string | false | undefined)[]) => n.filter(Boolean).map((x) => P + x).join(\" \");\n\nexport type TickOutlineMode = \"position\" | \"progress\";\n\nexport type TickOutlineProps = {\n  /** \"position\" lights only the current tick; \"progress\" lights every tick up to it. */\n  mode?: TickOutlineMode;\n  /** Current section, from 1 to the number of sections. */\n  section?: number;\n  className?: string;\n};\n\nconst SECTIONS: { title: string; level: number }[] = [\n  { title: \"Introduction\", level: 1 },\n  { title: \"Installation\", level: 1 },\n  { title: \"Requirements\", level: 2 },\n  { title: \"Configuration\", level: 1 },\n  { title: \"Environment variables\", level: 2 },\n  { title: \"Defaults\", level: 3 },\n  { title: \"API reference\", level: 1 },\n  { title: \"Common errors\", level: 2 },\n];\nconst LAST = SECTIONS.length - 1;\nconst clamp = (n: number) => Math.max(0, Math.min(LAST, Math.round(n) || 0));\n\nexport function TickOutline({ mode = \"position\", section = 1, className }: TickOutlineProps) {\n  const [active, setActive] = useState(() => clamp(section - 1));\n  const [focus, setFocus] = useState(() => clamp(section - 1));\n  const [open, setOpen] = useState(false);\n  const [live, setLive] = useState(\"\");\n  const navRef = useRef<HTMLElement>(null);\n  const rowRefs = useRef<(HTMLButtonElement | null)[]>([]);\n\n  const select = (i: number) => {\n    const a = clamp(i);\n    setActive(a);\n    setFocus(a);\n    setLive(`${SECTIONS[a].title}, ${a + 1} of ${SECTIONS.length}`);\n  };\n\n  /* the section prop moves the current tick each time it changes */\n  const lastSection = useRef(section);\n  useEffect(() => {\n    if (lastSection.current === section) return;\n    lastSection.current = section;\n    select(section - 1);\n  }, [section]);\n\n  const keyFocus = () => !!navRef.current?.querySelector(\":focus-visible\");\n  const onEnter = (e: PointerEvent) => { if (e.pointerType !== \"touch\") setOpen(true); };\n  const onLeave = (e: PointerEvent) => { if (e.pointerType !== \"touch\" && !keyFocus()) setOpen(false); };\n  const onFocus = () => { if (keyFocus()) setOpen(true); };\n  const onBlur = (e: FocusEvent) => {\n    const nav = navRef.current;\n    if (nav && !nav.contains(e.relatedTarget as Node | null) && !nav.matches(\":hover\")) setOpen(false);\n  };\n  const onKey = (e: KeyboardEvent) => {\n    const move = ({ ArrowUp: focus - 1, ArrowDown: focus + 1, Home: 0, End: LAST } as Record<string, number>)[e.key];\n    if (move !== undefined) {\n      e.preventDefault();\n      const n = clamp(move);\n      setFocus(n);\n      rowRefs.current[n]?.focus();\n    } else if (e.key === \"Escape\" && open) {\n      e.preventDefault();\n      setOpen(false);\n    }\n  };\n\n  return (\n    <div className={[c(\"root\"), className].filter(Boolean).join(\" \")}>\n      <nav\n        ref={navRef}\n        className={c(\"outline\")}\n        aria-label=\"Outline\"\n        data-open={open ? \"\" : undefined}\n        style={{ \"--a\": active } as CSSProperties}\n        onPointerEnter={onEnter}\n        onPointerLeave={onLeave}\n        onFocus={onFocus}\n        onBlur={onBlur}\n        onKeyDown={onKey}\n      >\n        <span className={c(\"thumb\")} aria-hidden=\"true\" />\n        <ul className={c(\"list\")} role=\"list\">\n          {SECTIONS.map((it, i) => {\n            const cur = i === active;\n            return (\n              <li key={it.title} className={c(\"item\")}>\n                <button\n                  ref={(el) => { rowRefs.current[i] = el; }}\n                  type=\"button\"\n                  className={c(\"row\", cur && \"cur\", mode === \"progress\" && i < active && \"on\")}\n                  data-l={it.level}\n                  style={{ \"--i\": i } as CSSProperties}\n                  tabIndex={i === focus ? 0 : -1}\n                  aria-current={cur ? \"true\" : undefined}\n                  onFocus={() => setFocus(i)}\n                  onClick={() => select(i)}\n                >\n                  <span className={c(\"lab\")}>{it.title}</span>\n                  <span className={c(\"tick\")} />\n                </button>\n              </li>\n            );\n          })}\n        </ul>\n      </nav>\n      <div className={c(\"sr\")} aria-live=\"polite\">{live}</div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/tick-outline/TickOutline.css",
+      "type": "registry:file",
+      "target": "@components/maito/tick-outline/TickOutline.css",
+      "content": ".maito-tick-outline-root{\n  --to-bg:var(--maito-surface,#ffffff);--to-ink:var(--maito-ink,#121016);--to-ink-2:var(--maito-ink-2,#6e6880);\n  --to-line:var(--maito-line,rgba(18,16,22,.08));--to-haze:var(--maito-haze,#dccbf8);--to-accent:var(--maito-accent,#8f3df2);\n  --to-indigo:var(--maito-indigo,#6b4cf6);--to-orchid:var(--maito-orchid,#b25cf0);\n  --to-row:24px;--to-fb:cubic-bezier(.22,1,.36,1);--to-spring:cubic-bezier(.34,1.56,.64,1);\n  position:relative;box-sizing:border-box;width:100%;display:flex;justify-content:center;\n  font-family:inherit;font-weight:500;font-size:13px;line-height:16px;letter-spacing:-.01em;color:var(--to-ink);-webkit-font-smoothing:antialiased;\n}\n.maito-tick-outline-outline{\n  position:relative;box-sizing:border-box;width:100%;max-width:236px;padding:12px 16px;border-radius:16px;\n  background:var(--to-bg);border:1px solid var(--to-line);\n  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);\n}\n.maito-tick-outline-list{margin:0;padding:0;list-style:none}\n.maito-tick-outline-item{display:block}\n.maito-tick-outline-row{\n  position:relative;display:block;box-sizing:border-box;width:100%;height:var(--to-row);margin:0;padding:0;border:0;border-radius:8px;\n  background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:right;cursor:pointer;outline:none;\n  -webkit-tap-highlight-color:transparent;touch-action:manipulation;\n}\n.maito-tick-outline-row:focus-visible{outline:2px solid var(--to-accent);outline-offset:1px}\n\n/* one tick per section: its length is the heading level */\n.maito-tick-outline-tick{\n  --to-s:.667;position:absolute;right:0;top:calc(50% - 1.5px);width:24px;height:3px;border-radius:999px;\n  transform-origin:100% 50%;transform:scaleX(var(--to-s));transition:transform 180ms var(--to-fb);\n}\n.maito-tick-outline-row[data-l=\"2\"] .maito-tick-outline-tick{--to-s:.417}\n.maito-tick-outline-row[data-l=\"3\"] .maito-tick-outline-tick{--to-s:.25}\n.maito-tick-outline-tick::before,.maito-tick-outline-tick::after{content:\"\";position:absolute;inset:0;border-radius:inherit;transition:opacity 180ms var(--to-fb)}\n.maito-tick-outline-tick::before{background:var(--to-ink-2);opacity:.38}\n.maito-tick-outline-tick::after{background:var(--to-accent);opacity:0;transition-delay:calc(var(--i) * 25ms)}\n.maito-tick-outline-on .maito-tick-outline-tick::after{opacity:.7}\n/* hover is a whisper, press commits, release springs back */\n.maito-tick-outline-row:hover .maito-tick-outline-tick{transform:translateX(-2px) scaleX(var(--to-s))}\n.maito-tick-outline-row:hover .maito-tick-outline-tick::before,.maito-tick-outline-row:focus-visible .maito-tick-outline-tick::before{opacity:.9}\n.maito-tick-outline-row:active .maito-tick-outline-tick{transform:translateX(1px) scaleX(calc(var(--to-s) * .8));transition-duration:120ms}\n.maito-tick-outline-row:not(:active) .maito-tick-outline-tick{transition:transform 420ms var(--to-spring)}\n\n/* signature: the aurora thumb dips back, travels to the chosen tick, overshoots and rests */\n.maito-tick-outline-thumb{\n  position:absolute;z-index:1;right:16px;top:calc(12px + var(--to-row) / 2 - 2.5px);width:24px;height:5px;border-radius:999px;pointer-events:none;\n  background:linear-gradient(90deg,var(--to-haze),var(--to-orchid) 45%,var(--to-indigo));\n  box-shadow:0 2px 8px -1px rgba(59,36,102,.35);\n  transform:translateY(calc(var(--a,0) * var(--to-row)));\n  transition:transform 520ms cubic-bezier(.5,-.32,.3,1.32);\n}\n\n.maito-tick-outline-lab{\n  position:absolute;left:0;right:38px;top:calc(50% - 8px);color:var(--to-ink-2);\n  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateX(8px);\n  transition:opacity 140ms var(--to-fb),transform 180ms var(--to-fb),color 160ms var(--to-fb);\n}\n.maito-tick-outline-outline[data-open] .maito-tick-outline-lab{\n  opacity:1;transform:none;transition:opacity 200ms var(--to-fb) calc(var(--i) * 30ms),transform 420ms var(--to-spring) calc(var(--i) * 30ms),color 160ms var(--to-fb);\n}\n.maito-tick-outline-cur .maito-tick-outline-lab,.maito-tick-outline-outline[data-open] .maito-tick-outline-cur .maito-tick-outline-lab{\n  opacity:1;transform:none;color:var(--to-ink);font-weight:600;\n  transition:opacity 200ms var(--to-fb) 160ms,transform 420ms var(--to-spring) 160ms,color 160ms var(--to-fb);\n}\n.maito-tick-outline-row:hover .maito-tick-outline-lab,.maito-tick-outline-row:focus-visible .maito-tick-outline-lab{color:var(--to-ink)}\n\n.maito-tick-outline-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-tick-outline-thumb,.maito-tick-outline-tick,.maito-tick-outline-tick::before,.maito-tick-outline-tick::after,.maito-tick-outline-lab,\n  .maito-tick-outline-outline[data-open] .maito-tick-outline-lab,.maito-tick-outline-cur .maito-tick-outline-lab,\n  .maito-tick-outline-row:not(:active) .maito-tick-outline-tick{transition:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "hover",
+    "navigation",
+    "progress",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/tick-outline\n\n```tsx\nimport { TickOutline } from \"@/components/maito/tick-outline/TickOutline\";\n\n<TickOutline />\n```\n\nProps:\n\n- `mode` (`TickOutlineMode`): Mark only the current tick, or tint every tick before it. One of: position, progress.\n- `section` (`number`): Moves the thumb to this section, from 1 to 8. From 1 to 8.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/tick-outline",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/tick-outline.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "hover",
+    "changes": "Reduced to the tick rail alone on a light surface, with an aurora thumb that travels between ticks.",
+    "api": {
+      "export": "TickOutline",
+      "files": [
+        "TickOutline.tsx",
+        "TickOutline.css"
+      ],
+      "props": {
+        "mode": "TickOutlineMode",
+        "section": "number",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

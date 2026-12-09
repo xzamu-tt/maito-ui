@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brim-shade",
+  "type": "registry:component",
+  "title": "Brim Shade",
+  "description": "A balance card for React whose value hides under a pill brim; tap or drag the brim up to reveal it.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/brim-shade/BrimShade.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/brim-shade/BrimShade.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./BrimShade.css\";\nimport \"../maito-tokens.css\";\n\nexport type BrimShadeProps = {\n  /** Amount hidden under the brim. */\n  balance?: number;\n  /** Name of the value. */\n  label?: string;\n  className?: string;\n};\n\nconst LIFT = 58; /* px the brim travels; keep in sync with --mbs-lift */\nconst STIFF = 260;\nconst DAMP = 18;\n\nconst money = (v: number) => {\n  const [int, dec] = Math.abs(v).toFixed(2).split(\".\");\n  return (v < 0 ? \"−\" : \"\") + \"$\" + int.replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\") + \".\" + dec;\n};\nconst still = () => matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n/* past the limits the brim follows the pointer with growing resistance */\nconst band = (p: number) => (p > 1 ? 1 + (1 - 1 / (1 + (p - 1) * 1.2)) * 0.45 : p < 0 ? -(1 - 1 / (1 - p * 1.2)) * 0.25 : p);\n\nexport function BrimShade({ balance = 12450, label = \"Balance\", className = \"\" }: BrimShadeProps) {\n  const [open, setOpen] = useState(false);\n  const [shown, setShown] = useState(balance);\n  const [live, setLive] = useState(\"\");\n  const root = useRef<HTMLButtonElement>(null);\n  const sim = useRef({ p: 0, v: 0, target: 0, raf: 0, last: 0 });\n  const drag = useRef<{ y: number; p: number; moved: boolean; t: number } | null>(null);\n  const openRef = useRef(false);\n  const amount = useRef(balance);\n  const text = useRef(\"\");\n  text.current = label + \" \" + money(balance);\n\n  const paint = (p: number) => root.current?.style.setProperty(\"--mbs-p\", p.toFixed(4));\n\n  /* one spring owns the brim: a new target or a release continues from the current position and speed */\n  const run = useCallback(() => {\n    const s = sim.current;\n    if (s.raf) return;\n    s.last = 0;\n    const tick = (now: number) => {\n      const dt = s.last ? Math.min(0.032, (now - s.last) / 1000) : 1 / 60;\n      s.last = now;\n      s.v += (STIFF * (s.target - s.p) - DAMP * s.v) * dt;\n      s.p += s.v * dt;\n      if (Math.abs(s.target - s.p) < 0.001 && Math.abs(s.v) < 0.01) {\n        s.p = s.target;\n        s.v = 0;\n        s.raf = 0;\n        paint(s.p);\n        return;\n      }\n      paint(s.p);\n      s.raf = requestAnimationFrame(tick);\n    };\n    s.raf = requestAnimationFrame(tick);\n  }, []);\n\n  const go = useCallback(\n    (next: boolean, kick: number) => {\n      const s = sim.current;\n      if (openRef.current !== next) {\n        openRef.current = next;\n        setOpen(next);\n        setLive(next ? text.current : \"Hidden\");\n      }\n      s.target = next ? 1 : 0;\n      if (still()) {\n        cancelAnimationFrame(s.raf);\n        s.raf = 0;\n        s.p = s.target;\n        s.v = 0;\n        paint(s.p);\n        return;\n      }\n      s.v += kick;\n      run();\n    },\n    [run],\n  );\n  /* a tap winds up against the move first: a small dip before the lift, a small rise before the drop */\n  const toggle = () => go(!openRef.current, openRef.current ? 2 : -3);\n\n  useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);\n\n  /* the amount rolls to a new balance from wherever it is */\n  useEffect(() => {\n    const from = amount.current;\n    if (from === balance) return;\n    if (still()) {\n      amount.current = balance;\n      setShown(balance);\n      return;\n    }\n    let raf = 0;\n    let t0 = 0;\n    const tick = (now: number) => {\n      t0 ||= now;\n      const t = Math.min(1, (now - t0) / 700);\n      const v = from + (balance - from) * (1 - Math.pow(1 - t, 4));\n      amount.current = t < 1 ? v : balance;\n      setShown(amount.current);\n      if (t < 1) raf = requestAnimationFrame(tick);\n    };\n    raf = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(raf);\n  }, [balance]);\n\n  /* lower the brim when the page is left */\n  useEffect(() => {\n    const drop = () => openRef.current && go(false, 0);\n    const vis = () => document.hidden && drop();\n    document.addEventListener(\"visibilitychange\", vis);\n    window.addEventListener(\"blur\", drop);\n    return () => {\n      document.removeEventListener(\"visibilitychange\", vis);\n      window.removeEventListener(\"blur\", drop);\n    };\n  }, [go]);\n\n  const down = (e: PointerEvent<HTMLButtonElement>) => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    drag.current = { y: e.clientY, p: sim.current.p, moved: false, t: e.timeStamp };\n  };\n  const move = (e: PointerEvent<HTMLButtonElement>) => {\n    const d = drag.current;\n    if (!d) return;\n    const dy = d.y - e.clientY;\n    if (!d.moved && Math.abs(dy) < 4) return;\n    const s = sim.current;\n    if (!d.moved) {\n      d.moved = true;\n      cancelAnimationFrame(s.raf);\n      s.raf = 0;\n    }\n    const next = band(d.p + dy / LIFT);\n    const dt = Math.max(1, e.timeStamp - d.t) / 1000;\n    s.v = s.v * 0.4 + ((next - s.p) / dt) * 0.6;\n    s.p = next;\n    d.t = e.timeStamp;\n    paint(next);\n  };\n  const up = (e: PointerEvent<HTMLButtonElement>) => {\n    const d = drag.current;\n    if (!d) return;\n    drag.current = null;\n    if (!d.moved) return toggle();\n    const s = sim.current;\n    if (e.timeStamp - d.t > 80) s.v = 0;\n    s.v = Math.max(-10, Math.min(10, s.v));\n    go(s.p + s.v * 0.12 > 0.5, 0);\n  };\n  const key = (e: KeyboardEvent<HTMLButtonElement>) => {\n    if (e.key === \"Escape\" && openRef.current) go(false, 2);\n  };\n\n  return (\n    <div className={`maito-brim-shade ${className}`}>\n      <button\n        ref={root}\n        type=\"button\"\n        className=\"maito-brim-shade-card\"\n        aria-pressed={open}\n        aria-label={(open ? \"Hide \" : \"Show \") + label}\n        onPointerDown={down}\n        onPointerMove={move}\n        onPointerUp={up}\n        onPointerCancel={up}\n        onClick={(e) => e.detail === 0 && toggle()}\n        onKeyDown={key}\n      >\n        <span className=\"maito-brim-shade-slot\">\n          <span className=\"maito-brim-shade-value\">{money(shown)}</span>\n          <span className=\"maito-brim-shade-brim\" />\n        </span>\n        <span className=\"maito-brim-shade-lbl\">{label}</span>\n      </button>\n      <p className=\"maito-brim-shade-sr\" aria-live=\"polite\">{live}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/brim-shade/BrimShade.css",
+      "type": "registry:file",
+      "target": "@components/maito/brim-shade/BrimShade.css",
+      "content": ".maito-brim-shade {\n  --mbs-bg: var(--maito-surface, #ffffff);\n  --mbs-mist: var(--maito-mist, #fbfaff);\n  --mbs-ink: var(--maito-ink, #121016);\n  --mbs-ink-2: var(--maito-ink-2, #6e6880);\n  --mbs-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --mbs-haze: var(--maito-haze, #dccbf8);\n  --mbs-accent: var(--maito-accent, #8f3df2);\n  --mbs-indigo: var(--maito-indigo, #6b4cf6);\n  --mbs-orchid: var(--maito-orchid, #b25cf0);\n  --mbs-p: 0;\n  --mbs-lift: 58px;\n  position: relative;\n  box-sizing: border-box;\n  width: 320px;\n  max-width: 100%;\n  padding: 40px 0 12px;\n  font-family: inherit;\n  letter-spacing: -0.01em;\n  -webkit-font-smoothing: antialiased;\n}\n\n.maito-brim-shade-card {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: 6px;\n  box-sizing: border-box;\n  width: 100%;\n  margin: 0;\n  padding: 24px 24px 20px;\n  border: 1px solid var(--mbs-line);\n  border-radius: 16px;\n  background: var(--mbs-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);\n  color: var(--mbs-ink);\n  font: inherit;\n  letter-spacing: inherit;\n  cursor: grab;\n  touch-action: none;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n/* the soft far shadow lives on its own layer so a press can tighten it with opacity */\n.maito-brim-shade-card::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  border-radius: inherit;\n  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  pointer-events: none;\n  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-brim-shade-card:hover {\n  transform: translateY(-1px);\n}\n.maito-brim-shade-card:active {\n  transform: scale(0.97);\n  cursor: grabbing;\n  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-brim-shade-card:active::after {\n  opacity: 0.35;\n}\n.maito-brim-shade-card:focus-visible {\n  outline: 2px solid var(--mbs-accent);\n  outline-offset: 3px;\n}\n\n.maito-brim-shade-slot {\n  position: relative;\n  display: block;\n  padding: 0 18px;\n}\n.maito-brim-shade-value {\n  display: block;\n  font-size: 34px;\n  line-height: 44px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  opacity: clamp(0, var(--mbs-p), 1);\n  filter: blur(calc(clamp(0, 1 - var(--mbs-p), 1) * 8px));\n}\n.maito-brim-shade-lbl {\n  font-size: 13px;\n  line-height: 18px;\n  font-weight: 500;\n  color: var(--mbs-ink-2);\n  white-space: nowrap;\n}\n\n/* the brim: a pill lid over the value; it tips up and back, and turns aurora while it is up */\n.maito-brim-shade-brim {\n  position: absolute;\n  inset: 0;\n  border: 1px solid var(--mbs-line);\n  border-radius: 999px;\n  background: var(--mbs-mist);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  transform-origin: 12% 50%;\n  transform: translateY(calc(var(--mbs-p) * var(--mbs-lift) * -1)) rotate(calc(var(--mbs-p) * -7deg));\n  overflow: hidden;\n}\n.maito-brim-shade-brim::before {\n  content: \"\";\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  width: 28px;\n  height: 4px;\n  margin: -2px 0 0 -14px;\n  border-radius: 999px;\n  background: var(--mbs-line);\n}\n.maito-brim-shade-brim::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(100deg, var(--mbs-bg) 0%, var(--mbs-haze) 34%, var(--mbs-orchid) 72%, var(--mbs-indigo) 100%);\n  opacity: clamp(0, var(--mbs-p), 1);\n}\n\n.maito-brim-shade-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: 0;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-brim-shade-card,\n  .maito-brim-shade-card::after {\n    transition: none;\n  }\n  .maito-brim-shade-card:hover,\n  .maito-brim-shade-card:active {\n    transform: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "privacy",
+    "card",
+    "drag",
+    "spring"
+  ],
+  "docs": "Live: https://maito.dev/components/brim-shade\n\n```tsx\nimport { BrimShade } from \"@/components/maito/brim-shade/BrimShade\";\n\n<BrimShade />\n```\n\nProps:\n\n- `balance` (`number`): Amount hidden under the brim. From 0 to 50000.\n- `label` (`string`): Name of the value. Up to 20 characters.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/brim-shade",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/brim-shade.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single balance card with one pill brim that springs up to reveal the value, in the light purple base style.",
+    "api": {
+      "export": "BrimShade",
+      "files": [
+        "BrimShade.tsx",
+        "BrimShade.css"
+      ],
+      "props": {
+        "balance": "number",
+        "label": "string",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

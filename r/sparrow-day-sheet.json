@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparrow-day-sheet",
+  "type": "registry:component",
+  "title": "Sparrow Day Sheet",
+  "description": "A tear-off day sheet for React: tap to rip the date away and reveal the next day, or lay the previous one back.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/sparrow-day-sheet/SparrowDaySheet.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/sparrow-day-sheet/SparrowDaySheet.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from \"react\";\nimport \"./SparrowDaySheet.css\";\nimport \"../maito-tokens.css\";\n\nexport type DayStep = \"day\" | \"week\";\n\nexport type SparrowDaySheetProps = {\n  /** Days from today shown on the top sheet. */\n  offset?: number;\n  /** How far a tap on the sheet or an arrow key moves. */\n  step?: DayStep;\n  onOffsetChange?: (offset: number) => void;\n  className?: string;\n};\n\ntype Ghost = { key: number; off: number; mode: \"fly\" | \"land\" };\n\nconst DAY = 864e5;\nconst reduced = () => typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nconst cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(\" \");\n\nfunction Face({ base, off }: { base: number | null; off: number }) {\n  const d = base === null ? null : new Date(base + off * DAY);\n  return (\n    <div className={cx(\"maito-sparrow-day-sheet-face\", off === 0 && d !== null && \"maito-sparrow-day-sheet-today\")} aria-hidden=\"true\">\n      <i className=\"maito-sparrow-day-sheet-band\" />\n      <span className=\"maito-sparrow-day-sheet-month\">{d ? d.toLocaleDateString(\"en-US\", { month: \"short\" }) : \"\"}</span>\n      <span className=\"maito-sparrow-day-sheet-num\">{d ? String(d.getDate()).padStart(2, \"0\") : \"\"}</span>\n      <span className=\"maito-sparrow-day-sheet-week\">{d ? d.toLocaleDateString(\"en-US\", { weekday: \"long\" }) : \"\"}</span>\n    </div>\n  );\n}\n\nexport function SparrowDaySheet({\n  offset: offsetProp = 0,\n  step = \"day\",\n  onOffsetChange,\n  className,\n}: SparrowDaySheetProps) {\n  const [base, setBase] = useState<number | null>(null);\n  const [offset, setOffset] = useState(Math.round(offsetProp));\n  const [face, setFace] = useState(Math.round(offsetProp));\n  const [ghosts, setGhosts] = useState<Ghost[]>([]);\n  const [moved, setMoved] = useState(false);\n  const seq = useRef(0);\n  const target = useRef(offset);\n  const n = step === \"week\" ? 7 : 1;\n\n  /* today is read on the client only, so the first render matches the server */\n  useEffect(() => {\n    const d = new Date();\n    d.setHours(0, 0, 0, 0);\n    setBase(d.getTime());\n  }, []);\n\n  const move = (to: number) => {\n    if (to === offset) return;\n    const forward = to > offset;\n    target.current = to;\n    setOffset(to);\n    setMoved(true);\n    onOffsetChange?.(to);\n    if (reduced() || base === null) { setGhosts([]); setFace(to); return; }\n    const key = ++seq.current;\n    if (forward) {\n      /* the sheet in view tears away; a sheet still landing is the one in view */\n      setGhosts(g => [...g.filter(x => x.mode === \"fly\"), { key, off: offset, mode: \"fly\" }]);\n      setFace(to);\n    } else setGhosts(g => [...g, { key, off: to, mode: \"land\" }]);\n  };\n\n  useEffect(() => {\n    const to = Math.round(offsetProp);\n    if (to !== offset) move(to);\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [offsetProp]);\n\n  const done = (g: Ghost) => {\n    setGhosts(list => list.filter(x => x.key !== g.key));\n    if (g.mode === \"land\" && g.key === seq.current) setFace(target.current);\n  };\n\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    const k: Record<string, number> = { ArrowRight: n, ArrowDown: n, ArrowLeft: -n, ArrowUp: -n, PageDown: 7, PageUp: -7 };\n    if (e.key in k) { e.preventDefault(); move(offset + k[e.key]); }\n    else if (e.key === \"Enter\" || e.key === \" \") { e.preventDefault(); move(offset + n); }\n    else if (e.key === \"Home\") { e.preventDefault(); move(0); }\n    else if (e.key === \"Escape\") e.currentTarget.blur();\n  };\n\n  /* the left third lays the previous sheet back, the rest tears forward */\n  const onClick = (e: MouseEvent<HTMLDivElement>) => {\n    const r = e.currentTarget.getBoundingClientRect();\n    const back = e.detail > 0 && e.clientX - r.left < r.width / 3;\n    move(offset + (back ? -n : n));\n  };\n\n  const date = base === null ? null : new Date(base + offset * DAY);\n  const spoken = date\n    ? `${date.toLocaleDateString(\"en-US\", { weekday: \"long\", month: \"long\", day: \"numeric\" })}, ${offset === 0 ? \"today\" : offset > 0 ? `in ${offset} days` : `${-offset} days ago`}`\n    : \"\";\n\n  return (\n    <div className={cx(\"maito-sparrow-day-sheet\", className)}>\n      <div className=\"maito-sparrow-day-sheet-pad\">\n        <div\n          className=\"maito-sparrow-day-sheet-sheet\"\n          tabIndex={0}\n          role=\"spinbutton\"\n          aria-label=\"Day sheet\"\n          aria-valuenow={offset}\n          aria-valuetext={spoken}\n          onKeyDown={onKey}\n          onClick={onClick}\n        >\n          <div key={face} className={cx(\"maito-sparrow-day-sheet-rise\", moved && \"maito-sparrow-day-sheet-risen\")}>\n            <Face base={base} off={face} />\n          </div>\n        </div>\n        {ghosts.map(g => (\n          <div\n            key={g.key}\n            className={cx(\"maito-sparrow-day-sheet-sheet\", \"maito-sparrow-day-sheet-ghost\", `maito-sparrow-day-sheet-${g.mode}`)}\n            aria-hidden=\"true\"\n            onAnimationEnd={e => { if (e.target === e.currentTarget) done(g); }}\n          >\n            <Face base={base} off={g.off} />\n          </div>\n        ))}\n      </div>\n      <p className=\"maito-sparrow-day-sheet-sr\" aria-live=\"polite\">{moved ? spoken : \"\"}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/sparrow-day-sheet/SparrowDaySheet.css",
+      "type": "registry:file",
+      "target": "@components/maito/sparrow-day-sheet/SparrowDaySheet.css",
+      "content": ".maito-sparrow-day-sheet{\n  --sds-bg:var(--maito-surface,#ffffff);\n  --sds-ink:var(--maito-ink,#121016);\n  --sds-ink-2:var(--maito-ink-2,#6e6880);\n  --sds-line:var(--maito-line,rgba(18,16,22,.08));\n  --sds-haze:var(--maito-haze,#dccbf8);\n  --sds-accent:var(--maito-accent,#8f3df2);\n  --sds-indigo:var(--maito-indigo,#6b4cf6);\n  --sds-orchid:var(--maito-orchid,#b25cf0);\n  --sds-spring:cubic-bezier(.34,1.56,.64,1);\n  --sds-out:cubic-bezier(.22,1,.36,1);\n  --sds-w:min(220px,62vw);\n  position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:320px;\n  font-family:inherit;letter-spacing:-.01em;color:var(--sds-ink);\n}\n.maito-sparrow-day-sheet-pad{position:relative;width:var(--sds-w);aspect-ratio:4/5}\n\n.maito-sparrow-day-sheet-sheet{\n  position:absolute;inset:0;box-sizing:border-box;overflow:hidden;\n  background:var(--sds-bg);border:1px solid var(--sds-line);border-radius:16px;\n  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);\n  cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;\n  outline:none;transform-origin:50% 0;\n  transition:transform .42s var(--sds-spring),box-shadow .18s var(--sds-out);\n}\n.maito-sparrow-day-sheet-sheet:hover{transform:translateY(-1px)}\n.maito-sparrow-day-sheet-sheet:active{\n  transform:scale(.97);transition-duration:.14s,.14s;transition-timing-function:var(--sds-out);\n  box-shadow:0 1px 2px rgba(59,36,102,.1),0 4px 10px -6px rgba(59,36,102,.22);\n}\n.maito-sparrow-day-sheet-sheet:focus-visible{outline:2px solid var(--sds-accent);outline-offset:4px}\n\n.maito-sparrow-day-sheet-rise{position:absolute;inset:0}\n.maito-sparrow-day-sheet-risen{animation:maito-sparrow-day-sheet-rise .46s var(--sds-spring) both}\n\n.maito-sparrow-day-sheet-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-top:8px}\n.maito-sparrow-day-sheet-band{position:absolute;left:0;right:0;top:0;height:8px;border-bottom:1px solid var(--sds-line)}\n.maito-sparrow-day-sheet-band::after{\n  content:\"\";position:absolute;inset:0;opacity:0;\n  background:linear-gradient(90deg,var(--sds-bg),var(--sds-haze) 30%,var(--sds-orchid) 68%,var(--sds-indigo));\n}\n.maito-sparrow-day-sheet-today .maito-sparrow-day-sheet-band::after{opacity:1}\n.maito-sparrow-day-sheet-month{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sds-ink-2)}\n.maito-sparrow-day-sheet-today .maito-sparrow-day-sheet-month{color:var(--sds-accent)}\n.maito-sparrow-day-sheet-num{font-size:calc(var(--sds-w) * .46);line-height:.95;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}\n.maito-sparrow-day-sheet-week{font-size:14px;font-weight:500;color:var(--sds-ink-2)}\n\n.maito-sparrow-day-sheet-ghost{pointer-events:none;transition:none;transform-origin:8% 0}\n/* tear: a small dip against the pull, the rip away, then the sheet drifts off and fades */\n.maito-sparrow-day-sheet-fly{animation:maito-sparrow-day-sheet-fly .56s cubic-bezier(.3,0,.5,1) both}\n/* lay back: the sheet drops in from the corner and settles with one overshoot */\n.maito-sparrow-day-sheet-land{animation:maito-sparrow-day-sheet-land .48s var(--sds-spring) both}\n\n@keyframes maito-sparrow-day-sheet-fly{\n  0%{transform:none;opacity:1}\n  16%{transform:translate(1px,3px) rotate(1.4deg);opacity:1}\n  62%{opacity:1}\n  100%{transform:translate(-46%,-64%) rotate(-19deg);opacity:0}\n}\n@keyframes maito-sparrow-day-sheet-land{\n  0%{transform:translate(-30%,-42%) rotate(-13deg);opacity:0}\n  35%{opacity:1}\n  100%{transform:none;opacity:1}\n}\n@keyframes maito-sparrow-day-sheet-rise{\n  0%{transform:scale(.94) translateY(5px);opacity:.35}\n  100%{transform:none;opacity:1}\n}\n\n.maito-sparrow-day-sheet-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-sparrow-day-sheet-sheet{transition:none}\n  .maito-sparrow-day-sheet-fly,.maito-sparrow-day-sheet-land,.maito-sparrow-day-sheet-risen{animation:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "calendar",
+    "date picker",
+    "animation",
+    "number"
+  ],
+  "docs": "Live: https://maito.dev/components/sparrow-day-sheet\n\n```tsx\nimport { SparrowDaySheet } from \"@/components/maito/sparrow-day-sheet/SparrowDaySheet\";\n\n<SparrowDaySheet />\n```\n\nProps:\n\n- `step` (`DayStep`): How far a tap or an arrow key moves. One of: day, week.\n- `offset` (`number`): Days from today on the top sheet. From -14 to 14.\n- `className` (`string`):\n- `onOffsetChange` (`(offset: number) => void`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/sparrow-day-sheet",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/sparrow-day-sheet.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the tear-off day sheet alone in the light purple base style, with a crafted tear and lay-back motion.",
+    "api": {
+      "export": "SparrowDaySheet",
+      "files": [
+        "SparrowDaySheet.tsx",
+        "SparrowDaySheet.css"
+      ],
+      "props": {
+        "step": "DayStep",
+        "offset": "number",
+        "className": "string",
+        "onOffsetChange": "(offset: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

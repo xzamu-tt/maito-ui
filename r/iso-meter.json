@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "iso-meter",
+  "type": "registry:component",
+  "title": "Iso Meter",
+  "description": "An isometric cube meter for React: each unit is a cube, and you click, drag or use the arrow keys to set the count.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/iso-meter/IsoMeter.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/iso-meter/IsoMeter.tsx",
+      "content": "\"use client\";\n\nimport { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./IsoMeter.css\";\nimport \"../maito-tokens.css\";\n\nconst COLS = 5, ROWS = 2, LEVELS = 3, EDGE = 34, PAD = 4, STEP = 35;\nconst CAP = COLS * ROWS, MAX = CAP * LEVELS;\nconst C30 = Math.cos(Math.PI / 6), S30 = 0.5;\nconst W = (COLS + ROWS) * C30 * EDGE + PAD * 2;\nconst H = (COLS + ROWS) * S30 * EDGE + LEVELS * EDGE + PAD * 2 + 18;\nconst OX = ROWS * C30 * EDGE + PAD, OY = LEVELS * EDGE + PAD + 18;\n\n/* iso projection: x runs down-right, y runs down-left, z up */\nconst pt = (x: number, y: number, z: number) =>\n  `${((x - y) * C30 * EDGE).toFixed(2)},${((x + y) * S30 * EDGE - z * EDGE).toFixed(2)}`;\nconst quad = (...p: [number, number, number][]) => p.map(q => pt(...q)).join(\" \");\nconst clamp = (v: number) => Math.max(0, Math.min(MAX, Math.round(v)));\nconst place = (n: number) => ({ i: (n % CAP) % COLS, j: Math.floor((n % CAP) / COLS), k: Math.floor(n / CAP) });\n\n/* painter's order: lower layers first, then back to front */\nconst UNITS = Array.from({ length: MAX }, (_, n) => n).sort((a, b) => {\n  const p = place(a), q = place(b);\n  return p.k - q.k || p.i + p.j - (q.i + q.j) || p.i - q.i;\n});\nconst CELLS = Array.from({ length: CAP }, (_, n) => n);\nconst INSET = 0.1;\n\nexport type IsoMeterProps = {\n  /** Accessible name of the meter. */\n  label?: string;\n  /** Number of filled units. */\n  value?: number;\n  onValueChange?: (value: number) => void;\n};\n\nexport function IsoMeter({ label = \"Seats\", value = 7, onValueChange }: IsoMeterProps) {\n  const aurora = useId();\n  const [prop, setProp] = useState(value);\n  const [st, setSt] = useState(() => ({ v: clamp(value), from: clamp(value) }));\n  if (prop !== value) {\n    setProp(value);\n    setSt(s => ({ v: clamp(value), from: s.v }));\n  }\n  const { v, from } = st;\n  const live = useRef(v);\n  live.current = v;\n  const dragging = useRef(false);\n\n  const set = (next: number) => {\n    const nv = clamp(next);\n    if (nv === live.current) return;\n    live.current = nv;\n    setSt(s => ({ v: nv, from: s.v }));\n    onValueChange?.(nv);\n  };\n\n  /* unit under the pointer, as the value it stands for */\n  const hit = (e: PointerEvent) => {\n    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest(\"[data-unit]\");\n    return el ? Number(el.getAttribute(\"data-unit\")) : 0;\n  };\n  const onDown = (e: PointerEvent<HTMLDivElement>) => {\n    if (e.button !== 0) return;\n    const u = hit(e);\n    if (!u) return;\n    dragging.current = true;\n    e.currentTarget.setPointerCapture(e.pointerId);\n    /* pressing the top unit takes it off */\n    set(u === live.current ? u - 1 : u);\n  };\n  const onMove = (e: PointerEvent) => {\n    if (!dragging.current) return;\n    const u = hit(e);\n    if (u) set(u);\n  };\n  const onUp = () => { dragging.current = false; };\n\n  const onKey = (e: KeyboardEvent) => {\n    const d = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[e.key];\n    if (d) { e.preventDefault(); set(live.current + d); }\n    if (e.key === \"Home\") { e.preventDefault(); set(0); }\n    if (e.key === \"End\") { e.preventDefault(); set(CAP); }\n  };\n\n  /* stagger: units land in order, and leave from the top down */\n  const delay = (n: number) => {\n    const d = v > from ? n - from : from - 1 - n;\n    return n >= Math.min(v, from) && n < Math.max(v, from) ? Math.min(d, 9) * STEP : 0;\n  };\n\n  return (\n    <div\n      className=\"maito-iso-meter\"\n      role=\"slider\"\n      tabIndex={0}\n      aria-label={label}\n      aria-valuemin={0}\n      aria-valuemax={MAX}\n      aria-valuenow={v}\n      aria-valuetext={`${v} of ${CAP}`}\n      onKeyDown={onKey}\n      onPointerDown={onDown}\n      onPointerMove={onMove}\n      onPointerUp={onUp}\n      onPointerCancel={onUp}\n    >\n      <svg className=\"maito-iso-meter-svg\" width={W} height={H} viewBox={`0 0 ${W.toFixed(2)} ${H.toFixed(2)}`} aria-hidden=\"true\">\n        <defs>\n          <linearGradient id={aurora} x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop className=\"maito-iso-meter-a0\" offset=\"0\" />\n            <stop className=\"maito-iso-meter-a1\" offset=\"0.34\" />\n            <stop className=\"maito-iso-meter-a2\" offset=\"0.7\" />\n            <stop className=\"maito-iso-meter-a3\" offset=\"1\" />\n          </linearGradient>\n        </defs>\n        <g transform={`translate(${OX.toFixed(2)} ${OY.toFixed(2)})`}>\n          {CELLS.map(n => {\n            const { i, j } = place(n);\n            return (\n              <polygon\n                key={n}\n                className=\"maito-iso-meter-cell\"\n                data-unit={n + 1}\n                points={quad([i + INSET, j + INSET, 0], [i + 1 - INSET, j + INSET, 0], [i + 1 - INSET, j + 1 - INSET, 0], [i + INSET, j + 1 - INSET, 0])}\n              />\n            );\n          })}\n          {UNITS.map(n => {\n            const { i, j, k } = place(n);\n            const top = quad([i, j, k + 1], [i + 1, j, k + 1], [i + 1, j + 1, k + 1], [i, j + 1, k + 1]);\n            return (\n              <g\n                key={n}\n                className={\n                  \"maito-iso-meter-cube\" +\n                  (n < v ? \" maito-iso-meter-on\" : \"\") +\n                  (n === v - 1 ? \" maito-iso-meter-top\" : \"\") +\n                  (n >= CAP ? \" maito-iso-meter-over\" : \"\")\n                }\n                data-unit={n + 1}\n                style={{ \"--im-d\": `${delay(n)}ms` } as CSSProperties}\n              >\n                <g className=\"maito-iso-meter-lift\">\n                  <polygon className=\"maito-iso-meter-left\" points={quad([i, j + 1, k + 1], [i + 1, j + 1, k + 1], [i + 1, j + 1, k], [i, j + 1, k])} />\n                  <polygon className=\"maito-iso-meter-right\" points={quad([i + 1, j, k + 1], [i + 1, j + 1, k + 1], [i + 1, j + 1, k], [i + 1, j, k])} />\n                  <polygon className=\"maito-iso-meter-cap\" points={top} />\n                  <polygon className=\"maito-iso-meter-glow\" points={top} fill={`url(#${aurora})`} />\n                </g>\n              </g>\n            );\n          })}\n        </g>\n      </svg>\n    </div>\n  );\n}\n\nexport default IsoMeter;\n"
+    },
+    {
+      "path": "components/iso-meter/IsoMeter.css",
+      "type": "registry:file",
+      "target": "@components/maito/iso-meter/IsoMeter.css",
+      "content": ".maito-iso-meter {\n  --im-bg: var(--maito-surface, #ffffff);\n  --im-mist: var(--maito-mist, #fbfaff);\n  --im-ink: var(--maito-ink, #121016);\n  --im-ink-2: var(--maito-ink-2, #6e6880);\n  --im-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --im-haze: var(--maito-haze, #dccbf8);\n  --im-accent: var(--maito-accent, #8f3df2);\n  --im-indigo: var(--maito-indigo, #6b4cf6);\n  --im-orchid: var(--maito-orchid, #b25cf0);\n  display: inline-block;\n  box-sizing: border-box;\n  max-width: 100%;\n  padding: 12px;\n  border-radius: 16px;\n  outline: none;\n  cursor: pointer;\n  touch-action: none;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-iso-meter:focus-visible {\n  outline: 2px solid var(--im-accent);\n  outline-offset: 2px;\n}\n\n/* press commits, release springs back */\n.maito-iso-meter-svg {\n  display: block;\n  max-width: 100%;\n  height: auto;\n  overflow: visible;\n  filter: drop-shadow(0 10px 14px rgba(59, 36, 102, .22));\n  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1), filter 460ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-iso-meter:active .maito-iso-meter-svg {\n  transform: scale(.97);\n  filter: drop-shadow(0 3px 5px rgba(59, 36, 102, .2));\n  transition-duration: 140ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-iso-meter-cell {\n  fill: var(--im-mist);\n  stroke: var(--im-line);\n  stroke-width: 1;\n  stroke-linejoin: round;\n}\n\n/* off: lifted and gone. Leaving is quick feedback. */\n.maito-iso-meter-cube {\n  opacity: 0;\n  pointer-events: none;\n  transform: translateY(-22px);\n  transition:\n    transform 180ms cubic-bezier(.22, 1, .36, 1) var(--im-d, 0ms),\n    opacity 140ms cubic-bezier(.22, 1, .36, 1) var(--im-d, 0ms);\n}\n/* on: drops, overshoots into the floor, springs to rest */\n.maito-iso-meter-on {\n  opacity: 1;\n  pointer-events: auto;\n  transform: none;\n  transition:\n    transform 480ms cubic-bezier(.34, 1.56, .64, 1) var(--im-d, 0ms),\n    opacity 120ms cubic-bezier(.22, 1, .36, 1) var(--im-d, 0ms);\n}\n\n.maito-iso-meter-lift {\n  transition: transform 160ms cubic-bezier(.22, 1, .36, 1);\n}\n@media (hover: hover) {\n  .maito-iso-meter-on:hover .maito-iso-meter-lift {\n    transform: translateY(-1.5px);\n  }\n}\n\n.maito-iso-meter-left,\n.maito-iso-meter-right,\n.maito-iso-meter-cap,\n.maito-iso-meter-glow {\n  stroke: var(--im-bg);\n  stroke-width: .75;\n  stroke-linejoin: round;\n}\n.maito-iso-meter-cap { fill: var(--im-haze); }\n.maito-iso-meter-left { fill: var(--im-orchid); }\n.maito-iso-meter-right { fill: var(--im-indigo); }\n.maito-iso-meter-over .maito-iso-meter-cap { fill: var(--im-ink-2); }\n.maito-iso-meter-over .maito-iso-meter-left { fill: color-mix(in srgb, var(--im-ink) 82%, var(--im-ink-2)); }\n.maito-iso-meter-over .maito-iso-meter-right { fill: var(--im-ink); }\n\n/* aurora marks the top unit only: washes in after the landing, leaves fast */\n.maito-iso-meter-glow {\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-iso-meter-top .maito-iso-meter-glow {\n  opacity: 1;\n  transition: opacity 700ms ease-in-out calc(var(--im-d, 0ms) + 180ms);\n}\n.maito-iso-meter-a0 { stop-color: var(--im-bg); }\n.maito-iso-meter-a1 { stop-color: var(--im-haze); }\n.maito-iso-meter-a2 { stop-color: var(--im-orchid); }\n.maito-iso-meter-a3 { stop-color: var(--im-indigo); }\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-iso-meter-svg,\n  .maito-iso-meter-cube,\n  .maito-iso-meter-on,\n  .maito-iso-meter-lift,\n  .maito-iso-meter-glow,\n  .maito-iso-meter-top .maito-iso-meter-glow {\n    transition: none;\n  }\n  .maito-iso-meter:active .maito-iso-meter-svg { transform: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "slide",
+    "meter",
+    "slider",
+    "isometric",
+    "svg",
+    "drag"
+  ],
+  "docs": "Live: https://maito.dev/components/iso-meter\n\n```tsx\nimport { IsoMeter } from \"@/components/maito/iso-meter/IsoMeter\";\n\n<IsoMeter />\n```\n\nProps:\n\n- `label` (`string`): Accessible name of the meter. Up to 24 characters.\n- `value` (`number`): Number of filled units. From 0 to 30.\n- `onValueChange` (`(value: number) => void`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/iso-meter",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/iso-meter.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "slide",
+    "changes": "Reduced to the cube grid alone, restyled in the light purple base style with a spring drop and an aurora top cube.",
+    "api": {
+      "export": "IsoMeter",
+      "files": [
+        "IsoMeter.tsx",
+        "IsoMeter.css"
+      ],
+      "props": {
+        "label": "string",
+        "value": "number",
+        "onValueChange": "(value: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

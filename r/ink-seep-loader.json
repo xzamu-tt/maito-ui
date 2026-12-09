@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink-seep-loader",
+  "type": "registry:component",
+  "title": "Ink Seep Loader",
+  "description": "A multistep loader for React where ink seeps through a three by three grid of drops, then the drops pull into one seal with a tick.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/ink-seep-loader/InkSeepLoader.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/ink-seep-loader/InkSeepLoader.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport \"./InkSeepLoader.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-ink-seep-loader-\";\n\nexport type InkSeepStatus = \"run\" | \"done\" | \"fail\";\nexport type InkSeepSize = \"inline\" | \"card\" | \"large\";\n\nexport type InkSeepLoaderProps = {\n  /** Small, medium or large. */\n  size?: InkSeepSize;\n  /** Index of the current step, starting at 0. */\n  step?: number;\n  /** Running, finished or failed. */\n  status?: InkSeepStatus;\n  /** One short verb per step, read out to screen readers. */\n  steps?: string[];\n  /** Read out when the job fails. */\n  error?: string;\n  className?: string;\n};\n\ntype Phase = \"open\" | \"brace\" | \"merged\";\n\nconst DEFAULT_STEPS = [\"Reading\", \"Sorting\", \"Matching\", \"Drafting\", \"Checking\"];\nconst ALL = (v: boolean) => Array<boolean>(9).fill(v);\n\n/* ink spreads from a seed drop to its neighbours; runs only inside an effect */\nfunction spreadOrder() {\n  const seed = Math.floor(Math.random() * 9), level: number[] = Array(9).fill(-1), queue = [seed];\n  level[seed] = 0;\n  while (queue.length) {\n    const i = queue.shift() as number, c = i % 3, r = Math.floor(i / 3);\n    [[c - 1, r], [c + 1, r], [c, r - 1], [c, r + 1]].forEach(([x, y]) => {\n      if (x < 0 || x > 2 || y < 0 || y > 2) return;\n      const j = y * 3 + x;\n      if (level[j] < 0) { level[j] = level[i] + 1; queue.push(j); }\n    });\n  }\n  return level;\n}\n\nexport function InkSeepLoader({\n  size = \"card\",\n  step = 2,\n  status = \"run\",\n  steps = DEFAULT_STEPS,\n  error = \"The job failed\",\n  className,\n}: InkSeepLoaderProps) {\n  const cur = Math.max(0, Math.min(steps.length - 1, Math.round(step)));\n  const ended = status !== \"run\";\n  const [wet, setWet] = useState<boolean[]>(() => ALL(ended));\n  const [set, setSet] = useState<boolean[]>(() => ALL(ended));\n  const [phase, setPhase] = useState<Phase>(ended ? \"merged\" : \"open\");\n  const [pulse, setPulse] = useState(0);\n  const first = useRef(true);\n\n  /* each step seeps in once and holds; the end braces, then pulls the drops into the seal */\n  useEffect(() => {\n    const isFirst = first.current;\n    first.current = false;\n    const still = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    const timers: ReturnType<typeof setTimeout>[] = [];\n    if (ended) {\n      setWet(ALL(true));\n      setSet(ALL(true));\n      if (isFirst || still) setPhase(\"merged\");\n      else {\n        setPhase(\"brace\");\n        timers.push(setTimeout(() => { setPhase(\"merged\"); setPulse((n) => n + 1); }, 150));\n      }\n    } else if (still) {\n      setPhase(\"open\");\n      setWet(ALL(true));\n      setSet(ALL(true));\n    } else {\n      setPhase(\"open\");\n      setWet(ALL(false));\n      setSet(ALL(false));\n      spreadOrder().forEach((lv, i) => {\n        const t = 140 + lv * 200 + i * 30;\n        timers.push(setTimeout(() => setWet((w) => w.map((v, k) => (k === i ? true : v))), t));\n        timers.push(setTimeout(() => setSet((w) => w.map((v, k) => (k === i ? true : v))), t + 420));\n      });\n    }\n    return () => timers.forEach(clearTimeout);\n  }, [cur, status]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  const verb = status === \"done\" ? \"Done\" : status === \"fail\" ? \"Failed\" : steps[cur];\n\n  return (\n    <div className={[`${P}root`, `${P}${size}`, className].filter(Boolean).join(\" \")}\n      data-status={status} aria-busy={status === \"run\"}>\n      <div className={`${P}grid ${P}${phase}`} aria-hidden=\"true\">\n        {Array.from({ length: 9 }, (_, i) => (\n          <span key={i} className={[`${P}drop`, wet[i] ? `${P}wet` : \"\", set[i] ? `${P}set` : \"\"].filter(Boolean).join(\" \")}\n            style={{ \"--isl-mx\": 1 - (i % 3), \"--isl-my\": 1 - Math.floor(i / 3) } as CSSProperties}>\n            <i className={`${P}f`} /><i className={`${P}s`} />\n          </span>\n        ))}\n      </div>\n      <span key={pulse} className={`${P}ring${pulse ? ` ${P}pulse` : \"\"}`} aria-hidden=\"true\" />\n      <span className={`${P}seal${phase === \"merged\" ? ` ${P}on` : \"\"}`} aria-hidden=\"true\">\n        <svg className={`${P}glyph`} viewBox=\"0 0 40 40\">\n          {status === \"fail\" ? <path d=\"M13 27L27 13\" /> : <path d=\"M12 20.5l5.5 5.5L28 14\" />}\n        </svg>\n      </span>\n      <span className={`${P}sr`} role=\"status\" aria-live=\"polite\">{status === \"fail\" ? error : verb}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ink-seep-loader/InkSeepLoader.css",
+      "type": "registry:file",
+      "target": "@components/maito/ink-seep-loader/InkSeepLoader.css",
+      "content": ".maito-ink-seep-loader-root {\n  --isl-bg: var(--maito-surface, #ffffff);\n  --isl-mist: var(--maito-mist, #fbfaff);\n  --isl-ink: var(--maito-ink, #121016);\n  --isl-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --isl-haze: var(--maito-haze, #dccbf8);\n  --isl-accent: var(--maito-accent, #8f3df2);\n  --isl-indigo: var(--maito-indigo, #6b4cf6);\n  --isl-orchid: var(--maito-orchid, #b25cf0);\n  --isl-u: 1;\n  --isl-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --isl-snap: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n  padding: calc(20px * var(--isl-u));\n  border-radius: 16px;\n  background: var(--isl-bg);\n  border: 1px solid var(--isl-line);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  box-sizing: border-box;\n}\n.maito-ink-seep-loader-inline { --isl-u: .6; border-radius: 12px; }\n.maito-ink-seep-loader-large { --isl-u: 1.6; }\n\n.maito-ink-seep-loader-grid {\n  display: grid;\n  grid-template-columns: repeat(3, calc(14px * var(--isl-u)));\n  gap: calc(8px * var(--isl-u));\n}\n\n/* a dry drop is a pale well; ink seeps in (f), then sets dark (s) */\n.maito-ink-seep-loader-drop {\n  position: relative;\n  display: block;\n  aspect-ratio: 1;\n  border-radius: 999px;\n  background: var(--isl-mist);\n  box-shadow: inset 0 0 0 1px var(--isl-line);\n  transition: transform 300ms var(--isl-spring), opacity 200ms var(--isl-snap);\n}\n.maito-ink-seep-loader-f,\n.maito-ink-seep-loader-s {\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n}\n.maito-ink-seep-loader-f {\n  background: var(--isl-accent);\n  transform: scale(0);\n  transition: transform 160ms var(--isl-snap);\n}\n.maito-ink-seep-loader-wet .maito-ink-seep-loader-f {\n  transform: scale(1);\n  transition: transform 460ms var(--isl-spring);\n}\n.maito-ink-seep-loader-s {\n  background: var(--isl-ink);\n  opacity: 0;\n  transition: opacity 160ms var(--isl-snap);\n}\n.maito-ink-seep-loader-set .maito-ink-seep-loader-s {\n  opacity: 1;\n  transition: opacity 700ms ease-in-out;\n}\n\n/* the end: drops brace outward, then pull into the middle */\n.maito-ink-seep-loader-brace .maito-ink-seep-loader-drop {\n  transform:\n    translate(calc(var(--isl-mx) * -3px * var(--isl-u)), calc(var(--isl-my) * -3px * var(--isl-u)))\n    scale(1.12);\n  transition: transform 150ms var(--isl-snap);\n}\n.maito-ink-seep-loader-merged .maito-ink-seep-loader-drop {\n  transform:\n    translate(calc(var(--isl-mx) * 22px * var(--isl-u)), calc(var(--isl-my) * 22px * var(--isl-u)))\n    scale(.6);\n  opacity: 0;\n  transition: transform 260ms cubic-bezier(.5, 0, .75, .2), opacity 120ms linear 180ms;\n}\n\n/* the seal: aurora only when the job is confirmed done */\n.maito-ink-seep-loader-seal,\n.maito-ink-seep-loader-ring {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: calc(38px * var(--isl-u));\n  height: calc(38px * var(--isl-u));\n  margin: calc(-19px * var(--isl-u)) 0 0 calc(-19px * var(--isl-u));\n  border-radius: 999px;\n  pointer-events: none;\n}\n.maito-ink-seep-loader-seal {\n  display: grid;\n  place-items: center;\n  background: var(--isl-ink);\n  transform: scale(.3);\n  opacity: 0;\n  transition: transform 160ms var(--isl-snap), opacity 140ms var(--isl-snap);\n}\n.maito-ink-seep-loader-root[data-status=\"done\"] .maito-ink-seep-loader-seal {\n  background: linear-gradient(140deg, var(--isl-bg) -10%, var(--isl-haze) 18%, var(--isl-orchid) 58%, var(--isl-indigo) 100%);\n}\n.maito-ink-seep-loader-seal.maito-ink-seep-loader-on {\n  transform: scale(1);\n  opacity: 1;\n  transition: transform 480ms var(--isl-spring) 200ms, opacity 140ms linear 200ms;\n}\n.maito-ink-seep-loader-glyph {\n  width: 100%;\n  height: 100%;\n  fill: none;\n  stroke: var(--isl-bg);\n  stroke-width: 3.4;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transform: scale(.4) rotate(-18deg);\n  opacity: 0;\n  transition: transform 140ms var(--isl-snap), opacity 140ms var(--isl-snap);\n}\n.maito-ink-seep-loader-on .maito-ink-seep-loader-glyph {\n  transform: none;\n  opacity: 1;\n  transition: transform 420ms var(--isl-spring) 320ms, opacity 140ms linear 320ms;\n}\n\n/* one ripple leaves the seal as it lands */\n.maito-ink-seep-loader-ring {\n  box-shadow: 0 0 0 2px var(--isl-orchid);\n  opacity: 0;\n}\n.maito-ink-seep-loader-root[data-status=\"fail\"] .maito-ink-seep-loader-ring {\n  box-shadow: 0 0 0 2px var(--isl-ink);\n}\n.maito-ink-seep-loader-pulse {\n  animation: maito-ink-seep-loader-ripple 720ms var(--isl-snap) 380ms 1 both;\n}\n@keyframes maito-ink-seep-loader-ripple {\n  0% { transform: scale(.9); opacity: 0; }\n  15% { opacity: .5; }\n  100% { transform: scale(1.75); opacity: 0; }\n}\n\n.maito-ink-seep-loader-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-ink-seep-loader-drop,\n  .maito-ink-seep-loader-f,\n  .maito-ink-seep-loader-s,\n  .maito-ink-seep-loader-seal,\n  .maito-ink-seep-loader-glyph,\n  .maito-ink-seep-loader-root .maito-ink-seep-loader-drop,\n  .maito-ink-seep-loader-root .maito-ink-seep-loader-f,\n  .maito-ink-seep-loader-root .maito-ink-seep-loader-s,\n  .maito-ink-seep-loader-root .maito-ink-seep-loader-seal,\n  .maito-ink-seep-loader-root .maito-ink-seep-loader-glyph {\n    transition: none;\n  }\n  .maito-ink-seep-loader-pulse { animation: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "hover",
+    "loader",
+    "progress",
+    "steps",
+    "status"
+  ],
+  "docs": "Live: https://maito.dev/components/ink-seep-loader\n\n```tsx\nimport { InkSeepLoader } from \"@/components/maito/ink-seep-loader/InkSeepLoader\";\n\n<InkSeepLoader />\n```\n\nProps:\n\n- `size` (`InkSeepSize`): Small, medium or large. One of: inline, card, large.\n- `step` (`number`): Index of the current step, starting at 0. From 0 to 4.\n- `status` (`InkSeepStatus`): Running, finished or failed. One of: run, done, fail.\n- `className` (`string`):\n- `error` (`string`): Read out when the job fails.\n- `steps` (`string[]`): One short verb per step, read out to screen readers.\n",
+  "meta": {
+    "url": "https://maito.dev/components/ink-seep-loader",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/ink-seep-loader.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "hover",
+    "changes": "Reduced to the drop grid and its seal on a white tile, with the new light purple style and a crafted merge motion.",
+    "api": {
+      "export": "InkSeepLoader",
+      "files": [
+        "InkSeepLoader.tsx",
+        "InkSeepLoader.css"
+      ],
+      "props": {
+        "size": "InkSeepSize",
+        "step": "number",
+        "status": "InkSeepStatus",
+        "className": "string",
+        "error": "string",
+        "steps": "string[]"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

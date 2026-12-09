@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wrench-ring",
+  "type": "registry:component",
+  "title": "Step Ring",
+  "description": "A segmented progress ring for React where each step springs into an aurora fill and the percentage in the middle rolls to the new value.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/wrench-ring/WrenchRing.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/wrench-ring/WrenchRing.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from \"react\";\nimport \"./WrenchRing.css\";\nimport \"../maito-tokens.css\";\n\nconst s = {\n  root: \"maito-wrench-ring-root\",\n  ring: \"maito-wrench-ring-ring\",\n  done: \"maito-wrench-ring-done\",\n  seg: \"maito-wrench-ring-seg\",\n  empty: \"maito-wrench-ring-empty\",\n  full: \"maito-wrench-ring-full\",\n  hit: \"maito-wrench-ring-hit\",\n  on: \"maito-wrench-ring-on\",\n  pct: \"maito-wrench-ring-pct\",\n};\n\nexport type WrenchRingProps = {\n  /** Number of steps (segments), 2 to 12. */\n  total?: number;\n  /** Finished steps, 0 to `total`. Changing it from outside plays the same motion as a click. */\n  value?: number;\n  /** Called when a click or key press changes the finished steps. */\n  onChange?: (value: number) => void;\n  ariaLabel?: string;\n};\n\nconst C = 130, R0 = 86, R1 = 110;\nconst pt = (r: number, a: number) => [C + r * Math.cos(a), C + r * Math.sin(a)].map(n => n.toFixed(2)).join(\" \");\nfunction sector(r0: number, r1: number, a0: number, a1: number) {\n  return `M${pt(r1, a0)}A${r1} ${r1} 0 0 1 ${pt(r1, a1)}L${pt(r0, a1)}A${r0} ${r0} 0 0 0 ${pt(r0, a0)}Z`;\n}\nconst clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));\n\nexport function WrenchRing({ total: totalProp = 8, value: valueProp = 3, onChange, ariaLabel = \"Progress\" }: WrenchRingProps) {\n  const total = clamp(Math.round(totalProp), 2, 12);\n  const uid = useId().replace(/:/g, \"\");\n  const [state, setState] = useState<{ value: number; from: number | null }>({ value: clamp(Math.round(valueProp), 0, total), from: null });\n  const value = Math.min(state.value, total);\n  const pct = Math.round(value / total * 100);\n  const [shown, setShown] = useState(pct);\n  const shownRef = useRef(pct);\n  const lastProp = useRef(valueProp);\n\n  const set = useCallback((next: number) => {\n    const to = clamp(next, 0, total);\n    if (to === value) return;\n    setState({ value: to, from: value });\n    onChange?.(to);\n  }, [total, value, onChange]);\n\n  /* the value prop drives the same motion when it changes from outside */\n  useEffect(() => {\n    if (lastProp.current === valueProp) return;\n    lastProp.current = valueProp;\n    const to = clamp(Math.round(valueProp), 0, total);\n    setState(cur => (cur.value === to ? cur : { value: to, from: Math.min(cur.value, total) }));\n  }, [valueProp, total]);\n\n  /* the number rolls from wherever it is to the new percentage, then the loop stops */\n  useEffect(() => {\n    const from = shownRef.current;\n    if (from === pct) return;\n    if (matchMedia(\"(prefers-reduced-motion: reduce)\").matches) { shownRef.current = pct; setShown(pct); return; }\n    let id = 0, t0 = 0;\n    const tick = (t: number) => {\n      t0 ||= t;\n      const p = Math.min(1, (t - t0) / 520);\n      shownRef.current = from + (pct - from) * (1 - Math.pow(1 - p, 3));\n      setShown(Math.round(shownRef.current));\n      if (p < 1) id = requestAnimationFrame(tick);\n    };\n    id = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(id);\n  }, [pct]);\n\n  const onClick = (e: MouseEvent) => {\n    const g = (e.target as Element).closest<SVGGElement>(\"[data-i]\");\n    if (!g) return;\n    const i = Number(g.dataset.i);\n    set(i === value - 1 ? i : i + 1);\n  };\n  const onKeyDown = (e: KeyboardEvent) => {\n    const map: Record<string, number> = { ArrowRight: value + 1, ArrowUp: value + 1, ArrowLeft: value - 1, ArrowDown: value - 1, Home: 0, End: total };\n    if (!(e.key in map)) return;\n    e.preventDefault();\n    set(map[e.key]);\n  };\n\n  const step = 2 * Math.PI / total, gap = total > 8 ? 0.05 : 0.04;\n  const paint = `url(#${uid}-aurora)`;\n\n  return (\n    <div className={s.root}>\n      <div\n        className={`${s.ring}${value === total ? \" \" + s.done : \"\"}`}\n        role=\"slider\"\n        tabIndex={0}\n        aria-label={ariaLabel}\n        aria-valuemin={0}\n        aria-valuemax={total}\n        aria-valuenow={value}\n        aria-valuetext={`${value} of ${total} steps`}\n        onClick={onClick}\n        onKeyDown={onKeyDown}\n      >\n        <svg viewBox=\"0 0 260 260\" aria-hidden=\"true\">\n          <defs>\n            <linearGradient id={`${uid}-aurora`} gradientUnits=\"userSpaceOnUse\" x1=\"40\" y1=\"20\" x2=\"220\" y2=\"240\">\n              <stop offset=\"0\" style={{ stopColor: \"var(--wr-haze)\" }} />\n              <stop offset=\".55\" style={{ stopColor: \"var(--wr-orchid)\" }} />\n              <stop offset=\"1\" style={{ stopColor: \"var(--wr-indigo)\" }} />\n            </linearGradient>\n          </defs>\n          {Array.from({ length: total }, (_, i) => {\n            const a0 = -Math.PI / 2 + i * step + gap, a1 = a0 + step - 2 * gap;\n            const on = i < value;\n            const from = state.from;\n            const k = from === null ? 0 : on ? i - from : from - 1 - i;\n            const d = sector(R0, R1, a0, a1);\n            return (\n              <g key={i} data-i={i} className={`${s.seg}${on ? \" \" + s.on : \"\"}`} style={{ [\"--wr-k\" as string]: Math.max(0, k) }}>\n                <path className={s.empty} d={d} />\n                <path className={s.full} d={d} fill={paint} stroke={paint} />\n                <path className={s.hit} d={sector(R0 - 16, R1 + 14, a0 - gap, a1 + gap)} />\n              </g>\n            );\n          })}\n        </svg>\n        <div className={s.pct} role=\"status\" aria-live=\"polite\" aria-label={`${pct} percent`}>\n          <span aria-hidden=\"true\">{shown}</span>\n          <small aria-hidden=\"true\">%</small>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default WrenchRing;\n"
+    },
+    {
+      "path": "components/wrench-ring/WrenchRing.css",
+      "type": "registry:file",
+      "target": "@components/maito/wrench-ring/WrenchRing.css",
+      "content": ".maito-wrench-ring-root{\n  --wr-ink:var(--maito-ink,#121016);\n  --wr-ink-2:var(--maito-ink-2,#6e6880);\n  --wr-haze:var(--maito-haze,#dccbf8);\n  --wr-accent:var(--maito-accent,#8f3df2);\n  --wr-indigo:var(--maito-indigo,#6b4cf6);\n  --wr-orchid:var(--maito-orchid,#b25cf0);\n  --wr-spring:cubic-bezier(.34,1.56,.64,1);\n  --wr-feedback:cubic-bezier(.22,1,.36,1);\n  width:260px;max-width:100%;flex:none;container-type:inline-size;\n  font-family:inherit;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;\n  -webkit-font-smoothing:antialiased;color:var(--wr-ink);\n}\n\n.maito-wrench-ring-ring{\n  position:relative;aspect-ratio:1;border-radius:50%;outline:none;cursor:pointer;\n  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;\n}\n.maito-wrench-ring-ring:focus-visible{outline:2px solid var(--wr-accent);outline-offset:2px}\n.maito-wrench-ring-ring svg{\n  display:block;width:100%;height:100%;overflow:visible;\n  filter:drop-shadow(0 6px 10px rgba(59,36,102,0));\n  transition:filter .8s ease-in-out;\n}\n/* confirmed: the full ring settles onto a soft violet glow */\n.maito-wrench-ring-done svg{filter:drop-shadow(0 6px 10px rgba(59,36,102,.28))}\n\n/* segment: hover whispers outward, press dips toward the center, release springs back */\n.maito-wrench-ring-seg{\n  transform-box:view-box;transform-origin:130px 130px;\n  transition:transform .46s var(--wr-spring);\n}\n.maito-wrench-ring-seg:hover{transform:scale(1.015)}\n.maito-wrench-ring-seg:active{transform:scale(.97);transition:transform .14s var(--wr-feedback)}\n\n.maito-wrench-ring-empty{fill:var(--wr-ink);stroke:var(--wr-ink);stroke-width:5;stroke-linejoin:round;opacity:.08}\n.maito-wrench-ring-full{\n  stroke-width:5;stroke-linejoin:round;\n  opacity:0;transform:scale(.88);transform-box:view-box;transform-origin:130px 130px;\n  transition:opacity .16s var(--wr-feedback),transform .46s var(--wr-spring);\n  transition-delay:calc(var(--wr-k,0) * 40ms);\n}\n.maito-wrench-ring-on .maito-wrench-ring-full{opacity:1;transform:none}\n.maito-wrench-ring-hit{fill:transparent}\n\n.maito-wrench-ring-pct{\n  position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;\n  padding-top:39cqw;pointer-events:none;\n  font-size:20cqw;line-height:1;letter-spacing:-.03em;\n  transition:color .8s ease-in-out;\n}\n.maito-wrench-ring-pct small{font-size:6cqw;font-weight:500;letter-spacing:-.01em;margin:1.6cqw 0 0 .8cqw;color:var(--wr-ink-2)}\n.maito-wrench-ring-done .maito-wrench-ring-pct{color:var(--wr-accent)}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-wrench-ring-ring svg,.maito-wrench-ring-seg,.maito-wrench-ring-seg:active,\n  .maito-wrench-ring-full,.maito-wrench-ring-pct{transition:none}\n  .maito-wrench-ring-seg:hover,.maito-wrench-ring-seg:active{transform:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "progress",
+    "slider",
+    "svg",
+    "ring"
+  ],
+  "docs": "Live: https://maito.dev/components/wrench-ring\n\n```tsx\nimport { WrenchRing } from \"@/components/maito/wrench-ring/WrenchRing\";\n\n<WrenchRing />\n```\n\nProps:\n\n- `total` (`number`): How many segments the ring has. From 2 to 12.\n- `value` (`number`): How many steps are finished. From 0 to 12.\n- `ariaLabel` (`string`):\n- `onChange` (`(value: number) => void`): Called when a click or key press changes the finished steps.\n",
+  "meta": {
+    "url": "https://maito.dev/components/wrench-ring",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/wrench-ring.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the segmented step ring alone, restyled in the light purple base with a spring fill and a rolling percentage.",
+    "api": {
+      "export": "WrenchRing",
+      "files": [
+        "WrenchRing.tsx",
+        "WrenchRing.css"
+      ],
+      "props": {
+        "total": "number",
+        "value": "number",
+        "ariaLabel": "string",
+        "onChange": "(value: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-orchid"
+      ]
+    }
+  }
+}

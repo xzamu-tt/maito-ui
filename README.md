@@ -6,13 +6,31 @@ Live demos, controls and code: https://maito.dev
 
 ## Get a component
 
-With the shadcn CLI:
+With the shadcn CLI, straight from this repo (what you install is the code you read here):
+
+```sh
+npx shadcn@latest add https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/baseline-line.json
+```
+
+Use any name from the list below. Or copy a folder from `components/` into your project. Each folder has its own README with the props.
+
+### Pinned to a commit
+
+A URL with a commit SHA never changes. Pick a commit on GitHub and use its SHA in place of `main` (the shared `maito-tokens` item it depends on still comes from `main`):
+
+```sh
+npx shadcn@latest add https://raw.githubusercontent.com/xzamu-tt/maito-ui/<commit-sha>/r/baseline-line.json
+```
+
+shadcn copies the source into your project, so you can read every line before you commit it.
+
+### From maito.dev
+
+The same items, with shorter URLs. CI checks that https://maito.dev/r/ serves the same items as `r/` here.
 
 ```sh
 npx shadcn@latest add https://maito.dev/r/baseline-line.json
 ```
-
-Use any name from the list below. Or copy a folder from `components/` into your project. Each folder has its own README with the props.
 
 ### The @maito namespace
 

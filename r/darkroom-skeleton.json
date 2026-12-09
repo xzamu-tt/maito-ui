@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "darkroom-skeleton",
+  "type": "registry:component",
+  "title": "Darkroom Skeleton",
+  "description": "A loading skeleton card for React that comes into focus like a developing photo, then springs into place under one aurora pass.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/darkroom-skeleton/DarkroomSkeleton.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/darkroom-skeleton/DarkroomSkeleton.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport type { KeyboardEvent } from \"react\";\nimport \"./DarkroomSkeleton.css\";\nimport \"../maito-tokens.css\";\n\nexport type DarkroomSkeletonProps = {\n  /** Develop on its own when mounted; off = follow `progress`. */\n  auto?: boolean;\n  /** Loading progress, 0 to 100, used when `auto` is off. */\n  progress?: number;\n  /** Bump to develop the card again. */\n  refresh?: number;\n  title?: string;\n  price?: number;\n  onRefresh?: () => void;\n};\n\nconst c = (n: string) => `maito-darkroom-skeleton-${n}`;\nconst cx = (...l: (string | false)[]) => l.filter(Boolean).join(\" \");\nconst clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));\nconst ss = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };\nconst money = (n: number) => \"$\" + Math.round(n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\");\nconst reduced = () => typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\n/* auto develop: [seconds, progress], with stalls like a real network */\nconst CURVE: [number, number][] = [[0, 0], [0.5, 0.2], [0.9, 0.27], [1.5, 0.55], [1.9, 0.63], [2.6, 0.9], [3.1, 1]];\nconst END = CURVE[CURVE.length - 1][0];\nconst curveAt = (t: number) => {\n  for (let i = 1; i < CURVE.length; i++) {\n    const [t1, p1] = CURVE[i];\n    if (t <= t1) { const [t0, p0] = CURVE[i - 1]; return p0 + (p1 - p0) * ss(0, 1, (t - t0) / (t1 - t0)); }\n  }\n  return 1;\n};\n\nexport function DarkroomSkeleton({\n  auto = true,\n  progress = 62,\n  refresh = 0,\n  title = \"Halo Cap\",\n  price = 549,\n  onRefresh,\n}: DarkroomSkeletonProps) {\n  const start = auto ? 0 : clamp(progress / 100);\n  const [p, setP] = useState(start);\n  const [run, setRun] = useState(0);\n  const [bath, setBath] = useState(0);\n  const [say, setSay] = useState(\"\");\n  const pos = useRef(start);\n  const lastRefresh = useRef(refresh);\n  const wasDone = useRef(start >= 1);\n\n  /* the shown value chases its target from wherever it is, then the loop stops */\n  useEffect(() => {\n    const goal = clamp(progress / 100);\n    if (reduced()) { pos.current = auto ? 1 : goal; setP(pos.current); return; }\n    let raf = 0;\n    let last = performance.now();\n    const t0 = last;\n    const tick = (now: number) => {\n      const t = (now - t0) / 1000;\n      const target = auto ? curveAt(t) : goal;\n      const k = 1 - Math.exp(-Math.min(0.05, (now - last) / 1000) * 11);\n      last = now;\n      let v = pos.current + (target - pos.current) * k;\n      const settled = (!auto || t >= END) && Math.abs(target - v) < 0.002;\n      if (settled) v = target;\n      pos.current = v;\n      setP(v);\n      if (!settled) raf = requestAnimationFrame(tick);\n    };\n    raf = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(raf);\n  }, [auto, progress, run]);\n\n  const done = p >= 1;\n  useEffect(() => {\n    if (done && !wasDone.current) { setBath((b) => b + 1); setSay(`${title} loaded`); }\n    wasDone.current = done;\n  }, [done, title]);\n\n  const again = () => {\n    if (auto) setRun((r) => r + 1);\n    else setBath((b) => b + 1);\n    setSay(`${title} refreshing`);\n  };\n\n  useEffect(() => {\n    if (refresh === lastRefresh.current) return;\n    lastRefresh.current = refresh;\n    again();\n  }, [refresh]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  const press = () => { if (!done) return; again(); onRefresh?.(); };\n  const onKey = (e: KeyboardEvent) => {\n    if (e.key === \"Enter\" || e.key === \" \") { e.preventDefault(); press(); }\n  };\n\n  const text = ss(0.6, 0.92, p);\n  const cost = ss(0.74, 1, p);\n\n  return (\n    <div className=\"maito-darkroom-skeleton\">\n      <div\n        className={cx(c(\"card\"), done && c(\"done\"))}\n        role=\"button\"\n        tabIndex={0}\n        aria-busy={!done}\n        aria-disabled={!done}\n        aria-label={`Refresh ${title}`}\n        onClick={press}\n        onKeyDown={onKey}\n      >\n        <div key={bath} className={cx(c(\"body\"), bath > 0 && c(\"pop\"))}>\n          <div className={c(\"plate\")}>\n            <span\n              className={c(\"disc\")}\n              style={{\n                opacity: 0.35 + 0.65 * ss(0.05, 0.5, p),\n                transform: `scale(${0.72 + 0.28 * ss(0, 0.7, p)})`,\n                filter: `blur(${(18 * (1 - ss(0.2, 0.88, p))).toFixed(2)}px)`,\n              }}\n            />\n          </div>\n          <div className={c(\"text\")}>\n            <span className={c(\"slot\")}>\n              <span className={c(\"bar\")} style={{ opacity: 1 - ss(0.55, 0.8, p) }} />\n              <span\n                className={c(\"title\")}\n                style={{ opacity: text, transform: `translateY(${(5 * (1 - text)).toFixed(2)}px)`, filter: `blur(${(6 * (1 - text)).toFixed(2)}px)` }}\n              >\n                {title}\n              </span>\n            </span>\n            <span className={cx(c(\"slot\"), c(\"slot-price\"))}>\n              <span className={c(\"bar\")} style={{ opacity: 1 - ss(0.7, 0.88, p) }} />\n              <span className={c(\"price\")} style={{ opacity: ss(0.72, 0.9, p) }}>{money(price * cost)}</span>\n            </span>\n          </div>\n          {bath > 0 && <span className={c(\"bath\")} aria-hidden=\"true\" />}\n        </div>\n      </div>\n      <span className={c(\"sr\")} aria-live=\"polite\">{say}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/darkroom-skeleton/DarkroomSkeleton.css",
+      "type": "registry:file",
+      "target": "@components/maito/darkroom-skeleton/DarkroomSkeleton.css",
+      "content": ".maito-darkroom-skeleton {\n  --dk-bg: var(--maito-surface, #ffffff);\n  --dk-mist: var(--maito-mist, #fbfaff);\n  --dk-ink: var(--maito-ink, #121016);\n  --dk-ink-2: var(--maito-ink-2, #6e6880);\n  --dk-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --dk-haze: var(--maito-haze, #dccbf8);\n  --dk-accent: var(--maito-accent, #8f3df2);\n  --dk-indigo: var(--maito-indigo, #6b4cf6);\n  --dk-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 100%;\n  padding: 16px;\n  box-sizing: border-box;\n  font-family: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--dk-ink);\n}\n\n.maito-darkroom-skeleton-card {\n  width: min(100%, 264px);\n  border-radius: 16px;\n  background: var(--dk-bg);\n  border: 1px solid var(--dk-line);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  cursor: progress;\n  outline: none;\n  user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-darkroom-skeleton-done { cursor: pointer; }\n.maito-darkroom-skeleton-done:hover { transform: translateY(-1px); }\n.maito-darkroom-skeleton-done:active {\n  transform: scale(.97);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .1), 0 3px 8px -4px rgba(59, 36, 102, .2);\n  transition-duration: 140ms, 140ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n.maito-darkroom-skeleton-card:focus-visible {\n  outline: 2px solid var(--dk-accent);\n  outline-offset: 3px;\n}\n\n.maito-darkroom-skeleton-body {\n  position: relative;\n  overflow: hidden;\n  border-radius: 15px;\n  padding: 10px 10px 14px;\n}\n/* the print lands: small dip, spring out, full rest */\n.maito-darkroom-skeleton-pop { animation: maito-darkroom-skeleton-land 520ms cubic-bezier(.34, 1.56, .64, 1); }\n\n.maito-darkroom-skeleton-plate {\n  display: grid;\n  place-items: center;\n  aspect-ratio: 4 / 3;\n  border-radius: 10px;\n  background: var(--dk-mist);\n  border: 1px solid var(--dk-line);\n  overflow: hidden;\n}\n.maito-darkroom-skeleton-disc {\n  width: 46%;\n  aspect-ratio: 1;\n  border-radius: 999px;\n  background: var(--dk-haze);\n  will-change: transform, filter;\n}\n\n.maito-darkroom-skeleton-text {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 14px 4px 0;\n  font-size: 15px;\n  line-height: 20px;\n}\n.maito-darkroom-skeleton-slot {\n  position: relative;\n  display: block;\n  min-width: 0;\n  flex: 1 1 auto;\n}\n.maito-darkroom-skeleton-slot-price { flex: 0 0 auto; }\n.maito-darkroom-skeleton-bar {\n  position: absolute;\n  left: 0;\n  top: 5px;\n  width: min(100%, 96px);\n  height: 10px;\n  border-radius: 999px;\n  background: var(--dk-haze);\n}\n.maito-darkroom-skeleton-slot-price .maito-darkroom-skeleton-bar { left: auto; right: 0; width: 100%; }\n.maito-darkroom-skeleton-title {\n  display: block;\n  font-weight: 600;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.maito-darkroom-skeleton-price {\n  display: block;\n  min-width: 44px;\n  text-align: right;\n  color: var(--dk-ink-2);\n  font-variant-numeric: tabular-nums;\n}\n\n/* aurora bath: one pass down the card when it finishes or refreshes */\n.maito-darkroom-skeleton-bath {\n  position: absolute;\n  left: 0;\n  right: 0;\n  top: 0;\n  height: 70%;\n  pointer-events: none;\n  opacity: 0;\n  background: linear-gradient(180deg, transparent, var(--dk-bg) 22%, var(--dk-haze) 48%, var(--dk-orchid) 72%, var(--dk-indigo) 88%, transparent);\n  animation: maito-darkroom-skeleton-bath 820ms ease-in-out;\n}\n\n.maito-darkroom-skeleton-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@keyframes maito-darkroom-skeleton-land {\n  0% { transform: scale(1); }\n  28% { transform: scale(.975); }\n  100% { transform: scale(1); }\n}\n@keyframes maito-darkroom-skeleton-bath {\n  0% { transform: translateY(-100%); opacity: 0; }\n  30% { opacity: .5; }\n  75% { opacity: .35; }\n  100% { transform: translateY(150%); opacity: 0; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-darkroom-skeleton-card { transition: none; }\n  .maito-darkroom-skeleton-pop,\n  .maito-darkroom-skeleton-bath { animation: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "loading",
+    "skeleton",
+    "card",
+    "progress",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/darkroom-skeleton\n\n```tsx\nimport { DarkroomSkeleton } from \"@/components/maito/darkroom-skeleton/DarkroomSkeleton\";\n\n<DarkroomSkeleton />\n```\n\nProps:\n\n- `auto` (`boolean`): Develop on its own; off follows Progress. True or false.\n- `progress` (`number`): Loading progress when Auto is off. From 0 to 100.\n- `refresh` (`number`): Develop the card again. A counter. Each increase runs the action once.\n- `title` (`string`): Product name on the card. Up to 18 characters.\n- `price` (`number`): Price the number rolls up to. From 0 to 1000.\n- `onRefresh` (`() => void`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/darkroom-skeleton",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/darkroom-skeleton.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one white skeleton card that develops into focus, with the op-art fields, grain, aging, corners and progress rule removed.",
+    "api": {
+      "export": "DarkroomSkeleton",
+      "files": [
+        "DarkroomSkeleton.tsx",
+        "DarkroomSkeleton.css"
+      ],
+      "props": {
+        "auto": "boolean",
+        "progress": "number",
+        "refresh": "number",
+        "title": "string",
+        "price": "number",
+        "onRefresh": "() => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

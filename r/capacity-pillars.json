@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "capacity-pillars",
+  "type": "registry:component",
+  "title": "Capacity Pillars",
+  "description": "A capacity slider for React drawn as one pillar of seats that fill on a spring as you drag, with a rolling count.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/capacity-pillars/CapacityPillars.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/capacity-pillars/CapacityPillars.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./CapacityPillars.css\";\nimport \"../maito-tokens.css\";\n\nconst c = (name: string) => `maito-capacity-pillars-${name}`;\n\nexport type CapacityPillarsProps = {\n  /** Seats in the pillar, rounded to rows of four. The count scales when it changes. */\n  capacity?: number;\n  /** Sets the number of filled seats when it changes. */\n  count?: number;\n  /** Called after every change with the new count. */\n  onChange?: (count: number) => void;\n  ariaLabel?: string;\n};\n\nconst clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));\nconst COLS = 4;\nconst STAGGER = 30;\nconst MAX_STEPS = 8;\n\ntype Vars = CSSProperties & Record<`--${string}`, string | number>;\n\nfunction Digits({ value }: { value: number }) {\n  const v = String(value);\n  return (\n    <>\n      {[...v].map((d, k) => (\n        /* keyed from the right so a digit keeps rolling when a digit is added in front */\n        <span key={v.length - k} className={c(\"dig\")}>\n          <span style={{ transform: `translateY(${-Number(d) * 10}%)` }}>\n            {Array.from({ length: 10 }, (_, n) => <b key={n}>{n}</b>)}\n          </span>\n        </span>\n      ))}\n    </>\n  );\n}\n\nexport function CapacityPillars({\n  capacity: capIn = 24,\n  count = 18,\n  onChange,\n  ariaLabel = \"Room occupancy\",\n}: CapacityPillarsProps) {\n  const capacity = Math.max(COLS, Math.round(capIn / COLS) * COLS);\n  const rows = capacity / COLS;\n  /* `from` is the count before the last change: tiles stagger outward from it */\n  const [fill, setFill] = useState(() => ({ now: clamp(Math.round(count), 0, capacity), from: clamp(Math.round(count), 0, capacity) }));\n  const [cap, setCap] = useState(capacity);\n  const [prop, setProp] = useState(count);\n  const [dragging, setDragging] = useState(false);\n  const grid = useRef<HTMLDivElement>(null);\n  const box = useRef<{ top: number; height: number } | null>(null);\n\n  /* props that change after mount are folded into state during render */\n  if (cap !== capacity) {\n    setCap(capacity);\n    setFill(f => ({ now: clamp(Math.round((f.now / cap) * capacity), 0, capacity), from: f.now }));\n  }\n  if (prop !== count) {\n    setProp(count);\n    setFill(f => ({ now: clamp(Math.round(count), 0, capacity), from: f.now }));\n  }\n\n  const set = (next: number) => {\n    const n = clamp(next, 0, capacity);\n    if (n === fill.now) return;\n    setFill({ now: n, from: fill.now });\n    onChange?.(n);\n  };\n\n  const onKey = (e: KeyboardEvent) => {\n    const step: Record<string, number> = {\n      ArrowUp: fill.now + 1, ArrowRight: fill.now + 1, \"+\": fill.now + 1, \"=\": fill.now + 1,\n      ArrowDown: fill.now - 1, ArrowLeft: fill.now - 1, \"-\": fill.now - 1,\n      PageUp: fill.now + COLS, PageDown: fill.now - COLS, Home: 0, End: capacity,\n    };\n    if (!(e.key in step)) return;\n    e.preventDefault();\n    set(step[e.key]);\n  };\n\n  /* the pointer sets the level 1:1; past either end the tiles follow with resistance */\n  const track = (y: number) => {\n    const b = box.current;\n    if (!b) return;\n    const level = (b.top + b.height - y) / b.height;\n    const over = level > 1 ? (level - 1) * b.height : level < 0 ? level * b.height : 0;\n    if (grid.current) grid.current.style.transform = over ? `translateY(${-Math.sign(over) * Math.min(12, Math.abs(over) * 0.22)}px)` : \"\";\n    set(Math.round(clamp(level, 0, 1) * capacity));\n  };\n  const onDown = (e: PointerEvent<HTMLDivElement>) => {\n    if (e.button !== 0 || !grid.current) return;\n    const r = grid.current.getBoundingClientRect();\n    box.current = { top: r.top, height: r.height };\n    e.currentTarget.setPointerCapture(e.pointerId);\n    setDragging(true);\n    track(e.clientY);\n  };\n  const onMove = (e: PointerEvent) => { if (dragging) track(e.clientY); };\n  const onUp = () => {\n    if (!dragging) return;\n    setDragging(false);\n    box.current = null;\n    if (grid.current) grid.current.style.transform = \"\";\n  };\n\n  return (\n    <div className={c(\"root\")}>\n      <div\n        className={`${c(\"pillar\")} ${dragging ? c(\"dragging\") : \"\"}`}\n        role=\"slider\"\n        tabIndex={0}\n        aria-label={ariaLabel}\n        aria-orientation=\"vertical\"\n        aria-valuemin={0}\n        aria-valuemax={capacity}\n        aria-valuenow={fill.now}\n        aria-valuetext={`${fill.now} of ${capacity}`}\n        style={{ \"--t\": rows > 7 ? \"17px\" : \"24px\" } as Vars}\n        onKeyDown={onKey}\n        onPointerDown={onDown}\n        onPointerMove={onMove}\n        onPointerUp={onUp}\n        onPointerCancel={onUp}\n      >\n        <div className={c(\"figure\")} aria-hidden=\"true\">\n          <span className={c(\"num\")}><Digits value={fill.now} /></span>\n          <span className={c(\"total\")}>/{capacity}</span>\n        </div>\n        <div ref={grid} className={c(\"grid\")} aria-hidden=\"true\">\n          {Array.from({ length: capacity }, (_, j) => {\n            const on = j < fill.now;\n            const steps = on ? j - fill.from : fill.from - 1 - j;\n            return (\n              <span key={j} className={c(\"tile\")} style={{ gridRow: rows - Math.floor(j / COLS) }}>\n                <span\n                  className={`${c(\"seat\")} ${on ? c(\"on\") : \"\"} ${j === fill.now - 1 ? c(\"lead\") : \"\"}`}\n                  style={{ transitionDelay: `${clamp(steps, 0, MAX_STEPS) * STAGGER}ms` }}\n                />\n              </span>\n            );\n          })}\n        </div>\n      </div>\n      <p className={c(\"sr\")} aria-live=\"polite\">{`${fill.now} of ${capacity}`}</p>\n    </div>\n  );\n}\n\nexport default CapacityPillars;\n"
+    },
+    {
+      "path": "components/capacity-pillars/CapacityPillars.css",
+      "type": "registry:file",
+      "target": "@components/maito/capacity-pillars/CapacityPillars.css",
+      "content": ".maito-capacity-pillars-root {\n  --cp-bg: var(--maito-surface, #ffffff);\n  --cp-mist: var(--maito-mist, #fbfaff);\n  --cp-ink: var(--maito-ink, #121016);\n  --cp-ink-2: var(--maito-ink-2, #6e6880);\n  --cp-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --cp-haze: var(--maito-haze, #dccbf8);\n  --cp-accent: var(--maito-accent, #8f3df2);\n  --cp-indigo: var(--maito-indigo, #6b4cf6);\n  --cp-orchid: var(--maito-orchid, #b25cf0);\n  --cp-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --cp-feedback: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 100%;\n  height: 100%;\n  min-height: 300px;\n  padding: 16px;\n  box-sizing: border-box;\n  font: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--cp-ink);\n}\n\n.maito-capacity-pillars-pillar {\n  --t: 24px;\n  display: grid;\n  gap: 14px;\n  justify-items: center;\n  padding: 16px 16px 18px;\n  border-radius: 16px;\n  background: var(--cp-bg);\n  border: 1px solid var(--cp-line);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  cursor: ns-resize;\n  touch-action: none;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  outline: none;\n  transition: transform 460ms var(--cp-spring), filter 460ms var(--cp-spring);\n}\n.maito-capacity-pillars-pillar:hover { transform: translateY(-1px); }\n.maito-capacity-pillars-pillar:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 3px; }\n/* press commits: the pillar gathers itself before the tiles spring */\n.maito-capacity-pillars-pillar.maito-capacity-pillars-dragging {\n  transform: scale(.97);\n  filter: drop-shadow(0 2px 3px rgba(59, 36, 102, .1));\n  transition-duration: 160ms;\n  transition-timing-function: var(--cp-feedback);\n}\n\n.maito-capacity-pillars-figure {\n  display: flex;\n  align-items: baseline;\n  gap: 2px;\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n}\n.maito-capacity-pillars-num { display: flex; font-size: 28px; font-weight: 600; }\n.maito-capacity-pillars-total { font-size: 13px; color: var(--cp-ink-2); }\n.maito-capacity-pillars-dig { display: block; height: 1em; overflow: hidden; }\n.maito-capacity-pillars-dig > span {\n  display: block;\n  transition: transform 440ms var(--cp-spring);\n}\n.maito-capacity-pillars-dig b { display: block; height: 1em; font-weight: inherit; }\n\n.maito-capacity-pillars-grid {\n  display: grid;\n  grid-template-columns: repeat(4, var(--t));\n  gap: 5px;\n  transition: transform 480ms var(--cp-spring);\n}\n.maito-capacity-pillars-dragging .maito-capacity-pillars-grid { transition-duration: 0ms; }\n\n.maito-capacity-pillars-tile {\n  position: relative;\n  width: var(--t);\n  height: var(--t);\n  border-radius: 999px;\n  background: var(--cp-mist);\n  box-shadow: inset 0 0 0 1px var(--cp-line);\n}\n/* a seat leaves quickly and arrives on a spring, each one a step after its neighbour */\n.maito-capacity-pillars-seat {\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  overflow: hidden;\n  background: var(--cp-accent);\n  opacity: 0;\n  transform: scale(.35);\n  transition: transform 160ms var(--cp-feedback), opacity 160ms var(--cp-feedback);\n}\n.maito-capacity-pillars-seat.maito-capacity-pillars-on {\n  opacity: 1;\n  transform: scale(1);\n  transition: transform 460ms var(--cp-spring), opacity 140ms var(--cp-feedback);\n}\n/* aurora marks the newest seat only, then settles into plain purple */\n.maito-capacity-pillars-seat::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(140deg, var(--cp-bg) 0%, var(--cp-haze) 28%, var(--cp-orchid) 62%, var(--cp-indigo) 100%);\n  opacity: 0;\n  transition: opacity 700ms ease-in-out;\n}\n.maito-capacity-pillars-seat.maito-capacity-pillars-lead::after {\n  opacity: 1;\n  transition: opacity 180ms var(--cp-feedback);\n}\n\n.maito-capacity-pillars-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-capacity-pillars-pillar,\n  .maito-capacity-pillars-pillar:hover,\n  .maito-capacity-pillars-pillar.maito-capacity-pillars-dragging,\n  .maito-capacity-pillars-grid,\n  .maito-capacity-pillars-dig > span,\n  .maito-capacity-pillars-seat,\n  .maito-capacity-pillars-seat::after {\n    transition: none !important;\n    transform: none;\n  }\n  .maito-capacity-pillars-seat:not(.maito-capacity-pillars-on) { opacity: 0; }\n}\n"
+    }
+  ],
+  "categories": [
+    "drag",
+    "slider",
+    "progress",
+    "counter",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/capacity-pillars\n\n```tsx\nimport { CapacityPillars } from \"@/components/maito/capacity-pillars/CapacityPillars\";\n\n<CapacityPillars />\n```\n\nProps:\n\n- `capacity` (`number`): Seats in the pillar. The count scales with it. From 8 to 40.\n- `count` (`number`): Sets how many seats are filled. From 0 to 40.\n- `ariaLabel` (`string`):\n- `onChange` (`(count: number) => void`): Called after every change with the new count.\n",
+  "meta": {
+    "url": "https://maito.dev/components/capacity-pillars",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/capacity-pillars.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "drag",
+    "changes": "Reduced to a single draggable pillar of seats in the light purple base style, with staggered spring fills and a rolling count.",
+    "api": {
+      "export": "CapacityPillars",
+      "files": [
+        "CapacityPillars.tsx",
+        "CapacityPillars.css"
+      ],
+      "props": {
+        "capacity": "number",
+        "count": "number",
+        "ariaLabel": "string",
+        "onChange": "(count: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

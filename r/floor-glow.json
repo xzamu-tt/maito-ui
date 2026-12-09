@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floor-glow",
+  "type": "registry:component",
+  "title": "Floor Glow",
+  "description": "A status card for React whose unread count pools as a purple glow on the floor below it and lifts back into the card when you read it.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/floor-glow/FloorGlow.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/floor-glow/FloorGlow.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport type { CSSProperties } from \"react\";\nimport \"./FloorGlow.css\";\nimport \"../maito-tokens.css\";\n\nconst START = { calm: 1, busy: 4, incident: 9 };\nconst MAX = 9;\nconst DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\nconst say = (n: number) => (n ? `${n} unread` : \"all read\");\n\nexport interface FloorGlowProps {\n  preset?: \"calm\" | \"busy\" | \"incident\";\n  add?: number;\n  resolve?: number;\n}\n\nexport function FloorGlow({ preset = \"busy\", add = 0, resolve = 0 }: FloorGlowProps) {\n  const [count, setCount] = useState(START[preset]);\n  const [phase, setPhase] = useState<\"idle\" | \"absorb\" | \"caught\">(\"idle\");\n  const [live, setLive] = useState(\"\");\n  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);\n  const first = useRef({ preset: true, add: true, resolve: true });\n  const countRef = useRef(count);\n  countRef.current = count;\n\n  const stop = () => {\n    if (timer.current) clearTimeout(timer.current);\n    timer.current = null;\n  };\n  const set = (n: number) => {\n    stop();\n    setPhase(\"idle\");\n    setCount(n);\n    setLive(`Billing, ${say(n)}`);\n  };\n\n  useEffect(() => stop, []);\n\n  useEffect(() => {\n    if (first.current.preset) first.current.preset = false;\n    else set(START[preset]);\n  }, [preset]);\n\n  useEffect(() => {\n    if (first.current.add) first.current.add = false;\n    else set(Math.min(MAX, countRef.current + 1));\n  }, [add]);\n\n  useEffect(() => {\n    if (first.current.resolve) first.current.resolve = false;\n    else set(Math.max(0, countRef.current - 1));\n  }, [resolve]);\n\n  const read = () => {\n    if (!count || phase === \"absorb\") return;\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      set(0);\n      return;\n    }\n    stop();\n    setPhase(\"absorb\");\n    timer.current = setTimeout(() => {\n      setCount(0);\n      setLive(\"Billing, all read\");\n      setPhase(\"caught\");\n      timer.current = setTimeout(() => setPhase(\"idle\"), 480);\n    }, 440);\n  };\n\n  const pool = { \"--fg-s\": count ? 0.55 + count * 0.1 : 0.3, \"--fg-o\": count ? Math.min(1, 0.5 + count * 0.07) : 0 } as CSSProperties;\n\n  return (\n    <div className={`maito-floor-glow maito-floor-glow-${phase}`}>\n      <div className=\"maito-floor-glow-stage\">\n        <span className=\"maito-floor-glow-pool\" style={pool} aria-hidden=\"true\" />\n        <button type=\"button\" className=\"maito-floor-glow-card\" aria-label={`Billing, ${say(count)}`} onClick={read}>\n          <span className=\"maito-floor-glow-rim\" aria-hidden=\"true\" />\n          <span className=\"maito-floor-glow-count\" aria-hidden=\"true\">\n            <span className=\"maito-floor-glow-digits\" style={{ \"--fg-n\": count } as CSSProperties}>\n              {DIGITS.map((d) => (\n                <span key={d}>{d}</span>\n              ))}\n            </span>\n          </span>\n          <span className=\"maito-floor-glow-name\">Billing</span>\n        </button>\n      </div>\n      <div className=\"maito-floor-glow-sr\" aria-live=\"polite\">\n        {live}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/floor-glow/FloorGlow.css",
+      "type": "registry:file",
+      "target": "@components/maito/floor-glow/FloorGlow.css",
+      "content": ".maito-floor-glow {\n  --fg-bg: var(--maito-surface, #ffffff);\n  --fg-ink: var(--maito-ink, #121016);\n  --fg-ink-2: var(--maito-ink-2, #6e6880);\n  --fg-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --fg-haze: var(--maito-haze, #dccbf8);\n  --fg-accent: var(--maito-accent, #8f3df2);\n  --fg-indigo: var(--maito-indigo, #6b4cf6);\n  --fg-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 100%;\n  min-height: 300px;\n  padding: 24px 16px 56px;\n  box-sizing: border-box;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--fg-ink);\n}\n\n.maito-floor-glow-stage {\n  position: relative;\n  width: 168px;\n  height: 132px;\n}\n\n/* the unread activity, pooled on the floor under the card */\n.maito-floor-glow-pool {\n  position: absolute;\n  left: 50%;\n  top: 100%;\n  width: 150px;\n  height: 56px;\n  margin: -22px 0 0 -75px;\n  border-radius: 50%;\n  background: radial-gradient(closest-side, var(--fg-indigo) 0%, var(--fg-orchid) 38%, var(--fg-haze) 72%, transparent 100%);\n  filter: blur(10px);\n  pointer-events: none;\n  opacity: var(--fg-o);\n  transform: scale(var(--fg-s));\n  transition:\n    transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1),\n    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n/* read: the pool dips, then lifts into the card */\n.maito-floor-glow-absorb .maito-floor-glow-pool {\n  opacity: 0;\n  transform: translateY(-72px) scale(0.3);\n  transition:\n    transform 440ms cubic-bezier(0.5, -0.6, 0.7, 0.4),\n    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;\n}\n\n.maito-floor-glow-card {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  justify-content: space-between;\n  width: 100%;\n  height: 100%;\n  margin: 0;\n  padding: 16px 18px;\n  border: 1px solid var(--fg-line);\n  border-radius: 16px;\n  background: var(--fg-bg);\n  color: inherit;\n  font: inherit;\n  letter-spacing: inherit;\n  text-align: left;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  box-shadow:\n    0 1px 2px rgba(59, 36, 102, 0.08),\n    0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  transition:\n    transform 700ms ease-in-out,\n    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-floor-glow-card:hover {\n  transform: translateY(-1px);\n  transition-duration: 160ms, 200ms;\n  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-floor-glow-card:active,\n.maito-floor-glow-absorb .maito-floor-glow-card {\n  transform: scale(0.97);\n  box-shadow:\n    0 1px 2px rgba(59, 36, 102, 0.1),\n    0 4px 10px -6px rgba(59, 36, 102, 0.24);\n  transition-duration: 140ms, 140ms;\n  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n/* the card catches the glow and hops */\n.maito-floor-glow-caught .maito-floor-glow-card {\n  transform: translateY(-4px);\n  transition-duration: 440ms, 200ms;\n  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1), cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-floor-glow-card:focus-visible {\n  outline: 2px solid var(--fg-accent);\n  outline-offset: 3px;\n}\n\n.maito-floor-glow-rim {\n  position: absolute;\n  inset: -1px;\n  padding: 2px;\n  border-radius: inherit;\n  background: linear-gradient(120deg, var(--fg-bg), var(--fg-haze), var(--fg-orchid), var(--fg-indigo));\n  -webkit-mask:\n    linear-gradient(var(--fg-ink), var(--fg-ink)) content-box,\n    linear-gradient(var(--fg-ink), var(--fg-ink));\n  -webkit-mask-composite: xor;\n  mask:\n    linear-gradient(var(--fg-ink), var(--fg-ink)) content-box,\n    linear-gradient(var(--fg-ink), var(--fg-ink));\n  mask-composite: exclude;\n  pointer-events: none;\n  opacity: 0;\n  transition: opacity 800ms ease-in-out;\n}\n\n.maito-floor-glow-caught .maito-floor-glow-rim {\n  opacity: 1;\n  transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-floor-glow-count {\n  display: block;\n  height: 1em;\n  overflow: hidden;\n  font-size: 44px;\n  font-weight: 600;\n  line-height: 1;\n  font-variant-numeric: tabular-nums;\n}\n\n.maito-floor-glow-digits {\n  display: flex;\n  flex-direction: column;\n  transform: translateY(calc(var(--fg-n) * -1em));\n  transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n\n.maito-floor-glow-digits > span {\n  display: block;\n  height: 1em;\n}\n\n.maito-floor-glow-name {\n  font-size: 14px;\n  color: var(--fg-ink-2);\n}\n\n.maito-floor-glow-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-floor-glow-pool,\n  .maito-floor-glow-card,\n  .maito-floor-glow-rim,\n  .maito-floor-glow-digits {\n    transition: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "status",
+    "card",
+    "counter",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/floor-glow\n\n```tsx\nimport { FloorGlow } from \"@/components/maito/floor-glow/FloorGlow\";\n\n<FloorGlow />\n```\n\nProps:\n\n- `preset` (`\"calm\" | \"busy\" | \"incident\"`): Starting unread count. One of: calm, busy, incident.\n- `add` (`number`): Add one unread item. A counter. Each increase runs the action once.\n- `resolve` (`number`): Clear one unread item. A counter. Each increase runs the action once.\n",
+  "meta": {
+    "url": "https://maito.dev/components/floor-glow",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/floor-glow.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single card with a floor glow, in the light purple base style, with a crafted read motion.",
+    "api": {
+      "export": "FloorGlow",
+      "files": [
+        "FloorGlow.tsx",
+        "FloorGlow.css"
+      ],
+      "props": {
+        "preset": "\"calm\" | \"busy\" | \"incident\"",
+        "add": "number",
+        "resolve": "number"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

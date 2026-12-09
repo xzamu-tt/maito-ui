@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grain-horizon-progress",
+  "type": "registry:component",
+  "title": "Horizon Progress",
+  "description": "A progress card for React where a purple horizon springs down the card and the label and percentage turn white where it covers them.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/grain-horizon-progress/GrainHorizonProgress.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/grain-horizon-progress/GrainHorizonProgress.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport \"./GrainHorizonProgress.css\";\nimport \"../maito-tokens.css\";\n\ntype Status = \"run\" | \"paused\" | \"error\";\n\nexport interface GrainHorizonProgressProps {\n  /** Progress from 0 to 100. */\n  value?: number;\n  /** Running, paused or failed. */\n  status?: Status;\n  /** Label while running. */\n  label?: string;\n}\n\nconst STIFF = 170, DAMP = 18, STEP = 1 / 120;\n\nexport function GrainHorizonProgress({ value = 18, status = \"run\", label = \"Uploading\" }: GrainHorizonProgressProps) {\n  const target = Math.max(0, Math.min(100, value));\n  const [n, setN] = useState(0);\n  const [q, setQ] = useState(0);\n  const [said, setSaid] = useState(\"\");\n  const moveRef = useRef<HTMLDivElement>(null);\n  const edgeRef = useRef<HTMLDivElement>(null);\n  const clipRef = useRef<HTMLDivElement>(null);\n  const clipInRef = useRef<HTMLDivElement>(null);\n  const S = useRef({ target, status, pos: 0, vel: 0, num: 0, reduce: false, raf: 0, last: 0, n: 0, q: 0, glow: false });\n  S.current.target = target;\n  S.current.status = status;\n\n  const done = status === \"run\" && q >= 4;\n  const shownLabel = status === \"error\" ? \"Failed\" : status === \"paused\" ? \"Paused\" : done ? \"Done\" : label;\n\n  const tick = (now: number) => {\n    const s = S.current;\n    let dt = Math.min(0.064, (now - s.last) / 1000);\n    s.last = now;\n    const goal = s.status === \"error\" ? 0 : s.target;\n    if (s.reduce) { s.pos = goal; s.vel = 0; s.num = s.target; }\n    else {\n      // spring: keeps its velocity, so a new value mid-flight continues from here\n      for (; dt > 0; dt -= STEP) {\n        const h = Math.min(STEP, dt);\n        s.vel += (STIFF * (goal - s.pos) - DAMP * s.vel) * h;\n        s.pos += s.vel * h;\n        s.num += (s.target - s.num) * (1 - Math.exp(-h / 0.16));\n      }\n      if (Math.abs(goal - s.pos) < 0.02 && Math.abs(s.vel) < 0.05) { s.pos = goal; s.vel = 0; }\n      if (Math.abs(s.target - s.num) < 0.3) s.num = s.target;\n    }\n    const moving = s.pos !== goal || s.num !== s.target;\n    const c = Math.max(0, Math.min(100, s.pos));\n    if (moveRef.current) moveRef.current.style.transform = `translateY(${s.pos}%)`;\n    if (clipRef.current) clipRef.current.style.transform = `translateY(${c - 100}%)`;\n    if (clipInRef.current) clipInRef.current.style.transform = `translateY(${100 - c}%)`;\n    const glow = !s.reduce && (Math.abs(goal - s.pos) > 0.5 || Math.abs(s.vel) > 4);\n    if (glow !== s.glow && edgeRef.current) { s.glow = glow; edgeRef.current.style.opacity = glow ? \"1\" : \"0\"; }\n\n    const num = Math.round(s.num);\n    if (num !== s.n) { s.n = num; setN(num); }\n    const quarter = Math.floor(s.num / 25 + 0.02);\n    if (quarter !== s.q) {\n      if (quarter > s.q && s.status !== \"error\") setSaid(quarter >= 4 ? \"Done\" : `${quarter * 25}%`);\n      s.q = quarter; setQ(quarter);\n    }\n    s.raf = moving ? requestAnimationFrame(tick) : 0;\n  };\n\n  useEffect(() => {\n    const s = S.current;\n    s.reduce = matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    return () => { cancelAnimationFrame(s.raf); s.raf = 0; };\n  }, []);\n\n  useEffect(() => {\n    const s = S.current, gap = (status === \"error\" ? 0 : target) - s.pos;\n    // anticipation: a small kick against the direction of travel\n    if (!s.reduce && Math.abs(gap) > 1) s.vel -= Math.sign(gap) * Math.min(40, 14 + Math.abs(gap) * 0.5);\n    if (!s.raf) { s.last = performance.now(); s.raf = requestAnimationFrame(tick); }\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [target, status]);\n\n  const firstStatus = useRef(true);\n  useEffect(() => {\n    if (firstStatus.current) { firstStatus.current = false; return; }\n    setSaid(status === \"error\" ? \"Failed\" : status === \"paused\" ? \"Paused\" : label);\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [status]);\n\n  const p = \"maito-grain-horizon-progress-\";\n  const text = (\n    <>\n      <span className={`${p}lbl`}>{shownLabel}</span>\n      <span className={`${p}num`}>{n}<span className={`${p}pct`}>%</span></span>\n    </>\n  );\n\n  return (\n    <div\n      className={`${p}root${done ? ` ${p}done` : \"\"}`}\n      tabIndex={0}\n      role=\"progressbar\"\n      aria-label={label}\n      aria-valuemin={0}\n      aria-valuemax={100}\n      aria-valuenow={n}\n      aria-valuetext={`${n}%, ${shownLabel}`}\n    >\n      <div className={`${p}txt`} aria-hidden=\"true\">{text}</div>\n      <div ref={moveRef} className={`${p}move`} style={{ transform: \"translateY(0%)\" }}>\n        <div className={`${p}fill`} />\n        <div ref={edgeRef} className={`${p}edge`} style={{ opacity: 0 }} />\n      </div>\n      <div className={`${p}sheen`} />\n      <div ref={clipRef} className={`${p}clip`} aria-hidden=\"true\" style={{ transform: \"translateY(-100%)\" }}>\n        <div ref={clipInRef} className={`${p}txt ${p}over`} style={{ transform: \"translateY(100%)\" }}>{text}</div>\n      </div>\n      <p className={`${p}sr`} aria-live=\"polite\">{said}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/grain-horizon-progress/GrainHorizonProgress.css",
+      "type": "registry:file",
+      "target": "@components/maito/grain-horizon-progress/GrainHorizonProgress.css",
+      "content": ".maito-grain-horizon-progress-root {\n  --ghp-bg: var(--maito-surface, #ffffff);\n  --ghp-ink: var(--maito-ink, #121016);\n  --ghp-ink-2: var(--maito-ink-2, #6e6880);\n  --ghp-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --ghp-haze: var(--maito-haze, #dccbf8);\n  --ghp-accent: var(--maito-accent, #8f3df2);\n  --ghp-indigo: var(--maito-indigo, #6b4cf6);\n  --ghp-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  box-sizing: border-box;\n  width: 280px;\n  max-width: 100%;\n  height: 300px;\n  overflow: hidden;\n  border-radius: 16px;\n  border: 1px solid var(--ghp-line);\n  background: var(--ghp-bg);\n  color: var(--ghp-ink);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  font: inherit;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  outline: none;\n  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-grain-horizon-progress-root:hover { transform: translateY(-1px); }\n.maito-grain-horizon-progress-root:focus-visible { outline: 2px solid var(--ghp-accent); outline-offset: 3px; }\n\n.maito-grain-horizon-progress-txt {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  padding: 20px 22px 16px;\n}\n.maito-grain-horizon-progress-lbl { font-size: 15px; font-weight: 500; color: var(--ghp-ink-2); }\n.maito-grain-horizon-progress-num { font-size: 76px; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }\n.maito-grain-horizon-progress-pct { font-size: 28px; margin-left: 3px; letter-spacing: -0.01em; }\n.maito-grain-horizon-progress-over,\n.maito-grain-horizon-progress-over .maito-grain-horizon-progress-lbl { color: var(--ghp-bg); }\n\n.maito-grain-horizon-progress-move,\n.maito-grain-horizon-progress-clip,\n.maito-grain-horizon-progress-sheen { position: absolute; inset: 0; pointer-events: none; }\n.maito-grain-horizon-progress-clip { overflow: hidden; }\n.maito-grain-horizon-progress-fill { position: absolute; left: 0; right: 0; bottom: 100%; height: 200%; background: var(--ghp-accent); }\n/* aurora wake under the horizon, lit only while it travels */\n.maito-grain-horizon-progress-edge {\n  position: absolute;\n  left: 0;\n  right: 0;\n  top: -1px;\n  height: 44px;\n  background: linear-gradient(to bottom, var(--ghp-indigo), var(--ghp-orchid) 30%, var(--ghp-haze) 65%, transparent);\n  transition: opacity 700ms ease-in-out;\n}\n/* one aurora pass through the full card when it completes */\n.maito-grain-horizon-progress-sheen {\n  opacity: 0;\n  background: linear-gradient(to bottom, transparent, var(--ghp-bg) 30%, var(--ghp-haze) 45%, var(--ghp-orchid) 62%, var(--ghp-indigo) 80%, transparent);\n}\n.maito-grain-horizon-progress-done .maito-grain-horizon-progress-sheen { animation: maito-grain-horizon-progress-sweep 900ms ease-in-out 120ms both; }\n.maito-grain-horizon-progress-done .maito-grain-horizon-progress-over .maito-grain-horizon-progress-num {\n  transform-origin: 0 100%;\n  animation: maito-grain-horizon-progress-land 460ms cubic-bezier(0.34, 1.56, 0.64, 1) both;\n}\n@keyframes maito-grain-horizon-progress-sweep {\n  0% { transform: translateY(-100%); opacity: 0; }\n  35% { opacity: 0.85; }\n  100% { transform: translateY(100%); opacity: 0; }\n}\n@keyframes maito-grain-horizon-progress-land {\n  0% { transform: scale(0.94); }\n  100% { transform: scale(1); }\n}\n\n.maito-grain-horizon-progress-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-grain-horizon-progress-root,\n  .maito-grain-horizon-progress-edge { transition: none; }\n  .maito-grain-horizon-progress-root:hover { transform: none; }\n  .maito-grain-horizon-progress-done .maito-grain-horizon-progress-sheen,\n  .maito-grain-horizon-progress-done .maito-grain-horizon-progress-over .maito-grain-horizon-progress-num { animation: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "hover",
+    "progress",
+    "loading",
+    "spring",
+    "upload"
+  ],
+  "docs": "Live: https://maito.dev/components/grain-horizon-progress\n\n```tsx\nimport { GrainHorizonProgress } from \"@/components/maito/grain-horizon-progress/GrainHorizonProgress\";\n\n<GrainHorizonProgress />\n```\n\nProps:\n\n- `value` (`number`): Progress from 0 to 100. From 0 to 100.\n- `status` (`Status`): Running, paused or failed. One of: run, paused, error.\n- `label` (`string`): Label while running. Up to 14 characters.\n",
+  "meta": {
+    "url": "https://maito.dev/components/grain-horizon-progress",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/grain-horizon-progress.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "hover",
+    "changes": "Reduced to one white card whose purple horizon springs to each value; removed the grain, stars, moon, ink blot, tooltip and size prop.",
+    "api": {
+      "export": "GrainHorizonProgress",
+      "files": [
+        "GrainHorizonProgress.tsx",
+        "GrainHorizonProgress.css"
+      ],
+      "props": {
+        "value": "number",
+        "status": "Status",
+        "label": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

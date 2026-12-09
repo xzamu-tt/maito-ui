@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "maito-tokens",
+  "type": "registry:file",
+  "title": "Maito tokens",
+  "description": "Design tokens that Maito components read. Every property starts with --maito-, so your theme stays untouched.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/maito-tokens.css",
+      "type": "registry:file",
+      "target": "@components/maito/maito-tokens.css",
+      "content": "/* Maito design tokens. Generated, do not edit. */\n:root {\n  --maito-ink: #111111;\n  --maito-surface: #ffffff;\n  --maito-track: #e6e6e6;\n  --maito-mist: #fbfaff;\n  --maito-ink-2: #6e6880;\n  --maito-line: #1210161a;\n  --maito-haze: #dccbf8;\n  --maito-accent: #8f3df2;\n  --maito-indigo: #6b4cf6;\n  --maito-orchid: #b25cf0;\n}\n\n[data-theme=\"dark\"],\n.dark {\n  --maito-ink: #f5f5f5;\n  --maito-surface: #ffffff;\n  --maito-track: #3a3a3a;\n  --maito-mist: #1a1724;\n  --maito-ink-2: #a7a1b8;\n  --maito-line: #ffffff1a;\n  --maito-haze: #3b2466;\n  --maito-accent: #a66bff;\n  --maito-indigo: #8f7bff;\n  --maito-orchid: #c88af5;\n}\n"
+    }
+  ],
+  "meta": {
+    "url": "https://maito.dev",
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "facet-memory-wall",
+  "type": "registry:component",
+  "title": "Facet Memory Wall",
+  "description": "A wall of square cells, each split into four triangular facets: press a cell to light one more facet.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/facet-memory-wall/FacetMemoryWall.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/facet-memory-wall/FacetMemoryWall.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./FacetMemoryWall.css\";\nimport \"../maito-tokens.css\";\n\nconst s = {\n  root: \"maito-facet-memory-wall\",\n  cell: \"maito-facet-memory-wall-cell\",\n  full: \"maito-facet-memory-wall-full\",\n  f: \"maito-facet-memory-wall-f\",\n  on: \"maito-facet-memory-wall-on\",\n  sr: \"maito-facet-memory-wall-sr\",\n};\n\nexport type Memory = {\n  id: string;\n  text: string;\n  /** 0 to 4 lit facets */\n  strength?: number;\n};\n\nexport type FacetMemoryWallProps = {\n  memories?: Memory[];\n  /** \"hero\" 56px cells, \"panel\" 40px, \"mini\" 24px */\n  size?: \"hero\" | \"panel\" | \"mini\";\n};\n\n// each facet with the direction that points to the cell center\nconst SIDES = [\n  [\"top\", 0, 1],\n  [\"right\", -1, 0],\n  [\"left\", 1, 0],\n  [\"bottom\", 0, -1],\n] as const;\nconst LAYOUT = { hero: [56, 6], panel: [40, 8], mini: [24, 12] } as const;\nconst FEEDBACK = \"cubic-bezier(.22,1,.36,1)\";\nconst SPRING = \"cubic-bezier(.34,1.56,.64,1)\";\n\nconst SAMPLE: [string, number][] = [\n  [\"Prefers short answers\", 4],\n  [\"Writes in Spanish and English\", 3],\n  [\"Works mostly in TypeScript\", 3],\n  [\"Lives in Mexico City\", 2],\n  [\"Uses dark mode everywhere\", 3],\n  [\"Ships on Fridays\", 1],\n  [\"Likes tables more than lists\", 3],\n  [\"Allergic to peanuts\", 2],\n  [\"Has a dog named Luna\", 1],\n  [\"Wants sources for every claim\", 4],\n  [\"Prefers metric units\", 2],\n  [\"Building a component library\", 3],\n  [\"Morning person\", 1],\n  [\"Reads on a phone\", 2],\n  [\"No emojis in replies\", 3],\n  [\"Team of four designers\", 2],\n  [\"Uses React 18\", 3],\n  [\"Drinks coffee, not tea\", 0],\n  [\"Deadline at quarter end\", 2],\n  [\"Likes examples before rules\", 3],\n  [\"Avoids jargon with clients\", 2],\n  [\"Plays the piano\", 1],\n  [\"Keeps notes in Markdown\", 2],\n  [\"Reads changelogs first\", 0],\n];\nconst DEFAULT_MEMORIES: Memory[] = SAMPLE.map(([text, strength], i) => ({ id: `m${i}`, text, strength }));\n\nconst clamp = (n: number) => Math.max(0, Math.min(4, Math.round(n)));\nconst cx = (...c: (string | false)[]) => c.filter(Boolean).join(\" \");\n\nexport function FacetMemoryWall({ memories = DEFAULT_MEMORIES, size = \"hero\" }: FacetMemoryWallProps) {\n  const [levels, setLevels] = useState<Record<string, number>>({});\n  const [active, setActive] = useState(0);\n  const [said, setSaid] = useState(\"\");\n  const cells = useRef<(HTMLButtonElement | null)[]>([]);\n  const pops = useRef(new Map<Element, Animation>());\n  const [cell, cols] = LAYOUT[size] ?? LAYOUT.hero;\n  const level = (m: Memory) => levels[m.id] ?? clamp(m.strength ?? 2);\n\n  // counter-move to the center, then spring out past rest; continues from where the facet is\n  const pop = (el: Element | undefined, k: number, delay: number) => {\n    if (!el || matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    const from = getComputedStyle(el).transform;\n    pops.current.get(el)?.cancel();\n    const d = cell * 0.055;\n    const a = el.animate(\n      [\n        { transform: from, easing: FEEDBACK },\n        { transform: `translate(${SIDES[k][1] * d}px, ${SIDES[k][2] * d}px)`, offset: 0.28, easing: SPRING },\n        { transform: \"none\" },\n      ],\n      { duration: 480, delay, fill: \"backwards\" },\n    );\n    pops.current.set(el, a);\n    a.onfinish = () => pops.current.delete(el);\n  };\n\n  const press = (m: Memory, i: number) => {\n    const was = level(m);\n    const next = was === 4 ? 0 : was + 1;\n    setLevels(l => ({ ...l, [m.id]: next }));\n    setSaid(`${m.text}, strength ${next} of 4`);\n    const facets = cells.current[i]?.children;\n    if (!facets || !next) return;\n    pop(facets[was], was, 0);\n    // the fourth facet completes the cell: the other three answer in a ripple\n    if (next === 4) for (let k = 2; k >= 0; k--) pop(facets[k], k, (3 - k) * 40);\n  };\n\n  const nav = (e: KeyboardEvent<HTMLDivElement>) => {\n    const step: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols };\n    let to = active;\n    if (e.key in step) to = active + step[e.key];\n    else if (e.key === \"Home\") to = 0;\n    else if (e.key === \"End\") to = memories.length - 1;\n    else return;\n    e.preventDefault();\n    if (to >= 0 && to < memories.length) cells.current[to]?.focus();\n  };\n\n  return (\n    <div\n      className={s.root}\n      role=\"group\"\n      aria-label=\"Memory wall\"\n      data-size={size}\n      style={{ \"--fmw-cell\": `${cell}px`, \"--fmw-cols\": cols } as CSSProperties}\n      onKeyDown={nav}\n    >\n      {memories.map((m, i) => {\n        const n = level(m);\n        return (\n          <button\n            key={m.id}\n            ref={el => {\n              cells.current[i] = el;\n            }}\n            type=\"button\"\n            className={cx(s.cell, n === 4 && s.full)}\n            tabIndex={i === Math.min(active, memories.length - 1) ? 0 : -1}\n            aria-label={m.text}\n            aria-description={`Strength ${n} of 4`}\n            onFocus={() => setActive(i)}\n            onClick={() => press(m, i)}\n          >\n            {SIDES.map(([side], k) => (\n              <span key={side} className={cx(s.f, k < n && s.on)} data-side={side} style={{ \"--fmw-k\": k } as CSSProperties} />\n            ))}\n          </button>\n        );\n      })}\n      <span className={s.sr} aria-live=\"polite\">\n        {said}\n      </span>\n    </div>\n  );\n}\n\nexport default FacetMemoryWall;\n"
+    },
+    {
+      "path": "components/facet-memory-wall/FacetMemoryWall.css",
+      "type": "registry:file",
+      "target": "@components/maito/facet-memory-wall/FacetMemoryWall.css",
+      "content": ".maito-facet-memory-wall{\n  --fmw-bg:var(--maito-surface, #ffffff);\n  --fmw-mist:var(--maito-mist, #fbfaff);\n  --fmw-ink:var(--maito-ink, #121016);\n  --fmw-haze:var(--maito-haze, #dccbf8);\n  --fmw-accent:var(--maito-accent, #8f3df2);\n  --fmw-indigo:var(--maito-indigo, #6b4cf6);\n  --fmw-orchid:var(--maito-orchid, #b25cf0);\n  --fmw-feedback:cubic-bezier(.22,1,.36,1);\n  --fmw-spring:cubic-bezier(.34,1.56,.64,1);\n  --fmw-gap:4px;\n  --fmw-j:1.5px;\n  position:relative;box-sizing:border-box;\n  display:grid;grid-template-columns:repeat(var(--fmw-cols),var(--fmw-cell));gap:var(--fmw-gap);\n  width:fit-content;max-width:100%;\n}\n.maito-facet-memory-wall[data-size=\"mini\"]{--fmw-gap:3px;--fmw-j:1px}\n\n.maito-facet-memory-wall-cell{\n  position:relative;box-sizing:border-box;display:block;\n  width:var(--fmw-cell);height:var(--fmw-cell);padding:0;border:0;\n  border-radius:calc(var(--fmw-cell) * .2);overflow:hidden;\n  background:color-mix(in srgb,var(--fmw-haze) 60%,var(--fmw-bg));\n  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);\n  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;\n  transition:transform 440ms var(--fmw-spring);\n}\n.maito-facet-memory-wall-cell:hover{transform:translateY(-1px)}\n.maito-facet-memory-wall-cell:active{transform:scale(.95);transition:transform 140ms var(--fmw-feedback)}\n.maito-facet-memory-wall-cell:focus-visible{outline:2px solid var(--fmw-accent);outline-offset:2px}\n\n/* a facet: unlit shade below, lit color in ::before, aurora in ::after */\n.maito-facet-memory-wall-f{position:absolute;inset:0}\n.maito-facet-memory-wall-f::before,.maito-facet-memory-wall-f::after{content:\"\";position:absolute;inset:0;opacity:0}\n.maito-facet-memory-wall-f::before{\n  background:var(--fmw-face);\n  transition:opacity 180ms var(--fmw-feedback) calc((3 - var(--fmw-k)) * 30ms);\n}\n.maito-facet-memory-wall-on::before{opacity:1;transition-delay:130ms}\n.maito-facet-memory-wall-f::after{\n  background:linear-gradient(135deg,var(--fmw-bg) 0%,var(--fmw-haze) 28%,var(--fmw-orchid) 64%,var(--fmw-indigo) 100%);\n  transition:opacity 180ms var(--fmw-feedback);\n}\n.maito-facet-memory-wall-full .maito-facet-memory-wall-f::after{opacity:1;transition:opacity 700ms ease-in-out 160ms}\n\n.maito-facet-memory-wall-f[data-side=\"top\"]{background:var(--fmw-bg);--fmw-face:var(--fmw-orchid);\n  clip-path:polygon(var(--fmw-j) 0,calc(100% - var(--fmw-j)) 0,50% calc(50% - var(--fmw-j)))}\n.maito-facet-memory-wall-f[data-side=\"right\"]{background:var(--fmw-mist);--fmw-face:var(--fmw-accent);\n  clip-path:polygon(100% var(--fmw-j),100% calc(100% - var(--fmw-j)),calc(50% + var(--fmw-j)) 50%)}\n.maito-facet-memory-wall-f[data-side=\"left\"]{background:color-mix(in srgb,var(--fmw-haze) 16%,var(--fmw-bg));--fmw-face:var(--fmw-indigo);\n  clip-path:polygon(0 var(--fmw-j),0 calc(100% - var(--fmw-j)),calc(50% - var(--fmw-j)) 50%)}\n.maito-facet-memory-wall-f[data-side=\"bottom\"]{background:color-mix(in srgb,var(--fmw-haze) 30%,var(--fmw-bg));--fmw-face:color-mix(in srgb,var(--fmw-indigo) 78%,var(--fmw-ink));\n  clip-path:polygon(var(--fmw-j) 100%,calc(100% - var(--fmw-j)) 100%,50% calc(50% + var(--fmw-j)))}\n\n.maito-facet-memory-wall-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-facet-memory-wall-cell,.maito-facet-memory-wall-cell:hover,.maito-facet-memory-wall-cell:active{transition:none;transform:none}\n  .maito-facet-memory-wall-f::before,.maito-facet-memory-wall-f::after,\n  .maito-facet-memory-wall-full .maito-facet-memory-wall-f::after{transition:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "memory",
+    "strength",
+    "facets",
+    "grid",
+    "toggle",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/facet-memory-wall\n\n```tsx\nimport { FacetMemoryWall } from \"@/components/maito/facet-memory-wall/FacetMemoryWall\";\n\n<FacetMemoryWall />\n```\n\nProps:\n\n- `size` (`\"hero\" | \"panel\" | \"mini\"`): Cell size: 56px hero, 40px panel, 24px mini. One of: hero, panel, mini.\n- `memories` (`Memory[]`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/facet-memory-wall",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/facet-memory-wall.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the wall of facet cells alone, restyled light and purple, with a facet pop as the one signature motion.",
+    "api": {
+      "export": "FacetMemoryWall",
+      "files": [
+        "FacetMemoryWall.tsx",
+        "FacetMemoryWall.css"
+      ],
+      "props": {
+        "size": "\"hero\" | \"panel\" | \"mini\"",
+        "memories": "Memory[]"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

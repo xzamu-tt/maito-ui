@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "echo-history",
+  "type": "registry:component",
+  "title": "Echo History",
+  "description": "A version history as concentric rings: press the centre to save a version, press an older ring to roll back.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/echo-history/EchoHistory.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/echo-history/EchoHistory.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport \"./EchoHistory.css\";\nimport \"../maito-tokens.css\";\n\nexport type EchoHistoryProps = {\n  /** Full size or a compact stack with thinner rings. */\n  variant?: \"full\" | \"compact\";\n};\n\nconst P = \"maito-echo-history\";\nconst MAX = 6;\nconst CORE = 34;\nconst STEP = (100 - CORE) / MAX;\nconst VERSIONS = Array.from({ length: MAX }, (_, i) => i + 1);\nconst size = (v: number) => CORE + v * STEP;\n\nexport function EchoHistory({ variant = \"full\" }: EchoHistoryProps) {\n  /* cur = current version, from = the version it came from (drives the fold stagger) */\n  const [{ cur, from }, setHist] = useState({ cur: 4, from: 4 });\n  const [peek, setPeek] = useState<number | null>(null);\n  const [said, setSaid] = useState(\"\");\n\n  const go = (v: number, msg: string) => {\n    setHist((h) => ({ cur: v, from: h.cur }));\n    setPeek(null);\n    setSaid(msg);\n  };\n  const save = () => { if (cur < MAX) go(cur + 1, `Version ${cur + 1} saved`); };\n\n  return (\n    <div className={`${P}${variant === \"compact\" ? ` ${P}-compact` : \"\"}`} role=\"group\" aria-label=\"Version history\">\n      <button\n        type=\"button\"\n        className={`${P}-core`}\n        aria-label=\"Save version\"\n        aria-disabled={cur >= MAX}\n        onClick={save}\n      >\n        <span className={`${P}-num`} aria-hidden=\"true\">\n          <span className={`${P}-roll`} style={{ transform: `translateY(${(-(cur - 1) * 100) / MAX}%)` }}>\n            {VERSIONS.map((v) => <span key={v} className={`${P}-digit`}>{v}</span>)}\n          </span>\n        </span>\n      </button>\n      {VERSIONS.map((v) => {\n        const on = v <= cur;\n        const cls = [`${P}-ring`];\n        if (!on) cls.push(`${P}-off`);\n        if (v === cur) cls.push(`${P}-current`);\n        if (on && peek !== null && v > peek) cls.push(`${P}-dim`);\n        return (\n          <button\n            key={v}\n            type=\"button\"\n            className={cls.join(\" \")}\n            style={{\n              width: `${size(v)}%`,\n              height: `${size(v)}%`,\n              zIndex: MAX - v + 1,\n              /* folded rings hide exactly under the current one, outermost leaves first */\n              transform: on ? undefined : `scale(${size(cur) / size(v)})`,\n              transitionDelay: on ? undefined : `${Math.max(0, from - v) * 40}ms`,\n            }}\n            disabled={!on}\n            aria-label={`Version ${v}`}\n            aria-current={v === cur ? \"true\" : undefined}\n            onClick={() => { if (v < cur) go(v, `Version ${v} restored`); }}\n            onPointerEnter={() => setPeek(v < cur ? v : null)}\n            onPointerLeave={() => setPeek(null)}\n            onFocus={() => setPeek(v < cur ? v : null)}\n            onBlur={() => setPeek(null)}\n          >\n            <span className={`${P}-aurora`} aria-hidden=\"true\" />\n          </button>\n        );\n      })}\n      <span className={`${P}-sr`} aria-live=\"polite\">{said}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/echo-history/EchoHistory.css",
+      "type": "registry:file",
+      "target": "@components/maito/echo-history/EchoHistory.css",
+      "content": ".maito-echo-history {\n  --eh-bg: var(--maito-surface, #ffffff);\n  --eh-ink: var(--maito-ink, #121016);\n  --eh-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --eh-haze: var(--maito-haze, #dccbf8);\n  --eh-accent: var(--maito-accent, #8f3df2);\n  --eh-indigo: var(--maito-indigo, #6b4cf6);\n  --eh-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  width: min(100%, 320px);\n  aspect-ratio: 1;\n  margin: auto;\n  font: inherit;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  color: var(--eh-ink);\n  isolation: isolate;\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-echo-history-compact { width: min(100%, 200px); }\n\n/* rings: stacked discs, one per version, the oldest at the centre */\n.maito-echo-history-ring {\n  position: absolute;\n  inset: 0;\n  margin: auto;\n  padding: 0;\n  border: 1px solid var(--eh-line);\n  border-radius: 999px;\n  background: var(--eh-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);\n  font: inherit;\n  cursor: pointer;\n  /* arrival: a ring springs out of the current one */\n  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-echo-history-ring:hover { border-color: var(--eh-haze); }\n.maito-echo-history-ring:active {\n  transform: scale(0.985);\n  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-echo-history-current { cursor: default; }\n.maito-echo-history-current:hover { border-color: var(--eh-line); }\n.maito-echo-history-current:active { transform: none; }\n.maito-echo-history-dim { opacity: 0.4; }\n/* fold: swell out a little, then collapse under the restored ring */\n.maito-echo-history-off {\n  opacity: 0;\n  pointer-events: none;\n  transition: transform 440ms cubic-bezier(0.5, -0.6, 0.7, 1), opacity 300ms ease-in 140ms;\n}\n\n/* the current version wears the aurora band */\n.maito-echo-history-aurora {\n  position: absolute;\n  inset: 0;\n  border-radius: 999px;\n  background: conic-gradient(from 215deg, var(--eh-bg), var(--eh-haze), var(--eh-orchid), var(--eh-indigo), var(--eh-orchid), var(--eh-haze), var(--eh-bg));\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 700ms ease-in-out;\n}\n.maito-echo-history-current .maito-echo-history-aurora { opacity: 1; }\n\n.maito-echo-history-core {\n  position: absolute;\n  inset: 0;\n  z-index: 10;\n  width: 34%;\n  height: 34%;\n  margin: auto;\n  padding: 0;\n  display: grid;\n  place-items: center;\n  border: 1px solid var(--eh-line);\n  border-radius: 999px;\n  background: var(--eh-bg);\n  color: inherit;\n  font: inherit;\n  font-size: 30px;\n  line-height: 1;\n  font-variant-numeric: tabular-nums;\n  cursor: pointer;\n  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n.maito-echo-history-compact .maito-echo-history-core { font-size: 20px; }\n.maito-echo-history-core::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  border-radius: 999px;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-echo-history-core:hover { transform: translateY(-1px); }\n.maito-echo-history-core:active {\n  transform: scale(0.97);\n  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-echo-history-core:active::before { opacity: 0.35; }\n.maito-echo-history-core[aria-disabled=\"true\"] { cursor: default; }\n.maito-echo-history-core[aria-disabled=\"true\"]:hover,\n.maito-echo-history-core[aria-disabled=\"true\"]:active { transform: none; }\n\n/* the version number rolls */\n.maito-echo-history-num {\n  display: block;\n  height: 1em;\n  overflow: hidden;\n}\n.maito-echo-history-roll {\n  display: block;\n  transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n.maito-echo-history-digit {\n  display: block;\n  height: 1em;\n  text-align: center;\n}\n\n.maito-echo-history-ring:focus-visible,\n.maito-echo-history-core:focus-visible {\n  outline: 2px solid var(--eh-accent);\n  outline-offset: 2px;\n}\n\n.maito-echo-history-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-echo-history-ring,\n  .maito-echo-history-off,\n  .maito-echo-history-aurora,\n  .maito-echo-history-core,\n  .maito-echo-history-core::before,\n  .maito-echo-history-roll { transition: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "undo",
+    "version history",
+    "rings",
+    "rollback"
+  ],
+  "docs": "Live: https://maito.dev/components/echo-history\n\n```tsx\nimport { EchoHistory } from \"@/components/maito/echo-history/EchoHistory\";\n\n<EchoHistory />\n```\n\nProps:\n\n- `variant` (`\"compact\" | \"full\"`): Full rings or a compact stack with thinner rings. One of: full, compact.\n",
+  "meta": {
+    "url": "https://maito.dev/components/echo-history",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/echo-history.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single ring stack with a centre save button, in the light purple base style with a fold-back rollback motion.",
+    "api": {
+      "export": "EchoHistory",
+      "files": [
+        "EchoHistory.tsx",
+        "EchoHistory.css"
+      ],
+      "props": {
+        "variant": "\"compact\" | \"full\""
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

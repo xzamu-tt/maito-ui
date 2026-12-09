@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tower-stepper",
+  "type": "registry:component",
+  "title": "Tower Stepper",
+  "description": "A vertical step indicator for React: one pill floor per step, a new floor lands when a step is finished, and an aurora ring marks the current one.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/tower-stepper/TowerStepper.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/tower-stepper/TowerStepper.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./TowerStepper.css\";\nimport \"../maito-tokens.css\";\n\ntype Vars = CSSProperties & Record<`--${string}`, string>;\n\nexport interface TowerStepperProps {\n  /** number of floors */\n  steps?: number;\n  /** current step, 1-based; floors up to it are built */\n  step?: number;\n  /** comma-separated step names */\n  labels?: string;\n  /** each increase completes the current step */\n  advance?: number;\n  onStepChange?: (step: number) => void;\n}\n\nconst TAPER = 0.9;\nconst cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(\" \");\n\nexport function TowerStepper({\n  steps: rawSteps = 5,\n  step: rawStep = 3,\n  labels = \"Account, Details, Shipping, Payment, Review, Confirm, Receipt\",\n  advance = 0,\n  onStepChange,\n}: TowerStepperProps) {\n  const steps = Math.max(2, Math.min(9, Math.round(rawSteps)));\n  const start = Math.max(1, Math.min(steps, Math.round(rawStep)));\n  const names = labels.split(\",\").map(t => t.trim()).filter(Boolean);\n  const name = (i: number) => names[i] ?? `Step ${i + 1}`;\n\n  const [cur, setCur] = useState(start);\n  const [built, setBuilt] = useState(start);\n  const [done, setDone] = useState(false);\n  // floors laid by \"advance\"; they keep the class so a landing is never cut short\n  const [laid, setLaid] = useState<number[]>([]);\n  const [nudge, setNudge] = useState({ i: -1, k: 0 });\n  const [say, setSay] = useState(\"\");\n\n  const go = (s: number) => {\n    setCur(s);\n    if (s > built) { setBuilt(s); setLaid(l => [...l, s - 1]); }\n    setSay(`Step ${s} of ${steps}, ${name(s - 1)}`);\n    onStepChange?.(s);\n  };\n\n  const [prev, setPrev] = useState({ steps, start });\n  if (prev.steps !== steps || prev.start !== start) {\n    setPrev({ steps, start });\n    setCur(start); setBuilt(start); setDone(false); setLaid([]);\n  }\n\n  const seen = useRef(advance);\n  useEffect(() => {\n    if (advance <= seen.current) { seen.current = advance; return; }\n    seen.current = advance;\n    if (done) return;\n    if (cur < steps) go(cur + 1);\n    else { setDone(true); setSay(`All ${steps} steps done`); }\n  }, [advance]);\n\n  const btns = useRef<(HTMLButtonElement | null)[]>([]);\n  const pick = (s: number, focus = false) => {\n    if (s < 1 || s > built) return;\n    if (s !== cur) go(s);\n    if (focus) btns.current[s - 1]?.focus();\n  };\n  const onKey = (e: KeyboardEvent) => {\n    const to = ({ ArrowUp: cur + 1, ArrowRight: cur + 1, ArrowDown: cur - 1, ArrowLeft: cur - 1, Home: 1, End: built } as Record<string, number>)[e.key];\n    if (to === undefined) return;\n    e.preventDefault();\n    pick(Math.max(1, Math.min(built, to)), true);\n  };\n\n  return (\n    <div className=\"maito-tower-stepper\">\n      <ol className=\"maito-tower-stepper-list\" aria-label=\"Steps\" onKeyDown={onKey}>\n        {Array.from({ length: steps }, (_, i) => {\n          const off = i >= built;\n          const now = i === cur - 1;\n          const lit = done || now;\n          const state = done || i < cur - 1 ? \"done\" : now ? \"current\" : \"not started\";\n          return (\n            <li\n              key={i}\n              className={cx(\n                \"maito-tower-stepper-row\",\n                lit && \"maito-tower-stepper-lit\",\n                laid.includes(i) && \"maito-tower-stepper-land\",\n              )}\n              style={{ \"--tws-w\": `${(100 * TAPER ** i).toFixed(1)}%`, \"--tws-d\": `${done ? i * 40 : 0}ms` } as Vars}\n            >\n              <button\n                ref={el => { btns.current[i] = el; }}\n                type=\"button\"\n                className={cx(\n                  \"maito-tower-stepper-btn\",\n                  off && \"maito-tower-stepper-off\",\n                  nudge.i === i && (nudge.k % 2 ? \"maito-tower-stepper-nudge-a\" : \"maito-tower-stepper-nudge-b\"),\n                )}\n                tabIndex={now ? 0 : -1}\n                aria-current={now ? \"step\" : undefined}\n                aria-disabled={off || undefined}\n                aria-label={`${name(i)}, ${state}`}\n                onClick={() => (off ? setNudge(n => ({ i, k: n.k + 1 })) : pick(i + 1))}\n              >\n                <span className=\"maito-tower-stepper-name\">{name(i)}</span>\n              </button>\n            </li>\n          );\n        })}\n      </ol>\n      <span className=\"maito-tower-stepper-sr\" aria-live=\"polite\">{say}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/tower-stepper/TowerStepper.css",
+      "type": "registry:file",
+      "target": "@components/maito/tower-stepper/TowerStepper.css",
+      "content": ".maito-tower-stepper {\n  --tws-bg: var(--maito-surface, #ffffff);\n  --tws-ink: var(--maito-ink, #121016);\n  --tws-ink-2: var(--maito-ink-2, #6e6880);\n  --tws-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --tws-haze: var(--maito-haze, #dccbf8);\n  --tws-accent: var(--maito-accent, #8f3df2);\n  --tws-indigo: var(--maito-indigo, #6b4cf6);\n  --tws-orchid: var(--maito-orchid, #b25cf0);\n  --tws-aurora: linear-gradient(100deg, var(--tws-bg), var(--tws-haze) 28%, var(--tws-orchid) 64%, var(--tws-indigo));\n  --tws-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --tws-snap: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 260px;\n  padding: 0 8px;\n  color: var(--tws-ink);\n  font-family: inherit;\n  font-weight: 500;\n  letter-spacing: -.01em;\n  -webkit-tap-highlight-color: transparent;\n}\n\n.maito-tower-stepper-list {\n  display: flex;\n  flex-direction: column-reverse;\n  align-items: center;\n  gap: 6px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.maito-tower-stepper-row {\n  position: relative;\n  width: var(--tws-w);\n  transform-origin: 50% 100%;\n}\n/* soft aurora glow under the lit floor */\n.maito-tower-stepper-row::before {\n  content: \"\";\n  position: absolute;\n  inset: 10px 12% -3px;\n  border-radius: 999px;\n  background: var(--tws-aurora);\n  filter: blur(10px);\n  opacity: 0;\n  transition: opacity 600ms ease-in-out var(--tws-d);\n  pointer-events: none;\n}\n.maito-tower-stepper-lit::before { opacity: .5; }\n\n/* signature: a new floor lifts, drops, squashes on the stack and settles */\n.maito-tower-stepper-land { animation: maito-tower-stepper-land 520ms var(--tws-snap) both; }\n@keyframes maito-tower-stepper-land {\n  0% { opacity: 0; transform: translateY(-12px) scale(.9); }\n  22% { opacity: 1; transform: translateY(-18px) scale(.96, 1.04); }\n  56% { transform: translateY(2px) scale(1.05, .86); }\n  78% { transform: translateY(-1.5px) scale(.985, 1.03); }\n  100% { opacity: 1; transform: none; }\n}\n\n.maito-tower-stepper-btn {\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  width: 100%;\n  height: 40px;\n  margin: 0;\n  padding: 0 14px;\n  border: 1px solid var(--tws-line);\n  border-radius: 999px;\n  background: var(--tws-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  color: inherit;\n  font: inherit;\n  font-size: 14px;\n  letter-spacing: inherit;\n  cursor: pointer;\n  outline: none;\n  transition: transform 380ms var(--tws-spring);\n}\n/* aurora ring, only on the lit floor */\n.maito-tower-stepper-btn::before {\n  content: \"\";\n  position: absolute;\n  inset: -1px;\n  padding: 2px;\n  border-radius: inherit;\n  background: var(--tws-aurora);\n  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);\n  -webkit-mask-composite: xor;\n  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);\n  opacity: 0;\n  transition: opacity 200ms var(--tws-snap) var(--tws-d);\n  pointer-events: none;\n}\n.maito-tower-stepper-lit .maito-tower-stepper-btn::before { opacity: 1; }\n.maito-tower-stepper-lit .maito-tower-stepper-btn { font-weight: 600; }\n\n.maito-tower-stepper-btn:hover { transform: translateY(-1px); }\n.maito-tower-stepper-btn:active {\n  transform: scale(.97);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .12), 0 3px 8px -4px rgba(59, 36, 102, .22);\n  transition-duration: 120ms;\n  transition-timing-function: var(--tws-snap);\n}\n.maito-tower-stepper-btn:focus-visible {\n  outline: 2px solid var(--tws-accent);\n  outline-offset: 3px;\n}\n\n.maito-tower-stepper-off {\n  background: transparent;\n  box-shadow: none;\n  color: var(--tws-ink-2);\n  cursor: default;\n}\n.maito-tower-stepper-off:hover,\n.maito-tower-stepper-off:active { transform: none; box-shadow: none; }\n.maito-tower-stepper-off .maito-tower-stepper-name { opacity: .6; }\n\n.maito-tower-stepper-nudge-a { animation: maito-tower-stepper-nudge-a 200ms var(--tws-snap); }\n.maito-tower-stepper-nudge-b { animation: maito-tower-stepper-nudge-b 200ms var(--tws-snap); }\n@keyframes maito-tower-stepper-nudge-a {\n  30% { transform: translateX(-3px); }\n  65% { transform: translateX(2px); }\n}\n@keyframes maito-tower-stepper-nudge-b {\n  30% { transform: translateX(-3px); }\n  65% { transform: translateX(2px); }\n}\n\n.maito-tower-stepper-name {\n  position: relative;\n  display: block;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.maito-tower-stepper-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-tower-stepper-row::before,\n  .maito-tower-stepper-btn,\n  .maito-tower-stepper-btn::before { transition: none; }\n  .maito-tower-stepper-land,\n  .maito-tower-stepper-nudge-a,\n  .maito-tower-stepper-nudge-b { animation: none; }\n  .maito-tower-stepper-btn:hover,\n  .maito-tower-stepper-btn:active { transform: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "steps",
+    "progress",
+    "stepper",
+    "onboarding",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/tower-stepper\n\n```tsx\nimport { TowerStepper } from \"@/components/maito/tower-stepper/TowerStepper\";\n\n<TowerStepper />\n```\n\nProps:\n\n- `steps` (`number`): How many floors the tower has. From 3 to 7.\n- `step` (`number`): The step you are on; floors up to it are built. From 1 to 7.\n- `labels` (`string`): Step names, separated by commas. Up to 80 characters.\n- `advance` (`number`): Finish the current step and land the next floor. A counter. Each increase runs the action once.\n- `onStepChange` (`(step: number) => void`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/tower-stepper",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/tower-stepper.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the tower alone: a stack of tapering pill floors in the light purple base style, with a new landing motion for each built floor.",
+    "api": {
+      "export": "TowerStepper",
+      "files": [
+        "TowerStepper.tsx",
+        "TowerStepper.css"
+      ],
+      "props": {
+        "steps": "number",
+        "step": "number",
+        "labels": "string",
+        "advance": "number",
+        "onStepChange": "(step: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

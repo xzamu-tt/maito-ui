@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "crayon-correction",
+  "type": "registry:component",
+  "title": "Crayon Correction",
+  "description": "A corrected-value figure for React: press it and the old number steps back, gets struck through and the new number springs in.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/crayon-correction/CrayonCorrection.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/crayon-correction/CrayonCorrection.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport \"./CrayonCorrection.css\";\nimport \"../maito-tokens.css\";\n\nexport type CrayonCorrectionProps = {\n  /** The current value. Changing it strikes the old one and writes this in. */\n  value?: number;\n  /** Text before each number, such as a currency sign. */\n  prefix?: string;\n  /** Counter: each increase makes one correction. */\n  change?: number;\n  /** Custom number format. Overrides prefix. */\n  format?: (value: number) => string;\n  /** Called with the new current value after a correction. */\n  onChange?: (value: number) => void;\n  ariaLabel?: string;\n  className?: string;\n};\n\ntype Entry = { id: number; v: number };\n\nconst P = \"maito-crayon-correction-\";\nconst CH = 0.62; // advance of one tabular glyph, in em\nconst OLD = 0.5; // scale of the struck value\nconst GAP = 0.3;\n\nconst stepOf = (v: number) => Math.max(1, Math.round(Math.abs(v) * 0.14));\nconst nextOf = (v: number) => (v - stepOf(v) >= 1 ? v - stepOf(v) : v + stepOf(v));\nconst r3 = (n: number) => Math.round(n * 1000) / 1000;\n\nexport function CrayonCorrection({\n  value = 22,\n  prefix = \"$\",\n  change = 0,\n  format,\n  onChange,\n  ariaLabel = \"Value correction\",\n  className,\n}: CrayonCorrectionProps) {\n  const [entries, setEntries] = useState<Entry[]>(() => [\n    { id: 0, v: value + stepOf(value) },\n    { id: 1, v: value },\n  ]);\n  const [say, setSay] = useState(\"\");\n  const nextId = useRef(2);\n  const seen = useRef({ value, change });\n  const fmt = (v: number) => (format ? format(v) : `${prefix}${v}`).replace(/-/g, \"−\");\n\n  const now = entries[entries.length - 1];\n  const old = entries[entries.length - 2];\n\n  const push = (v: number) => {\n    if (v === now.v) return;\n    setEntries([...entries, { id: nextId.current++, v }].slice(-3));\n    setSay(`${fmt(v)}, was ${fmt(now.v)}`);\n    onChange?.(v);\n  };\n\n  useEffect(() => {\n    const s = seen.current;\n    if (value !== s.value) { s.value = value; push(value); }\n  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  useEffect(() => {\n    const s = seen.current;\n    if (change !== s.change) { s.change = change; push(nextOf(now.v)); }\n  }, [change]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  /* layout in em: struck value on the left at half size, current value on the right */\n  const oldW = fmt(old.v).length * CH * OLD;\n  const nowX = oldW + GAP;\n  const width = nowX + fmt(now.v).length * CH;\n\n  return (\n    <span className={[`${P}root`, className].filter(Boolean).join(\" \")} role=\"group\" aria-label={ariaLabel}>\n      <button type=\"button\" className={`${P}button`} onClick={() => push(nextOf(now.v))}>\n        <span className={`${P}sr`}>\n          {fmt(now.v)}, was {fmt(old.v)}\n        </span>\n        <span className={`${P}figure`} style={{ width: `${r3(width)}em` }} aria-hidden=\"true\">\n          {entries.map((e) => {\n            const role = e === now ? \"now\" : e === old ? \"old\" : \"gone\";\n            const x = role === \"now\" ? nowX : role === \"old\" ? 0 : -0.25;\n            const s = role === \"now\" ? 1 : role === \"old\" ? OLD : OLD * 0.8;\n            return (\n              <span\n                key={e.id}\n                className={`${P}entry`}\n                data-role={role}\n                data-fresh={e.id > 1 || undefined}\n                data-nudge={e.id > 0 || undefined}\n                style={{ transform: `translate(${r3(x)}em,0) scale(${s})` } as CSSProperties}\n              >\n                <span className={`${P}shift`}>\n                  <span className={`${P}num`}>{fmt(e.v)}</span>\n                  <span className={`${P}strike`} />\n                </span>\n              </span>\n            );\n          })}\n        </span>\n      </button>\n      <span className={`${P}sr`} aria-live=\"polite\">\n        {say}\n      </span>\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "components/crayon-correction/CrayonCorrection.css",
+      "type": "registry:file",
+      "target": "@components/maito/crayon-correction/CrayonCorrection.css",
+      "content": ".maito-crayon-correction-root{\n  --crc-bg:var(--maito-surface,#ffffff);\n  --crc-ink:var(--maito-ink,#121016);\n  --crc-line:var(--maito-line,rgba(18,16,22,.08));\n  --crc-haze:var(--maito-haze,#dccbf8);\n  --crc-accent:var(--maito-accent,#8f3df2);\n  --crc-indigo:var(--maito-indigo,#6b4cf6);\n  --crc-orchid:var(--maito-orchid,#b25cf0);\n  --crc-spring:cubic-bezier(.34,1.56,.64,1);\n  --crc-feedback:cubic-bezier(.22,1,.36,1);\n  position:relative;display:inline-block;max-width:100%;\n  font-size:56px;line-height:1;color:var(--crc-ink);\n}\n.maito-crayon-correction-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}\n\n/* the surface: hover whispers, press commits, release springs back */\n.maito-crayon-correction-button{\n  position:relative;display:block;max-width:100%;margin:0;padding:.36em .5em;\n  font:inherit;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:inherit;\n  background:var(--crc-bg);border:1px solid var(--crc-line);border-radius:16px;\n  box-shadow:0 1px 2px rgba(59,36,102,.08);\n  cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;\n  transition:transform 440ms var(--crc-spring);\n}\n.maito-crayon-correction-button::before{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;pointer-events:none;\n  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);\n  transition:opacity 160ms var(--crc-feedback);\n}\n.maito-crayon-correction-button:active{transform:scale(.97);transition:transform 140ms var(--crc-feedback)}\n.maito-crayon-correction-button:active::before{opacity:.35}\n.maito-crayon-correction-button:focus-visible{outline:2px solid var(--crc-accent);outline-offset:3px}\n\n.maito-crayon-correction-figure{position:relative;display:block;height:1em;max-width:100%}\n\n/* each value keeps its node; a role change moves it from wherever it is */\n.maito-crayon-correction-entry{\n  position:absolute;left:0;bottom:0;transform-origin:0 79%;white-space:nowrap;\n  transition:transform 620ms ease-in-out,opacity 180ms var(--crc-feedback);\n}\n.maito-crayon-correction-entry[data-role=\"gone\"]{opacity:0;pointer-events:none}\n.maito-crayon-correction-shift{position:relative;display:block}\n.maito-crayon-correction-num{display:block;transition:opacity 620ms ease-in-out}\n.maito-crayon-correction-entry:not([data-role=\"now\"]) .maito-crayon-correction-num{opacity:.5}\n\n/* anticipation: the value leans right before it steps back to the left */\n.maito-crayon-correction-entry[data-role=\"old\"][data-nudge] .maito-crayon-correction-shift{\n  animation:maito-crayon-correction-nudge 620ms ease-in-out;\n}\n/* arrival: the corrected value springs up into place */\n.maito-crayon-correction-entry[data-fresh] .maito-crayon-correction-num{\n  animation:maito-crayon-correction-arrive 480ms var(--crc-spring) 160ms backwards;\n}\n\n/* the strike: drawn in aurora with a spring overshoot, then it rests as plain accent */\n.maito-crayon-correction-strike{\n  position:absolute;left:-7%;right:-7%;top:50%;height:.12em;margin-top:-.06em;border-radius:999px;\n  background:linear-gradient(90deg,var(--crc-bg),var(--crc-haze) 22%,var(--crc-orchid) 60%,var(--crc-indigo));\n  transform-origin:0 50%;transform:rotate(-7deg) scaleX(0);\n}\n.maito-crayon-correction-strike::after{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;background:var(--crc-accent);opacity:0;\n}\n.maito-crayon-correction-entry:not([data-role=\"now\"]) .maito-crayon-correction-strike{\n  transform:rotate(-7deg) scaleX(1);\n  transition:transform 500ms var(--crc-spring) 300ms;\n}\n.maito-crayon-correction-entry:not([data-role=\"now\"]) .maito-crayon-correction-strike::after{\n  opacity:1;transition:opacity 800ms ease-in-out 820ms;\n}\n\n@keyframes maito-crayon-correction-nudge{\n  0%{transform:translateX(0)}\n  22%{transform:translateX(.07em)}\n  100%{transform:translateX(0)}\n}\n@keyframes maito-crayon-correction-arrive{\n  from{transform:translateY(.38em) scale(.86);opacity:0}\n}\n\n@media (hover:hover){\n  .maito-crayon-correction-button:hover:not(:active){transform:translateY(-1px)}\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-crayon-correction-button,\n  .maito-crayon-correction-button::before,\n  .maito-crayon-correction-entry,\n  .maito-crayon-correction-num,\n  .maito-crayon-correction-entry:not([data-role=\"now\"]) .maito-crayon-correction-strike,\n  .maito-crayon-correction-entry:not([data-role=\"now\"]) .maito-crayon-correction-strike::after{transition:none}\n  .maito-crayon-correction-entry[data-role=\"old\"][data-nudge] .maito-crayon-correction-shift,\n  .maito-crayon-correction-entry[data-fresh] .maito-crayon-correction-num{animation:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "number",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/crayon-correction\n\n```tsx\nimport { CrayonCorrection } from \"@/components/maito/crayon-correction/CrayonCorrection\";\n\n<CrayonCorrection />\n```\n\nProps:\n\n- `value` (`number`): The current number. Changing it strikes the old one. From 1 to 99.\n- `prefix` (`string`): Text before each number, such as a currency sign. Up to 3 characters.\n- `change` (`number`): Make one more correction. A counter. Each increase runs the action once.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `format` (`(value: number) => string`): Custom number format. Overrides prefix.\n- `onChange` (`(value: number) => void`): Called with the new current value after a correction.\n",
+  "meta": {
+    "url": "https://maito.dev/components/crayon-correction",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/crayon-correction.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one pressable figure: the old value is struck in aurora and the corrected value springs in.",
+    "api": {
+      "export": "CrayonCorrection",
+      "files": [
+        "CrayonCorrection.tsx",
+        "CrayonCorrection.css"
+      ],
+      "props": {
+        "value": "number",
+        "prefix": "string",
+        "change": "number",
+        "ariaLabel": "string",
+        "className": "string",
+        "format": "(value: number) => string",
+        "onChange": "(value: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

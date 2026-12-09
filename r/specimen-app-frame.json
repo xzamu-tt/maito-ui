@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "specimen-app-frame",
+  "type": "registry:component",
+  "title": "Access Thread",
+  "description": "An access switch for React: a thread ties a label to a round node, and pressing cuts it loose or ties it again.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/specimen-app-frame/SpecimenAppFrame.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/specimen-app-frame/SpecimenAppFrame.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport \"./SpecimenAppFrame.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-specimen-app-frame-\";\n\nexport type SpecimenAppFrameProps = {\n  /** What the thread gives access to. */\n  title?: string;\n  /** Raise by one to cut the thread. */\n  revoke?: number;\n  /** Raise by one to tie the thread again. */\n  grant?: number;\n};\n\nexport function SpecimenAppFrame({ title = \"Calendar\", revoke = 0, grant = 0 }: SpecimenAppFrameProps) {\n  const [on, setOn] = useState(true);\n  const [held, setHeld] = useState(false);\n  const [live, setLive] = useState(\"\");\n\n  const set = (next: boolean) => {\n    setOn(next);\n    setLive(`${title} access ${next ? \"restored\" : \"removed\"}.`);\n  };\n\n  const r0 = useRef(revoke);\n  useEffect(() => {\n    if (revoke === r0.current) return;\n    r0.current = revoke;\n    set(false);\n  }, [revoke]);\n  const g0 = useRef(grant);\n  useEffect(() => {\n    if (grant === g0.current) return;\n    g0.current = grant;\n    set(true);\n  }, [grant]);\n\n  const release = () => setHeld(false);\n\n  return (\n    <div className={`${P}root`}>\n      <button\n        type=\"button\"\n        role=\"switch\"\n        aria-checked={on}\n        aria-label={`${title} access`}\n        className={`${P}tie ${P}${on ? \"on\" : \"off\"}${held ? ` ${P}held` : \"\"}`}\n        onClick={() => set(!on)}\n        onPointerDown={() => setHeld(true)}\n        onPointerUp={release}\n        onPointerLeave={release}\n        onPointerCancel={release}\n        onKeyDown={e => { if ((e.key === \" \" || e.key === \"Enter\") && !e.repeat) setHeld(true); }}\n        onKeyUp={release}\n        onBlur={release}\n      >\n        <span className={`${P}text`} aria-hidden=\"true\">\n          <span className={`${P}label`}>{title}</span>\n          <span className={`${P}state`}>\n            <span className={`${P}word ${P}word-on`}>Allowed</span>\n            <span className={`${P}word ${P}word-off`}>Removed</span>\n          </span>\n        </span>\n        <svg className={`${P}thread`} width=\"96\" height=\"40\" viewBox=\"0 0 96 40\" fill=\"none\" aria-hidden=\"true\">\n          <circle className={`${P}pin`} cx=\"3\" cy=\"20\" r=\"3\" />\n          <g className={`${P}sag`}>\n            <path className={`${P}half ${P}half-a`} d=\"M3 20Q26 26 49 26\" />\n            <path className={`${P}half ${P}half-b`} d=\"M49 26Q73 26 96 20\" />\n          </g>\n        </svg>\n        <span className={`${P}node`}>\n          <span className={`${P}aura`} />\n        </span>\n      </button>\n      <p className={`${P}sr`} aria-live=\"polite\">{live}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/specimen-app-frame/SpecimenAppFrame.css",
+      "type": "registry:file",
+      "target": "@components/maito/specimen-app-frame/SpecimenAppFrame.css",
+      "content": ".maito-specimen-app-frame-root {\n  --saf-bg: var(--maito-surface, #ffffff);\n  --saf-ink: var(--maito-ink, #121016);\n  --saf-ink-2: var(--maito-ink-2, #6e6880);\n  --saf-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --saf-haze: var(--maito-haze, #dccbf8);\n  --saf-accent: var(--maito-accent, #8f3df2);\n  --saf-indigo: var(--maito-indigo, #6b4cf6);\n  --saf-orchid: var(--maito-orchid, #b25cf0);\n  --saf-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --saf-snap: cubic-bezier(.22, 1, .36, 1);\n  --saf-x: 0px;\n  --saf-y: 0px;\n  --saf-s: 1;\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 100%;\n  height: 100%;\n  min-height: 240px;\n  box-sizing: border-box;\n  padding: 16px;\n  background: var(--saf-bg);\n  color: var(--saf-ink);\n  font: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n}\n\n.maito-specimen-app-frame-tie {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-height: 104px;\n  margin: 0;\n  padding: 0 20px;\n  border: 0;\n  border-radius: 16px;\n  background: none;\n  color: inherit;\n  font: inherit;\n  letter-spacing: inherit;\n  cursor: pointer;\n  touch-action: manipulation;\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-specimen-app-frame-tie:focus-visible {\n  outline: 2px solid var(--saf-accent);\n  outline-offset: 2px;\n}\n\n/* label + state word */\n.maito-specimen-app-frame-text {\n  display: grid;\n  gap: 2px;\n  text-align: right;\n  line-height: 1.25;\n}\n.maito-specimen-app-frame-label {\n  font-size: 15px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n.maito-specimen-app-frame-state {\n  display: grid;\n  font-size: 13px;\n  color: var(--saf-ink-2);\n}\n.maito-specimen-app-frame-word {\n  grid-area: 1 / 1;\n  transition: opacity 180ms var(--saf-snap), transform 180ms var(--saf-snap);\n}\n.maito-specimen-app-frame-on .maito-specimen-app-frame-word-off { opacity: 0; transform: translateY(5px); }\n.maito-specimen-app-frame-off .maito-specimen-app-frame-word-on { opacity: 0; transform: translateY(-5px); }\n.maito-specimen-app-frame-on .maito-specimen-app-frame-word-on,\n.maito-specimen-app-frame-off .maito-specimen-app-frame-word-off { transition-delay: 60ms; }\n\n/* thread: sags at rest, pulls taut while held, halves swing loose when cut */\n.maito-specimen-app-frame-thread {\n  flex: none;\n  overflow: visible;\n  margin-right: -10px;\n}\n.maito-specimen-app-frame-pin { fill: var(--saf-ink); }\n.maito-specimen-app-frame-sag {\n  transform-origin: 3px 20px;\n  transition: transform 460ms var(--saf-spring);\n}\n.maito-specimen-app-frame-on.maito-specimen-app-frame-held .maito-specimen-app-frame-sag {\n  transform: scale(1.03, .12);\n  transition: transform 160ms var(--saf-snap);\n}\n.maito-specimen-app-frame-half {\n  stroke: var(--saf-ink);\n  stroke-width: 1.5;\n  stroke-linecap: round;\n  transition: transform 520ms var(--saf-spring), opacity 200ms var(--saf-snap);\n}\n.maito-specimen-app-frame-half-a { transform-origin: 3px 20px; }\n.maito-specimen-app-frame-half-b { transform-origin: 96px 20px; transition-delay: 40ms; }\n.maito-specimen-app-frame-off .maito-specimen-app-frame-half { opacity: .35; }\n.maito-specimen-app-frame-off .maito-specimen-app-frame-half-a { transform: rotate(62deg); }\n.maito-specimen-app-frame-off .maito-specimen-app-frame-half-b { transform: translateX(4px) rotate(-56deg); }\n\n/* node: aurora only while access is tied */\n.maito-specimen-app-frame-node {\n  position: relative;\n  flex: none;\n  width: 44px;\n  height: 44px;\n  border-radius: 999px;\n  background: var(--saf-bg);\n  box-shadow: inset 0 0 0 1px var(--saf-line);\n  transform: translate(var(--saf-x), var(--saf-y)) scale(var(--saf-s));\n  transition: transform 460ms var(--saf-spring);\n}\n.maito-specimen-app-frame-node::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  transition: opacity 160ms var(--saf-snap);\n}\n.maito-specimen-app-frame-aura {\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  background: linear-gradient(135deg, var(--saf-bg) 0%, var(--saf-haze) 30%, var(--saf-orchid) 68%, var(--saf-indigo) 100%);\n  transition: opacity 200ms var(--saf-snap), transform 460ms var(--saf-spring);\n}\n.maito-specimen-app-frame-aura::after {\n  content: \"\";\n  position: absolute;\n  inset: 17px;\n  border-radius: inherit;\n  background: var(--saf-bg);\n}\n.maito-specimen-app-frame-on .maito-specimen-app-frame-aura { transition-delay: 110ms; }\n.maito-specimen-app-frame-off .maito-specimen-app-frame-aura { opacity: 0; transform: scale(.55); }\n.maito-specimen-app-frame-off .maito-specimen-app-frame-node { --saf-x: 4px; }\n\n@media (hover: hover) {\n  .maito-specimen-app-frame-tie:hover .maito-specimen-app-frame-node { --saf-y: -1px; }\n}\n.maito-specimen-app-frame-held .maito-specimen-app-frame-node {\n  --saf-y: 0px;\n  --saf-s: .97;\n  transition: transform 160ms var(--saf-snap);\n}\n.maito-specimen-app-frame-on.maito-specimen-app-frame-held .maito-specimen-app-frame-node { --saf-x: 3px; }\n.maito-specimen-app-frame-off.maito-specimen-app-frame-held .maito-specimen-app-frame-node { --saf-x: 1px; }\n.maito-specimen-app-frame-held .maito-specimen-app-frame-node::before { opacity: .45; }\n\n.maito-specimen-app-frame-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-specimen-app-frame-word,\n  .maito-specimen-app-frame-sag,\n  .maito-specimen-app-frame-half,\n  .maito-specimen-app-frame-node,\n  .maito-specimen-app-frame-node::before,\n  .maito-specimen-app-frame-aura {\n    transition: none !important;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "permissions",
+    "switch",
+    "toggle",
+    "svg"
+  ],
+  "docs": "Live: https://maito.dev/components/specimen-app-frame\n\n```tsx\nimport { SpecimenAppFrame } from \"@/components/maito/specimen-app-frame/SpecimenAppFrame\";\n\n<SpecimenAppFrame />\n```\n\nProps:\n\n- `title` (`string`): What the thread gives access to. Up to 20 characters.\n- `revoke` (`number`): Cuts the thread. A counter. Each increase runs the action once.\n- `grant` (`number`): Ties the thread again. A counter. Each increase runs the action once.\n",
+  "meta": {
+    "url": "https://maito.dev/components/specimen-app-frame",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/specimen-app-frame.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single access switch: one thread you cut or tie again, in the light purple base style.",
+    "api": {
+      "export": "SpecimenAppFrame",
+      "files": [
+        "SpecimenAppFrame.tsx",
+        "SpecimenAppFrame.css"
+      ],
+      "props": {
+        "title": "string",
+        "revoke": "number",
+        "grant": "number"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pace-streaks",
+  "type": "registry:component",
+  "title": "Pace Streaks",
+  "description": "A rate meter for React where speed streaks trail a dot: more and longer streaks for a faster pace, aurora once the pace is on target.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/pace-streaks/PaceStreaks.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/pace-streaks/PaceStreaks.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type KeyboardEvent } from \"react\";\nimport \"./PaceStreaks.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-pace-streaks\";\n\nexport type PaceStreaksProps = {\n  /** Current rate. */\n  pace?: number;\n  /** Rate that counts as on target; from there the streaks turn aurora. */\n  target?: number;\n  /** Rate that gives full-length streaks. */\n  max?: number;\n  /** Unit after the number. */\n  unit?: string;\n  ariaLabel?: string;\n  className?: string;\n};\n\nconst N = 7;\nconst RANK = [5, 3, 1, 0, 2, 4, 6]; // middle streaks appear first\nconst JITTER = Array.from({ length: N }, (_, i) => 0.72 + 0.28 * Math.cos(i * 2.1));\nconst K = 170; // spring stiffness\nconst C = 16; // spring damping: one small overshoot, then rest\n\nconst lenFor = (pace: number, max: number) => (pace <= 0 ? 0 : 0.18 + 0.82 * Math.min(1, pace / max));\nconst countFor = (pace: number, max: number) => (pace <= 0 ? 0 : Math.max(2, Math.min(N, Math.round(2 + (5 * pace) / max))));\nconst wantFor = (i: number, pace: number, max: number) => (RANK[i] < countFor(pace, max) ? lenFor(pace, max) * JITTER[i] : 0);\nconst streakStyle = (i: number, len: number) => ({\n  transform: `translateY(${(i - 3) * 1.5}px) rotate(${((3 - i) * 3).toFixed(1)}deg) scaleX(${Math.max(0, len).toFixed(4)})`,\n  opacity: Math.min(1, Math.max(0, len) * 10).toFixed(3),\n});\n\nexport function PaceStreaks({\n  pace = 110,\n  target = 140,\n  max = 220,\n  unit = \"/min\",\n  ariaLabel = \"Current pace\",\n  className = \"\",\n}: PaceStreaksProps) {\n  const value = Math.max(0, Math.round(pace));\n  const top = Math.max(1, max);\n  const hot = value > 0 && value >= target;\n  const [live, setLive] = useState(\"\");\n\n  /* first paint is the rest state; after that only the frame loop writes these nodes */\n  const first = useRef({ value, top }).current;\n  const streakEls = useRef<(HTMLSpanElement | null)[]>([]);\n  const headEl = useRef<HTMLSpanElement>(null);\n  const numEl = useRef<HTMLSpanElement>(null);\n  const anim = useRef({\n    len: JITTER.map((_, i) => wantFor(i, first.value, first.top)),\n    vel: JITTER.map(() => 0),\n    wait: JITTER.map(() => 0),\n    head: 0,\n    headVel: 0,\n    shown: first.value,\n    goal: first.value,\n    top: first.top,\n    raf: 0,\n    last: 0,\n  });\n\n  const write = () => {\n    const a = anim.current;\n    streakEls.current.forEach((el, i) => {\n      if (!el) return;\n      const s = streakStyle(i, a.len[i]);\n      el.style.transform = s.transform;\n      el.style.opacity = s.opacity;\n    });\n    if (headEl.current) headEl.current.style.transform = `translateX(${a.head.toFixed(2)}px)`;\n    if (numEl.current) numEl.current.textContent = String(Math.round(a.shown));\n  };\n\n  /* advances every spring; returns true while anything still moves */\n  const step = (dt: number) => {\n    const a = anim.current, s = dt / 1000;\n    let moving = false;\n    for (let i = 0; i < N; i++) {\n      if (a.wait[i] > 0) {\n        a.wait[i] -= dt;\n        moving = true;\n        continue;\n      }\n      const want = wantFor(i, a.goal, a.top);\n      a.vel[i] += (-K * (a.len[i] - want) - C * a.vel[i]) * s;\n      a.len[i] += a.vel[i] * s;\n      if (Math.abs(a.len[i] - want) < 0.001 && Math.abs(a.vel[i]) < 0.01) (a.len[i] = want), (a.vel[i] = 0);\n      else moving = true;\n    }\n    a.headVel += (-220 * a.head - 15 * a.headVel) * s;\n    a.head += a.headVel * s;\n    if (Math.abs(a.head) < 0.02 && Math.abs(a.headVel) < 0.5) (a.head = 0), (a.headVel = 0);\n    else moving = true;\n    a.shown += (a.goal - a.shown) * (1 - Math.exp(-dt / 170));\n    if (Math.abs(a.goal - a.shown) < 0.5) a.shown = a.goal;\n    else moving = true;\n    return moving;\n  };\n\n  const run = () => {\n    const a = anim.current;\n    if (matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      cancelAnimationFrame(a.raf);\n      a.raf = 0;\n      for (let i = 0; i < N; i++) (a.len[i] = wantFor(i, a.goal, a.top)), (a.vel[i] = 0), (a.wait[i] = 0);\n      a.head = a.headVel = 0;\n      a.shown = a.goal;\n      write();\n      return;\n    }\n    if (a.raf) return;\n    a.last = performance.now();\n    const frame = (t: number) => {\n      const dt = Math.min(32, t - a.last);\n      a.last = t;\n      const moving = step(dt);\n      write();\n      a.raf = moving ? requestAnimationFrame(frame) : 0;\n    };\n    a.raf = requestAnimationFrame(frame);\n  };\n\n  /* pace change: the head leans the other way, then the streaks follow from the middle out */\n  const prev = useRef({ value, hot, top, first: true });\n  useEffect(() => {\n    const pr = prev.current, a = anim.current;\n    prev.current = { value, hot, top, first: false };\n    if (pr.first || (pr.value === value && pr.top === top && pr.hot === hot)) return;\n    if (hot && !pr.hot) setLive(\"On target\");\n    else if (!hot && pr.hot && value > 0) setLive(\"Below target\");\n    if (value === 0 && pr.value > 0) setLive(\"Stopped\");\n    else if (value > 0 && pr.value === 0 && !hot) setLive(\"Moving\");\n    if (pr.value === value && pr.top === top) return;\n    a.goal = value;\n    a.top = top;\n    a.headVel -= Math.sign(value - pr.value) * 70;\n    for (let i = 0; i < N; i++) a.wait[i] = 90 + RANK[i] * 35;\n    run();\n  }, [value, top, hot]);\n\n  useEffect(() => () => cancelAnimationFrame(anim.current.raf), []);\n\n  /* press: the streaks compress and spring back out */\n  const pulse = () => {\n    const a = anim.current;\n    for (let i = 0; i < N; i++) (a.vel[i] -= 2.4 * a.len[i]), (a.wait[i] = RANK[i] * 25);\n    a.headVel -= 60;\n    run();\n  };\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    if (e.key !== \" \" && e.key !== \"Enter\") return;\n    e.preventDefault();\n    if (!e.repeat) pulse();\n  };\n\n  return (\n    <div\n      className={`${P} ${className}`.trim()}\n      data-hot={hot}\n      tabIndex={0}\n      role=\"meter\"\n      aria-label={ariaLabel}\n      aria-valuemin={0}\n      aria-valuemax={Math.max(top, value)}\n      aria-valuenow={value}\n      aria-valuetext={`${value} ${unit}`}\n      onPointerDown={pulse}\n      onKeyDown={onKey}\n    >\n      <span className={`${P}-field`} aria-hidden=\"true\">\n        {JITTER.map((_, i) => (\n          <span\n            key={i}\n            ref={(el) => {\n              streakEls.current[i] = el;\n            }}\n            className={`${P}-streak`}\n            style={{ ...streakStyle(i, wantFor(i, first.value, first.top)), transitionDelay: `${RANK[i] * 35}ms` }}\n          />\n        ))}\n        <span ref={headEl} className={`${P}-head`} />\n      </span>\n      <span className={`${P}-read`} aria-hidden=\"true\">\n        <span ref={numEl} className={`${P}-v`}>{first.value}</span>\n        <span className={`${P}-u`}>{unit}</span>\n      </span>\n      <span className={`${P}-sr`} aria-live=\"polite\">{live}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/pace-streaks/PaceStreaks.css",
+      "type": "registry:file",
+      "target": "@components/maito/pace-streaks/PaceStreaks.css",
+      "content": ".maito-pace-streaks {\n  --ps-bg: var(--maito-surface, #ffffff);\n  --ps-ink: var(--maito-ink, #121016);\n  --ps-ink-2: var(--maito-ink-2, #6e6880);\n  --ps-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --ps-haze: var(--maito-haze, #dccbf8);\n  --ps-accent: var(--maito-accent, #8f3df2);\n  --ps-indigo: var(--maito-indigo, #6b4cf6);\n  --ps-orchid: var(--maito-orchid, #b25cf0);\n  --ps-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --ps-feedback: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  box-sizing: border-box;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  width: 320px;\n  max-width: 100%;\n  height: 72px;\n  padding: 0 20px 0 16px;\n  border: 1px solid var(--ps-line);\n  border-radius: 16px;\n  background: var(--ps-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);\n  color: var(--ps-ink);\n  font-family: inherit;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  outline: none;\n  cursor: pointer;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 440ms var(--ps-spring);\n}\n/* the soft shadow is its own layer so a press can tighten it with opacity */\n.maito-pace-streaks::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);\n  pointer-events: none;\n  transition: opacity 440ms var(--ps-spring);\n}\n@media (hover: hover) {\n  .maito-pace-streaks:hover { transform: translateY(-1px); }\n}\n.maito-pace-streaks:active {\n  transform: scale(.97);\n  transition-duration: 140ms;\n  transition-timing-function: var(--ps-feedback);\n}\n.maito-pace-streaks:active::before {\n  opacity: .35;\n  transition-duration: 140ms;\n  transition-timing-function: var(--ps-feedback);\n}\n.maito-pace-streaks:focus-visible {\n  outline: 2px solid var(--ps-accent);\n  outline-offset: 3px;\n}\n\n.maito-pace-streaks-field {\n  position: relative;\n  flex: 1 1 0;\n  min-width: 0;\n  height: 100%;\n}\n.maito-pace-streaks-streak {\n  position: absolute;\n  left: 0;\n  right: 5px;\n  top: 50%;\n  height: 2px;\n  margin-top: -1px;\n  border-radius: 999px;\n  background: linear-gradient(90deg, transparent 0%, var(--ps-ink-2) 62%, var(--ps-ink) 100%);\n  transform-origin: 100% 50%;\n  overflow: hidden;\n}\n/* aurora: only while the pace is on target */\n.maito-pace-streaks-streak::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(90deg, var(--ps-bg) 0%, var(--ps-haze) 30%, var(--ps-orchid) 68%, var(--ps-indigo) 100%);\n  opacity: 0;\n  transition: opacity 700ms ease-in-out;\n  transition-delay: inherit;\n}\n.maito-pace-streaks[data-hot=\"true\"] .maito-pace-streaks-streak::after { opacity: 1; }\n\n.maito-pace-streaks-head {\n  position: absolute;\n  right: 0;\n  top: 50%;\n  width: 10px;\n  height: 10px;\n  margin-top: -5px;\n  border-radius: 999px;\n  background: var(--ps-ink);\n  overflow: hidden;\n}\n.maito-pace-streaks-head::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: var(--ps-indigo);\n  opacity: 0;\n  transition: opacity 700ms ease-in-out;\n}\n.maito-pace-streaks[data-hot=\"true\"] .maito-pace-streaks-head::after { opacity: 1; }\n\n.maito-pace-streaks-read {\n  display: flex;\n  align-items: baseline;\n  gap: 3px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n.maito-pace-streaks-v {\n  display: inline-block;\n  min-width: 3ch;\n  font-size: 20px;\n  text-align: right;\n}\n.maito-pace-streaks-u {\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--ps-ink-2);\n}\n.maito-pace-streaks-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-pace-streaks,\n  .maito-pace-streaks::before,\n  .maito-pace-streaks-streak::after,\n  .maito-pace-streaks-head::after { transition: none; }\n  .maito-pace-streaks:hover,\n  .maito-pace-streaks:active { transform: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "meter",
+    "status",
+    "chart",
+    "animation",
+    "spring"
+  ],
+  "docs": "Live: https://maito.dev/components/pace-streaks\n\n```tsx\nimport { PaceStreaks } from \"@/components/maito/pace-streaks/PaceStreaks\";\n\n<PaceStreaks />\n```\n\nProps:\n\n- `pace` (`number`): Current rate. From 0 to 220.\n- `target` (`number`): Rate that counts as on target. From 40 to 220.\n- `max` (`number`): Rate that gives full-length streaks. From 100 to 400.\n- `unit` (`string`): Small text after the number. Up to 6 characters.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/pace-streaks",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/pace-streaks.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one light rate meter: speed streaks behind a dot with a rolling number; the train, blue band, history, tooltip and mini size are gone.",
+    "api": {
+      "export": "PaceStreaks",
+      "files": [
+        "PaceStreaks.tsx",
+        "PaceStreaks.css"
+      ],
+      "props": {
+        "pace": "number",
+        "target": "number",
+        "max": "number",
+        "unit": "string",
+        "ariaLabel": "string",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

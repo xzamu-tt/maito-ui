@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "endpaper-balance",
+  "type": "registry:component",
+  "title": "Endpaper Balance",
+  "description": "A private balance button for React where each digit hides under its own cover, for banking, wallets and payroll.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/endpaper-balance/EndpaperBalance.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/endpaper-balance/EndpaperBalance.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport type { CSSProperties, KeyboardEvent } from \"react\";\nimport \"./EndpaperBalance.css\";\nimport \"../maito-tokens.css\";\n\nexport type EndpaperBalanceProps = {\n  /** The amount shown. Digits roll when it changes. */\n  value?: number;\n  /** Start with every digit covered. */\n  defaultHidden?: boolean;\n  locale?: string;\n  onHiddenChange?: (hidden: boolean) => void;\n  ariaLabel?: string;\n  className?: string;\n  style?: CSSProperties;\n};\n\nconst PEEK_HOLD = 350;\nconst REEL = \"0123456789\".split(\"\");\n\nexport function EndpaperBalance({\n  value = 48210.75,\n  defaultHidden = true,\n  locale = \"en-US\",\n  onHiddenChange,\n  ariaLabel = \"Hide balance\",\n  className,\n  style,\n}: EndpaperBalanceProps) {\n  const [hidden, setHidden] = useState(defaultHidden);\n  const [peek, setPeek] = useState(false);\n  const [settling, setSettling] = useState(false);\n  const holdTimer = useRef(0);\n  const swallowClick = useRef(false);\n\n  useEffect(() => () => window.clearTimeout(holdTimer.current), []);\n\n  const body = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(value));\n  const prefix = `${value < 0 ? \"−\" : \"\"}$`;\n  const chars = body.split(\"\");\n\n  const holdStart = () => {\n    swallowClick.current = false;\n    window.clearTimeout(holdTimer.current);\n    if (!hidden) return;\n    holdTimer.current = window.setTimeout(() => {\n      swallowClick.current = true;\n      setSettling(false);\n      setPeek(true);\n    }, PEEK_HOLD);\n  };\n\n  const holdEnd = () => {\n    window.clearTimeout(holdTimer.current);\n    if (!peek) return;\n    setPeek(false);\n    setSettling(true);\n  };\n\n  const onClick = () => {\n    if (swallowClick.current) {\n      swallowClick.current = false;\n      return;\n    }\n    setSettling(false);\n    setHidden(!hidden);\n    onHiddenChange?.(!hidden);\n  };\n\n  const onKeyDown = (e: KeyboardEvent) => {\n    if (e.key === \" \" && !e.repeat) holdStart();\n    if (e.key === \"Escape\") holdEnd();\n  };\n  const onKeyUp = (e: KeyboardEvent) => {\n    if (e.key === \" \") holdEnd();\n  };\n\n  const status = hidden && !peek ? \"Balance hidden\" : `Balance ${(prefix + body).replace(\"−\", \"minus \")}`;\n  let order = 0;\n\n  return (\n    <button\n      type=\"button\"\n      className={[\"maito-endpaper-balance\", className].filter(Boolean).join(\" \")}\n      style={style}\n      data-hidden={hidden || undefined}\n      data-peek={peek || undefined}\n      data-settling={settling || undefined}\n      aria-pressed={hidden}\n      aria-label={ariaLabel}\n      onClick={onClick}\n      onKeyDown={onKeyDown}\n      onKeyUp={onKeyUp}\n      onPointerDown={holdStart}\n      onPointerUp={holdEnd}\n      onPointerLeave={holdEnd}\n      onPointerCancel={holdEnd}\n      onBlur={holdEnd}\n      onContextMenu={(e) => hidden && e.preventDefault()}\n    >\n      <span className=\"maito-endpaper-balance-number\" aria-hidden=\"true\">\n        <span className=\"maito-endpaper-balance-glyph\">{prefix}</span>\n        {chars.map((c, i) => {\n          const key = chars.length - i;\n          if (!/\\d/.test(c)) return <span key={key} className=\"maito-endpaper-balance-glyph\">{c}</span>;\n          return (\n            <span\n              key={key}\n              className=\"maito-endpaper-balance-slot\"\n              style={{ \"--eb-d\": Number(c), \"--eb-i\": order++ } as CSSProperties}\n            >\n              <span className=\"maito-endpaper-balance-window\">\n                <span className=\"maito-endpaper-balance-reel\">\n                  {REEL.map((n) => <span key={n} className=\"maito-endpaper-balance-cell\">{n}</span>)}\n                </span>\n              </span>\n              <span className=\"maito-endpaper-balance-cover\" />\n            </span>\n          );\n        })}\n      </span>\n      <span className=\"maito-endpaper-balance-sr\" aria-live=\"polite\">{status}</span>\n    </button>\n  );\n}\n\nexport default EndpaperBalance;\n"
+    },
+    {
+      "path": "components/endpaper-balance/EndpaperBalance.css",
+      "type": "registry:file",
+      "target": "@components/maito/endpaper-balance/EndpaperBalance.css",
+      "content": ".maito-endpaper-balance {\n  --eb-bg: var(--maito-surface, #ffffff);\n  --eb-ink: var(--maito-ink, #121016);\n  --eb-ink-2: var(--maito-ink-2, #6e6880);\n  --eb-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --eb-haze: var(--maito-haze, #dccbf8);\n  --eb-accent: var(--maito-accent, #8f3df2);\n  --eb-indigo: var(--maito-indigo, #6b4cf6);\n  --eb-orchid: var(--maito-orchid, #b25cf0);\n  --eb-spring: cubic-bezier(0.34, 1.56, 0.64, 1);\n  --eb-feedback: cubic-bezier(0.22, 1, 0.36, 1);\n  --eb-d: 0;\n  --eb-i: 0;\n\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  max-width: 100%;\n  margin: 0;\n  padding: 0.5em 0.55em;\n  border: 1px solid var(--eb-line);\n  border-radius: 16px;\n  background: var(--eb-bg);\n  color: var(--eb-ink);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  font: inherit;\n  font-size: clamp(30px, 9vw, 56px);\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  line-height: 1;\n  font-variant-numeric: tabular-nums;\n  cursor: pointer;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-touch-callout: none;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 440ms var(--eb-spring), box-shadow 200ms var(--eb-feedback);\n}\n\n.maito-endpaper-balance:hover {\n  transform: translateY(-1px);\n}\n\n.maito-endpaper-balance:active {\n  transform: scale(0.97);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 3px 8px -4px rgba(59, 36, 102, 0.22);\n  transition: transform 140ms var(--eb-feedback), box-shadow 140ms var(--eb-feedback);\n}\n\n.maito-endpaper-balance:focus-visible {\n  outline: 2px solid var(--eb-accent);\n  outline-offset: 3px;\n}\n\n.maito-endpaper-balance-number {\n  display: inline-flex;\n  align-items: center;\n}\n\n.maito-endpaper-balance-glyph {\n  display: inline-block;\n  height: 1.3em;\n  line-height: 1.3em;\n  color: var(--eb-ink-2);\n  font-weight: 500;\n}\n\n.maito-endpaper-balance-slot {\n  position: relative;\n  display: inline-block;\n  width: 0.66em;\n  height: 1.3em;\n}\n\n.maito-endpaper-balance-window {\n  display: block;\n  height: 100%;\n  overflow: hidden;\n  transition: opacity 160ms var(--eb-feedback), filter 160ms var(--eb-feedback);\n  transition-delay: calc(var(--eb-i) * 35ms);\n}\n\n/* Numbers roll: each reel slides to its digit, left to right. */\n.maito-endpaper-balance-reel {\n  display: block;\n  transform: translateY(calc(var(--eb-d) * -10%));\n  transition: transform 700ms ease-in-out;\n  transition-delay: calc(var(--eb-i) * 40ms);\n}\n\n.maito-endpaper-balance-cell {\n  display: block;\n  height: 1.3em;\n  line-height: 1.3em;\n  text-align: center;\n}\n\n/* Signature: one aurora cover per digit drops, overshoots and rests. */\n.maito-endpaper-balance-cover {\n  position: absolute;\n  inset: 0.08em 0.05em;\n  border-radius: 999px;\n  background: linear-gradient(165deg, var(--eb-bg) 0%, var(--eb-haze) 28%, var(--eb-orchid) 66%, var(--eb-indigo) 100%);\n  box-shadow: inset 0 0 0 1px var(--eb-line);\n  opacity: 0;\n  transform: translateY(-72%) scale(0.6);\n  transform-origin: 50% 100%;\n  pointer-events: none;\n  transition: transform 200ms var(--eb-feedback), opacity 160ms var(--eb-feedback);\n  transition-delay: calc(var(--eb-i) * 30ms);\n}\n\n.maito-endpaper-balance[data-hidden] .maito-endpaper-balance-cover {\n  opacity: 1;\n  transform: none;\n  transition: transform 480ms var(--eb-spring), opacity 140ms var(--eb-feedback);\n  transition-delay: calc(var(--eb-i) * 40ms);\n}\n\n.maito-endpaper-balance[data-hidden] .maito-endpaper-balance-window {\n  opacity: 0;\n  filter: blur(4px);\n  transition-delay: calc(var(--eb-i) * 40ms + 90ms);\n}\n\n/* Hold to peek: covers lift and tilt, digits show underneath. */\n.maito-endpaper-balance[data-hidden][data-peek] .maito-endpaper-balance-cover {\n  transform: translateY(-66%) rotate(-9deg) scale(0.86);\n  transition: transform 440ms var(--eb-spring);\n  transition-delay: calc(var(--eb-i) * 25ms);\n}\n\n.maito-endpaper-balance[data-hidden][data-peek] .maito-endpaper-balance-window {\n  opacity: 1;\n  filter: none;\n  transition-delay: calc(var(--eb-i) * 25ms);\n}\n\n.maito-endpaper-balance[data-hidden][data-settling] .maito-endpaper-balance-cover {\n  transition: transform 700ms ease-in-out;\n  transition-delay: calc(var(--eb-i) * 25ms);\n}\n\n.maito-endpaper-balance[data-hidden][data-settling] .maito-endpaper-balance-window {\n  transition-duration: 300ms;\n  transition-delay: calc(var(--eb-i) * 25ms + 300ms);\n}\n\n.maito-endpaper-balance-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-endpaper-balance,\n  .maito-endpaper-balance:active,\n  .maito-endpaper-balance .maito-endpaper-balance-window,\n  .maito-endpaper-balance .maito-endpaper-balance-reel,\n  .maito-endpaper-balance .maito-endpaper-balance-cover {\n    transition: none;\n  }\n\n  .maito-endpaper-balance:hover,\n  .maito-endpaper-balance:active {\n    transform: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "finance",
+    "privacy",
+    "number",
+    "toggle",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/endpaper-balance\n\n```tsx\nimport { EndpaperBalance } from \"@/components/maito/endpaper-balance/EndpaperBalance\";\n\n<EndpaperBalance />\n```\n\nProps:\n\n- `value` (`number`): The amount shown; digits roll when it changes. From 3710.75 to 92710.75.\n- `defaultHidden` (`boolean`): Cover the digits when it first appears. True or false.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `locale` (`string`):\n- `onHiddenChange` (`(hidden: boolean) => void`):\n- `style` (`CSSProperties`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/endpaper-balance",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/endpaper-balance.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single balance button whose digits hide under aurora covers, in the light base style.",
+    "api": {
+      "export": "EndpaperBalance",
+      "files": [
+        "EndpaperBalance.tsx",
+        "EndpaperBalance.css"
+      ],
+      "props": {
+        "value": "number",
+        "defaultHidden": "boolean",
+        "ariaLabel": "string",
+        "className": "string",
+        "locale": "string",
+        "onHiddenChange": "(hidden: boolean) => void",
+        "style": "CSSProperties"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

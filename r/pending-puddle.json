@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pending-puddle",
+  "type": "registry:component",
+  "title": "Pending Puddle",
+  "description": "A pending-item pill for React that softens and sags into a puddle as days pass, then springs back fresh when you press it.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/pending-puddle/PendingPuddle.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/pending-puddle/PendingPuddle.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport \"./PendingPuddle.css\";\nimport \"../maito-tokens.css\";\n\nexport type PendingPuddleDensity = \"cozy\" | \"compact\";\n\nexport interface PendingPuddleProps {\n  /** Height of the pill. */\n  density?: PendingPuddleDensity;\n  /** Moves the clock forward or back, in days, to see the item soften and melt. */\n  days?: number;\n  /** Text of the pending item. */\n  title?: string;\n  className?: string;\n}\n\nconst P = \"maito-pending-puddle\";\n/* the item is three days old when the clock is at zero; a week melts it flat */\nconst START_AGE = 3, MELT_DAYS = 7;\n\nconst clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));\nconst easeInOut = (t: number) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);\nconst easeOut = (t: number) => 1 - Math.pow(1 - t, 3);\n\nfunction ageText(age: number) {\n  const d = Math.round(age);\n  return d < 1 ? \"today\" : d + (d === 1 ? \" day\" : \" days\");\n}\n\n/* every visual value follows the age; `s` is the jelly spring, `p` the press */\nfunction pose(age: number, s = 0, p = 0, glow = 0) {\n  const m = clamp(age / MELT_DAYS), soft = clamp((m - .35) / .65);\n  const sy = (1 - .56 * soft * soft) * (1 + s) * (1 - .03 * p);\n  const sx = (1 + .03 * m) * (1 - s * .45) * (1 - .03 * p);\n  const drip = clamp((m - .2) / .3) * (1 - clamp((m - .7) / .25));\n  return {\n    body: `scale(${sx.toFixed(4)},${sy.toFixed(4)})`,\n    shade: (1 - .45 * soft) * (1 - .6 * p),\n    tint: m * .75,\n    glow,\n    text: `translateY(${(50 * (1 - sy)).toFixed(2)}%)`,\n    foot: `scale(${(.7 + .3 * soft).toFixed(4)},${(.2 + .8 * soft).toFixed(4)})`,\n    footOpacity: clamp((m - .5) / .2),\n    drip: `scaleY(${drip.toFixed(4)})`,\n  };\n}\n\nexport function PendingPuddle({ density = \"cozy\", days = 0, title = \"Reply to client\", className }: PendingPuddleProps) {\n  /* the first clock value draws the server markup; later changes are animated by the loop */\n  const [days0] = useState(days);\n  const rootRef = useRef<HTMLDivElement>(null);\n  const api = useRef<{ setDays: (d: number) => void } | null>(null);\n  const titleRef = useRef(title);\n  titleRef.current = title;\n\n  useEffect(() => {\n    const root = rootRef.current!;\n    const q = (s: string) => root.querySelector(`.${P}-${s}`) as HTMLElement;\n    const pill = q(\"pill\") as HTMLButtonElement, body = q(\"body\"), shade = q(\"shade\"), tint = q(\"tint\"), aurora = q(\"aurora\");\n    const text = q(\"text\"), ageEl = q(\"age\"), foot = q(\"foot\"), drip = q(\"drip\"), live = q(\"sr\");\n    const mq = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n\n    let clock = days0, born = days0 - START_AGE;\n    const target = () => Math.max(0, clock - born);\n    let age = target();\n    let tween: { from: number; to: number; t0: number; dur: number; ease: (t: number) => number } | null = null;\n    let s = 0, sv = 0, p = 0, pressed = false, glow = 0, glowUntil = 0;\n    let raf = 0, last = 0, label = \"\", sayTimer = 0, tapTimer = 0;\n\n    const draw = () => {\n      const o = pose(age, s, p, glow);\n      body.style.transform = o.body;\n      shade.style.opacity = String(o.shade);\n      tint.style.opacity = String(o.tint);\n      aurora.style.opacity = String(o.glow);\n      text.style.transform = o.text;\n      foot.style.transform = o.foot;\n      foot.style.opacity = String(o.footOpacity);\n      drip.style.transform = o.drip;\n      const l = ageText(age);\n      if (l !== label) { label = l; ageEl.textContent = l; }\n    };\n    const frame = (now: number) => {\n      raf = 0;\n      const dt = last ? Math.min(.034, (now - last) / 1000) : 1 / 60;\n      last = now;\n      if (mq.matches) {\n        tween = null; age = target(); s = sv = glow = 0; p = pressed ? 1 : 0;\n        draw(); last = 0;\n        return;\n      }\n      if (tween) {\n        const k = clamp((now - tween.t0) / tween.dur);\n        age = tween.from + (tween.to - tween.from) * tween.ease(k);\n        if (k >= 1) { age = tween.to; tween = null; }\n      }\n      /* press: quick feedback; jelly: an underdamped spring around rest */\n      const pt = pressed ? 1 : 0;\n      p += (pt - p) * (1 - Math.exp(-dt * 26));\n      if (Math.abs(pt - p) < .004) p = pt;\n      sv += (-190 * s - 11 * sv) * dt;\n      s += sv * dt;\n      if (Math.abs(s) < .0006 && Math.abs(sv) < .006) s = sv = 0;\n      if (now < glowUntil) glow += (1 - glow) * (1 - Math.exp(-dt * 30));\n      else glow = Math.max(0, glow - dt / .7);\n      draw();\n      if (tween || s !== 0 || sv !== 0 || p !== pt || glow > 0 || now < glowUntil) kick(); else last = 0;\n    };\n    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };\n    /* always continues from the age on screen, so a change mid-flight never snaps */\n    const go = (dur: number, ease: (t: number) => number) => {\n      tween = { from: age, to: target(), t0: performance.now(), dur, ease };\n      kick();\n    };\n    const remold = () => {\n      born = clock;\n      pressed = false;\n      sv += 1.9;\n      glowUntil = performance.now() + 140;\n      go(460, easeOut);\n      live.textContent = \"\";\n      window.clearTimeout(sayTimer);\n      sayTimer = window.setTimeout(() => { live.textContent = `${titleRef.current} remolded`; }, 30);\n    };\n\n    const down = (e: PointerEvent) => { if (e.button > 0) return; pressed = true; kick(); };\n    const up = () => { if (pressed) { pressed = false; kick(); } };\n    const click = (e: MouseEvent) => {\n      window.clearTimeout(tapTimer);\n      /* keyboard has no press phase: give it the same small counter-move first */\n      if (e.detail === 0 && !mq.matches) { pressed = true; kick(); tapTimer = window.setTimeout(remold, 110); }\n      else remold();\n    };\n    pill.addEventListener(\"pointerdown\", down);\n    pill.addEventListener(\"pointerleave\", up);\n    pill.addEventListener(\"pointercancel\", up);\n    pill.addEventListener(\"click\", click);\n\n    api.current = { setDays: d => { if (d === clock) return; clock = d; go(760, easeInOut); } };\n    draw();\n    return () => {\n      cancelAnimationFrame(raf); window.clearTimeout(sayTimer); window.clearTimeout(tapTimer);\n      pill.removeEventListener(\"pointerdown\", down);\n      pill.removeEventListener(\"pointerleave\", up);\n      pill.removeEventListener(\"pointercancel\", up);\n      pill.removeEventListener(\"click\", click);\n      api.current = null;\n    };\n  }, [days0]);\n\n  useEffect(() => { api.current?.setDays(days); }, [days]);\n\n  const age0 = Math.max(0, days0 + START_AGE), o = pose(age0);\n  return (\n    <div ref={rootRef} className={[P, density === \"compact\" && `${P}-compact`, className].filter(Boolean).join(\" \")}>\n      <button type=\"button\" className={`${P}-pill`}>\n        <span className={`${P}-foot`} style={{ transform: o.foot, opacity: o.footOpacity }} />\n        <span className={`${P}-drip`} style={{ transform: o.drip }} />\n        <span className={`${P}-body`} style={{ transform: o.body }}>\n          <span className={`${P}-shade`} style={{ opacity: o.shade }} />\n          <span className={`${P}-tint`} style={{ opacity: o.tint }} />\n          <span className={`${P}-aurora`} style={{ opacity: 0 }} />\n        </span>\n        <span className={`${P}-text`} style={{ transform: o.text }}>\n          <span className={`${P}-label`}>{title}</span>\n          <span className={`${P}-age`}>{ageText(age0)}</span>\n        </span>\n      </button>\n      <span className={`${P}-sr`} aria-live=\"polite\" />\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/pending-puddle/PendingPuddle.css",
+      "type": "registry:file",
+      "target": "@components/maito/pending-puddle/PendingPuddle.css",
+      "content": ".maito-pending-puddle{\n  --pp-bg:var(--maito-surface,#ffffff);\n  --pp-ink:var(--maito-ink,#121016);\n  --pp-ink-2:var(--maito-ink-2,#6e6880);\n  --pp-line:var(--maito-line,rgba(18,16,22,.08));\n  --pp-haze:var(--maito-haze,#dccbf8);\n  --pp-accent:var(--maito-accent,#8f3df2);\n  --pp-indigo:var(--maito-indigo,#6b4cf6);\n  --pp-orchid:var(--maito-orchid,#b25cf0);\n  --pp-h:56px;\n  box-sizing:border-box;position:relative;width:100%;max-width:340px;margin:0 auto;padding:12px 16px 30px;\n  font:inherit;font-weight:500;letter-spacing:-.01em;color:var(--pp-ink);\n}\n.maito-pending-puddle-compact{--pp-h:44px}\n\n.maito-pending-puddle-pill{\n  all:unset;box-sizing:border-box;position:relative;display:block;width:100%;height:var(--pp-h);border-radius:999px;\n  cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-pending-puddle-pill:hover{transform:translateY(-1px)}\n.maito-pending-puddle-pill:active{transform:none}\n.maito-pending-puddle-pill:focus-visible{outline:2px solid var(--pp-accent);outline-offset:4px}\n\n.maito-pending-puddle-body{\n  position:absolute;inset:0;border-radius:999px;background:var(--pp-bg);border:1px solid var(--pp-line);box-sizing:border-box;\n  box-shadow:0 1px 2px rgba(59,36,102,.08);transform-origin:50% 100%;will-change:transform;\n}\n.maito-pending-puddle-shade,.maito-pending-puddle-tint,.maito-pending-puddle-aurora{\n  position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;\n}\n.maito-pending-puddle-shade{box-shadow:0 10px 28px -10px rgba(59,36,102,.22)}\n.maito-pending-puddle-tint{background:var(--pp-haze)}\n.maito-pending-puddle-aurora{\n  background:linear-gradient(100deg,var(--pp-bg) 0%,var(--pp-haze) 30%,var(--pp-orchid) 68%,var(--pp-indigo) 100%);\n}\n\n.maito-pending-puddle-foot{\n  position:absolute;left:-12px;right:-12px;top:calc(var(--pp-h) - 16px);height:30px;border-radius:50%;\n  background:var(--pp-haze);transform-origin:50% 60%;pointer-events:none;\n}\n.maito-pending-puddle-drip{\n  position:absolute;left:22%;top:calc(var(--pp-h) - 6px);width:10px;height:22px;border-radius:0 0 999px 999px;\n  background:var(--pp-haze);transform-origin:50% 0;pointer-events:none;\n}\n\n.maito-pending-puddle-text{\n  position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px;\n  font-size:15px;line-height:1.2;pointer-events:none;\n}\n.maito-pending-puddle-compact .maito-pending-puddle-text{font-size:14px;padding:0 18px}\n.maito-pending-puddle-label{min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.maito-pending-puddle-age{flex:none;color:var(--pp-ink-2);font-variant-numeric:tabular-nums}\n\n.maito-pending-puddle-sr{\n  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-pending-puddle-pill{transition:none}\n  .maito-pending-puddle-pill:hover{transform:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "pill",
+    "button",
+    "spring",
+    "aging",
+    "todo"
+  ],
+  "docs": "Live: https://maito.dev/components/pending-puddle\n\n```tsx\nimport { PendingPuddle } from \"@/components/maito/pending-puddle/PendingPuddle\";\n\n<PendingPuddle />\n```\n\nProps:\n\n- `density` (`PendingPuddleDensity`): Height of the pill. One of: cozy, compact.\n- `days` (`number`): Moves the clock to see the pill soften and melt. From -10 to 14.\n- `title` (`string`): Text of the pending item. Up to 20 characters.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/pending-puddle",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/pending-puddle.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single pending pill that sags into a puddle as it ages and springs back when pressed, in the light purple base style.",
+    "api": {
+      "export": "PendingPuddle",
+      "files": [
+        "PendingPuddle.tsx",
+        "PendingPuddle.css"
+      ],
+      "props": {
+        "density": "PendingPuddleDensity",
+        "days": "number",
+        "title": "string",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

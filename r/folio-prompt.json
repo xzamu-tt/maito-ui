@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "folio-prompt",
+  "type": "registry:component",
+  "title": "Folio Effort",
+  "description": "An effort slider for React with six columns that rise and fill with a purple gradient, one after another.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/folio-prompt/FolioPrompt.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/folio-prompt/FolioPrompt.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./FolioPrompt.css\";\nimport \"../maito-tokens.css\";\n\nexport type FolioPromptProps = {\n  /** Effort from 1 to 6: how many columns are lit */\n  effort?: number;\n  onEffortChange?: (effort: number) => void;\n  className?: string;\n};\n\nconst COLUMNS = 6;\nconst STEP_MS = 40;\nconst LEVEL_NAMES = [\"Fast\", \"Fast\", \"Think\", \"Think\", \"Deep\", \"Deep\"];\n\nconst clampEffort = (n: number) => Math.min(COLUMNS, Math.max(1, Math.round(n) || 1));\n\nexport function FolioPrompt({ effort = 3, onEffortChange = undefined, className = \"\" }: FolioPromptProps) {\n  const [level, setLevel] = useState(() => clampEffort(effort));\n  const [pressed, setPressed] = useState(false);\n  const cols = useRef<HTMLDivElement>(null);\n  const previous = useRef(level);\n\n  useEffect(() => setLevel(clampEffort(effort)), [effort]);\n  useLayoutEffect(() => {\n    previous.current = level;\n  });\n\n  const change = (n: number) => {\n    const next = clampEffort(n);\n    if (next === level) return;\n    setLevel(next);\n    onEffortChange?.(next);\n  };\n\n  // Columns light under the pointer; past either end the row stretches like rubber.\n  const follow = (e: PointerEvent<HTMLDivElement>) => {\n    const el = cols.current;\n    if (!el) return;\n    const r = e.currentTarget.getBoundingClientRect();\n    const x = e.clientX - r.left;\n    const over = x < 0 ? x : x > r.width ? x - r.width : 0;\n    const pull = Math.sign(over) * 14 * (1 - 1 / (Math.abs(over) / 60 + 1));\n    el.style.transform = pull ? `translateX(${pull.toFixed(2)}px)` : \"\";\n    change(Math.ceil((x / r.width) * COLUMNS));\n  };\n\n  const release = () => {\n    setPressed(false);\n    if (cols.current) cols.current.style.transform = \"\";\n  };\n\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    const next = { ArrowRight: level + 1, ArrowUp: level + 1, ArrowLeft: level - 1, ArrowDown: level - 1, Home: 1, End: COLUMNS }[e.key];\n    if (next === undefined) return;\n    e.preventDefault();\n    change(next);\n  };\n\n  const from = previous.current;\n  const delay = (i: number) => {\n    const steps = level > from ? i - from : from - 1 - i;\n    return steps > 0 && steps < COLUMNS ? `${steps * STEP_MS}ms` : \"0ms\";\n  };\n\n  return (\n    <div className={[\"maito-folio-prompt\", pressed && \"maito-folio-prompt-pressed\", className].filter(Boolean).join(\" \")}>\n      <div className=\"maito-folio-prompt-head\" aria-hidden=\"true\">\n        <span className=\"maito-folio-prompt-name\">{LEVEL_NAMES[level - 1]}</span>\n        <span className=\"maito-folio-prompt-num\">\n          <span className=\"maito-folio-prompt-digits\" style={{ transform: `translateY(${(1 - level) * 20}px)` }}>\n            {Array.from({ length: COLUMNS }, (_, i) => (\n              <span key={i} className=\"maito-folio-prompt-digit\">{i + 1}</span>\n            ))}\n          </span>\n        </span>\n      </div>\n      <div\n        className=\"maito-folio-prompt-strip\"\n        role=\"slider\"\n        tabIndex={0}\n        aria-label=\"Effort\"\n        aria-valuemin={1}\n        aria-valuemax={COLUMNS}\n        aria-valuenow={level}\n        aria-valuetext={`${LEVEL_NAMES[level - 1]}, ${level} of ${COLUMNS}`}\n        onPointerDown={(e) => {\n          e.currentTarget.setPointerCapture(e.pointerId);\n          setPressed(true);\n          follow(e);\n        }}\n        onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && follow(e)}\n        onPointerUp={release}\n        onPointerCancel={release}\n        onLostPointerCapture={release}\n        onKeyDown={onKey}\n      >\n        <div ref={cols} className=\"maito-folio-prompt-cols\">\n          {Array.from({ length: COLUMNS }, (_, i) => (\n            <span\n              key={i}\n              className={i < level ? \"maito-folio-prompt-col maito-folio-prompt-lit\" : \"maito-folio-prompt-col\"}\n              style={{ transitionDelay: delay(i) }}\n            >\n              <span className=\"maito-folio-prompt-fill\" style={{ backgroundPosition: `${i * 20}% 0`, transitionDelay: delay(i) }} />\n            </span>\n          ))}\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default FolioPrompt;\n"
+    },
+    {
+      "path": "components/folio-prompt/FolioPrompt.css",
+      "type": "registry:file",
+      "target": "@components/maito/folio-prompt/FolioPrompt.css",
+      "content": ".maito-folio-prompt{\n  --fp-bg:var(--maito-surface,#ffffff);\n  --fp-mist:var(--maito-mist,#fbfaff);\n  --fp-ink:var(--maito-ink,#121016);\n  --fp-ink-2:var(--maito-ink-2,#6e6880);\n  --fp-line:var(--maito-line,rgba(18,16,22,.08));\n  --fp-haze:var(--maito-haze,#dccbf8);\n  --fp-accent:var(--maito-accent,#8f3df2);\n  --fp-indigo:var(--maito-indigo,#6b4cf6);\n  --fp-orchid:var(--maito-orchid,#b25cf0);\n  --fp-spring:cubic-bezier(.34,1.56,.64,1);\n  --fp-feedback:cubic-bezier(.22,1,.36,1);\n  position:relative;box-sizing:border-box;\n  width:100%;max-width:320px;padding:16px;\n  border:1px solid var(--fp-line);border-radius:16px;\n  background:var(--fp-bg);color:var(--fp-ink);\n  box-shadow:0 1px 2px rgba(59,36,102,.08);\n  font:inherit;font-weight:600;font-size:14px;line-height:20px;letter-spacing:-.01em;\n  -webkit-font-smoothing:antialiased;\n  transition:transform 440ms var(--fp-spring);\n}\n.maito-folio-prompt::before{\n  content:\"\";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;\n  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);\n  transition:opacity 160ms var(--fp-feedback);\n}\n.maito-folio-prompt:hover{transform:translateY(-1px)}\n.maito-folio-prompt.maito-folio-prompt-pressed{transform:scale(.97);transition:transform 160ms var(--fp-feedback)}\n.maito-folio-prompt-pressed::before{opacity:.35}\n\n.maito-folio-prompt-head{display:flex;justify-content:space-between;align-items:center;height:20px;margin-bottom:12px}\n.maito-folio-prompt-num{height:20px;overflow:hidden;color:var(--fp-ink-2);font-weight:500;font-variant-numeric:tabular-nums;text-align:right}\n.maito-folio-prompt-digits{display:block;transition:transform 440ms var(--fp-spring)}\n.maito-folio-prompt-digit{display:block;height:20px}\n\n.maito-folio-prompt-strip{\n  border-radius:999px;outline:0;cursor:pointer;touch-action:none;\n  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;\n}\n.maito-folio-prompt-strip:focus-visible{outline:2px solid var(--fp-accent);outline-offset:4px}\n.maito-folio-prompt-cols{\n  display:grid;grid-template-columns:repeat(6,1fr);column-gap:8px;height:72px;\n  transition:transform 480ms var(--fp-spring);\n}\n.maito-folio-prompt-pressed .maito-folio-prompt-cols{transition:none}\n\n/* An unlit column waits short; a lit one rises past full height and settles. */\n.maito-folio-prompt-col{\n  position:relative;overflow:hidden;box-sizing:border-box;\n  border:1px solid var(--fp-line);border-radius:999px;background:var(--fp-mist);\n  transform:scaleY(.6);transform-origin:50% 100%;\n  transition:transform 200ms var(--fp-feedback);\n}\n.maito-folio-prompt-lit{transform:none;transition:transform 460ms var(--fp-spring)}\n.maito-folio-prompt-fill{\n  position:absolute;inset:0;opacity:0;\n  background-image:linear-gradient(90deg,var(--fp-bg),var(--fp-haze) 22%,var(--fp-orchid) 64%,var(--fp-indigo));\n  background-size:600% 100%;\n  transition:opacity 160ms var(--fp-feedback);\n}\n.maito-folio-prompt-lit .maito-folio-prompt-fill{opacity:1}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-folio-prompt,.maito-folio-prompt::before,.maito-folio-prompt-digits,\n  .maito-folio-prompt-cols,.maito-folio-prompt-col,.maito-folio-prompt-fill{transition:none}\n  .maito-folio-prompt:hover,.maito-folio-prompt.maito-folio-prompt-pressed{transform:none}\n  .maito-folio-prompt-cols{transform:none !important}\n}\n"
+    }
+  ],
+  "categories": [
+    "drag",
+    "slider",
+    "effort",
+    "ai",
+    "range",
+    "columns",
+    "level"
+  ],
+  "docs": "Live: https://maito.dev/components/folio-prompt\n\n```tsx\nimport { FolioPrompt } from \"@/components/maito/folio-prompt/FolioPrompt\";\n\n<FolioPrompt />\n```\n\nProps:\n\n- `effort` (`number`): How many columns are lit, from fast to deep. From 1 to 6.\n- `className` (`string`):\n- `onEffortChange` (`(effort: number) => void`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/folio-prompt",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/folio-prompt.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "drag",
+    "changes": "Reduced to the effort slider alone, restyled light and purple, with columns that rise in a staggered spring.",
+    "api": {
+      "export": "FolioPrompt",
+      "files": [
+        "FolioPrompt.tsx",
+        "FolioPrompt.css"
+      ],
+      "props": {
+        "effort": "number",
+        "className": "string",
+        "onEffortChange": "(effort: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

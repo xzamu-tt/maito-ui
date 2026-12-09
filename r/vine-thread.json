@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vine-thread",
+  "type": "registry:component",
+  "title": "Vine Thread",
+  "description": "A vine of leaves for React that works as a radio picker: choose a leaf and a gradient trace climbs the stem to light it.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/vine-thread/VineThread.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/vine-thread/VineThread.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useId, useRef, useState } from \"react\";\nimport type { KeyboardEvent } from \"react\";\nimport \"./VineThread.css\";\nimport \"../maito-tokens.css\";\n\nexport type VineThreadProps = {\n  /** How many leaves grow on the stem. */\n  leaves?: number;\n  /** The selected leaf, counted from the root. */\n  value?: number;\n};\n\nconst P = \"maito-vine-thread\";\nconst W = 240, BASE = 40, GAP = 72, TOP = 64, LEAF = 44;\nconst STIFF = 170, DAMP = 18, KICK = 260;\nconst stemX = (d: number) => W / 2 + 22 * Math.sin(d / 70 + 0.4);\nconst clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(v) || lo));\n\nexport function VineThread({ leaves = 5, value = 3 }: VineThreadProps) {\n  const n = clamp(leaves, 2, 7);\n  const H = BASE + (n - 1) * GAP + TOP;\n  const dOf = (i: number) => BASE + i * GAP;\n  const gid = useId().replace(/:/g, \"\");\n\n  const first = clamp(value, 1, n) - 1;\n  const [sel, setSel] = useState(first);\n  const [lit, setLit] = useState<number | null>(first);\n\n  const clip = useRef<HTMLDivElement>(null);\n  const inner = useRef<SVGSVGElement>(null);\n  const group = useRef<HTMLDivElement>(null);\n  /* spring state of the trace: p = lit height from the root, v = velocity */\n  const sim = useRef({ p: dOf(first), v: 0, to: dOf(first), raf: 0, t: 0, target: first, H });\n  sim.current.H = H;\n\n  const paint = useCallback(() => {\n    const s = sim.current, off = s.H - Math.max(0, s.p);\n    if (clip.current) clip.current.style.transform = `translateY(${off.toFixed(2)}px)`;\n    if (inner.current) inner.current.style.transform = `translateY(${(-off).toFixed(2)}px)`;\n  }, []);\n\n  const nod = useCallback((i: number, dir: number) => {\n    const el = group.current?.querySelector<HTMLElement>(`[data-nod=\"${i}\"]`);\n    el?.animate?.(\n      [{ transform: \"rotate(0deg)\" }, { transform: `rotate(${-7 * dir}deg)`, offset: 0.3 }, { transform: `rotate(${3 * dir}deg)`, offset: 0.65 }, { transform: \"rotate(0deg)\" }],\n      { duration: 520, easing: \"cubic-bezier(.22,1,.36,1)\" },\n    );\n  }, []);\n\n  const go = useCallback((i: number) => {\n    const s = sim.current;\n    s.target = i;\n    s.to = BASE + i * GAP;\n    setSel(i);\n    if (typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      cancelAnimationFrame(s.raf); s.raf = 0;\n      s.p = s.to; s.v = 0;\n      paint(); setLit(i);\n      return;\n    }\n    if (Math.abs(s.to - s.p) < 1 && !s.raf) { setLit(i); return; }\n    setLit(null);\n    /* anticipation: a short pull the other way before the climb */\n    s.v -= Math.sign(s.to - s.p) * KICK;\n    if (s.raf) return;\n    s.t = 0;\n    const tick = (now: number) => {\n      const dt = Math.min(0.032, s.t ? (now - s.t) / 1000 : 0.016);\n      s.t = now;\n      const before = s.p;\n      s.v += (STIFF * (s.to - s.p) - DAMP * s.v) * dt;\n      s.p += s.v * dt;\n      /* leaves the trace passes nod; the chosen one lights on arrival */\n      const lo = Math.min(before, s.p), hi = Math.max(before, s.p);\n      for (let d = BASE, k = 0; d <= hi; d += GAP, k++) {\n        if (d <= lo) continue;\n        if (k === s.target) setLit(k); else nod(k, Math.sign(s.v));\n      }\n      if (Math.abs(s.to - s.p) < 0.3 && Math.abs(s.v) < 4) {\n        s.p = s.to; s.v = 0; s.raf = 0;\n        paint(); setLit(s.target);\n        return;\n      }\n      paint();\n      s.raf = requestAnimationFrame(tick);\n    };\n    s.raf = requestAnimationFrame(tick);\n  }, [nod, paint]);\n\n  useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);\n  const seen = useRef(first);\n  useEffect(() => {\n    if (first === seen.current && sim.current.target < n) return;\n    seen.current = first;\n    go(Math.min(first, n - 1));\n  }, [first, n, go]);\n\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    const k = e.key;\n    const to = k === \"ArrowUp\" || k === \"ArrowRight\" ? Math.min(n - 1, sel + 1)\n      : k === \"ArrowDown\" || k === \"ArrowLeft\" ? Math.max(0, sel - 1)\n      : k === \"Home\" ? 0 : k === \"End\" ? n - 1 : -1;\n    if (to < 0) return;\n    e.preventDefault();\n    if (to !== sel) go(to);\n    group.current?.querySelector<HTMLElement>(`[data-leaf=\"${to}\"]`)?.focus();\n  };\n\n  let path = \"\";\n  for (let d = 0; d <= dOf(n - 1) + 28; d += 4) path += (path ? \"L\" : \"M\") + stemX(d).toFixed(1) + \" \" + (H - d);\n  const off = H - dOf(first);\n\n  return (\n    <div className={P} style={{ height: H }}>\n      <svg className={`${P}-svg`} width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden=\"true\">\n        <path className={`${P}-stem`} d={path} />\n      </svg>\n      <div className={`${P}-clip`} ref={clip} style={{ transform: `translateY(${off}px)` }} aria-hidden=\"true\">\n        <svg className={`${P}-svg`} ref={inner} width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ transform: `translateY(${-off}px)` }}>\n          <defs>\n            <linearGradient id={gid} gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1={H} x2=\"0\" y2=\"0\">\n              <stop className={`${P}-stop-a`} offset=\"0\" />\n              <stop className={`${P}-stop-b`} offset=\".2\" />\n              <stop className={`${P}-stop-c`} offset=\"1\" />\n            </linearGradient>\n          </defs>\n          <path className={`${P}-trace`} d={path} stroke={`url(#${gid})`} />\n        </svg>\n      </div>\n      <div className={`${P}-leaves`} ref={group} role=\"radiogroup\" aria-label=\"Vine leaves\" onKeyDown={onKey}>\n        {Array.from({ length: n }, (_, i) => {\n          const d = dOf(i), side = i % 2 ? -1 : 1;\n          const tilt = (-6 + ((i * 7) % 5) * 3).toFixed(0);\n          return (\n            <div key={i} className={`${P}-node`} style={{ left: `${stemX(d).toFixed(1)}px`, top: H - d, transform: `scaleX(${side}) rotate(${tilt}deg)` }}>\n              <div className={`${P}-nod`} data-nod={i}>\n                <button\n                  type=\"button\"\n                  role=\"radio\"\n                  aria-checked={sel === i}\n                  aria-label={`Leaf ${i + 1}`}\n                  tabIndex={sel === i ? 0 : -1}\n                  data-leaf={i}\n                  className={`${P}-leaf${lit === i ? ` ${P}-lit` : \"\"}`}\n                  onClick={() => { if (i !== sel) go(i); }}\n                >\n                  <span className={`${P}-aurora`} />\n                </button>\n              </div>\n            </div>\n          );\n        })}\n      </div>\n      <div className={`${P}-live`} aria-live=\"polite\">{`Leaf ${sel + 1} of ${n}`}</div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/vine-thread/VineThread.css",
+      "type": "registry:file",
+      "target": "@components/maito/vine-thread/VineThread.css",
+      "content": ".maito-vine-thread {\n  --vt-bg: var(--maito-surface, #ffffff);\n  --vt-ink: var(--maito-ink, #121016);\n  --vt-ink-2: var(--maito-ink-2, #6e6880);\n  --vt-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --vt-haze: var(--maito-haze, #dccbf8);\n  --vt-accent: var(--maito-accent, #8f3df2);\n  --vt-indigo: var(--maito-indigo, #6b4cf6);\n  --vt-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  width: 240px;\n  max-width: 100%;\n  margin: 0 auto;\n  overflow: visible;\n  color: var(--vt-ink);\n}\n\n.maito-vine-thread-svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; pointer-events: none; }\n.maito-vine-thread-stem { fill: none; stroke: var(--vt-ink-2); stroke-opacity: .28; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }\n.maito-vine-thread-trace { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }\n.maito-vine-thread-stop-a { stop-color: var(--vt-haze); }\n.maito-vine-thread-stop-b { stop-color: var(--vt-orchid); }\n.maito-vine-thread-stop-c { stop-color: var(--vt-indigo); }\n\n/* the lit part of the stem: a window that slides up, its content slides back */\n.maito-vine-thread-clip { position: absolute; left: -8px; right: -8px; top: 0; height: 100%; overflow: hidden; pointer-events: none; will-change: transform; }\n.maito-vine-thread-clip .maito-vine-thread-svg { left: 8px; will-change: transform; }\n\n.maito-vine-thread-leaves { position: absolute; inset: 0; }\n.maito-vine-thread-node { position: absolute; width: 0; height: 0; }\n.maito-vine-thread-nod { position: absolute; left: 0; top: 0; width: 0; height: 0; }\n\n.maito-vine-thread-leaf {\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  width: 44px;\n  height: 44px;\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n  border: 1px solid var(--vt-line);\n  border-radius: 100% 0 100% 0;\n  background: var(--vt-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);\n  cursor: pointer;\n  transform-origin: 0 100%;\n  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1);\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n}\n/* the soft far shadow lives on its own layer so a press can tighten it */\n.maito-vine-thread-leaf::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);\n  pointer-events: none;\n}\n.maito-vine-thread-aurora {\n  position: absolute;\n  inset: -1px;\n  border-radius: inherit;\n  background: linear-gradient(45deg, var(--vt-bg) 0%, var(--vt-haze) 28%, var(--vt-orchid) 66%, var(--vt-indigo) 100%);\n  opacity: 0;\n  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);\n  pointer-events: none;\n}\n\n@media (hover: hover) {\n  .maito-vine-thread-leaf:hover { transform: translate(1px, -1px); }\n  .maito-vine-thread-leaf.maito-vine-thread-lit:hover { transform: translate(1px, -1px) rotate(-6deg) scale(1.14); }\n}\n.maito-vine-thread-leaf.maito-vine-thread-lit { transform: rotate(-6deg) scale(1.14); }\n.maito-vine-thread-lit .maito-vine-thread-aurora { opacity: 1; }\n.maito-vine-thread-leaf:active { transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }\n.maito-vine-thread-leaf.maito-vine-thread-lit:active { transform: rotate(-6deg) scale(1.1); }\n.maito-vine-thread-leaf:active::before { opacity: 0; }\n.maito-vine-thread-leaf:focus-visible { outline: 2px solid var(--vt-accent); outline-offset: 3px; }\n\n.maito-vine-thread-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-vine-thread-leaf,\n  .maito-vine-thread-leaf::before,\n  .maito-vine-thread-aurora { transition: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "radio",
+    "picker",
+    "spring",
+    "svg"
+  ],
+  "docs": "Live: https://maito.dev/components/vine-thread\n\n```tsx\nimport { VineThread } from \"@/components/maito/vine-thread/VineThread\";\n\n<VineThread />\n```\n\nProps:\n\n- `leaves` (`number`): How many leaves grow on the stem. From 2 to 7.\n- `value` (`number`): The selected leaf, counted from the root. From 1 to 7.\n",
+  "meta": {
+    "url": "https://maito.dev/components/vine-thread",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/vine-thread.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the vine alone as a leaf picker with a spring trace, in the light purple base style.",
+    "api": {
+      "export": "VineThread",
+      "files": [
+        "VineThread.tsx",
+        "VineThread.css"
+      ],
+      "props": {
+        "leaves": "number",
+        "value": "number"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

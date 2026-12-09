@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilted-card-wall",
+  "type": "registry:component",
+  "title": "Tilted Card Wall",
+  "description": "A grid of plain cards for React laid on a tilted 3D plane, where the card you choose stands up on its bottom edge and faces you.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/tilted-card-wall/TiltedCardWall.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/tilted-card-wall/TiltedCardWall.tsx",
+      "content": "\"use client\";\n\nimport { useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./TiltedCardWall.css\";\nimport \"../maito-tokens.css\";\n\nexport type TiltedCardWallProps = {\n  /** How many cards the wall holds, 4 to 20. */\n  count?: number;\n  /** Called with the card index when a card is stood up. */\n  onSelect?: (index: number) => void;\n  className?: string;\n};\n\nconst COLS = 4;\nconst MIN = 4;\nconst MAX = 20;\nconst P = \"maito-tilted-card-wall\";\n\nexport function TiltedCardWall({ count = 12, onSelect = undefined, className = \"\" }: TiltedCardWallProps) {\n  const n = Math.min(MAX, Math.max(MIN, Math.round(count)));\n  const [picked, setPicked] = useState(-1);\n  const active = picked < n ? picked : -1;\n\n  const pick = (i: number) => {\n    const next = i === active ? -1 : i;\n    setPicked(next);\n    if (next >= 0) onSelect?.(next);\n  };\n\n  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {\n    if (e.key === \"Escape\") {\n      setPicked(-1);\n      return;\n    }\n    const step = ({ ArrowRight: 1, ArrowLeft: -1, ArrowDown: COLS, ArrowUp: -COLS } as Record<string, number>)[e.key];\n    const from = (e.target as HTMLElement).closest(\"button\");\n    if (!step || !from) return;\n    const to = e.currentTarget.children[Number(from.dataset.i) + step] as HTMLElement | undefined;\n    if (!to) return;\n    e.preventDefault();\n    to.focus();\n  };\n\n  return (\n    <div className={className ? `${P}-stage ${className}` : `${P}-stage`}>\n      <div className={`${P}-plane`} role=\"group\" aria-label=\"Card wall\" onKeyDown={onKeyDown}>\n        {Array.from({ length: n }, (_, i) => (\n          <button\n            key={i}\n            type=\"button\"\n            data-i={i}\n            className={i === active ? `${P}-cell ${P}-is-active` : `${P}-cell`}\n            style={{ [\"--tcw-d\" as string]: `${((i % COLS) + Math.floor(i / COLS)) * 35}ms` } as CSSProperties}\n            aria-pressed={i === active}\n            aria-label={`Card ${i + 1}`}\n            onClick={() => pick(i)}\n          >\n            <span className={`${P}-card`}>\n              <span className={`${P}-num`}>{String(i + 1).padStart(2, \"0\")}</span>\n            </span>\n          </button>\n        ))}\n      </div>\n      <span className={`${P}-sr`} aria-live=\"polite\">\n        {active >= 0 ? `Card ${active + 1} selected` : \"\"}\n      </span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/tilted-card-wall/TiltedCardWall.css",
+      "type": "registry:file",
+      "target": "@components/maito/tilted-card-wall/TiltedCardWall.css",
+      "content": ".maito-tilted-card-wall-stage{\n  --tcw-bg:var(--maito-surface,#ffffff);\n  --tcw-ink-2:var(--maito-ink-2,#6e6880);\n  --tcw-line:var(--maito-line,rgba(18,16,22,.08));\n  --tcw-haze:var(--maito-haze,#dccbf8);\n  --tcw-accent:var(--maito-accent,#8f3df2);\n  --tcw-indigo:var(--maito-indigo,#6b4cf6);\n  --tcw-orchid:var(--maito-orchid,#b25cf0);\n  --tcw-spring:cubic-bezier(.34,1.56,.64,1);\n  --tcw-quick:cubic-bezier(.22,1,.36,1);\n  --tcw-rz:-16deg;\n  box-sizing:border-box;position:relative;width:100%;\n  display:grid;place-items:center;padding:56px 16px 40px;\n  perspective:1400px;\n  font-family:inherit;font-weight:500;letter-spacing:-0.01em;\n}\n.maito-tilted-card-wall-plane{\n  box-sizing:border-box;width:clamp(260px,70vw,480px);\n  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;\n  transform-style:preserve-3d;\n  transform:rotateX(52deg) rotateZ(var(--tcw-rz));\n}\n\n/* the cell is the still hit area; the card inside it moves */\n.maito-tilted-card-wall-cell{\n  all:unset;box-sizing:border-box;display:block;position:relative;\n  aspect-ratio:4/3;cursor:pointer;\n  transform-style:preserve-3d;-webkit-tap-highlight-color:transparent;\n  animation:maito-tilted-card-wall-arrive 460ms var(--tcw-spring) backwards;\n  animation-delay:var(--tcw-d,0ms);\n}\n@keyframes maito-tilted-card-wall-arrive{\n  from{opacity:0;transform:translate3d(0,14px,0) scale(.94)}\n}\n\n.maito-tilted-card-wall-card{\n  box-sizing:border-box;position:absolute;inset:0;display:block;\n  border-radius:16px;border:1px solid var(--tcw-line);background:var(--tcw-bg);\n  box-shadow:0 1px 2px rgba(59,36,102,.08);\n  transform-origin:50% 100%;\n  transition:transform 460ms var(--tcw-spring);\n}\n/* aurora: only on the stood-up card */\n.maito-tilted-card-wall-card::before{\n  content:\"\";position:absolute;inset:-1px;border-radius:inherit;opacity:0;\n  background:linear-gradient(135deg,var(--tcw-bg) 8%,var(--tcw-haze) 38%,var(--tcw-orchid) 72%,var(--tcw-indigo));\n  transition:opacity 180ms var(--tcw-quick);\n}\n/* deep shadow: fades in as the card leaves the plane */\n.maito-tilted-card-wall-card::after{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;opacity:0;\n  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);\n  transition:opacity 180ms var(--tcw-quick);\n}\n.maito-tilted-card-wall-num{\n  position:absolute;left:12%;top:12%;z-index:1;\n  font-size:clamp(10px,2.6vw,13px);line-height:1;font-weight:600;\n  font-variant-numeric:tabular-nums;color:var(--tcw-ink-2);\n}\n\n/* hover: a whisper */\n@media (hover:hover){\n  .maito-tilted-card-wall-cell:hover .maito-tilted-card-wall-card{\n    transform:translateZ(5px);transition:transform 160ms var(--tcw-quick);\n  }\n  .maito-tilted-card-wall-cell:hover .maito-tilted-card-wall-card::after{opacity:.6}\n}\n/* stood up: hinge on the bottom edge and face the viewer */\n.maito-tilted-card-wall-cell.maito-tilted-card-wall-is-active .maito-tilted-card-wall-card{\n  transform:translateZ(10px) rotateZ(calc(var(--tcw-rz) * -1)) rotateX(-44deg) scale(1.06);\n  transition:transform 500ms var(--tcw-spring);\n}\n.maito-tilted-card-wall-is-active .maito-tilted-card-wall-card::before,\n.maito-tilted-card-wall-is-active .maito-tilted-card-wall-card::after{opacity:1}\n/* press: sink into the plane before the move (anticipation) */\n.maito-tilted-card-wall-cell:active .maito-tilted-card-wall-card{\n  transform:translateZ(-4px) scale(.97);transition:transform 120ms var(--tcw-quick);\n}\n.maito-tilted-card-wall-cell.maito-tilted-card-wall-is-active:active .maito-tilted-card-wall-card{\n  transform:translateZ(4px) rotateZ(calc(var(--tcw-rz) * -1)) rotateX(-36deg) scale(1.02);\n  transition:transform 120ms var(--tcw-quick);\n}\n.maito-tilted-card-wall-cell:active .maito-tilted-card-wall-card::after{opacity:0}\n\n.maito-tilted-card-wall-cell:focus-visible .maito-tilted-card-wall-card{\n  outline:2px solid var(--tcw-accent);outline-offset:3px;\n}\n.maito-tilted-card-wall-sr{\n  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;\n  clip:rect(0 0 0 0);white-space:nowrap;border:0;\n}\n\n@media (max-width:560px){\n  .maito-tilted-card-wall-plane{gap:8px}\n  .maito-tilted-card-wall-card{border-radius:12px}\n}\n@media (prefers-reduced-motion:reduce){\n  .maito-tilted-card-wall-cell{animation:none}\n  .maito-tilted-card-wall-card,\n  .maito-tilted-card-wall-card::before,\n  .maito-tilted-card-wall-card::after{transition:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "card",
+    "3d",
+    "selection",
+    "spring"
+  ],
+  "docs": "Live: https://maito.dev/components/tilted-card-wall\n\n```tsx\nimport { TiltedCardWall } from \"@/components/maito/tilted-card-wall/TiltedCardWall\";\n\n<TiltedCardWall />\n```\n\nProps:\n\n- `count` (`number`): How many cards the wall holds. From 4 to 20.\n- `className` (`string`):\n- `onSelect` (`(index: number) => void`): Called with the card index when a card is stood up.\n",
+  "meta": {
+    "url": "https://maito.dev/components/tilted-card-wall",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/tilted-card-wall.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one tilted grid of plain cards where the chosen card stands up; the drift, artwork, tooltip, counter and dark stage are gone.",
+    "api": {
+      "export": "TiltedCardWall",
+      "files": [
+        "TiltedCardWall.tsx",
+        "TiltedCardWall.css"
+      ],
+      "props": {
+        "count": "number",
+        "className": "string",
+        "onSelect": "(index: number) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

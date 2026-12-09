@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ribbon-typed-headline",
+  "type": "registry:component",
+  "title": "Typed Headline",
+  "description": "A headline for React that types itself letter by letter, underlines one highlighted word when it lands, and types the next phrase when pressed.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/ribbon-typed-headline/RibbonTypedHeadline.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/ribbon-typed-headline/RibbonTypedHeadline.tsx",
+      "content": "\"use client\";\n\nimport { Fragment, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from \"react\";\nimport \"./RibbonTypedHeadline.css\";\nimport \"../maito-tokens.css\";\n\n/** One run of a phrase; `accent: true` marks the highlighted word. */\nexport type HeadlineSegment = { text: string; accent?: boolean };\n\nexport type RibbonTypedHeadlineProps = {\n  /** Phrases to type, each a list of runs. */\n  phrases?: HeadlineSegment[][];\n  /** Phrase shown, from 0. Changing it erases and types the new one. */\n  phrase?: number;\n  /** Milliseconds per typed letter. */\n  speed?: number;\n  /** Each change types the current phrase again. */\n  replay?: number;\n  onPhraseChange?: (index: number) => void;\n  className?: string;\n};\n\nconst PHRASES: HeadlineSegment[][] = [\n  [{ text: \"Connections build \" }, { text: \"relationships\", accent: true }, { text: \" that last.\" }],\n  [{ text: \"We don't ship and leave. We stay for \" }, { text: \"15 years\", accent: true }, { text: \".\" }],\n  [{ text: \"From idea to \" }, { text: \"launch\", accent: true }, { text: \", all in one place.\" }],\n];\nconst ERASE = 16;\nconst P = \"maito-ribbon-typed-headline\";\nconst reduced = () => typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nconst chars = (p: HeadlineSegment[]) => p.flatMap(s => Array.from(s.text).map(c => ({ c, accent: !!s.accent })));\nconst plain = (p: HeadlineSegment[]) => p.map(s => s.text).join(\"\");\nconst cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(\" \");\nconst wrap = (i: number, n: number) => ((i % n) + n) % n;\n\nexport function RibbonTypedHeadline({\n  phrases = PHRASES,\n  phrase = 0,\n  speed = 70,\n  replay = 0,\n  onPhraseChange,\n  className,\n}: RibbonTypedHeadlineProps) {\n  const count = Math.max(1, phrases.length);\n  const [index, setIndex] = useState(() => wrap(phrase, count));\n  const [shown, setShown] = useState(0);\n  const [phase, setPhase] = useState<\"type\" | \"erase\" | \"done\">(\"type\");\n  const dest = useRef(index);\n  const current = phrases[wrap(index, count)] ?? [];\n  const list = chars(current);\n  const n = list.length;\n\n  const go = (i: number) => {\n    const next = wrap(i, count);\n    dest.current = next;\n    onPhraseChange?.(next);\n    if (reduced()) { setIndex(next); setShown(chars(phrases[next] ?? []).length); setPhase(\"done\"); return; }\n    setPhase(\"erase\");\n  };\n\n  /* typing engine: one timer per letter, stops when the phrase is done.\n     Erasing always starts from the letters on screen, so a press mid-phrase never snaps. */\n  useEffect(() => {\n    if (phase === \"done\") return;\n    if (phase === \"type\") {\n      if (reduced()) { setShown(n); setPhase(\"done\"); return; }\n      if (shown >= n) { setPhase(\"done\"); return; }\n      const t = setTimeout(() => setShown(s => s + 1), Math.max(10, speed));\n      return () => clearTimeout(t);\n    }\n    if (shown <= 0) { setIndex(dest.current); setPhase(\"type\"); return; }\n    const t = setTimeout(() => setShown(s => s - 1), ERASE);\n    return () => clearTimeout(t);\n  }, [phase, shown, n, speed]);\n\n  const first = useRef(true);\n  useEffect(() => {\n    if (first.current || wrap(phrase, count) === dest.current) return;\n    go(phrase);\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [phrase]);\n  useEffect(() => {\n    if (first.current) { first.current = false; return; }\n    go(index);\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [replay]);\n\n  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {\n    if (e.key === \"ArrowRight\") { e.preventDefault(); go(dest.current + 1); }\n    else if (e.key === \"ArrowLeft\") { e.preventDefault(); go(dest.current - 1); }\n  };\n\n  /* The whole phrase is always laid out, so lines never reflow while typing.\n     Words stay unbroken; inside a word, letters group by accent so the underline hugs them. */\n  const caret = <span key=\"caret\" className={`${P}-caret`} />;\n  const space = (g: number) => g < 0 || list[g]?.c.trim() === \"\";\n  const words: ReactNode[] = [];\n  for (let g = 0; g < n;) {\n    if (space(g)) { words.push(<Fragment key={g}> </Fragment>); g++; continue; }\n    const start = g, groups: ReactNode[] = [];\n    while (g < n && !space(g)) {\n      const from = g, accent = list[g].accent, letters: ReactNode[] = [];\n      while (g < n && !space(g) && list[g].accent === accent) {\n        if (g === shown && space(g - 1)) letters.push(caret);\n        letters.push(<span key={g} className={cx(`${P}-ch`, g < shown && `${P}-in`)}>{list[g].c}</span>);\n        if (g === shown - 1) letters.push(caret);\n        g++;\n      }\n      groups.push(<span key={from} className={cx(`${P}-run`, accent && `${P}-mark`)}>{letters}</span>);\n    }\n    words.push(<span key={start} className={`${P}-word`}>{groups}</span>);\n  }\n\n  return (\n    <div className={cx(P, className)}>\n      <button\n        type=\"button\"\n        className={cx(`${P}-line`, phase === \"done\" && `${P}-still`)}\n        aria-label=\"Next phrase\"\n        onClick={() => go(dest.current + 1)}\n        onKeyDown={onKey}\n      >\n        <span className={`${P}-text`} aria-hidden=\"true\">{words}</span>\n      </button>\n      <p className={`${P}-sr`} aria-live=\"polite\">{plain(current)}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/ribbon-typed-headline/RibbonTypedHeadline.css",
+      "type": "registry:file",
+      "target": "@components/maito/ribbon-typed-headline/RibbonTypedHeadline.css",
+      "content": ".maito-ribbon-typed-headline{\n  --rth-ink:var(--maito-ink, #121016);\n  --rth-haze:var(--maito-haze, #dccbf8);\n  --rth-accent:var(--maito-accent, #8f3df2);\n  --rth-indigo:var(--maito-indigo, #6b4cf6);\n  --rth-orchid:var(--maito-orchid, #b25cf0);\n  --rth-feedback:cubic-bezier(.22,1,.36,1);\n  --rth-spring:cubic-bezier(.34,1.56,.64,1);\n  position:relative;box-sizing:border-box;display:flex;justify-content:center;\n  width:404px;max-width:100%;padding:16px;\n  color:var(--rth-ink);font-family:inherit;-webkit-font-smoothing:antialiased;\n}\n.maito-ribbon-typed-headline-line{\n  box-sizing:border-box;appearance:none;-webkit-appearance:none;border:0;margin:0;padding:12px 16px;background:none;\n  display:block;width:100%;max-width:13em;min-height:calc(1.3em * 3 + 24px);border-radius:16px;\n  font:inherit;font-size:clamp(26px,7vw,32px);font-weight:600;line-height:1.3;letter-spacing:-.01em;\n  color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;\n  transition:transform .44s var(--rth-spring);\n}\n.maito-ribbon-typed-headline-line:hover{transform:translateY(-1px)}\n.maito-ribbon-typed-headline-line:active{transform:scale(.97);transition:transform .14s var(--rth-feedback)}\n.maito-ribbon-typed-headline-line:focus-visible{outline:2px solid var(--rth-accent);outline-offset:2px}\n.maito-ribbon-typed-headline-text{display:block}\n.maito-ribbon-typed-headline-word{display:inline-block;white-space:nowrap}\n.maito-ribbon-typed-headline-run{display:inline-block;position:relative}\n\n/* letters: out of sight below the line, then spring up into place */\n.maito-ribbon-typed-headline-ch{\n  display:inline-block;opacity:0;transform:translateY(.32em) scale(.9);filter:blur(3px);\n  transition:opacity .09s linear,transform .09s linear,filter .09s linear;\n}\n.maito-ribbon-typed-headline-in{\n  opacity:1;transform:none;filter:none;\n  transition:opacity .16s var(--rth-feedback),transform .44s var(--rth-spring),filter .2s var(--rth-feedback);\n}\n\n/* highlighted word: accent ink, aurora underline drawn only when the phrase is complete */\n.maito-ribbon-typed-headline-mark{color:var(--rth-accent)}\n.maito-ribbon-typed-headline-mark::after{\n  content:\"\";position:absolute;left:0;right:0;bottom:-.02em;height:.12em;border-radius:999px;\n  background:linear-gradient(90deg,var(--rth-haze),var(--rth-orchid) 55%,var(--rth-indigo));\n  transform:scaleX(0);transform-origin:0 50%;opacity:0;\n  transition:transform .14s var(--rth-feedback),opacity .14s var(--rth-feedback);\n}\n.maito-ribbon-typed-headline-still .maito-ribbon-typed-headline-mark::after{\n  transform:scaleX(1);opacity:1;\n  transition:transform .72s ease-in-out .16s,opacity .2s var(--rth-feedback) .16s;\n}\n\n/* caret: takes no room; when the phrase lands it dips, rebounds and leaves */\n.maito-ribbon-typed-headline-caret{display:inline-block;position:relative;width:0;height:1em;vertical-align:-.14em}\n.maito-ribbon-typed-headline-caret::after{content:\"\";position:absolute;left:1px;top:0;width:2px;height:100%;border-radius:999px;background:var(--rth-accent)}\n.maito-ribbon-typed-headline-still .maito-ribbon-typed-headline-caret{animation:maito-ribbon-typed-headline-rest .8s ease-in-out both}\n@keyframes maito-ribbon-typed-headline-rest{\n  0%{transform:scaleY(1);opacity:1}\n  20%{transform:scaleY(.55);opacity:1}\n  46%{transform:scaleY(1.14);opacity:1}\n  64%{transform:scaleY(1);opacity:1}\n  100%{transform:scaleY(1);opacity:0}\n}\n\n.maito-ribbon-typed-headline-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-ribbon-typed-headline-line,.maito-ribbon-typed-headline-ch,.maito-ribbon-typed-headline-in,\n  .maito-ribbon-typed-headline-mark::after,.maito-ribbon-typed-headline-still .maito-ribbon-typed-headline-mark::after{transition:none}\n  .maito-ribbon-typed-headline-line:hover,.maito-ribbon-typed-headline-line:active{transform:none}\n  .maito-ribbon-typed-headline-caret{display:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "text",
+    "headline",
+    "typing",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/ribbon-typed-headline\n\n```tsx\nimport { RibbonTypedHeadline } from \"@/components/maito/ribbon-typed-headline/RibbonTypedHeadline\";\n\n<RibbonTypedHeadline />\n```\n\nProps:\n\n- `phrase` (`number`): Phrase shown, starting at 0. From 0 to 2.\n- `speed` (`number`): Milliseconds per typed letter. From 30 to 140.\n- `replay` (`number`): Type the current phrase again. A counter. Each increase runs the action once.\n- `className` (`string`):\n- `onPhraseChange` (`(index: number) => void`):\n- `phrases` (`HeadlineSegment[][]`): Phrases to type, each a list of runs.\n",
+  "meta": {
+    "url": "https://maito.dev/components/ribbon-typed-headline",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/ribbon-typed-headline.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the typed headline alone: the ribbon, card, label, dots and buttons are gone, and the headline itself is now the button.",
+    "api": {
+      "export": "RibbonTypedHeadline",
+      "files": [
+        "RibbonTypedHeadline.tsx",
+        "RibbonTypedHeadline.css"
+      ],
+      "props": {
+        "phrase": "number",
+        "speed": "number",
+        "replay": "number",
+        "className": "string",
+        "onPhraseChange": "(index: number) => void",
+        "phrases": "HeadlineSegment[][]"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-orchid"
+      ]
+    }
+  }
+}

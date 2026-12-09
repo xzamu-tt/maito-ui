@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cycle-coil",
+  "type": "registry:component",
+  "title": "Cycle Coil",
+  "description": "A coil slider for React: one loop per cycle and a marker that rolls through the loops to the cycle you pick.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/cycle-coil/CycleCoil.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/cycle-coil/CycleCoil.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from \"react\";\nimport \"./CycleCoil.css\";\nimport \"../maito-tokens.css\";\n\nexport interface CycleCoilProps {\n  /** Number of loops in the coil. */\n  cycles?: number;\n  /** Selected cycle, 1-based. A change moves the marker there. */\n  value?: number;\n  /** Accessible name; also starts the spoken value (\"Cycle 8 of 12\"). */\n  label?: string;\n  className?: string;\n}\n\n/* coil geometry: a prolate cycloid, one loop per cycle.\n   x = X0 + P·u − D·sin 2πu,  y = CY − D·cos 2πu; the marker rests on top of loop i at u = i. */\nconst P = 26, D = 20, PAD = 14, CY = 36, H = 70, X0 = PAD + D + P / 2;\nconst TAU = Math.PI * 2;\nconst px = (u: number) => X0 + P * u - D * Math.sin(TAU * u);\nconst py = (u: number) => CY - D * Math.cos(TAU * u);\nconst loopPath = (i: number) => {\n  const pts: string[] = [];\n  for (let k = 0; k <= 48; k++) { const u = i - .5 + k / 48; pts.push(`${px(u).toFixed(2)},${py(u).toFixed(2)}`); }\n  return \"M\" + pts.join(\"L\");\n};\nconst clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));\nconst lit = (u: number, i: number) => clamp(u - i + 1, 0, 1);\nconst place = (u: number) => `translate(${px(u).toFixed(2)}px,${py(u).toFixed(2)}px)`;\nconst reduced = () => typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\nexport function CycleCoil({ cycles = 12, value = 8, label = \"Cycle\", className }: CycleCoilProps) {\n  const n = clamp(Math.round(cycles) || 1, 1, 24);\n  const start = clamp(Math.round(value) - 1, 0, n - 1);\n  const [sel, setSel] = useState(start);\n  const [pulse, setPulse] = useState(0);\n  const [held, setHeld] = useState(false);\n  const gid = \"cc\" + useId().replace(/[^A-Za-z0-9_-]/g, \"\");\n\n  const svgRef = useRef<SVGSVGElement>(null);\n  const dotRef = useRef<SVGGElement>(null);\n  const fillRefs = useRef<(SVGPathElement | null)[]>([]);\n  /* spring state, in cycles: position, velocity, target */\n  const sim = useRef({ u: start, v: 0, to: start, raf: 0, last: 0, drag: false, landed: true });\n  const press = useRef({ on: false, x: 0, moved: false });\n  const first = useRef(true);\n\n  const paint = () => {\n    const { u } = sim.current;\n    if (dotRef.current) dotRef.current.style.transform = place(u);\n    fillRefs.current.forEach((el, i) => { if (el) el.style.opacity = String(lit(u, i)); });\n  };\n\n  const frame = (now: number) => {\n    const m = sim.current;\n    const dt = Math.min(.032, (now - m.last) / 1000);\n    m.last = now;\n    /* dragging: stiff and critically damped, so the marker stays under the pointer; free: one soft overshoot */\n    const k = m.drag ? 700 : 180, c = m.drag ? 53 : 19;\n    m.v += (-k * (m.u - m.to) - c * m.v) * dt;\n    m.u += m.v * dt;\n    if (!m.drag && !m.landed && Math.abs(m.u - m.to) < .04) { m.landed = true; setPulse(p => p + 1); }\n    if (!m.drag && Math.abs(m.u - m.to) < .001 && Math.abs(m.v) < .01) { m.u = m.to; m.v = 0; m.raf = 0; paint(); return; }\n    paint();\n    m.raf = requestAnimationFrame(frame);\n  };\n  const run = () => {\n    const m = sim.current;\n    if (reduced()) { m.u = m.to; m.v = 0; paint(); return; }\n    if (!m.raf) { m.last = performance.now(); m.raf = requestAnimationFrame(frame); }\n  };\n\n  /* commit a cycle: from rest the marker first leans back a little, then rolls through the loops */\n  const go = (i: number) => {\n    const m = sim.current, to = clamp(i, 0, n - 1);\n    if (to !== m.to || m.drag) {\n      if (!m.drag && Math.abs(m.v) < .05 && to !== m.u) m.v = -Math.sign(to - m.u) * 1.5;\n      m.landed = false;\n    }\n    m.drag = false; m.to = to;\n    setSel(to);\n    run();\n  };\n\n  useLayoutEffect(paint);\n  useEffect(() => {\n    if (first.current) { first.current = false; return; }\n    go(start);\n  }, [start, n]);\n  useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);\n\n  /* pointer x → cycles, with a rubber band past both ends */\n  const at = (clientX: number) => {\n    const r = svgRef.current!.getBoundingClientRect();\n    const u = ((clientX - r.left) * (W / r.width) - X0) / P, hi = n - 1;\n    return u < 0 ? Math.max(-.42, u * .3) : u > hi ? hi + Math.min(.42, (u - hi) * .3) : u;\n  };\n  const onDown = (e: PointerEvent<HTMLDivElement>) => {\n    if (e.button !== 0) return;\n    press.current = { on: true, x: e.clientX, moved: false };\n    e.currentTarget.setPointerCapture(e.pointerId);\n    setHeld(true);\n  };\n  const onMove = (e: PointerEvent<HTMLDivElement>) => {\n    const p = press.current;\n    if (!p.on) return;\n    if (!p.moved && Math.abs(e.clientX - p.x) < 4) return;\n    p.moved = true;\n    const m = sim.current;\n    m.drag = true; m.to = at(e.clientX);\n    setSel(clamp(Math.round(m.to), 0, n - 1));\n    run();\n  };\n  const onUp = (e: PointerEvent<HTMLDivElement>) => {\n    const p = press.current;\n    if (!p.on) return;\n    p.on = false;\n    setHeld(false);\n    go(Math.round(p.moved ? sim.current.to : at(e.clientX)));\n  };\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    const to = sim.current.drag ? sel : sim.current.to;\n    const next = ({ ArrowRight: to + 1, ArrowUp: to + 1, ArrowLeft: to - 1, ArrowDown: to - 1, Home: 0, End: n - 1 } as Record<string, number>)[e.key];\n    if (next == null) return;\n    e.preventDefault();\n    go(next);\n  };\n\n  const W = PAD * 2 + P * n + D * 2;\n  const loops = Array.from({ length: n }, (_, i) => loopPath(i));\n\n  return (\n    <div\n      className={[\"maito-cycle-coil-root\", held && \"maito-cycle-coil-held\", className].filter(Boolean).join(\" \")}\n      style={{ maxWidth: W }}\n      role=\"slider\" tabIndex={0} aria-label={label}\n      aria-valuemin={1} aria-valuemax={n} aria-valuenow={sel + 1} aria-valuetext={`${label} ${sel + 1} of ${n}`}\n      onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}\n    >\n      <svg ref={svgRef} className=\"maito-cycle-coil-svg\" viewBox={`0 0 ${W} ${H}`} aria-hidden=\"true\">\n        <defs>\n          <linearGradient id={gid} x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\">\n            <stop offset=\"0\" stopColor=\"#ffffff\" />\n            <stop offset=\".14\" stopColor=\"#dccbf8\" />\n            <stop offset=\".5\" stopColor=\"#b25cf0\" />\n            <stop offset=\"1\" stopColor=\"#6b4cf6\" />\n          </linearGradient>\n        </defs>\n        {loops.map((d, i) => <path key={i} className=\"maito-cycle-coil-track\" d={d} />)}\n        {loops.map((d, i) => (\n          <path key={i} ref={el => { fillRefs.current[i] = el; }} className=\"maito-cycle-coil-fill\" d={d} style={{ opacity: lit(start, i) }} />\n        ))}\n        {loops.map((d, i) => (\n          <path key={i} className={\"maito-cycle-coil-aurora\" + (i === sel ? \" maito-cycle-coil-on\" : \"\")} d={d} stroke={`url(#${gid})`} />\n        ))}\n        <g ref={dotRef} style={{ transform: place(start) }}>\n          {pulse > 0 && <circle key={pulse} className=\"maito-cycle-coil-halo\" r=\"7\" />}\n          <circle className=\"maito-cycle-coil-dot\" r=\"7\" />\n        </g>\n      </svg>\n    </div>\n  );\n}\n\nexport default CycleCoil;\n"
+    },
+    {
+      "path": "components/cycle-coil/CycleCoil.css",
+      "type": "registry:file",
+      "target": "@components/maito/cycle-coil/CycleCoil.css",
+      "content": ".maito-cycle-coil-root {\n  --cc-bg: var(--maito-surface, #ffffff);\n  --cc-haze: var(--maito-haze, #dccbf8);\n  --cc-accent: var(--maito-accent, #8f3df2);\n  position: relative;\n  width: 100%;\n  margin: 0 auto;\n  border-radius: 16px;\n  cursor: grab;\n  touch-action: pan-y;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  outline: none;\n}\n.maito-cycle-coil-root:focus-visible {\n  outline: 2px solid var(--cc-accent);\n  outline-offset: 4px;\n}\n.maito-cycle-coil-held { cursor: grabbing; }\n\n.maito-cycle-coil-svg {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n.maito-cycle-coil-track,\n.maito-cycle-coil-fill,\n.maito-cycle-coil-aurora {\n  fill: none;\n  stroke-width: 3;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  pointer-events: none;\n}\n.maito-cycle-coil-track { stroke: var(--cc-haze); }\n.maito-cycle-coil-fill { stroke: var(--cc-accent); }\n/* the aurora marks only the selected loop */\n.maito-cycle-coil-aurora {\n  opacity: 0;\n  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-cycle-coil-aurora.maito-cycle-coil-on { opacity: 1; }\n\n.maito-cycle-coil-dot {\n  fill: var(--cc-bg);\n  stroke: var(--cc-accent);\n  stroke-width: 3;\n  transform-box: fill-box;\n  transform-origin: center;\n  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 6px 10px rgba(59, 36, 102, .22));\n  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1), filter 440ms cubic-bezier(.34, 1.56, .64, 1);\n}\n@media (hover: hover) {\n  .maito-cycle-coil-root:hover .maito-cycle-coil-dot { transform: translateY(-1px); }\n}\n.maito-cycle-coil-root.maito-cycle-coil-held .maito-cycle-coil-dot {\n  transform: scale(.9);\n  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, .08)) drop-shadow(0 2px 3px rgba(59, 36, 102, .22));\n  transition-duration: 140ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n\n/* one ring leaves the marker when it lands */\n.maito-cycle-coil-halo {\n  fill: var(--cc-accent);\n  opacity: 0;\n  transform-box: fill-box;\n  transform-origin: center;\n  pointer-events: none;\n  animation: maito-cycle-coil-land 700ms ease-in-out 1 both;\n}\n@keyframes maito-cycle-coil-land {\n  0% { opacity: .32; transform: scale(1); }\n  100% { opacity: 0; transform: scale(2.6); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-cycle-coil-aurora,\n  .maito-cycle-coil-dot { transition: none; }\n  .maito-cycle-coil-halo { animation: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "drag",
+    "slider",
+    "stepper",
+    "progress",
+    "svg"
+  ],
+  "docs": "Live: https://maito.dev/components/cycle-coil\n\n```tsx\nimport { CycleCoil } from \"@/components/maito/cycle-coil/CycleCoil\";\n\n<CycleCoil />\n```\n\nProps:\n\n- `cycles` (`number`): Number of loops in the coil. From 4 to 12.\n- `value` (`number`): Selected cycle, counted from 1. From 1 to 12.\n- `label` (`string`): Accessible name of the slider. Up to 24 characters.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/cycle-coil",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/cycle-coil.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "drag",
+    "changes": "Reduced to one coil slider with a marker that rolls through the loops, in the light purple base style.",
+    "api": {
+      "export": "CycleCoil",
+      "files": [
+        "CycleCoil.tsx",
+        "CycleCoil.css"
+      ],
+      "props": {
+        "cycles": "number",
+        "value": "number",
+        "label": "string",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-surface"
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "game-track-format-bar",
+  "type": "registry:component",
+  "title": "Game Track Format Bar",
+  "description": "A text-formatting toolbar for React: round toggle buttons on a white bar, where each applied format fills with an aurora disc that springs in.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/game-track-format-bar/GameTrackFormatBar.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/game-track-format-bar/GameTrackFormatBar.tsx",
+      "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from \"react\";\nimport \"./GameTrackFormatBar.css\";\nimport \"../maito-tokens.css\";\n\nconst s = {\n  root: \"maito-game-track-format-bar\",\n  cell: \"maito-game-track-format-bar-cell\",\n  fill: \"maito-game-track-format-bar-fill\",\n  glyph: \"maito-game-track-format-bar-glyph\",\n  sr: \"maito-game-track-format-bar-sr\",\n};\n\nexport type TrackFormat = \"bold\" | \"italic\" | \"underline\" | \"strike\" | \"code\" | \"highlight\";\n\nexport type GameTrackFormatBarSize = \"full\" | \"compact\";\n\nexport type GameTrackFormatBarProps = {\n  /** Applied formats. Pass it to control the bar; leave it out and use defaultValue. */\n  value?: TrackFormat[];\n  defaultValue?: TrackFormat[];\n  onChange?: (value: TrackFormat[]) => void;\n  /** Formats shown, in order. */\n  formats?: TrackFormat[];\n  open?: boolean;\n  size?: GameTrackFormatBarSize;\n  className?: string;\n  style?: CSSProperties;\n};\n\nconst SPECS: Record<TrackFormat, { label: string; d: string }> = {\n  bold: { label: \"Bold\", d: \"M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z\" },\n  italic: { label: \"Italic\", d: \"M10 5h8M6 19h8M15 5 9 19\" },\n  underline: { label: \"Underline\", d: \"M7 4v7a5 5 0 0 0 10 0V4M5 20h14\" },\n  strike: { label: \"Strikethrough\", d: \"M16.5 6.5C15.6 5 14 4 12 4 9.2 4 7.2 5.6 7.2 7.8c0 1.6 1 2.6 2.6 3.2M14.5 13c1.5.7 2.3 1.7 2.3 3.1 0 2.3-2.1 3.9-4.8 3.9-2.4 0-4.3-1-5.3-2.8M4 12h16\" },\n  code: { label: \"Code\", d: \"M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5\" },\n  highlight: { label: \"Highlight\", d: \"M13.5 4.5l6 6-8.5 8.5H5v-6zM3 21.5h9\" },\n};\nconst ALL: TrackFormat[] = [\"bold\", \"italic\", \"underline\", \"strike\", \"code\", \"highlight\"];\n\nexport function GameTrackFormatBar({\n  value,\n  defaultValue = [\"bold\"],\n  onChange,\n  formats = ALL,\n  open = true,\n  size = \"full\",\n  className,\n  style,\n}: GameTrackFormatBarProps) {\n  const [own, setOwn] = useState(defaultValue);\n  const [said, setSaid] = useState(\"\");\n  const active = value ?? own;\n  const rootRef = useRef<HTMLDivElement>(null);\n  const focusAt = useRef(0);\n\n  if (!open) return null;\n\n  const toggle = (id: TrackFormat) => {\n    const on = !active.includes(id);\n    const next = on ? [...active, id] : active.filter((f) => f !== id);\n    setOwn(next);\n    setSaid(`${SPECS[id].label} ${on ? \"on\" : \"off\"}`);\n    onChange?.(next);\n  };\n\n  const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {\n    const list = Array.from(rootRef.current?.querySelectorAll<HTMLButtonElement>(`.${s.cell}`) ?? []);\n    const at = list.indexOf(document.activeElement as HTMLButtonElement);\n    if (at < 0) return;\n    const to = e.key === \"ArrowRight\" ? at + 1 : e.key === \"ArrowLeft\" ? at - 1 : e.key === \"Home\" ? 0 : e.key === \"End\" ? -1 : null;\n    if (to === null) return;\n    e.preventDefault();\n    focusAt.current = (to + list.length) % list.length;\n    list.forEach((b, i) => (b.tabIndex = i === focusAt.current ? 0 : -1));\n    list[focusAt.current].focus();\n  };\n\n  return (\n    <div\n      ref={rootRef}\n      role=\"toolbar\"\n      aria-label=\"Text formatting\"\n      className={[s.root, className].filter(Boolean).join(\" \")}\n      data-size={size}\n      style={style}\n      onKeyDown={onKeyDown}\n    >\n      {formats.map((id, i) => (\n        <button\n          key={id}\n          type=\"button\"\n          className={s.cell}\n          aria-pressed={active.includes(id)}\n          aria-label={SPECS[id].label}\n          tabIndex={i === focusAt.current ? 0 : -1}\n          style={{ \"--gtf-i\": i } as CSSProperties}\n          onFocus={() => (focusAt.current = i)}\n          onClick={() => toggle(id)}\n        >\n          <span className={s.fill} aria-hidden=\"true\" />\n          <svg className={s.glyph} viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2.2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\">\n            <path d={SPECS[id].d} />\n          </svg>\n        </button>\n      ))}\n      <span className={s.sr} aria-live=\"polite\">{said}</span>\n    </div>\n  );\n}\n\nexport default GameTrackFormatBar;\n"
+    },
+    {
+      "path": "components/game-track-format-bar/GameTrackFormatBar.css",
+      "type": "registry:file",
+      "target": "@components/maito/game-track-format-bar/GameTrackFormatBar.css",
+      "content": ".maito-game-track-format-bar {\n  --gtf-bg: var(--maito-surface, #ffffff);\n  --gtf-mist: var(--maito-mist, #fbfaff);\n  --gtf-ink: var(--maito-ink, #121016);\n  --gtf-ink-2: var(--maito-ink-2, #6e6880);\n  --gtf-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --gtf-haze: var(--maito-haze, #dccbf8);\n  --gtf-accent: var(--maito-accent, #8f3df2);\n  --gtf-indigo: var(--maito-indigo, #6b4cf6);\n  --gtf-orchid: var(--maito-orchid, #b25cf0);\n  --gtf-cell: 40px;\n  --gtf-spring: cubic-bezier(0.34, 1.56, 0.64, 1);\n  --gtf-snap: cubic-bezier(0.22, 1, 0.36, 1);\n  position: relative;\n  display: inline-flex;\n  gap: 4px;\n  box-sizing: border-box;\n  max-width: 100%;\n  padding: 6px;\n  background: var(--gtf-bg);\n  border: 1px solid var(--gtf-line);\n  border-radius: 16px;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  animation: maito-game-track-format-bar-rise 200ms var(--gtf-snap) backwards;\n}\n\n.maito-game-track-format-bar[data-size=\"compact\"] {\n  --gtf-cell: 32px;\n  gap: 2px;\n  padding: 4px;\n}\n\n/* Arrival: cells spring in left to right, once. */\n.maito-game-track-format-bar-cell {\n  position: relative;\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: var(--gtf-cell);\n  height: var(--gtf-cell);\n  margin: 0;\n  padding: 0;\n  border: 0;\n  border-radius: 999px;\n  background: var(--gtf-mist);\n  color: var(--gtf-ink-2);\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 440ms var(--gtf-spring);\n  animation: maito-game-track-format-bar-in 460ms var(--gtf-spring) backwards;\n  animation-delay: calc(var(--gtf-i, 0) * 35ms + 60ms);\n}\n\n.maito-game-track-format-bar-cell[aria-pressed=\"true\"] {\n  color: var(--gtf-ink);\n}\n\n@media (hover: hover) {\n  .maito-game-track-format-bar-cell:hover {\n    transform: translateY(-1px);\n  }\n}\n\n/* Press commits fast; release springs back on the base transition. */\n.maito-game-track-format-bar-cell:active {\n  transform: scale(0.97);\n  transition: transform 140ms var(--gtf-snap);\n}\n\n.maito-game-track-format-bar-cell:focus-visible {\n  outline: 2px solid var(--gtf-accent);\n  outline-offset: 2px;\n}\n\n/* Signature: the aurora disc. Leaves quick, arrives on a spring. */\n.maito-game-track-format-bar-fill {\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  background: linear-gradient(140deg, var(--gtf-bg) 0%, var(--gtf-haze) 28%, var(--gtf-orchid) 70%, var(--gtf-indigo) 100%);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 6px 14px -6px rgba(59, 36, 102, 0.22);\n  opacity: 0;\n  transform: scale(0.4);\n  transition: transform 180ms var(--gtf-snap), opacity 180ms var(--gtf-snap);\n}\n\n.maito-game-track-format-bar-cell[aria-pressed=\"true\"] .maito-game-track-format-bar-fill {\n  opacity: 1;\n  transform: scale(1);\n  transition: transform 480ms var(--gtf-spring), opacity 160ms var(--gtf-snap);\n}\n\n/* Anticipation: the disc pulls in under the finger before it lets go. */\n.maito-game-track-format-bar-cell[aria-pressed=\"true\"]:active .maito-game-track-format-bar-fill {\n  transform: scale(0.86);\n  transition: transform 140ms var(--gtf-snap);\n}\n\n/* Follow-through: the glyph lands a beat after the disc. */\n.maito-game-track-format-bar-glyph {\n  position: relative;\n  width: calc(var(--gtf-cell) * 0.45);\n  height: calc(var(--gtf-cell) * 0.45);\n  transform: scale(0.92);\n  transition: transform 180ms var(--gtf-snap);\n}\n\n.maito-game-track-format-bar-cell[aria-pressed=\"true\"] .maito-game-track-format-bar-glyph {\n  transform: scale(1);\n  transition: transform 500ms var(--gtf-spring) 50ms;\n}\n\n.maito-game-track-format-bar-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@keyframes maito-game-track-format-bar-rise {\n  from {\n    opacity: 0;\n    transform: translateY(4px);\n  }\n}\n\n@keyframes maito-game-track-format-bar-in {\n  from {\n    opacity: 0;\n    transform: translateY(6px) scale(0.86);\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-game-track-format-bar,\n  .maito-game-track-format-bar-cell,\n  .maito-game-track-format-bar-fill,\n  .maito-game-track-format-bar-glyph {\n    animation: none;\n    transition: none;\n  }\n  .maito-game-track-format-bar-cell,\n  .maito-game-track-format-bar-cell:hover,\n  .maito-game-track-format-bar-cell:active {\n    transform: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "toolbar",
+    "rich text",
+    "editor",
+    "formatting",
+    "toggle",
+    "spring"
+  ],
+  "docs": "Live: https://maito.dev/components/game-track-format-bar\n\n```tsx\nimport { GameTrackFormatBar } from \"@/components/maito/game-track-format-bar/GameTrackFormatBar\";\n\n<GameTrackFormatBar />\n```\n\nProps:\n\n- `size` (`GameTrackFormatBarSize`): Full buttons or a compact bar. One of: full, compact.\n- `open` (`boolean`): Show the bar. Its buttons spring in each time it opens. True or false.\n- `className` (`string`):\n- `defaultValue` (`TrackFormat[]`):\n- `formats` (`TrackFormat[]`): Formats shown, in order.\n- `onChange` (`(value: TrackFormat[]) => void`):\n- `style` (`CSSProperties`):\n- `value` (`TrackFormat[]`): Applied formats. Pass it to control the bar; leave it out and use defaultValue.\n",
+  "meta": {
+    "url": "https://maito.dev/components/game-track-format-bar",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/game-track-format-bar.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one white format toolbar whose applied formats fill with a spring-loaded aurora disc; the link field, pawns, shortcut tags and anchoring are gone.",
+    "api": {
+      "export": "GameTrackFormatBar",
+      "files": [
+        "GameTrackFormatBar.tsx",
+        "GameTrackFormatBar.css"
+      ],
+      "props": {
+        "size": "GameTrackFormatBarSize",
+        "open": "boolean",
+        "className": "string",
+        "defaultValue": "TrackFormat[]",
+        "formats": "TrackFormat[]",
+        "onChange": "(value: TrackFormat[]) => void",
+        "style": "CSSProperties",
+        "value": "TrackFormat[]"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lit-swap-card",
+  "type": "registry:component",
+  "title": "Lit Swap Card",
+  "description": "A currency exchange card for React: press the round button and the two currencies trade places on a spring while the amounts roll.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/lit-swap-card/LitSwapCard.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/lit-swap-card/LitSwapCard.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties } from \"react\";\nimport \"./LitSwapCard.css\";\nimport \"../maito-tokens.css\";\n\nconst p = \"maito-lit-swap-card\";\n\nexport type Currency = { code: string; symbol: string; name: string; perUsd: number; decimals: number };\n\nconst DEFAULT_CURRENCIES: Currency[] = [\n  { code: \"USD\", symbol: \"$\", name: \"US dollars\", perUsd: 1, decimals: 2 },\n  { code: \"EUR\", symbol: \"€\", name: \"euros\", perUsd: 0.9214, decimals: 2 },\n  { code: \"GBP\", symbol: \"£\", name: \"pounds\", perUsd: 0.7861, decimals: 2 },\n  { code: \"JPY\", symbol: \"¥\", name: \"yen\", perUsd: 151.42, decimals: 0 },\n  { code: \"MXN\", symbol: \"$\", name: \"pesos\", perUsd: 17.08, decimals: 2 },\n  { code: \"CAD\", symbol: \"$\", name: \"Canadian dollars\", perUsd: 1.3612, decimals: 2 },\n  { code: \"CHF\", symbol: \"₣\", name: \"francs\", perUsd: 0.8832, decimals: 2 },\n  { code: \"BTC\", symbol: \"₿\", name: \"bitcoin\", perUsd: 0.0000105, decimals: 6 },\n];\n\nconst STIFFNESS = 210;\nconst DAMPING = 20;\nconst LEAN = 0.07;\nconst DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\n\nconst fmt = (n: number, d: number) =>\n  n.toLocaleString(\"en-US\", { minimumFractionDigits: d, maximumFractionDigits: d });\n\nexport type LitSwapCardProps = {\n  /** Currency you pay with */\n  from?: string;\n  /** Currency you receive */\n  to?: string;\n  /** Amount you pay */\n  amount?: number;\n  currencies?: Currency[];\n  onChange?: (v: { pay: number; payCurrency: string; get: number; getCurrency: string }) => void;\n};\n\n/** Digits keep their place counted from the right, so each column rolls to its new digit. */\nfunction Roll({ text }: { text: string }) {\n  const chars = text.split(\"\");\n  return (\n    <span className={`${p}-num`} aria-hidden=\"true\">\n      {chars.map((ch, i) => {\n        const fromRight = chars.length - 1 - i;\n        if (ch < \"0\" || ch > \"9\") return <span key={`s${fromRight}`}>{ch}</span>;\n        return (\n          <span key={`d${fromRight}`} className={`${p}-col`}>\n            <span className={`${p}-reel`} style={{ \"--d\": ch, \"--i\": fromRight } as CSSProperties}>\n              {DIGITS.map(n => (\n                <span key={n} className={`${p}-cell`}>\n                  {n}\n                </span>\n              ))}\n            </span>\n          </span>\n        );\n      })}\n    </span>\n  );\n}\n\nexport function LitSwapCard({\n  from = \"USD\",\n  to = \"EUR\",\n  amount = 1250,\n  currencies = DEFAULT_CURRENCIES,\n  onChange,\n}: LitSwapCardProps) {\n  const [flipped, setFlipped] = useState(false);\n  const [said, setSaid] = useState(\"\");\n  const rootRef = useRef<HTMLDivElement>(null);\n  const spring = useRef({ x: 0, v: 0, target: 0 });\n  const raf = useRef(0);\n\n  const cur = (code: string) => currencies.find(c => c.code === code) ?? currencies[0];\n  const pay = cur(flipped ? to : from);\n  const get = cur(flipped ? from : to);\n  const getValue = amount * (get.perUsd / pay.perUsd);\n\n  useEffect(() => {\n    onChange?.({ pay: amount, payCurrency: pay.code, get: getValue, getCurrency: get.code });\n  }, [flipped, amount, from, to]);\n\n  useEffect(() => () => cancelAnimationFrame(raf.current), []);\n\n  const paint = () => {\n    const el = rootRef.current;\n    if (!el) return;\n    const x = spring.current.x;\n    el.style.setProperty(\"--p\", x.toFixed(4));\n    el.style.setProperty(\"--k\", Math.sin(Math.min(1, Math.max(0, x)) * Math.PI).toFixed(4));\n  };\n\n  /** Moves the swap toward `target` from wherever it is now, keeping its velocity. */\n  const goTo = (target: number) => {\n    const m = spring.current;\n    m.target = target;\n    if (matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      cancelAnimationFrame(raf.current);\n      raf.current = 0;\n      m.x = Math.round(target);\n      m.v = 0;\n      return paint();\n    }\n    if (raf.current) return;\n    let last = 0;\n    const tick = (t: number) => {\n      const dt = Math.min(0.032, last ? (t - last) / 1000 : 0.016) / 2;\n      last = t;\n      for (let i = 0; i < 2; i++) {\n        m.v += (-STIFFNESS * (m.x - m.target) - DAMPING * m.v) * dt;\n        m.x += m.v * dt;\n      }\n      if (Math.abs(m.x - m.target) < 0.0005 && Math.abs(m.v) < 0.005) {\n        m.x = m.target;\n        m.v = 0;\n        raf.current = 0;\n        return paint();\n      }\n      paint();\n      raf.current = requestAnimationFrame(tick);\n    };\n    raf.current = requestAnimationFrame(tick);\n  };\n\n  const lean = () => goTo(flipped ? 1 + LEAN : -LEAN);\n  const rest = () => goTo(flipped ? 1 : 0);\n  const invert = () => {\n    const next = !flipped;\n    setFlipped(next);\n    setSaid(`Now you pay ${cur(next ? to : from).code} and get ${cur(next ? from : to).code}`);\n    goTo(next ? 1 : 0);\n  };\n\n  const row = (label: string, c: Currency, value: number) => {\n    const shown = fmt(value, c.decimals);\n    return (\n      <div className={`${p}-row`}>\n        <span className={`${p}-label`}>{label}</span>\n        <span className={`${p}-sr`}>\n          {shown} {c.name}\n        </span>\n        <Roll text={shown} />\n      </div>\n    );\n  };\n\n  const pill = (c: Currency, side: \"a\" | \"b\") => (\n    <span className={`${p}-pill ${p}-pill-${side}`} aria-hidden=\"true\">\n      <span className={`${p}-symbol`}>{c.symbol}</span>\n      {c.code}\n    </span>\n  );\n\n  return (\n    <div className={p} ref={rootRef} style={{ \"--p\": 0, \"--k\": 0 } as CSSProperties}>\n      {row(\"You get\", get, getValue)}\n      {row(\"You pay\", pay, amount)}\n      {pill(cur(to), \"a\")}\n      {pill(cur(from), \"b\")}\n      <span className={`${p}-glow`} aria-hidden=\"true\" />\n      <button\n        type=\"button\"\n        className={`${p}-flip`}\n        aria-label=\"Invert exchange\"\n        aria-pressed={flipped}\n        onPointerDown={lean}\n        onPointerLeave={rest}\n        onPointerCancel={rest}\n        onKeyDown={e => {\n          if (e.key === \" \" && !e.repeat) lean();\n        }}\n        onBlur={rest}\n        onClick={invert}\n      >\n        <svg className={`${p}-icon`} viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" aria-hidden=\"true\">\n          <path d=\"M7 16V4M7 4 4 7M7 4l3 3M13 4v12M13 16l-3-3M13 16l3-3\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n        </svg>\n      </button>\n      <span className={`${p}-sr`} aria-live=\"polite\">\n        {said}\n      </span>\n    </div>\n  );\n}\n\nexport default LitSwapCard;\n"
+    },
+    {
+      "path": "components/lit-swap-card/LitSwapCard.css",
+      "type": "registry:file",
+      "target": "@components/maito/lit-swap-card/LitSwapCard.css",
+      "content": ".maito-lit-swap-card{\n  --lsc-bg:var(--maito-surface,#ffffff);\n  --lsc-mist:var(--maito-mist,#fbfaff);\n  --lsc-ink:var(--maito-ink,#121016);\n  --lsc-ink-2:var(--maito-ink-2,#6e6880);\n  --lsc-line:var(--maito-line,rgba(18,16,22,.08));\n  --lsc-haze:var(--maito-haze,#dccbf8);\n  --lsc-accent:var(--maito-accent,#8f3df2);\n  --lsc-indigo:var(--maito-indigo,#6b4cf6);\n  --lsc-orchid:var(--maito-orchid,#b25cf0);\n  --lsc-row:80px;\n  position:relative;box-sizing:border-box;width:340px;max-width:100%;\n  border:1px solid var(--lsc-line);border-radius:16px;background:var(--lsc-bg);color:var(--lsc-ink);\n  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);\n  font-family:inherit;font-weight:500;letter-spacing:-.01em;\n  -webkit-font-smoothing:antialiased;\n}\n.maito-lit-swap-card-row{\n  box-sizing:border-box;height:var(--lsc-row);padding:0 116px 0 20px;\n  display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;\n}\n.maito-lit-swap-card-row + .maito-lit-swap-card-row{border-top:1px solid var(--lsc-line)}\n.maito-lit-swap-card-label{font-size:13px;line-height:16px;color:var(--lsc-ink-2)}\n\n.maito-lit-swap-card-num{\n  display:flex;font-size:26px;line-height:1.2;font-weight:600;\n  font-variant-numeric:tabular-nums;white-space:nowrap;\n}\n.maito-lit-swap-card-col{display:inline-block;height:1.2em;overflow:hidden}\n.maito-lit-swap-card-reel{\n  display:block;transform:translateY(calc(var(--d) * -10%));\n  transition:transform 700ms ease-in-out;transition-delay:calc(var(--i) * 30ms);\n}\n.maito-lit-swap-card-cell{display:block;height:1.2em}\n\n.maito-lit-swap-card-pill{\n  position:absolute;right:20px;box-sizing:border-box;width:76px;height:32px;\n  display:flex;align-items:center;justify-content:center;gap:6px;\n  border:1px solid var(--lsc-line);border-radius:999px;background:var(--lsc-mist);\n  font-size:13px;font-weight:600;\n  opacity:calc(1 - var(--k) * .5);will-change:transform;\n}\n.maito-lit-swap-card-pill-a{\n  top:calc(var(--lsc-row) / 2 - 16px);\n  transform:translate3d(calc(var(--k) * -10px),calc(var(--p) * (var(--lsc-row) + 1px)),0) scale(calc(1 - var(--k) * .12));\n}\n.maito-lit-swap-card-pill-b{\n  top:calc(var(--lsc-row) * 1.5 - 15px);\n  transform:translate3d(calc(var(--k) * 10px),calc(var(--p) * (var(--lsc-row) + 1px) * -1),0) scale(calc(1 - var(--k) * .12));\n}\n.maito-lit-swap-card-symbol{color:var(--lsc-accent)}\n\n.maito-lit-swap-card-glow,.maito-lit-swap-card-flip{\n  position:absolute;right:38px;top:calc(var(--lsc-row) - 20px);width:40px;height:40px;border-radius:999px;\n}\n.maito-lit-swap-card-glow{\n  background:linear-gradient(135deg,var(--lsc-bg),var(--lsc-haze) 30%,var(--lsc-orchid) 65%,var(--lsc-indigo));\n  opacity:var(--k);filter:blur(1px);\n  transform:rotate(calc(var(--p) * 180deg)) scale(calc(1 + var(--k) * .22));\n}\n.maito-lit-swap-card-flip{\n  display:grid;place-items:center;padding:0;margin:0;cursor:pointer;\n  border:1px solid var(--lsc-line);background:var(--lsc-bg);color:var(--lsc-ink);\n  box-shadow:0 1px 2px rgba(59,36,102,.08),0 6px 14px -6px rgba(59,36,102,.22);\n  transition:transform 380ms cubic-bezier(.34,1.56,.64,1);\n  -webkit-tap-highlight-color:transparent;touch-action:manipulation;\n}\n.maito-lit-swap-card-flip:hover{transform:translateY(-1px)}\n.maito-lit-swap-card-flip:active{\n  transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1);\n  box-shadow:0 1px 2px rgba(59,36,102,.12);\n}\n.maito-lit-swap-card-flip:focus-visible{outline:2px solid var(--lsc-accent);outline-offset:3px}\n.maito-lit-swap-card-icon{display:block;transform:rotate(calc(var(--p) * 180deg))}\n\n.maito-lit-swap-card-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-lit-swap-card-reel,.maito-lit-swap-card-flip,.maito-lit-swap-card-flip:active{transition:none}\n  .maito-lit-swap-card-flip:hover,.maito-lit-swap-card-flip:active{transform:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "card",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/lit-swap-card\n\n```tsx\nimport { LitSwapCard } from \"@/components/maito/lit-swap-card/LitSwapCard\";\n\n<LitSwapCard />\n```\n\nProps:\n\n- `amount` (`number`): Amount you pay. From 0 to 10000.\n- `from` (`string`): Currency you pay with. One of: USD, EUR, GBP, JPY, MXN, CAD, CHF, BTC.\n- `to` (`string`): Currency you get. One of: USD, EUR, GBP, JPY, MXN, CAD, CHF, BTC.\n- `currencies` (`Currency[]`):\n- `onChange` (`(v: { pay: number; payCurrency: string; get:...`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/lit-swap-card",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/lit-swap-card.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to one white exchange card whose two currency pills trade places on a spring when you invert it.",
+    "api": {
+      "export": "LitSwapCard",
+      "files": [
+        "LitSwapCard.tsx",
+        "LitSwapCard.css"
+      ],
+      "props": {
+        "amount": "number",
+        "from": "string",
+        "to": "string",
+        "currencies": "Currency[]",
+        "onChange": "(v: { pay: number; payCurrency: string; get: number; getCurrency: string; }) => void"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

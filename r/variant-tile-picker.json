@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "variant-tile-picker",
+  "type": "registry:component",
+  "title": "Variant Tile Picker",
+  "description": "A grid of tiles for React to pick one variant, with a single aurora ring that springs from the old tile to the new one.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/variant-tile-picker/VariantTilePicker.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/variant-tile-picker/VariantTilePicker.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from \"react\";\nimport \"./VariantTilePicker.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-variant-tile-picker-\";\nconst c = (...names: (string | false | undefined)[]) => names.filter(Boolean).map(n => P + n).join(\" \");\n\nexport type TileShape = \"squircle\" | \"round\";\n\nexport interface TileVariant {\n  name: string;\n}\n\nexport interface VariantTilePickerProps {\n  /** Shape of the tiles: rounded squares or circles. */\n  shape?: TileShape;\n  /** Chosen variant, counted from 1. Clicking a tile changes it too. */\n  variant?: number;\n  /** Variants to show. Defaults to six sizes. */\n  variants?: TileVariant[];\n  /** Called when a variant is chosen. */\n  onChange?: (index: number, variant: TileVariant) => void;\n  className?: string;\n}\n\nconst COLS = 3;\nexport const DEFAULT_VARIANTS: TileVariant[] = [\n  { name: \"XS\" }, { name: \"S\" }, { name: \"M\" }, { name: \"L\" }, { name: \"XL\" }, { name: \"2XL\" },\n];\n\nconst clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));\n\nexport function VariantTilePicker({\n  shape = \"squircle\", variant = 1, variants = DEFAULT_VARIANTS, onChange, className,\n}: VariantTilePickerProps) {\n  const N = variants.length;\n  const toIndex = (v: number) => clamp(Math.round(v) - 1, 0, N - 1);\n\n  const [sel, setSel] = useState(() => toIndex(variant));\n  const [cur, setCur] = useState(sel);\n  /* tile under the finger: the ring tucks in before it leaps */\n  const [press, setPress] = useState<number | null>(null);\n  /* tile the ring just reached: its label pops once */\n  const [landed, setLanded] = useState<number | null>(null);\n  const [live, setLive] = useState(\"\");\n\n  const tileRefs = useRef<(HTMLButtonElement | null)[]>([]);\n  const latest = useRef({ sel, variants, onChange });\n  latest.current = { sel, variants, onChange };\n\n  const select = (i: number) => {\n    const { sel: s, variants: vs, onChange: cb } = latest.current;\n    if (i === s || !vs[i]) return;\n    latest.current.sel = i;\n    setSel(i); setCur(i); setLanded(i);\n    cb?.(i, vs[i]);\n    setLive(vs[i].name);\n  };\n\n  /* control from props; the first run is skipped because state starts from it */\n  const first = useRef(true);\n  useEffect(() => {\n    if (first.current) { first.current = false; return; }\n    select(toIndex(variant));\n  }, [variant]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  const idxOf = (e: { target: EventTarget }) => {\n    const t = (e.target as HTMLElement).closest<HTMLElement>(\"[data-i]\");\n    return t ? Number(t.dataset.i) : null;\n  };\n\n  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {\n    const i = idxOf(e);\n    if (i === null) return;\n    const moves: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: COLS, ArrowUp: -COLS };\n    const move = moves[e.key];\n    if (move !== undefined) {\n      e.preventDefault();\n      const j = i + move;\n      if (j >= 0 && j < N) { setCur(j); tileRefs.current[j]?.focus(); }\n    } else if (e.key === \" \" || e.key === \"Enter\") {\n      e.preventDefault();\n      select(i);\n    }\n  };\n\n  const at = Math.min(sel, N - 1);\n  const ringStyle = { \"--vtp-col\": at % COLS, \"--vtp-row\": Math.floor(at / COLS) } as CSSProperties;\n\n  return (\n    <div className={c(\"root\") + (className ? \" \" + className : \"\")} data-shape={shape}>\n      <div\n        className={c(\"grid\")} role=\"radiogroup\" aria-label=\"Variant\"\n        onPointerDown={e => { const i = idxOf(e); setPress(i !== null && i !== latest.current.sel ? i : null); }}\n        onPointerLeave={() => setPress(null)}\n        onPointerCancel={() => setPress(null)}\n        onClick={e => {\n          setPress(null);\n          const i = idxOf(e);\n          if (i !== null) select(i);\n        }}\n        onFocus={e => { const i = idxOf(e); if (i !== null) setCur(i); }}\n        onKeyDown={onKey}\n      >\n        <span className={c(\"mover\")} style={ringStyle} aria-hidden=\"true\">\n          <span className={c(\"ring\", press !== null && \"brace\")} />\n        </span>\n        {variants.map((v, i) => (\n          <button\n            key={v.name} type=\"button\" role=\"radio\" data-i={i}\n            ref={el => { tileRefs.current[i] = el; }}\n            className={c(\"tile\")}\n            aria-checked={i === sel} tabIndex={i === cur ? 0 : -1} aria-label={v.name}\n          >\n            <span\n              className={c(\"label\", i === landed && i === sel && \"land\")} aria-hidden=\"true\"\n              onAnimationEnd={() => setLanded(l => (l === i ? null : l))}\n            >\n              <span className={c(\"off\")}>{v.name}</span>\n              <span className={c(\"on\")}>{v.name}</span>\n            </span>\n          </button>\n        ))}\n      </div>\n      <div className={c(\"sr\")} aria-live=\"polite\">{live}</div>\n    </div>\n  );\n}\n\nexport default VariantTilePicker;\n"
+    },
+    {
+      "path": "components/variant-tile-picker/VariantTilePicker.css",
+      "type": "registry:file",
+      "target": "@components/maito/variant-tile-picker/VariantTilePicker.css",
+      "content": ".maito-variant-tile-picker-root {\n  --vtp-bg: var(--maito-surface, #ffffff);\n  --vtp-ink: var(--maito-ink, #121016);\n  --vtp-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --vtp-haze: var(--maito-haze, #dccbf8);\n  --vtp-accent: var(--maito-accent, #8f3df2);\n  --vtp-indigo: var(--maito-indigo, #6b4cf6);\n  --vtp-orchid: var(--maito-orchid, #b25cf0);\n  --vtp-size: 84px;\n  --vtp-gap: 14px;\n  --vtp-radius: 16px;\n  --vtp-col: 0;\n  --vtp-row: 0;\n  --vtp-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --vtp-feedback: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  display: inline-block;\n  padding: 8px;\n  font-family: inherit;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  color: var(--vtp-ink);\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-variant-tile-picker-root[data-shape=\"round\"] { --vtp-radius: 999px; }\n\n.maito-variant-tile-picker-grid {\n  position: relative;\n  isolation: isolate;\n  display: grid;\n  grid-template-columns: repeat(3, var(--vtp-size));\n  grid-auto-rows: var(--vtp-size);\n  gap: var(--vtp-gap);\n}\n\n/* the selection ring: one element that travels between tiles */\n.maito-variant-tile-picker-mover {\n  position: absolute;\n  top: 0;\n  left: 0;\n  z-index: 0;\n  width: var(--vtp-size);\n  height: var(--vtp-size);\n  pointer-events: none;\n  transform: translate(\n    calc(var(--vtp-col) * (var(--vtp-size) + var(--vtp-gap))),\n    calc(var(--vtp-row) * (var(--vtp-size) + var(--vtp-gap)))\n  );\n  transition: transform 480ms var(--vtp-spring);\n}\n.maito-variant-tile-picker-ring {\n  position: absolute;\n  inset: -3px;\n  border-radius: calc(var(--vtp-radius) + 3px);\n  background: linear-gradient(135deg, var(--vtp-bg) 0%, var(--vtp-haze) 20%, var(--vtp-orchid) 62%, var(--vtp-indigo) 100%);\n  transition: transform 460ms var(--vtp-spring);\n}\n/* anticipation: the ring tucks under its tile while another tile is held */\n.maito-variant-tile-picker-brace {\n  transform: scale(.93);\n  transition: transform 150ms var(--vtp-feedback);\n}\n\n.maito-variant-tile-picker-tile {\n  position: relative;\n  z-index: 1;\n  display: grid;\n  place-items: center;\n  margin: 0;\n  padding: 0;\n  border: 1px solid var(--vtp-line);\n  border-radius: var(--vtp-radius);\n  background: var(--vtp-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);\n  color: inherit;\n  font: inherit;\n  letter-spacing: inherit;\n  cursor: pointer;\n  touch-action: manipulation;\n  user-select: none;\n  transition: transform 420ms var(--vtp-spring);\n}\n.maito-variant-tile-picker-tile::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);\n  pointer-events: none;\n  transition: opacity 180ms var(--vtp-feedback);\n}\n.maito-variant-tile-picker-tile[aria-checked=\"true\"]::before { opacity: 0; }\n@media (hover: hover) {\n  .maito-variant-tile-picker-tile[aria-checked=\"false\"]:hover { transform: translateY(-1px); }\n}\n.maito-variant-tile-picker-tile:active {\n  transform: scale(.97);\n  transition: transform 140ms var(--vtp-feedback);\n}\n.maito-variant-tile-picker-tile:active::before { opacity: .35; }\n.maito-variant-tile-picker-tile:focus-visible {\n  outline: 2px solid var(--vtp-accent);\n  outline-offset: 5px;\n}\n\n.maito-variant-tile-picker-label {\n  display: grid;\n  place-items: center;\n  font-size: 17px;\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n}\n.maito-variant-tile-picker-off,\n.maito-variant-tile-picker-on {\n  grid-area: 1 / 1;\n  transition: opacity 180ms var(--vtp-feedback);\n}\n.maito-variant-tile-picker-on { color: var(--vtp-accent); opacity: 0; }\n.maito-variant-tile-picker-tile[aria-checked=\"true\"] .maito-variant-tile-picker-off { opacity: 0; }\n.maito-variant-tile-picker-tile[aria-checked=\"true\"] .maito-variant-tile-picker-on { opacity: 1; }\n/* follow-through: the label pops as the ring lands */\n.maito-variant-tile-picker-land { animation: maito-variant-tile-picker-land 520ms var(--vtp-spring) 140ms both; }\n@keyframes maito-variant-tile-picker-land {\n  0% { transform: scale(1); }\n  35% { transform: scale(.86); }\n  100% { transform: scale(1); }\n}\n\n.maito-variant-tile-picker-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-variant-tile-picker-mover,\n  .maito-variant-tile-picker-ring,\n  .maito-variant-tile-picker-tile,\n  .maito-variant-tile-picker-tile::before,\n  .maito-variant-tile-picker-off,\n  .maito-variant-tile-picker-on { transition: none; }\n  .maito-variant-tile-picker-land { animation: none; }\n  .maito-variant-tile-picker-brace,\n  .maito-variant-tile-picker-tile:active,\n  .maito-variant-tile-picker-tile[aria-checked=\"false\"]:hover { transform: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "radio",
+    "selection",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/variant-tile-picker\n\n```tsx\nimport { VariantTilePicker } from \"@/components/maito/variant-tile-picker/VariantTilePicker\";\n\n<VariantTilePicker />\n```\n\nProps:\n\n- `shape` (`TileShape`): Tiles as rounded squares or as circles. One of: squircle, round.\n- `variant` (`number`): Chosen variant, from the first (1) to the sixth (6). From 1 to 6.\n- `className` (`string`):\n- `onChange` (`(index: number, variant: TileVariant) => void`): Called when a variant is chosen.\n- `variants` (`TileVariant[]`): Variants to show. Defaults to six sizes.\n",
+  "meta": {
+    "url": "https://maito.dev/components/variant-tile-picker",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/variant-tile-picker.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the tile grid alone, in the light purple base style, with one selection ring that springs between tiles.",
+    "api": {
+      "export": "VariantTilePicker",
+      "files": [
+        "VariantTilePicker.tsx",
+        "VariantTilePicker.css"
+      ],
+      "props": {
+        "shape": "TileShape",
+        "variant": "number",
+        "className": "string",
+        "onChange": "(index: number, variant: TileVariant) => void",
+        "variants": "TileVariant[]"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

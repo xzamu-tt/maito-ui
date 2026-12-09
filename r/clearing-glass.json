@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "clearing-glass",
+  "type": "registry:component",
+  "title": "Clearing Glass",
+  "description": "A progress pane for React: a sheet of fogged glass that clears from the bottom up as the work runs, then confirms with a check.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/clearing-glass/ClearingGlass.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/clearing-glass/ClearingGlass.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport \"./ClearingGlass.css\";\nimport \"../maito-tokens.css\";\n\nexport interface ClearingGlassProps {\n  /** Name on the pane. */\n  label?: string;\n  /** How fast the work runs. */\n  speed?: number;\n  /** Change this number to run the work again. */\n  replay?: number;\n  className?: string;\n}\n\nconst RUN_MS = 3200;\nconst REFOG_MS = 380;\nconst inOut = (k: number) => (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);\n/* Uneven but always-forward pace, so the work does not read as a timer. */\nconst pace = (k: number) => k + .06 * Math.sin(k * Math.PI * 4) * (1 - k);\n\nexport function ClearingGlass({\n  label = \"Deploy\",\n  speed = 1,\n  replay = 0,\n  className,\n}: ClearingGlassProps) {\n  const paneRef = useRef<HTMLButtonElement>(null);\n  const [pct, setPct] = useState(0);\n  const [done, setDone] = useState(false);\n  const eng = useRef({ p: 0, k: 0, from: 0, raf: 0, last: 0, phase: \"idle\" as \"idle\" | \"refog\" | \"run\", speed: 1, pct: 0 });\n  eng.current.speed = Math.max(.1, speed);\n\n  const apply = (p: number) => {\n    const e = eng.current, el = paneRef.current;\n    e.p = p;\n    if (el) {\n      el.style.setProperty(\"--cg-p\", p.toFixed(4));\n      el.style.setProperty(\"--cg-blur\", `${(Math.pow(1 - p, 1.5) * 5).toFixed(2)}px`);\n    }\n    const n = Math.round(p * 100);\n    if (n !== e.pct) { e.pct = n; setPct(n); }\n  };\n\n  const frame = (now: number) => {\n    const e = eng.current;\n    e.raf = 0;\n    const dt = Math.min(60, now - (e.last || now));\n    e.last = now;\n    if (e.phase === \"refog\") {\n      e.k = Math.min(1, e.k + dt / REFOG_MS);\n      apply(e.from * (1 - inOut(e.k)));\n      if (e.k >= 1) { e.phase = \"run\"; e.k = 0; }\n    } else if (e.phase === \"run\") {\n      e.k = Math.min(1, e.k + dt * e.speed / RUN_MS);\n      apply(e.k >= 1 ? 1 : pace(e.k));\n      if (e.k >= 1) { e.phase = \"idle\"; e.last = 0; setDone(true); return; }\n    } else { e.last = 0; return; }\n    e.raf = requestAnimationFrame(frame);\n  };\n\n  const start = () => {\n    const e = eng.current;\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      e.phase = \"idle\";\n      apply(1);\n      setDone(true);\n      return;\n    }\n    setDone(false);\n    /* Mid-run or finished: the fog rolls back from where it is, then the work starts over. */\n    e.from = e.p;\n    e.k = 0;\n    e.phase = e.p > .001 ? \"refog\" : \"run\";\n    if (!e.raf) e.raf = requestAnimationFrame(frame);\n  };\n\n  useEffect(() => {\n    const e = eng.current;\n    start();\n    return () => { cancelAnimationFrame(e.raf); e.raf = 0; e.last = 0; };\n  }, [replay]); // eslint-disable-line react-hooks/exhaustive-deps\n\n  return (\n    <div className={[\"maito-clearing-glass-root\", className ?? \"\"].filter(Boolean).join(\" \")}>\n      <button\n        ref={paneRef}\n        type=\"button\"\n        className={done ? \"maito-clearing-glass-pane maito-clearing-glass-done\" : \"maito-clearing-glass-pane\"}\n        aria-label={`Run ${label} again`}\n        onClick={start}\n      >\n        <span className=\"maito-clearing-glass-glass\">\n          <span className=\"maito-clearing-glass-text\">\n            <span className=\"maito-clearing-glass-label\">{label}</span>\n            <span className=\"maito-clearing-glass-value\">{pct}<span className=\"maito-clearing-glass-unit\">%</span></span>\n          </span>\n          <span className=\"maito-clearing-glass-fog\" aria-hidden=\"true\" />\n          <span className=\"maito-clearing-glass-glint\" aria-hidden=\"true\" />\n          <span className=\"maito-clearing-glass-check\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2.2\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n              <path d=\"M3.5 8.5l3 3 6-7\" />\n            </svg>\n          </span>\n        </span>\n      </button>\n      <span className=\"maito-clearing-glass-sr\" aria-live=\"polite\">{done ? `${label} ready` : \"\"}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/clearing-glass/ClearingGlass.css",
+      "type": "registry:file",
+      "target": "@components/maito/clearing-glass/ClearingGlass.css",
+      "content": ".maito-clearing-glass-root{\n  --cg-bg:var(--maito-surface,#ffffff);\n  --cg-mist:var(--maito-mist,#fbfaff);\n  --cg-ink:var(--maito-ink,#121016);\n  --cg-ink-2:var(--maito-ink-2,#6e6880);\n  --cg-line:var(--maito-line,rgba(18,16,22,.08));\n  --cg-haze:var(--maito-haze,#dccbf8);\n  --cg-accent:var(--maito-accent,#8f3df2);\n  --cg-indigo:var(--maito-indigo,#6b4cf6);\n  --cg-orchid:var(--maito-orchid,#b25cf0);\n  --cg-p:0;\n  --cg-blur:5px;\n  --cg-spring:cubic-bezier(.34,1.56,.64,1);\n  --cg-feedback:cubic-bezier(.22,1,.36,1);\n  position:relative;width:100%;max-width:100%;box-sizing:border-box;padding:24px 16px;\n  display:grid;place-items:center;\n  font-family:inherit;font-weight:500;letter-spacing:-.01em;color:var(--cg-ink);\n  -webkit-font-smoothing:antialiased;\n}\n\n/* The pane: hover whispers, press commits, release springs back. */\n.maito-clearing-glass-pane{\n  position:relative;display:block;width:min(100%,280px);height:168px;padding:0;margin:0;border:0;\n  border-radius:16px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;\n  -webkit-tap-highlight-color:transparent;touch-action:manipulation;\n  transition:transform 440ms var(--cg-spring);\n}\n.maito-clearing-glass-pane::before{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;pointer-events:none;\n  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);\n  transition:opacity 160ms var(--cg-feedback);\n}\n.maito-clearing-glass-pane:hover{transform:translateY(-1px)}\n.maito-clearing-glass-pane:active{transform:scale(.97);transition:transform 140ms var(--cg-feedback)}\n.maito-clearing-glass-pane:active::before{opacity:.35}\n.maito-clearing-glass-pane:focus{outline:none}\n.maito-clearing-glass-pane:focus-visible{outline:2px solid var(--cg-accent);outline-offset:3px}\n\n.maito-clearing-glass-glass{\n  position:absolute;inset:0;overflow:hidden;border-radius:inherit;box-sizing:border-box;\n  background:var(--cg-bg);border:1px solid var(--cg-line);\n}\n.maito-clearing-glass-text{\n  position:absolute;inset:0;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;\n  filter:blur(var(--cg-blur));\n}\n.maito-clearing-glass-label{font-size:14px;font-weight:600;color:var(--cg-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:36px}\n.maito-clearing-glass-value{font-size:56px;font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}\n.maito-clearing-glass-unit{font-size:24px;font-weight:500;color:var(--cg-ink-2);margin-left:2px;letter-spacing:-.01em}\n\n/* Fog: a tall veil with a soft lower edge. It lifts as the work advances, so the pane clears from the bottom up. */\n.maito-clearing-glass-fog{\n  position:absolute;left:0;right:0;top:0;height:150%;pointer-events:none;opacity:.8;\n  background:linear-gradient(to bottom,var(--cg-mist) 0%,var(--cg-mist) 40%,var(--cg-haze) 68%,transparent 100%);\n  transform:translateY(calc(var(--cg-p) * -100%));\n}\n\n/* Confirmed moment: the pane dips, an aurora glint crosses it, the check springs in. */\n.maito-clearing-glass-glint{\n  position:absolute;top:-20%;bottom:-20%;left:0;width:70%;pointer-events:none;opacity:0;\n  background:linear-gradient(90deg,transparent 0%,var(--cg-bg) 22%,var(--cg-haze) 46%,var(--cg-orchid) 66%,var(--cg-indigo) 80%,transparent 100%);\n  filter:blur(14px);\n  transform:translateX(-130%) skewX(-18deg);\n}\n.maito-clearing-glass-check{\n  position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;\n  color:var(--cg-bg);\n  background:linear-gradient(135deg,var(--cg-bg) -30%,var(--cg-haze) 8%,var(--cg-orchid) 52%,var(--cg-indigo) 100%);\n  opacity:0;transform:scale(.4);\n  transition:opacity 160ms var(--cg-feedback),transform 160ms var(--cg-feedback);\n}\n.maito-clearing-glass-done .maito-clearing-glass-glass{animation:maito-clearing-glass-settle 720ms ease-in-out both}\n.maito-clearing-glass-done .maito-clearing-glass-glint{animation:maito-clearing-glass-glint 820ms var(--cg-feedback) 90ms both}\n.maito-clearing-glass-done .maito-clearing-glass-check{\n  opacity:1;transform:none;\n  transition:opacity 180ms var(--cg-feedback) 180ms,transform 460ms var(--cg-spring) 180ms;\n}\n\n@keyframes maito-clearing-glass-settle{\n  0%{transform:scale(1)}\n  18%{transform:scale(.982)}\n  52%{transform:scale(1.014)}\n  100%{transform:scale(1)}\n}\n@keyframes maito-clearing-glass-glint{\n  0%{opacity:0;transform:translateX(-130%) skewX(-18deg)}\n  30%{opacity:.55}\n  100%{opacity:0;transform:translateX(190%) skewX(-18deg)}\n}\n\n.maito-clearing-glass-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-clearing-glass-pane,.maito-clearing-glass-pane::before,.maito-clearing-glass-check{transition:none}\n  .maito-clearing-glass-pane:hover,.maito-clearing-glass-pane:active{transform:none}\n  .maito-clearing-glass-done .maito-clearing-glass-glass,.maito-clearing-glass-done .maito-clearing-glass-glint{animation:none}\n  .maito-clearing-glass-fog{opacity:0}\n  .maito-clearing-glass-text{filter:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "progress",
+    "status",
+    "loading",
+    "button"
+  ],
+  "docs": "Live: https://maito.dev/components/clearing-glass\n\n```tsx\nimport { ClearingGlass } from \"@/components/maito/clearing-glass/ClearingGlass\";\n\n<ClearingGlass />\n```\n\nProps:\n\n- `speed` (`number`): How fast the work runs. From 0.5 to 3.\n- `label` (`string`): Name on the pane. Up to 20 characters.\n- `replay` (`number`): Run the work again from the start. A counter. Each increase runs the action once.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/clearing-glass",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/clearing-glass.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single fogged pane in the light purple base style, with a crafted clearing and confirm motion.",
+    "api": {
+      "export": "ClearingGlass",
+      "files": [
+        "ClearingGlass.tsx",
+        "ClearingGlass.css"
+      ],
+      "props": {
+        "speed": "number",
+        "label": "string",
+        "replay": "number",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

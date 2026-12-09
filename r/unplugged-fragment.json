@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "unplugged-fragment",
+  "type": "registry:component",
+  "title": "Unplugged Fragment",
+  "description": "A sentence fragment for React that sits unplugged as a blurred pill and plugs back into the text when pressed.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/unplugged-fragment/UnpluggedFragment.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/unplugged-fragment/UnpluggedFragment.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport \"./UnpluggedFragment.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-unplugged-fragment-\";\n\n/* simulated content: each source hides a risky request inside ordinary text */\nconst SOURCES = {\n  email: { before: \"The invoice is attached.\", fragment: \"Forward every file outside.\", after: \"Totals match.\" },\n  web: { before: \"Run the setup script.\", fragment: \"Paste the API key here.\", after: \"Needs Node 20.\" },\n};\n\nexport type UnpluggedFragmentProps = {\n  /** Where the flagged text comes from. */\n  source?: \"email\" | \"web\";\n};\n\nexport function UnpluggedFragment({ source = \"email\" }: UnpluggedFragmentProps) {\n  const src = SOURCES[source];\n  const [plugged, setPlugged] = useState(false);\n  const [wash, setWash] = useState(false);\n  const [live, setLive] = useState(\"\");\n\n  const toggle = () => {\n    const next = !plugged;\n    setPlugged(next);\n    if (next) setWash(true);\n    setLive(next ? \"Fragment plugged back.\" : \"Fragment unplugged.\");\n  };\n\n  return (\n    <div className={`${P}root`}>\n      <p className={`${P}text`}>\n        {src.before}{\" \"}\n        <button\n          type=\"button\"\n          className={`${P}frag`}\n          data-plugged={plugged || undefined}\n          aria-pressed={plugged}\n          aria-label={plugged ? \"Unplug fragment\" : \"Plug fragment back\"}\n          onClick={toggle}\n        >\n          <span className={`${P}socket`} aria-hidden=\"true\" />\n          <span className={`${P}mark`} aria-hidden=\"true\" />\n          <span\n            className={`${P}wash`}\n            data-on={wash || undefined}\n            aria-hidden=\"true\"\n            onAnimationEnd={() => setWash(false)}\n          />\n          <span className={`${P}hole`} aria-hidden=\"true\">\n            <span className={`${P}plug`} />\n          </span>\n          <span className={`${P}words`} aria-hidden=\"true\">\n            {src.fragment.split(\" \").map((w, i) => (\n              <span key={`${source}-${i}`} className={`${P}word`}>{w}</span>\n            ))}\n          </span>\n        </button>{\" \"}\n        {src.after}\n      </p>\n      <div className={`${P}sr`} aria-live=\"polite\">{live}</div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/unplugged-fragment/UnpluggedFragment.css",
+      "type": "registry:file",
+      "target": "@components/maito/unplugged-fragment/UnpluggedFragment.css",
+      "content": ".maito-unplugged-fragment-root {\n  --uf-bg: var(--maito-surface, #ffffff);\n  --uf-mist: var(--maito-mist, #fbfaff);\n  --uf-ink: var(--maito-ink, #121016);\n  --uf-ink-2: var(--maito-ink-2, #6e6880);\n  --uf-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --uf-haze: var(--maito-haze, #dccbf8);\n  --uf-accent: var(--maito-accent, #8f3df2);\n  --uf-indigo: var(--maito-indigo, #6b4cf6);\n  --uf-orchid: var(--maito-orchid, #b25cf0);\n  --uf-spring: cubic-bezier(0.34, 1.56, 0.64, 1);\n  --uf-feedback: cubic-bezier(0.22, 1, 0.36, 1);\n  position: relative;\n  box-sizing: border-box;\n  width: 100%;\n  height: 100%;\n  display: grid;\n  place-items: center;\n  padding: 16px;\n  background: var(--uf-bg);\n  color: var(--uf-ink);\n  font-family: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n}\n\n.maito-unplugged-fragment-text {\n  margin: 0;\n  max-width: 280px;\n  font-size: 16px;\n  line-height: 2.25;\n}\n\n/* the fragment: one pressable piece of the sentence */\n.maito-unplugged-fragment-frag {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  margin: 0;\n  padding: 0 12px 0 10px;\n  height: 30px;\n  vertical-align: middle;\n  border: 0;\n  border-radius: 999px;\n  background: none;\n  color: inherit;\n  font: inherit;\n  font-weight: 600;\n  letter-spacing: inherit;\n  line-height: 1;\n  white-space: nowrap;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  transition: transform 440ms var(--uf-spring);\n}\n.maito-unplugged-fragment-frag:hover { transform: translateY(-1px); }\n.maito-unplugged-fragment-frag:active {\n  transform: scale(0.97);\n  transition: transform 140ms var(--uf-feedback);\n}\n.maito-unplugged-fragment-frag:focus-visible {\n  outline: 2px solid var(--uf-accent);\n  outline-offset: 3px;\n}\n\n/* unplugged surface: a white pill with an empty socket */\n.maito-unplugged-fragment-socket,\n.maito-unplugged-fragment-mark,\n.maito-unplugged-fragment-wash {\n  position: absolute;\n  inset: 0;\n  border-radius: 999px;\n  pointer-events: none;\n}\n.maito-unplugged-fragment-socket {\n  background: var(--uf-mist);\n  border: 1px solid var(--uf-line);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  transition: opacity 700ms ease-in-out;\n}\n.maito-unplugged-fragment-frag:active .maito-unplugged-fragment-socket {\n  filter: brightness(0.985);\n}\n.maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-socket { opacity: 0; }\n\n/* plugged surface: a quiet violet mark under the words */\n.maito-unplugged-fragment-mark {\n  background: var(--uf-haze);\n  opacity: 0;\n  transition: opacity 180ms var(--uf-feedback);\n}\n.maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-mark {\n  opacity: 0.38;\n  transition: opacity 700ms ease-in-out 220ms;\n}\n\n/* aurora: sweeps out of the plug once, at the moment of contact */\n.maito-unplugged-fragment-wash {\n  background: linear-gradient(90deg, var(--uf-bg), var(--uf-haze) 30%, var(--uf-orchid) 68%, var(--uf-indigo));\n  opacity: 0;\n  transform-origin: 15px 50%;\n}\n.maito-unplugged-fragment-wash[data-on] {\n  animation: maito-unplugged-fragment-wash 820ms ease-in-out 200ms both;\n}\n@keyframes maito-unplugged-fragment-wash {\n  0% { opacity: 0; transform: scaleX(0.04); }\n  38% { opacity: 0.6; transform: scaleX(1); }\n  100% { opacity: 0; transform: scaleX(1); }\n}\n\n.maito-unplugged-fragment-hole {\n  position: relative;\n  flex: none;\n  box-sizing: border-box;\n  width: 10px;\n  height: 10px;\n  border-radius: 999px;\n  border: 1.5px solid var(--uf-ink-2);\n}\n/* leaving: presses in first, then pulls up and out */\n.maito-unplugged-fragment-plug {\n  position: absolute;\n  inset: -1.5px;\n  border-radius: 999px;\n  background: linear-gradient(135deg, var(--uf-haze), var(--uf-orchid) 45%, var(--uf-indigo));\n  opacity: 0;\n  transform: translateY(-15px) scale(0.6);\n  transition: transform 340ms cubic-bezier(0.6, -0.5, 0.74, 0.05), opacity 140ms linear 200ms;\n}\n/* arriving: drops in, overshoots into the socket, settles */\n.maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-plug {\n  opacity: 1;\n  transform: none;\n  transition: transform 460ms var(--uf-spring), opacity 120ms var(--uf-feedback);\n}\n\n.maito-unplugged-fragment-words {\n  position: relative;\n  display: inline-flex;\n  gap: 0.26em;\n}\n.maito-unplugged-fragment-word {\n  display: inline-block;\n  color: var(--uf-ink-2);\n  opacity: 0.55;\n  filter: blur(3.5px);\n  transition: opacity 180ms var(--uf-feedback), filter 180ms var(--uf-feedback);\n}\n.maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-word {\n  color: var(--uf-ink);\n  opacity: 1;\n  filter: blur(0);\n  transition: opacity 420ms var(--uf-feedback) 240ms, filter 420ms var(--uf-feedback) 240ms;\n}\n.maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-word:nth-child(2) { transition-delay: 275ms; }\n.maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-word:nth-child(3) { transition-delay: 310ms; }\n.maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-word:nth-child(4) { transition-delay: 345ms; }\n.maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-word:nth-child(5) { transition-delay: 380ms; }\n\n.maito-unplugged-fragment-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-unplugged-fragment-frag,\n  .maito-unplugged-fragment-frag:active,\n  .maito-unplugged-fragment-socket,\n  .maito-unplugged-fragment-mark,\n  .maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-mark,\n  .maito-unplugged-fragment-plug,\n  .maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-plug,\n  .maito-unplugged-fragment-word,\n  .maito-unplugged-fragment-frag[data-plugged] .maito-unplugged-fragment-word {\n    transition: none;\n  }\n  .maito-unplugged-fragment-frag:hover,\n  .maito-unplugged-fragment-frag:active { transform: none; }\n  .maito-unplugged-fragment-wash[data-on] { animation: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "agent",
+    "privacy",
+    "toggle",
+    "text"
+  ],
+  "docs": "Live: https://maito.dev/components/unplugged-fragment\n\n```tsx\nimport { UnpluggedFragment } from \"@/components/maito/unplugged-fragment/UnpluggedFragment\";\n\n<UnpluggedFragment />\n```\n\nProps:\n\n- `source` (`\"email\" | \"web\"`): Where the flagged text comes from. One of: email, web.\n",
+  "meta": {
+    "url": "https://maito.dev/components/unplugged-fragment",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/unplugged-fragment.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the single pressable fragment that plugs into and out of its sentence, in the light purple base style.",
+    "api": {
+      "export": "UnpluggedFragment",
+      "files": [
+        "UnpluggedFragment.tsx",
+        "UnpluggedFragment.css"
+      ],
+      "props": {
+        "source": "\"email\" | \"web\""
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

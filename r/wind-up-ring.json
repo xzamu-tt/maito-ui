@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wind-up-ring",
+  "type": "registry:component",
+  "title": "Wind-Up Ring",
+  "description": "A round React button that winds one more hand-drawn loop around a rolling step count each time you press it.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/wind-up-ring/WindUpRing.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/wind-up-ring/WindUpRing.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useMemo, useRef, useState } from \"react\";\nimport \"./WindUpRing.css\";\nimport \"../maito-tokens.css\";\n\nconst p = \"maito-wind-up-ring\";\n\nexport interface WindUpRingProps {\n  /** Step names, one loop each. */\n  steps?: string[];\n  /** Number of steps done, counted from the first. When it changes the ring winds to that many. */\n  count?: number;\n  /** Accessible name of the ring. */\n  label?: string;\n  /** Called for each step the press winds (true) or unwinds (false). */\n  onToggle?: (index: number, done: boolean) => void;\n}\n\nconst STEPS = [\"Sign up\", \"Add photo\", \"Invite someone\", \"Link calendar\", \"Publish\"];\n\ntype Pt = [number, number];\n\nfunction seeded(seed: number) {\n  let s = seed >>> 0;\n  return () => {\n    s = (s * 1664525 + 1013904223) >>> 0;\n    return s / 4294967296;\n  };\n}\n\nfunction smooth(pts: Pt[]) {\n  const f = (n: number) => n.toFixed(1);\n  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;\n  for (let i = 0; i < pts.length - 1; i++) {\n    const a = pts[i - 1] ?? pts[i], b = pts[i], c = pts[i + 1], e = pts[i + 2] ?? c;\n    d += ` C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)} ${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`;\n  }\n  return d;\n}\n\nfunction loop(i: number) {\n  const r = seeded(i * 7919 + 17);\n  const rx = 68 + r() * 16, ry = rx * (0.74 + r() * 0.2), tilt = r() * Math.PI;\n  const cx = 100 + (r() - 0.5) * 14, cy = 100 + (r() - 0.5) * 14;\n  const start = r() * Math.PI * 2, phase = r() * 6;\n  const pts: Pt[] = [];\n  for (let k = 0; k <= 28; k++) {\n    const u = k / 28, t = start + u * (Math.PI * 2 + 0.6);\n    const m = (1 + 0.05 * Math.sin(3 * t + phase)) * (1 - 0.07 * u);\n    const x = Math.cos(t) * rx * m, y = Math.sin(t) * ry * m;\n    pts.push([cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt)]);\n  }\n  return smooth(pts);\n}\n\nexport function WindUpRing({ steps = STEPS, count: countProp = 2, label = \"Getting started\", onToggle }: WindUpRingProps) {\n  const total = steps.length;\n  const clamp = (n: number) => Math.max(0, Math.min(total, Math.round(n)));\n  const [own, setOwn] = useState(countProp);\n  const seen = useRef(countProp);\n  useEffect(() => {\n    if (seen.current === countProp) return;\n    seen.current = countProp;\n    setOwn(countProp);\n  }, [countProp]);\n\n  const count = clamp(own);\n  const complete = total > 0 && count === total;\n  const paths = useMemo(() => Array.from({ length: total }, (_, i) => loop(i)), [total]);\n  const tight = 1 - 0.04 * Math.max(0, count - 1) - (complete ? 0.06 : 0);\n  const uid = useId().replace(/:/g, \"\");\n\n  const text = complete ? `All ${total} steps done` : `${count} of ${total} steps, next: ${steps[count]}`;\n\n  const wind = () => {\n    if (complete) {\n      setOwn(0);\n      for (let i = total - 1; i >= 0; i--) onToggle?.(i, false);\n    } else {\n      setOwn(count + 1);\n      onToggle?.(count, true);\n    }\n  };\n\n  return (\n    <div className={p} data-complete={complete || undefined}>\n      <button type=\"button\" className={`${p}-ring`} aria-label={label} aria-describedby={`${uid}-s`} onClick={wind}>\n        <svg className={`${p}-coil`} viewBox=\"0 0 200 200\" aria-hidden=\"true\">\n          <defs>\n            <linearGradient id={`${uid}-g`} gradientUnits=\"userSpaceOnUse\" x1=\"24\" y1=\"24\" x2=\"176\" y2=\"176\">\n              <stop offset=\"0\" className={`${p}-stop-a`} />\n              <stop offset=\".5\" className={`${p}-stop-b`} />\n              <stop offset=\"1\" className={`${p}-stop-c`} />\n            </linearGradient>\n          </defs>\n          {paths.map((d, i) => (\n            <path key={`g${i}`} className={`${p}-guide`} data-on={i >= count || undefined} d={d} />\n          ))}\n          {paths.map((d, i) => (\n            <g key={`t${i}`} className={`${p}-turn`} style={{ transform: `scale(${i < count ? tight : 1})`, transitionDelay: `${i * 40}ms` }}>\n              <path className={`${p}-ink`} data-on={i < count || undefined} d={d} pathLength={1} />\n              <path className={`${p}-ink ${p}-aurora`} data-on={i < count || undefined} d={d} pathLength={1} style={{ stroke: `url(#${uid}-g)` }} />\n            </g>\n          ))}\n        </svg>\n        <span className={`${p}-value`} aria-hidden=\"true\">\n          <span className={`${p}-roll`} style={{ transform: `translateY(${-count}em)` }}>\n            {paths.map((_, i) => (\n              <span key={i} className={`${p}-num`}>{i}</span>\n            ))}\n            <span className={`${p}-num`}>\n              <svg className={`${p}-check`} viewBox=\"0 0 24 24\">\n                <path d=\"M4.5 12.5l5 5 10-11\" />\n              </svg>\n            </span>\n          </span>\n        </span>\n      </button>\n      <span id={`${uid}-s`} className={`${p}-sr`} aria-live=\"polite\">{text}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/wind-up-ring/WindUpRing.css",
+      "type": "registry:file",
+      "target": "@components/maito/wind-up-ring/WindUpRing.css",
+      "content": ".maito-wind-up-ring{\n  --wur-bg:var(--maito-surface,#ffffff);\n  --wur-ink:var(--maito-ink,#121016);\n  --wur-ink-2:var(--maito-ink-2,#6e6880);\n  --wur-line:var(--maito-line,rgba(18,16,22,.08));\n  --wur-haze:var(--maito-haze,#dccbf8);\n  --wur-accent:var(--maito-accent,#8f3df2);\n  --wur-indigo:var(--maito-indigo,#6b4cf6);\n  --wur-orchid:var(--maito-orchid,#b25cf0);\n  --wur-spring:cubic-bezier(.34,1.56,.64,1);\n  --wur-feedback:cubic-bezier(.22,1,.36,1);\n  position:relative;box-sizing:border-box;\n  display:inline-grid;width:220px;max-width:100%;\n  color:var(--wur-ink);\n  font:inherit;font-weight:600;letter-spacing:-.01em;\n  -webkit-font-smoothing:antialiased;\n}\n\n.maito-wind-up-ring-ring{\n  position:relative;box-sizing:border-box;\n  display:grid;place-items:center;\n  width:100%;aspect-ratio:1;margin:0;padding:12px;\n  border:1px solid var(--wur-line);border-radius:999px;\n  background:var(--wur-bg);color:inherit;font:inherit;letter-spacing:inherit;\n  box-shadow:0 1px 2px rgba(59,36,102,.08);\n  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;\n  transition:transform 440ms var(--wur-spring);\n}\n.maito-wind-up-ring-ring::before{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;pointer-events:none;\n  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);\n  transition:opacity 440ms ease-in-out;\n}\n.maito-wind-up-ring-ring:hover{transform:translateY(-1px)}\n.maito-wind-up-ring-ring:active{transform:scale(.97);transition:transform 140ms var(--wur-feedback)}\n.maito-wind-up-ring-ring:active::before{opacity:.35;transition:opacity 140ms var(--wur-feedback)}\n.maito-wind-up-ring-ring:focus-visible{outline:2px solid var(--wur-accent);outline-offset:3px}\n\n.maito-wind-up-ring-coil{grid-area:1/1;display:block;width:100%;height:100%;overflow:visible}\n.maito-wind-up-ring path{fill:none;stroke-linecap:round;stroke-linejoin:round}\n\n.maito-wind-up-ring-guide{\n  stroke:var(--wur-ink-2);stroke-width:1.5;\n  opacity:0;transition:opacity 700ms ease-in-out;\n}\n.maito-wind-up-ring-guide[data-on]{opacity:.22}\n\n.maito-wind-up-ring-turn{transform-origin:100px 100px;transition:transform 500ms var(--wur-spring)}\n.maito-wind-up-ring-ink{\n  stroke:var(--wur-ink);stroke-width:4;\n  stroke-dasharray:1 1.02;stroke-dashoffset:1.01;\n  transition:stroke-dashoffset 720ms ease-in-out;\n}\n.maito-wind-up-ring-ink[data-on]{stroke-dashoffset:0}\n.maito-wind-up-ring-aurora{stroke-width:4.6;opacity:0;transition:stroke-dashoffset 720ms ease-in-out,opacity 700ms ease-in-out}\n.maito-wind-up-ring[data-complete] .maito-wind-up-ring-aurora{opacity:1;transition-delay:0s,360ms}\n.maito-wind-up-ring-stop-a{stop-color:var(--wur-haze)}\n.maito-wind-up-ring-stop-b{stop-color:var(--wur-orchid)}\n.maito-wind-up-ring-stop-c{stop-color:var(--wur-indigo)}\n\n.maito-wind-up-ring-value{\n  grid-area:1/1;display:block;height:1em;overflow:hidden;\n  font-size:48px;line-height:1;\n  font-variant-numeric:tabular-nums;font-feature-settings:\"tnum\";\n}\n.maito-wind-up-ring-roll{display:block;transition:transform 520ms var(--wur-feedback)}\n.maito-wind-up-ring-num{display:grid;place-items:center;height:1em}\n.maito-wind-up-ring-check{display:block;width:.8em;height:.8em}\n.maito-wind-up-ring-check path{stroke:var(--wur-accent);stroke-width:2.6}\n\n.maito-wind-up-ring-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}\n\n@media (prefers-reduced-motion: reduce){\n  .maito-wind-up-ring-ring,.maito-wind-up-ring-ring::before,\n  .maito-wind-up-ring-ring:active,.maito-wind-up-ring-ring:active::before,\n  .maito-wind-up-ring-guide,.maito-wind-up-ring-turn,.maito-wind-up-ring-ink,\n  .maito-wind-up-ring-aurora,.maito-wind-up-ring[data-complete] .maito-wind-up-ring-aurora,\n  .maito-wind-up-ring-roll{transition:none}\n  .maito-wind-up-ring-ring:hover,.maito-wind-up-ring-ring:active{transform:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "progress",
+    "svg",
+    "button"
+  ],
+  "docs": "Live: https://maito.dev/components/wind-up-ring\n\n```tsx\nimport { WindUpRing } from \"@/components/maito/wind-up-ring/WindUpRing\";\n\n<WindUpRing />\n```\n\nProps:\n\n- `count` (`number`): How many steps are done, counted from the first. From 0 to 5.\n- `label` (`string`): Accessible name of the ring. Up to 24 characters.\n- `onToggle` (`(index: number, done: boolean) => void`): Called for each step the press winds (true) or unwinds (false).\n- `steps` (`string[]`): Step names, one loop each.\n",
+  "meta": {
+    "url": "https://maito.dev/components/wind-up-ring",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/wind-up-ring.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to the ring alone: one round button that winds a loop per press, in the light purple base style.",
+    "api": {
+      "export": "WindUpRing",
+      "files": [
+        "WindUpRing.tsx",
+        "WindUpRing.css"
+      ],
+      "props": {
+        "count": "number",
+        "label": "string",
+        "onToggle": "(index: number, done: boolean) => void",
+        "steps": "string[]"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

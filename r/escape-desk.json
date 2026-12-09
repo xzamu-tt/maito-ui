@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "escape-desk",
+  "type": "registry:component",
+  "title": "Escape Status Pill",
+  "description": "A service status pill for React whose status dot hops out over the edge when the service goes down and hops back when it recovers.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/escape-desk/EscapeDesk.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/escape-desk/EscapeDesk.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport \"./EscapeDesk.css\";\nimport \"../maito-tokens.css\";\n\nexport type EscapeDeskProps = {\n  /** Simulated traffic from 0 to 100; latency follows it. */\n  traffic?: number;\n  /** Counter: each change takes the service down for a few seconds. */\n  crash?: number;\n};\n\nconst P = \"maito-escape-desk\";\nconst NAME = \"Payments\";\nconst OUT = -34; /* px: where the dot rests once it has left the pill */\nconst ARC = 18; /* px: height of the hop over the edge */\nconst KICK = 230; /* px/s: counter-move before the hop */\nconst DOWN_MS = 6500;\n\nexport function EscapeDesk({ traffic = 55, crash = 0 }: EscapeDeskProps) {\n  const latency = Math.round(48 + Math.max(0, Math.min(100, traffic)) * 2.4);\n  const [down, setDown] = useState(false);\n  const [recovered, setRecovered] = useState(0);\n  const dot = useRef<HTMLSpanElement>(null);\n  const num = useRef<HTMLSpanElement>(null);\n  const first = useRef(latency).current;\n  const sim = useRef({ x: 0, v: 0, n: latency, tx: 0, tn: latency, raf: 0, last: 0 });\n\n  /* one loop for the dot spring and the rolling number; it stops when both rest */\n  const run = () => {\n    const s = sim.current;\n    const paint = () => {\n      const p = Math.max(0, Math.min(1, s.x / OUT));\n      const sx = 1 + Math.min(0.35, Math.abs(s.v) / 900);\n      if (dot.current) dot.current.style.transform = `translate(${s.x.toFixed(2)}px, ${(-ARC * Math.sin(Math.PI * p)).toFixed(2)}px) scale(${sx.toFixed(3)}, ${(1 / sx).toFixed(3)})`;\n      if (num.current) num.current.textContent = String(Math.round(s.n));\n    };\n    if (matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      cancelAnimationFrame(s.raf);\n      s.raf = 0; s.x = s.tx; s.v = 0; s.n = s.tn;\n      paint();\n      return;\n    }\n    if (s.raf) return;\n    s.last = performance.now();\n    const tick = (now: number) => {\n      const dt = Math.min(0.032, (now - s.last) / 1000);\n      s.last = now;\n      s.v += (220 * (s.tx - s.x) - 17 * s.v) * dt;\n      s.x += s.v * dt;\n      s.n += (s.tn - s.n) * (1 - Math.exp(-dt * 9));\n      const rest = Math.abs(s.tx - s.x) < 0.05 && Math.abs(s.v) < 1 && Math.abs(s.tn - s.n) < 0.5;\n      if (rest) { s.x = s.tx; s.v = 0; s.n = s.tn; }\n      paint();\n      s.raf = rest ? 0 : requestAnimationFrame(tick);\n    };\n    s.raf = requestAnimationFrame(tick);\n  };\n\n  const recover = () => { setDown(false); setRecovered((r) => r + 1); };\n\n  const mounted = useRef(false);\n  useEffect(() => {\n    const s = sim.current;\n    s.tx = down ? OUT : 0;\n    if (mounted.current) { s.v += down ? KICK : -KICK; run(); }\n    mounted.current = true;\n    if (!down) return;\n    const t = window.setTimeout(recover, DOWN_MS);\n    return () => clearTimeout(t);\n  }, [down]);\n\n  useEffect(() => { sim.current.tn = latency; run(); }, [latency]);\n\n  const seen = useRef(crash);\n  useEffect(() => { if (crash !== seen.current) { seen.current = crash; setDown(true); } }, [crash]);\n\n  useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);\n\n  return (\n    <div className={P}>\n      <button\n        type=\"button\"\n        className={`${P}-pill`}\n        data-down={down ? \"\" : undefined}\n        aria-pressed={down}\n        aria-label={down ? `${NAME}, down` : `${NAME}, healthy, ${latency} ms`}\n        onClick={() => (down ? recover() : setDown(true))}\n      >\n        {recovered > 0 && <span className={`${P}-flash`} key={recovered} aria-hidden=\"true\" />}\n        <span className={`${P}-slot`} aria-hidden=\"true\">\n          <span className={`${P}-dot`} ref={dot}><span className={`${P}-core`} /></span>\n        </span>\n        <span className={`${P}-name`} aria-hidden=\"true\">{NAME}</span>\n        <span className={`${P}-value`} aria-hidden=\"true\">\n          <span className={`${P}-ms`}><span className={`${P}-num`} ref={num}>{first}</span> ms</span>\n          <span className={`${P}-off`}>Down</span>\n        </span>\n      </button>\n      <div className={`${P}-live`} aria-live=\"polite\">{down ? `${NAME} is down` : recovered > 0 ? `${NAME} is healthy` : \"\"}</div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/escape-desk/EscapeDesk.css",
+      "type": "registry:file",
+      "target": "@components/maito/escape-desk/EscapeDesk.css",
+      "content": ".maito-escape-desk {\n  --ed-bg: var(--maito-surface, #ffffff);\n  --ed-ink: var(--maito-ink, #121016);\n  --ed-ink-2: var(--maito-ink-2, #6e6880);\n  --ed-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --ed-haze: var(--maito-haze, #dccbf8);\n  --ed-accent: var(--maito-accent, #8f3df2);\n  --ed-indigo: var(--maito-indigo, #6b4cf6);\n  --ed-orchid: var(--maito-orchid, #b25cf0);\n  display: grid;\n  place-items: center;\n  width: 100%;\n  height: 100%;\n  min-height: 120px;\n  padding: 32px 48px;\n  box-sizing: border-box;\n  font-family: inherit;\n}\n\n.maito-escape-desk-pill {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  height: 44px;\n  padding: 0 18px 0 15px;\n  margin: 0;\n  border: 1px solid var(--ed-line);\n  border-radius: 999px;\n  background: var(--ed-bg);\n  color: var(--ed-ink);\n  font: inherit;\n  font-size: 15px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  line-height: 1;\n  white-space: nowrap;\n  cursor: pointer;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1);\n}\n/* the soft far shadow lives on its own layer so press can tighten it with opacity */\n.maito-escape-desk-pill::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);\n  pointer-events: none;\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-escape-desk-pill:hover { transform: translateY(-1px); }\n.maito-escape-desk-pill:active {\n  transform: scale(.97);\n  transition-duration: 140ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n.maito-escape-desk-pill:active::before { opacity: .25; }\n.maito-escape-desk-pill:focus-visible {\n  outline: 2px solid var(--ed-accent);\n  outline-offset: 3px;\n}\n\n.maito-escape-desk-slot {\n  position: relative;\n  z-index: 1;\n  flex: none;\n  width: 10px;\n  height: 10px;\n}\n.maito-escape-desk-dot {\n  position: absolute;\n  inset: 0;\n  box-sizing: border-box;\n  border: 1.5px solid var(--ed-ink-2);\n  border-radius: 999px;\n  will-change: transform;\n}\n.maito-escape-desk-core {\n  position: absolute;\n  inset: -1.5px;\n  border-radius: 999px;\n  background: var(--ed-accent);\n  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-escape-desk-pill[data-down] .maito-escape-desk-core { opacity: 0; }\n\n.maito-escape-desk-name,\n.maito-escape-desk-value {\n  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-escape-desk-pill[data-down] .maito-escape-desk-name { opacity: .55; }\n\n.maito-escape-desk-value {\n  position: relative;\n  color: var(--ed-ink-2);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n.maito-escape-desk-num {\n  display: inline-block;\n  min-width: 3ch;\n  text-align: right;\n}\n.maito-escape-desk-ms,\n.maito-escape-desk-off {\n  display: inline-block;\n  transition: opacity 180ms cubic-bezier(.22, 1, .36, 1), transform 180ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-escape-desk-off {\n  position: absolute;\n  right: 0;\n  top: 0;\n  opacity: 0;\n  transform: translateY(6px);\n}\n.maito-escape-desk-pill[data-down] .maito-escape-desk-ms { opacity: 0; transform: translateY(-6px); }\n.maito-escape-desk-pill[data-down] .maito-escape-desk-off { opacity: 1; transform: none; }\n\n/* aurora ring: only on the moment the service comes back */\n.maito-escape-desk-flash {\n  position: absolute;\n  inset: -4px;\n  padding: 2px;\n  border-radius: 999px;\n  background: linear-gradient(90deg, var(--ed-bg), var(--ed-haze), var(--ed-orchid), var(--ed-indigo));\n  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);\n  -webkit-mask-composite: xor;\n  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);\n  opacity: 0;\n  pointer-events: none;\n  animation: maito-escape-desk-flash 800ms ease-in-out 300ms both;\n}\n@keyframes maito-escape-desk-flash {\n  0% { opacity: 0; transform: scale(.97); }\n  35% { opacity: 1; transform: scale(1); }\n  100% { opacity: 0; transform: scale(1.05); }\n}\n\n.maito-escape-desk-live {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-escape-desk-pill,\n  .maito-escape-desk-pill::before,\n  .maito-escape-desk-core,\n  .maito-escape-desk-name,\n  .maito-escape-desk-value,\n  .maito-escape-desk-ms,\n  .maito-escape-desk-off { transition: none; }\n  .maito-escape-desk-pill:hover,\n  .maito-escape-desk-pill:active { transform: none; }\n  .maito-escape-desk-flash { animation: none; }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "status",
+    "pill",
+    "spring",
+    "indicator"
+  ],
+  "docs": "Live: https://maito.dev/components/escape-desk\n\n```tsx\nimport { EscapeDesk } from \"@/components/maito/escape-desk/EscapeDesk\";\n\n<EscapeDesk />\n```\n\nProps:\n\n- `traffic` (`number`): Simulated load; latency follows it. From 0 to 100.\n- `crash` (`number`): Take the service down for a few seconds. A counter. Each increase runs the action once.\n",
+  "meta": {
+    "url": "https://maito.dev/components/escape-desk",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/escape-desk.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single light status pill whose dot hops out when the service goes down.",
+    "api": {
+      "export": "EscapeDesk",
+      "files": [
+        "EscapeDesk.tsx",
+        "EscapeDesk.css"
+      ],
+      "props": {
+        "traffic": "number",
+        "crash": "number"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

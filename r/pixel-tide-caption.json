@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pixel-tide-caption",
+  "type": "registry:component",
+  "title": "Pixel Tide Caption",
+  "description": "A photo caption for React that rises on a tide of pixels instead of a blur or a gradient.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/pixel-tide-caption/PixelTideCaption.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/pixel-tide-caption/PixelTideCaption.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from \"react\";\nimport \"./PixelTideCaption.css\";\nimport \"../maito-tokens.css\";\n\nconst p = \"maito-pixel-tide-caption\";\n\nexport type PixelTideCaptionProps = {\n  src?: string;\n  alt?: string;\n  title?: string;\n};\n\nconst CELL = 8;\nconst PIXELS = [32, 24, 16, 8];\nconst WASH = [0.86, 0.66, 0.42, 0.2];\nconst SHARE = [0, 0.25, 0.15, 0.1];\nconst REACH = 0.32;\n/* Each band hangs below the frame so the spring overshoot never opens a gap. */\nconst OVERHANG = 32;\n\nconst snap = (v: number) => Math.max(CELL, Math.round(v / CELL) * CELL);\n\n/* Top edge of each band, measured up from the bottom of the frame. */\nfunction tideEdges(height: number): number[] {\n  const total = snap(height * REACH);\n  const sizes = SHARE.map((s) => (s ? snap(total * s) : 0));\n  sizes[0] = Math.max(CELL, total - sizes[1] - sizes[2] - sizes[3]);\n  let at = 0;\n  return sizes.map((size) => (at += size));\n}\n\nfunction paintBand(canvas: HTMLCanvasElement, img: HTMLImageElement, w: number, h: number, px: number, wash: number) {\n  const dpr = Math.min(2, window.devicePixelRatio || 1);\n  canvas.width = Math.round(w * dpr);\n  canvas.height = Math.round(h * dpr);\n  const cols = Math.ceil(w / px);\n  const rows = Math.ceil(h / px);\n  const oy = h - rows * px;\n  /* Cover the whole cell grid, not just the frame, so edge cells are never half empty. */\n  const gw = cols * px;\n  const gh = rows * px;\n  const scale = Math.max(gw / img.naturalWidth, gh / img.naturalHeight);\n  const dw = img.naturalWidth * scale;\n  const dh = img.naturalHeight * scale;\n  const small = document.createElement(\"canvas\");\n  small.width = cols;\n  small.height = rows;\n  const sctx = small.getContext(\"2d\");\n  const ctx = canvas.getContext(\"2d\");\n  if (!sctx || !ctx) return;\n  sctx.imageSmoothingQuality = \"high\";\n  sctx.drawImage(img, (gw - dw) / 2 / px, (gh - dh) / 2 / px, dw / px, dh / px);\n  ctx.imageSmoothingEnabled = false;\n  ctx.drawImage(small, 0, oy * dpr, cols * px * dpr, rows * px * dpr);\n  ctx.globalAlpha = wash;\n  ctx.fillStyle = getComputedStyle(canvas).color;\n  ctx.fillRect(0, 0, canvas.width, canvas.height);\n  ctx.globalAlpha = 1;\n}\n\nexport function PixelTideCaption({\n  src = \"https://picsum.photos/id/1043/960/720\",\n  alt = \"Granite cliffs above a still river\",\n  title = \"Granite valley, 6:40 a.m.\",\n}: PixelTideCaptionProps) {\n  const [hot, setHot] = useState(false);\n  const [pinned, setPinned] = useState(false);\n  const [box, setBox] = useState({ w: 0, h: 0 });\n  const [img, setImg] = useState<HTMLImageElement | null>(null);\n  const figRef = useRef<HTMLElement>(null);\n  const canvases = useRef<(HTMLCanvasElement | null)[]>([]);\n\n  const open = hot || pinned;\n  const edges = box.h ? tideEdges(box.h) : [];\n\n  useLayoutEffect(() => {\n    const fig = figRef.current;\n    if (!fig) return;\n    const measure = () => {\n      const w = Math.round(fig.clientWidth);\n      const h = Math.round(fig.clientHeight);\n      setBox((b) => (b.w === w && b.h === h ? b : { w, h }));\n    };\n    measure();\n    const ro = new ResizeObserver(measure);\n    ro.observe(fig);\n    return () => ro.disconnect();\n  }, []);\n\n  useEffect(() => {\n    const image = new Image();\n    image.onload = () => setImg(image);\n    image.src = src;\n    return () => {\n      image.onload = null;\n    };\n  }, [src]);\n\n  useEffect(() => {\n    if (!img || !box.w || !box.h) return;\n    PIXELS.forEach((px, i) => {\n      const canvas = canvases.current[i];\n      if (canvas) paintBand(canvas, img, box.w, box.h, px, WASH[i]);\n    });\n  }, [img, box.w, box.h]);\n\n  return (\n    <figure\n      ref={figRef}\n      className={p}\n      data-open={open || undefined}\n      style={{ \"--ptc-span\": `${edges[0] ?? 0}px` } as CSSProperties}\n      onPointerEnter={(e) => e.pointerType === \"mouse\" && setHot(true)}\n      onPointerLeave={() => setHot(false)}\n    >\n      <img className={`${p}-img`} src={src} alt={alt} draggable={false} />\n      <button\n        type=\"button\"\n        className={`${p}-tide`}\n        aria-label=\"Pin caption\"\n        aria-pressed={pinned}\n        onClick={() => setPinned((v) => !v)}\n        onFocus={(e) => e.currentTarget.matches(\":focus-visible\") && setHot(true)}\n        onBlur={() => setHot(false)}\n      >\n        {edges\n          .map((edge, i) => (\n            <span\n              key={i}\n              className={`${p}-band`}\n              style={\n                {\n                  height: edge + OVERHANG,\n                  bottom: -OVERHANG,\n                  \"--ptc-i\": i,\n                  \"--ptc-away\": `translateY(${edge}px)`,\n                  \"--ptc-back\": `translateY(${-edge}px)`,\n                } as CSSProperties\n              }\n            >\n              <canvas\n                ref={(el) => {\n                  canvases.current[i] = el;\n                }}\n                className={`${p}-canvas`}\n                style={{ top: -(box.h - edge), width: box.w, height: box.h }}\n              />\n              {i === edges.length - 1 && <span className={`${p}-crest`} />}\n            </span>\n          ))\n          .reverse()}\n      </button>\n      <figcaption className={`${p}-label`}>\n        <span className={`${p}-title`}>{title}</span>\n      </figcaption>\n    </figure>\n  );\n}\n\nexport default PixelTideCaption;\n"
+    },
+    {
+      "path": "components/pixel-tide-caption/PixelTideCaption.css",
+      "type": "registry:file",
+      "target": "@components/maito/pixel-tide-caption/PixelTideCaption.css",
+      "content": ".maito-pixel-tide-caption{\n  --ptc-bg:var(--maito-surface,#ffffff);\n  --ptc-mist:var(--maito-mist,#fbfaff);\n  --ptc-ink:var(--maito-ink,#121016);\n  --ptc-line:var(--maito-line,rgba(18,16,22,.08));\n  --ptc-haze:var(--maito-haze,#dccbf8);\n  --ptc-accent:var(--maito-accent,#8f3df2);\n  --ptc-indigo:var(--maito-indigo,#6b4cf6);\n  --ptc-orchid:var(--maito-orchid,#b25cf0);\n  --ptc-spring:cubic-bezier(.34,1.56,.64,1);\n  --ptc-quick:cubic-bezier(.22,1,.36,1);\n  position:relative;\n  display:block;\n  box-sizing:border-box;\n  width:min(100%,480px);\n  aspect-ratio:4 / 3;\n  margin:0;\n  overflow:hidden;\n  border-radius:16px;\n  background:var(--ptc-mist);\n  color:var(--ptc-ink);\n  box-shadow:0 0 0 1px var(--ptc-line),0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);\n  font:inherit;\n  font-weight:600;\n  letter-spacing:-.01em;\n  -webkit-font-smoothing:antialiased;\n  transition:transform 440ms var(--ptc-spring);\n}\n.maito-pixel-tide-caption:hover{transform:translateY(-1px)}\n.maito-pixel-tide-caption:active{transform:scale(.98);transition:transform 140ms var(--ptc-quick)}\n.maito-pixel-tide-caption:has(.maito-pixel-tide-caption-tide:focus-visible){\n  outline:2px solid var(--ptc-accent);outline-offset:3px;\n}\n\n/* photo: sinks a little before the tide climbs (the counter-move) */\n.maito-pixel-tide-caption-img{\n  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;\n  transition:transform 700ms ease-in-out;\n}\n.maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-img{\n  transform:translateY(3px) scale(1.03);\n  transition:transform 180ms var(--ptc-quick);\n}\n\n.maito-pixel-tide-caption-tide{\n  position:absolute;inset:0;display:block;width:100%;height:100%;\n  margin:0;padding:0;border:0;background:none;overflow:hidden;\n  font:inherit;color:inherit;cursor:pointer;outline:none;\n  -webkit-tap-highlight-color:transparent;\n}\n\n/* bands: stacked from the bottom, coarsest on top; the canvas counter-moves so the photo stays registered */\n.maito-pixel-tide-caption-band{\n  position:absolute;left:0;right:0;display:block;overflow:hidden;\n  background:var(--ptc-mist);\n  transform:var(--ptc-away);\n  transition:transform 200ms var(--ptc-quick) calc((3 - var(--ptc-i)) * 25ms);\n}\n.maito-pixel-tide-caption-canvas{\n  position:absolute;left:0;display:block;image-rendering:pixelated;\n  color:var(--ptc-bg);\n  transform:var(--ptc-back);\n  transition:inherit;\n}\n.maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-band{\n  transform:none;\n  transition:transform 480ms var(--ptc-spring) calc(90ms + var(--ptc-i) * 45ms);\n}\n.maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-canvas{transform:none}\n\n/* crest: the aurora shows only while the caption is up */\n.maito-pixel-tide-caption-crest{\n  position:absolute;left:0;right:0;top:0;height:2px;\n  background:linear-gradient(90deg,var(--ptc-bg),var(--ptc-haze),var(--ptc-orchid),var(--ptc-indigo));\n  opacity:0;\n  transition:opacity 120ms var(--ptc-quick);\n}\n.maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-crest{\n  opacity:1;\n  transition:opacity 700ms ease-in-out 420ms;\n}\n\n/* label: follows the tide in, one cell late */\n.maito-pixel-tide-caption-label{\n  position:absolute;left:0;right:0;bottom:0;\n  box-sizing:border-box;height:var(--ptc-span);\n  display:flex;align-items:center;padding:0 16px;\n  pointer-events:none;\n  opacity:0;transform:translateY(8px);\n  transition:opacity 120ms var(--ptc-quick),transform 160ms var(--ptc-quick);\n}\n.maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-label{\n  opacity:1;transform:none;\n  transition:opacity 180ms var(--ptc-quick) 300ms,transform 440ms var(--ptc-spring) 300ms;\n}\n.maito-pixel-tide-caption-title{\n  min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;\n  font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-pixel-tide-caption,\n  .maito-pixel-tide-caption:active,\n  .maito-pixel-tide-caption-img,\n  .maito-pixel-tide-caption-band,\n  .maito-pixel-tide-caption-canvas,\n  .maito-pixel-tide-caption-crest,\n  .maito-pixel-tide-caption-label,\n  .maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-img,\n  .maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-band,\n  .maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-crest,\n  .maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-label{transition:none}\n  .maito-pixel-tide-caption:hover,\n  .maito-pixel-tide-caption:active,\n  .maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-img,\n  .maito-pixel-tide-caption-label{transform:none}\n}\n"
+    }
+  ],
+  "categories": [
+    "hover",
+    "image",
+    "caption",
+    "figure",
+    "pixel",
+    "hover",
+    "reveal"
+  ],
+  "docs": "Live: https://maito.dev/components/pixel-tide-caption\n\n```tsx\nimport { PixelTideCaption } from \"@/components/maito/pixel-tide-caption/PixelTideCaption\";\n\n<PixelTideCaption />\n```\n\nProps:\n\n- `title` (`string`): Caption title. Up to 48 characters.\n- `alt` (`string`):\n- `src` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/pixel-tide-caption",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/pixel-tide-caption.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "hover",
+    "changes": "Reduced to the photo and its pixel tide caption on the light base style, with a spring rise and a click to pin.",
+    "api": {
+      "export": "PixelTideCaption",
+      "files": [
+        "PixelTideCaption.tsx",
+        "PixelTideCaption.css"
+      ],
+      "props": {
+        "title": "string",
+        "alt": "string",
+        "src": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

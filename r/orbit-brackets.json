@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orbit-brackets",
+  "type": "registry:component",
+  "title": "Orbit Brackets",
+  "description": "Two bracket arcs orbit a white disc, grow with progress, face the pointer and close into an aurora ring at 100.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/orbit-brackets/OrbitBrackets.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/orbit-brackets/OrbitBrackets.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState, type PointerEvent } from \"react\";\nimport \"./OrbitBrackets.css\";\nimport \"../maito-tokens.css\";\n\nexport type OrbitBracketsProps = {\n  /** Progress from 0 to 100; at 100 the brackets close into a ring. */\n  progress?: number;\n  className?: string;\n};\n\nconst R1 = 70;\nconst R2 = 86;\nconst HALF = 110;\nconst PAIRS = [-45, 135];\n\nconst lenOf = (p: number) => (p >= 100 ? 180 : 20 + (70 * p) / 100);\nconst outerOf = (l: number) => (l <= 90 ? l * 0.55 : 49.5 + ((l - 90) / 90) * 130.5);\nconst arc = (at: number, len: number) => ({\n  strokeDasharray: `${len} ${360 - len + 0.01}`,\n  transform: `rotate(${at - len / 2}deg)`,\n});\n\nexport function OrbitBrackets({ progress = 64, className = \"\" }: OrbitBracketsProps) {\n  const gid = \"maito-orbit-brackets-\" + useId().replace(/[^a-zA-Z0-9]/g, \"\");\n  const p = Math.max(0, Math.min(100, Math.round(progress)));\n  const done = p >= 100;\n\n  /* one spring loop drives the turn, the arc length and the rolling number */\n  const [view, setView] = useState({ a: 0, l: lenOf(p), n: p });\n  const sim = useRef({ a: 0, va: 0, ta: 0, l: lenOf(p), vl: 0, tl: lenOf(p), n: p, tn: p });\n  const raf = useRef(0);\n  const lastP = useRef(p);\n  const root = useRef<HTMLDivElement>(null);\n\n  const run = () => {\n    if (raf.current) return;\n    let last = performance.now();\n    const tick = (now: number) => {\n      const dt = Math.min(0.032, (now - last) / 1000);\n      last = now;\n      const s = sim.current;\n      s.va += (-90 * (s.a - s.ta) - 14 * s.va) * dt;\n      s.a += s.va * dt;\n      s.vl += (-120 * (s.l - s.tl) - 16 * s.vl) * dt;\n      s.l += s.vl * dt;\n      s.n += (s.tn - s.n) * (1 - Math.exp(-dt * 9));\n      const rest =\n        Math.abs(s.a - s.ta) < 0.05 && Math.abs(s.va) < 0.05 &&\n        Math.abs(s.l - s.tl) < 0.05 && Math.abs(s.vl) < 0.05 &&\n        Math.abs(s.n - s.tn) < 0.4;\n      if (rest) {\n        s.a = s.ta; s.l = s.tl; s.n = s.tn; s.va = 0; s.vl = 0;\n        raf.current = 0;\n      } else {\n        raf.current = requestAnimationFrame(tick);\n      }\n      setView({ a: s.a, l: s.l, n: s.n });\n    };\n    raf.current = requestAnimationFrame(tick);\n  };\n\n  useEffect(() => {\n    const s = sim.current;\n    s.ta += (p - lastP.current) * 3.6;\n    lastP.current = p;\n    s.tl = lenOf(p);\n    s.tn = p;\n    if (matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      s.a = s.ta; s.l = s.tl; s.n = s.tn;\n      setView({ a: s.a, l: s.l, n: s.n });\n    } else {\n      run();\n    }\n  }, [p]);\n\n  useEffect(() => () => cancelAnimationFrame(raf.current), []);\n\n  /* the brackets turn to face the pointer */\n  const aim = (e: PointerEvent<HTMLDivElement>) => {\n    if (done || !root.current) return;\n    if (matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    const r = root.current.getBoundingClientRect();\n    const to = (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI + 45;\n    const s = sim.current;\n    const d = ((((to - s.ta) % 180) + 270) % 180) - 90;\n    if (Math.abs(d) > 2) {\n      s.ta += d;\n      run();\n    }\n  };\n\n  const l = Math.max(0, Math.min(180, view.l));\n\n  return (\n    <div\n      ref={root}\n      className={`maito-orbit-brackets ${className}`}\n      data-state={done ? \"done\" : \"working\"}\n      role=\"progressbar\"\n      aria-label=\"Progress\"\n      aria-valuemin={0}\n      aria-valuemax={100}\n      aria-valuenow={p}\n      onPointerMove={aim}\n    >\n      <div className=\"maito-orbit-brackets-disc\" aria-hidden=\"true\">\n        <span className=\"maito-orbit-brackets-num\">{Math.round(view.n)}</span>\n        <span className=\"maito-orbit-brackets-unit\">%</span>\n      </div>\n      <svg className=\"maito-orbit-brackets-orbit\" viewBox={`${-HALF} ${-HALF} ${HALF * 2} ${HALF * 2}`} aria-hidden=\"true\">\n        <defs>\n          <linearGradient id={gid} gradientUnits=\"userSpaceOnUse\" x1={-R2} y1={-R2} x2={R2} y2={R2}>\n            <stop offset=\"0\" className=\"maito-orbit-brackets-stop-a\" />\n            <stop offset=\"0.3\" className=\"maito-orbit-brackets-stop-b\" />\n            <stop offset=\"0.68\" className=\"maito-orbit-brackets-stop-c\" />\n            <stop offset=\"1\" className=\"maito-orbit-brackets-stop-d\" />\n          </linearGradient>\n        </defs>\n        <circle className=\"maito-orbit-brackets-wave\" r={R2} stroke={`url(#${gid})`} />\n        <g className=\"maito-orbit-brackets-ring\">\n          <g className=\"maito-orbit-brackets-spin\" style={{ transform: `rotate(${view.a}deg)` }}>\n            {PAIRS.map((at) => (\n              <g key={at}>\n                <circle className=\"maito-orbit-brackets-arc maito-orbit-brackets-inner\" pathLength={360} r={R1} style={arc(at, l)} />\n                <circle className=\"maito-orbit-brackets-arc maito-orbit-brackets-outer\" pathLength={360} r={R2} style={arc(at, outerOf(l))} />\n              </g>\n            ))}\n          </g>\n          <g className=\"maito-orbit-brackets-aurora\" stroke={`url(#${gid})`}>\n            <circle className=\"maito-orbit-brackets-arc\" r={R1} />\n            <circle className=\"maito-orbit-brackets-arc\" r={R2} />\n          </g>\n        </g>\n      </svg>\n      <span className=\"maito-orbit-brackets-sr\" aria-live=\"polite\">{done ? \"Finished\" : \"\"}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/orbit-brackets/OrbitBrackets.css",
+      "type": "registry:file",
+      "target": "@components/maito/orbit-brackets/OrbitBrackets.css",
+      "content": ".maito-orbit-brackets {\n  --ob-bg: var(--maito-surface, #ffffff);\n  --ob-ink: var(--maito-ink, #121016);\n  --ob-ink-2: var(--maito-ink-2, #6e6880);\n  --ob-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --ob-haze: var(--maito-haze, #dccbf8);\n  --ob-accent: var(--maito-accent, #8f3df2);\n  --ob-indigo: var(--maito-indigo, #6b4cf6);\n  --ob-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  box-sizing: border-box;\n  width: 240px;\n  max-width: 100%;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: var(--ob-ink);\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  user-select: none;\n  -webkit-user-select: none;\n  touch-action: manipulation;\n}\n\n/* the surface the brackets orbit */\n.maito-orbit-brackets-disc {\n  position: relative;\n  z-index: 1;\n  width: 112px;\n  height: 112px;\n  border-radius: 999px;\n  display: flex;\n  align-items: baseline;\n  justify-content: center;\n  gap: 1px;\n  box-sizing: border-box;\n  padding-top: 38px;\n  background: var(--ob-bg);\n  border: 1px solid var(--ob-line);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-orbit-brackets:hover .maito-orbit-brackets-disc {\n  transform: translateY(-1px);\n}\n.maito-orbit-brackets-num {\n  font-size: 30px;\n  line-height: 1;\n  font-variant-numeric: tabular-nums;\n}\n.maito-orbit-brackets-unit {\n  font-size: 13px;\n  font-weight: 500;\n  line-height: 1;\n  color: var(--ob-ink-2);\n}\n\n.maito-orbit-brackets-orbit {\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  width: 220px;\n  height: 220px;\n  margin: -110px 0 0 -110px;\n  overflow: visible;\n  pointer-events: none;\n}\n.maito-orbit-brackets-ring,\n.maito-orbit-brackets-spin,\n.maito-orbit-brackets-wave {\n  transform-origin: 0 0;\n}\n.maito-orbit-brackets-arc {\n  fill: none;\n  stroke-width: 8;\n  stroke-linecap: round;\n  transform-origin: 0 0;\n}\n.maito-orbit-brackets-inner {\n  stroke: var(--ob-accent);\n}\n.maito-orbit-brackets-outer {\n  stroke: var(--ob-ink);\n}\n.maito-orbit-brackets-spin,\n.maito-orbit-brackets-aurora {\n  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-orbit-brackets-aurora {\n  opacity: 0;\n}\n.maito-orbit-brackets-stop-a {\n  stop-color: var(--ob-bg);\n}\n.maito-orbit-brackets-stop-b {\n  stop-color: var(--ob-haze);\n}\n.maito-orbit-brackets-stop-c {\n  stop-color: var(--ob-orchid);\n}\n.maito-orbit-brackets-stop-d {\n  stop-color: var(--ob-indigo);\n}\n.maito-orbit-brackets-wave {\n  fill: none;\n  stroke-width: 3;\n  opacity: 0;\n}\n\n/* done: gather, close into the aurora ring, overshoot, send one wave, rest */\n.maito-orbit-brackets[data-state=\"done\"] .maito-orbit-brackets-spin {\n  opacity: 0;\n  transition-delay: 0.3s;\n}\n.maito-orbit-brackets[data-state=\"done\"] .maito-orbit-brackets-aurora {\n  opacity: 1;\n  transition-duration: 0.3s;\n  transition-delay: 0.2s;\n}\n.maito-orbit-brackets[data-state=\"done\"] .maito-orbit-brackets-ring {\n  animation: maito-orbit-brackets-close 0.76s cubic-bezier(0.34, 1.56, 0.64, 1) both;\n}\n.maito-orbit-brackets[data-state=\"done\"] .maito-orbit-brackets-disc {\n  animation: maito-orbit-brackets-nod 0.76s cubic-bezier(0.34, 1.56, 0.64, 1) both;\n}\n.maito-orbit-brackets[data-state=\"done\"] .maito-orbit-brackets-wave {\n  animation: maito-orbit-brackets-wave 0.8s 0.4s ease-in-out both;\n}\n@keyframes maito-orbit-brackets-close {\n  0% { transform: scale(1); }\n  26% { transform: scale(0.94); }\n  100% { transform: scale(1); }\n}\n@keyframes maito-orbit-brackets-nod {\n  0% { transform: scale(1); }\n  26% { transform: scale(0.97); }\n  100% { transform: scale(1); }\n}\n@keyframes maito-orbit-brackets-wave {\n  0% { transform: scale(1); opacity: 0.55; }\n  100% { transform: scale(1.2); opacity: 0; }\n}\n\n.maito-orbit-brackets-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-orbit-brackets-disc,\n  .maito-orbit-brackets-spin,\n  .maito-orbit-brackets-aurora {\n    transition: none;\n  }\n  .maito-orbit-brackets[data-state=\"done\"] .maito-orbit-brackets-ring,\n  .maito-orbit-brackets[data-state=\"done\"] .maito-orbit-brackets-disc,\n  .maito-orbit-brackets[data-state=\"done\"] .maito-orbit-brackets-wave {\n    animation: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "hover",
+    "progress",
+    "svg",
+    "ring",
+    "spring"
+  ],
+  "docs": "Live: https://maito.dev/components/orbit-brackets\n\n```tsx\nimport { OrbitBrackets } from \"@/components/maito/orbit-brackets/OrbitBrackets\";\n\n<OrbitBrackets />\n```\n\nProps:\n\n- `progress` (`number`): 0 to 100; 100 closes the ring. From 0 to 100.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/orbit-brackets",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/orbit-brackets.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "hover",
+    "changes": "Reduced to the orbiting brackets around one white disc with a rolling percentage, restyled light and purple, with a closing aurora ring at 100.",
+    "api": {
+      "export": "OrbitBrackets",
+      "files": [
+        "OrbitBrackets.tsx",
+        "OrbitBrackets.css"
+      ],
+      "props": {
+        "progress": "number",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}

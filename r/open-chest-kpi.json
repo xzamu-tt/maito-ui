@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "open-chest-kpi",
+  "type": "registry:component",
+  "title": "Open Chest KPI",
+  "description": "A KPI pill for React with a heart that beats faster for higher values while the number rolls to its new value.",
+  "author": "Maito <https://maito.dev>",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
+  ],
+  "files": [
+    {
+      "path": "components/open-chest-kpi/OpenChestKpi.tsx",
+      "type": "registry:component",
+      "target": "@components/maito/open-chest-kpi/OpenChestKpi.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useId, useRef, useState } from \"react\";\nimport \"./OpenChestKpi.css\";\nimport \"../maito-tokens.css\";\n\nconst P = \"maito-open-chest-kpi\";\n\nexport type OpenChestKpiSize = \"hero\" | \"compact\";\n\nexport type OpenChestKpiProps = {\n  /** Large pill or a smaller one for grids. */\n  size?: OpenChestKpiSize;\n  /** Current value. 0 flatlines the heart. */\n  value?: number;\n  /** Value at which the heart beats fastest. */\n  max?: number;\n  /** Short label above the number. */\n  title?: string;\n  /** Unit after the number. */\n  unit?: string;\n  className?: string;\n};\n\nconst HEART = \"M50 90 C 18 66 0 48 0 27 C 0 11 12 0 27 0 C 37 0 45 5 50 14 C 55 5 63 0 73 0 C 88 0 100 11 100 27 C 100 48 82 66 50 90Z\";\nconst BEATS = 3; // beats after each change or press, then the heart rests\nconst SPAN = 640; // length of one full beat shape, ms\n\n/* one beat: a small squeeze (anticipation), lub, dub, rest */\nconst beatScale = (ms: number) => {\n  if (ms < 80) return 1 - 0.05 * Math.sin((Math.PI * ms) / 80);\n  if (ms < 340) return 1 + 0.16 * Math.sin((Math.PI * (ms - 80)) / 260);\n  if (ms > 380 && ms < 600) return 1 + 0.07 * Math.sin((Math.PI * (ms - 380)) / 220);\n  return 1;\n};\nconst fmt = (n: number) => Math.round(n).toLocaleString(\"en-US\");\n\nexport function OpenChestKpi({\n  size = \"hero\",\n  value = 1340,\n  max = 3000,\n  title = \"Online now\",\n  unit = \"users\",\n  className = \"\",\n}: OpenChestKpiProps) {\n  const uid = \"ock\" + useId().replace(/[^a-zA-Z0-9]/g, \"\");\n  const v = Math.max(0, Math.round(value));\n  const flat = v <= 0;\n  const [live, setLive] = useState(\"\");\n\n  const heartRef = useRef<HTMLSpanElement>(null);\n  const digitsRef = useRef<HTMLSpanElement>(null);\n  /* the digits are written by the loop, so React keeps the first text only */\n  const firstText = useRef(fmt(v)).current;\n\n  const bpmOf = (x: number) => (x <= 0 ? 0 : 50 + 90 * Math.min(1, x / Math.max(1, max)));\n\n  /* one loop: the number roll and the heartbeats; it stops when both settle */\n  const anim = useRef({ raf: 0, last: 0, shown: v, value: v, beatLeft: 0, phase: 0, bpm: bpmOf(v) });\n  anim.current.value = v;\n\n  const reduced = () => typeof matchMedia !== \"undefined\" && matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n\n  const kick = () => {\n    const a = anim.current;\n    if (a.raf) return;\n    a.last = performance.now();\n    const frame = (t: number) => {\n      const dt = Math.min(64, t - a.last);\n      a.last = t;\n      const still = reduced();\n      let busy = false;\n\n      a.shown = still ? a.value : a.shown + (a.value - a.shown) * Math.min(1, dt / 160);\n      if (Math.abs(a.value - a.shown) < 0.5) a.shown = a.value;\n      else busy = true;\n      if (digitsRef.current) digitsRef.current.textContent = fmt(a.shown);\n\n      a.bpm += (bpmOf(a.value) - a.bpm) * Math.min(1, dt / 600);\n      let s = 1;\n      if (still || a.value <= 0) a.beatLeft = 0;\n      if (a.beatLeft > 0) {\n        const period = 60000 / Math.max(50, a.bpm);\n        a.phase += dt;\n        if (a.phase >= period) {\n          a.phase -= period;\n          a.beatLeft--;\n        }\n        if (a.beatLeft > 0) {\n          s = beatScale(a.phase * Math.max(1, SPAN / period));\n          busy = true;\n        }\n      }\n      const h = heartRef.current;\n      if (h) {\n        h.style.transform = s === 1 ? \"\" : `scale(${s.toFixed(4)})`;\n        h.dataset.beat = a.beatLeft > 0 ? \"true\" : \"false\";\n      }\n      a.raf = busy ? requestAnimationFrame(frame) : 0;\n    };\n    a.raf = requestAnimationFrame(frame);\n  };\n\n  /* a beat asked mid-beat keeps the current phase, so the heart never snaps */\n  const beat = () => {\n    const a = anim.current;\n    if (a.beatLeft <= 0) a.phase = 0;\n    a.beatLeft = BEATS;\n    kick();\n  };\n\n  /* value changes: roll, beat, announce bands of 250 */\n  const prev = useRef({ v, first: true });\n  useEffect(() => {\n    const pr = prev.current;\n    prev.current = { v, first: false };\n    beat();\n    if (!pr.first && Math.floor(pr.v / 250) !== Math.floor(v / 250)) setLive(v <= 0 ? \"Flatline\" : `${fmt(v)} ${unit}`);\n  }, [v]);\n\n  useEffect(() => {\n    const a = anim.current;\n    return () => {\n      cancelAnimationFrame(a.raf);\n      a.raf = 0;\n    };\n  }, []);\n\n  return (\n    <div className={`${P} ${className}`.trim()} data-size={size} data-flat={flat}>\n      <button type=\"button\" className={`${P}-hit`} aria-label={`${title}: ${fmt(v)} ${unit}`} onClick={beat}>\n        <span className={`${P}-well`} aria-hidden=\"true\">\n          <span className={`${P}-heart`} ref={heartRef}>\n            <svg viewBox=\"0 0 100 92\">\n              <defs>\n                <linearGradient id={uid} x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n                  <stop offset=\"0\" className={`${P}-s1`} />\n                  <stop offset=\"0.32\" className={`${P}-s2`} />\n                  <stop offset=\"0.68\" className={`${P}-s3`} />\n                  <stop offset=\"1\" className={`${P}-s4`} />\n                </linearGradient>\n              </defs>\n              <path className={`${P}-rest`} d={HEART} />\n              <path className={`${P}-aurora`} fill={`url(#${uid})`} d={HEART} />\n            </svg>\n          </span>\n        </span>\n        <span className={`${P}-text`} aria-hidden=\"true\">\n          <span className={`${P}-title`}>{title}</span>\n          <span className={`${P}-num`}>\n            <span ref={digitsRef}>{firstText}</span>\n            <small className={`${P}-unit`}>{unit}</small>\n          </span>\n        </span>\n      </button>\n      <span className={`${P}-sr`} aria-live=\"polite\">{live}</span>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "components/open-chest-kpi/OpenChestKpi.css",
+      "type": "registry:file",
+      "target": "@components/maito/open-chest-kpi/OpenChestKpi.css",
+      "content": ".maito-open-chest-kpi {\n  --ock-bg: var(--maito-surface, #ffffff);\n  --ock-mist: var(--maito-mist, #fbfaff);\n  --ock-ink: var(--maito-ink, #121016);\n  --ock-ink-2: var(--maito-ink-2, #6e6880);\n  --ock-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --ock-haze: var(--maito-haze, #dccbf8);\n  --ock-accent: var(--maito-accent, #8f3df2);\n  --ock-indigo: var(--maito-indigo, #6b4cf6);\n  --ock-orchid: var(--maito-orchid, #b25cf0);\n  --ock-well: 56px;\n  --ock-num: 30px;\n  --ock-small: 13px;\n  position: relative;\n  display: inline-flex;\n  max-width: 100%;\n  color: var(--ock-ink);\n  letter-spacing: -0.01em;\n  font-variant-numeric: tabular-nums;\n}\n.maito-open-chest-kpi[data-size=\"compact\"] {\n  --ock-well: 40px;\n  --ock-num: 20px;\n  --ock-small: 12px;\n}\n\n.maito-open-chest-kpi-hit {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  gap: calc(var(--ock-well) * 0.25);\n  min-width: 0;\n  max-width: 100%;\n  margin: 0;\n  padding: calc(var(--ock-well) * 0.2) calc(var(--ock-well) * 0.5) calc(var(--ock-well) * 0.2) calc(var(--ock-well) * 0.2);\n  border: 1px solid var(--ock-line);\n  border-radius: 999px;\n  background: var(--ock-bg);\n  color: inherit;\n  font: inherit;\n  letter-spacing: inherit;\n  text-align: left;\n  cursor: pointer;\n  touch-action: manipulation;\n  -webkit-tap-highlight-color: transparent;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);\n  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 440ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n@media (hover: hover) {\n  .maito-open-chest-kpi-hit:hover {\n    transform: translateY(-1px);\n  }\n}\n.maito-open-chest-kpi-hit:active {\n  transform: scale(0.97);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 3px 8px -4px rgba(59, 36, 102, 0.2);\n  transition-duration: 140ms;\n  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-open-chest-kpi-hit:focus-visible {\n  outline: 2px solid var(--ock-accent);\n  outline-offset: 3px;\n}\n\n.maito-open-chest-kpi-well {\n  flex: none;\n  display: grid;\n  place-items: center;\n  width: var(--ock-well);\n  height: var(--ock-well);\n  border: 1px solid var(--ock-line);\n  border-radius: 999px;\n  background: var(--ock-mist);\n}\n.maito-open-chest-kpi-heart {\n  display: block;\n  width: 52%;\n  transform-origin: 50% 58%;\n  will-change: transform;\n}\n.maito-open-chest-kpi-heart > svg {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n.maito-open-chest-kpi-rest {\n  fill: var(--ock-accent);\n}\n.maito-open-chest-kpi[data-flat=\"true\"] .maito-open-chest-kpi-rest {\n  fill: var(--ock-ink-2);\n  opacity: 0.35;\n}\n.maito-open-chest-kpi-aurora {\n  opacity: 0;\n  transition: opacity 760ms ease-in-out;\n}\n.maito-open-chest-kpi-heart[data-beat=\"true\"] .maito-open-chest-kpi-aurora {\n  opacity: 1;\n  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-open-chest-kpi-s1 { stop-color: var(--ock-bg); }\n.maito-open-chest-kpi-s2 { stop-color: var(--ock-haze); }\n.maito-open-chest-kpi-s3 { stop-color: var(--ock-orchid); }\n.maito-open-chest-kpi-s4 { stop-color: var(--ock-indigo); }\n\n.maito-open-chest-kpi-text {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  line-height: 1.15;\n}\n.maito-open-chest-kpi-title {\n  overflow: hidden;\n  font-size: var(--ock-small);\n  font-weight: 500;\n  color: var(--ock-ink-2);\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.maito-open-chest-kpi-num {\n  display: flex;\n  align-items: baseline;\n  gap: 0.25em;\n  font-size: var(--ock-num);\n  font-weight: 600;\n  white-space: nowrap;\n}\n.maito-open-chest-kpi-unit {\n  font-size: var(--ock-small);\n  font-weight: 500;\n  color: var(--ock-ink-2);\n}\n\n.maito-open-chest-kpi-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-open-chest-kpi-hit,\n  .maito-open-chest-kpi-aurora,\n  .maito-open-chest-kpi-heart[data-beat=\"true\"] .maito-open-chest-kpi-aurora {\n    transition: none;\n  }\n  .maito-open-chest-kpi-hit:hover,\n  .maito-open-chest-kpi-hit:active {\n    transform: none;\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "press",
+    "button",
+    "number",
+    "status",
+    "svg",
+    "animation"
+  ],
+  "docs": "Live: https://maito.dev/components/open-chest-kpi\n\n```tsx\nimport { OpenChestKpi } from \"@/components/maito/open-chest-kpi/OpenChestKpi\";\n\n<OpenChestKpi />\n```\n\nProps:\n\n- `size` (`OpenChestKpiSize`): Large pill or a smaller one for grids. One of: hero, compact.\n- `value` (`number`): Current value. 0 flatlines the heart. From 0 to 3000.\n- `max` (`number`): Value at which the heart beats fastest. From 500 to 10000.\n- `title` (`string`): Short label above the number. Up to 20 characters.\n- `unit` (`string`): Small text after the number. Up to 10 characters.\n- `className` (`string`):\n",
+  "meta": {
+    "url": "https://maito.dev/components/open-chest-kpi",
+    "versionUrl": "https://maito.dev/r/v/2.0.0/open-chest-kpi.json",
+    "license": "MIT",
+    "version": "2.0.0",
+    "updated": "2026-12-09",
+    "interaction": "press",
+    "changes": "Reduced to a single heart pill with a rolling number and a three-beat pulse in the light purple style.",
+    "api": {
+      "export": "OpenChestKpi",
+      "files": [
+        "OpenChestKpi.tsx",
+        "OpenChestKpi.css"
+      ],
+      "props": {
+        "size": "OpenChestKpiSize",
+        "value": "number",
+        "max": "number",
+        "title": "string",
+        "unit": "string",
+        "className": "string"
+      },
+      "tokens": [
+        "--maito-accent",
+        "--maito-haze",
+        "--maito-indigo",
+        "--maito-ink",
+        "--maito-ink-2",
+        "--maito-line",
+        "--maito-mist",
+        "--maito-orchid",
+        "--maito-surface"
+      ]
+    }
+  }
+}
