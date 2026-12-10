@@ -28,16 +28,15 @@ import { RotationRing } from "@/components/maito/rotation-ring/RotationRing";
 |---|---|---|---|---|---|
 | `turn` | On duty | `number` | `0` | 0–9 | Index of the person on duty, starting at 0. From 0 to 9. |
 | `pass` | Pass turn | `number` | `0` | counter, +1 per press | Hand the turn to the next person. A counter. Each increase runs the action once. |
+| `people` | — | `string[]` | — | — | Names on the tiles, in rotation order. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

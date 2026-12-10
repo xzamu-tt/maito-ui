@@ -27,7 +27,7 @@ export type StairStackProps = {
   className?: string;
 };
 
-const DEFAULT_ITEMS: StairNotice[] = [
+export const DEFAULT_ITEMS: StairNotice[] = [
   { id: "n1", title: "Invoice sent", detail: "Rivera" },
   { id: "n2", title: "3 files uploaded", detail: "Q4 report" },
   { id: "n3", title: "New message", detail: "Support · Ana" },

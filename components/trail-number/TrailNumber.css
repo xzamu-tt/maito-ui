@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-trail-number{
-  --tn-bg:var(--maito-surface, #ffffff);
-  --tn-ink:var(--maito-ink, #121016);
-  --tn-haze:var(--maito-haze, #dccbf8);
-  --tn-accent:var(--maito-accent, #8f3df2);
-  --tn-indigo:var(--maito-indigo, #6b4cf6);
-  --tn-orchid:var(--maito-orchid, #b25cf0);
+  --tn-bg:var(--maito-bg, #ffffff);
+  --tn-ink:var(--maito-fg, #111111);
+  --tn-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --tn-accent:var(--maito-accent, #111111);
+  --tn-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --tn-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position:relative; box-sizing:border-box; display:block;
   width:3ch; max-width:100%; height:244px; /* 100 points × 1.8px + 64px digit */
   border-radius:16px; outline:none;

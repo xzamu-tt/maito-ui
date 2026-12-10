@@ -1,6 +1,6 @@
 # Vein Map
 
-A task dependency tree for React where completing a task runs an aurora vein from its parent to it and wakes the tasks it unlocks.
+A task dependency tree for React where completing a task runs an accent vein from its parent to it and wakes the tasks it unlocks.
 
 [Live demo](https://maito.dev/components/vein-map) · Press interaction
 
@@ -28,15 +28,14 @@ import { VeinMap } from "@/components/maito/vein-map/VeinMap";
 |---|---|---|---|---|---|
 | `layout` | Layout | `"branch" \| "radial"` | `"branch"` | "branch", "radial" | Branch to the right or a radial burst. One of: branch, radial. |
 | `done` | Done | `number` | `7` | 0–12 | Tasks already finished, in dependency order. From 0 to 12. |
+| `tasks` | — | `VeinTask[]` | — | — | Tasks of the tree; p is the parent id, null for a top-level task. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

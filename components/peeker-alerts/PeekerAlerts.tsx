@@ -8,11 +8,14 @@ import type { CSSProperties, KeyboardEvent } from "react";
 import "./PeekerAlerts.css";
 import "../../tokens.css";
 
-type Level = "urgent" | "action" | "info";
+export type PeekerAlertLevel = "urgent" | "action" | "info";
+type Level = PeekerAlertLevel;
+
+export type PeekerAlert = { level: PeekerAlertLevel; title: string; detail: string };
 
 const WORD: Record<Level, string> = { urgent: "Urgent", action: "Action", info: "Info" };
 
-const POOL: { level: Level; title: string; detail: string }[] = [
+export const DEFAULT_ALERTS: PeekerAlert[] = [
   { level: "urgent", title: "Payment failed", detail: "Card •• 4021 · 2 min" },
   { level: "action", title: "You were mentioned", detail: "Design review · 8 min" },
   { level: "action", title: "Review requested", detail: "Pricing page · 12 min" },
@@ -24,7 +27,7 @@ const POOL: { level: Level; title: string; detail: string }[] = [
 
 type Item = { id: number; level: Level; title: string; detail: string; gone: "" | "read" | "dismiss"; fresh: boolean; dur: number };
 
-function seed(n: number): Item[] {
+function seed(n: number, POOL: PeekerAlert[]): Item[] {
   return Array.from({ length: n }, (_, k) => ({ id: k + 1, ...POOL[k % POOL.length], gone: "" as const, fresh: false, dur: 260 }));
 }
 
@@ -32,13 +35,15 @@ export interface PeekerAlertsProps {
   size?: "full" | "compact";
   count?: number;
   add?: number;
+  /** Alerts to show; they repeat in order when count or add asks for more. */
+  alerts?: PeekerAlert[];
 }
 
-export function PeekerAlerts({ size = "full", count = 5, add = 0 }: PeekerAlertsProps) {
+export function PeekerAlerts({ size = "full", count = 5, add = 0, alerts: POOL = DEFAULT_ALERTS }: PeekerAlertsProps) {
   const uidBase = "pa" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const stage = useRef<HTMLElement>(null);
   const [W, setW] = useState(340);
-  const [items, setItems] = useState<Item[]>(() => seed(count));
+  const [items, setItems] = useState<Item[]>(() => seed(count, POOL));
   const [open, setOpen] = useState(0);
   const [drag, setDrag] = useState<{ id: number; dy: number } | null>(null);
   const [polite, setPolite] = useState("");
@@ -81,7 +86,7 @@ export function PeekerAlerts({ size = "full", count = 5, add = 0 }: PeekerAlerts
       firstCount.current = false;
       return;
     }
-    setItems(seed(count));
+    setItems(seed(count, POOL));
     uid.current = count;
     poolIx.current = count;
     setOpen(0);

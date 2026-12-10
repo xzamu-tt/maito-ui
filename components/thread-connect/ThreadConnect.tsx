@@ -50,7 +50,7 @@ type Geo = { w: number; h: number; at: Record<string, Pt> };
 const STIFF = 150;
 const DAMP = 21;
 
-const DEMO_TOOLS: ThreadTool[] = [
+export const DEMO_TOOLS: ThreadTool[] = [
   { id: "calendar", name: "Calendar", icon: "calendar" },
   { id: "payments", name: "Payments", icon: "payments" },
   { id: "mail", name: "Mail", icon: "mail" },

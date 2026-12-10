@@ -1,6 +1,6 @@
 # Discard Well
 
-A round discard well for React: drag a file pill into it and the mouth opens, swallows the pill, flashes an aurora ring and rolls its count.
+A round discard well for React: drag a file pill into it and the mouth opens, swallows the pill, flashes an accent ring and rolls its count.
 
 [Live demo](https://maito.dev/components/discard-well) · Drag interaction
 
@@ -35,14 +35,11 @@ import { DiscardWell } from "@/components/maito/discard-well/DiscardWell";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

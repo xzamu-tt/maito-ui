@@ -9,7 +9,10 @@ import "../../tokens.css";
 
 const p = "maito-hug-filter-";
 
-const FILTERS = [
+export type HugFilterItem = { id: string; label: string };
+
+/* sized for four chips */
+export const DEFAULT_FILTERS: HugFilterItem[] = [
   { id: "design", label: "Design" },
   { id: "urgent", label: "Urgent" },
   { id: "mine", label: "Mine" },
@@ -19,12 +22,12 @@ const W = 78; // chip width
 const GAP = 6; // gap between loose chips
 const HUG = 16; // overlap of two hugging chips (all)
 const LINK = 10; // gap bridged by a link (any)
-const TOTAL = FILTERS.length * W + (FILTERS.length - 1) * GAP;
 
 type Mode = "and" | "or";
 
 /* x of every chip and of the three seams, for a selection in pick order */
-function layout(sel: string[], mode: Mode) {
+function layout(sel: string[], mode: Mode, FILTERS: HugFilterItem[]) {
+  const TOTAL = FILTERS.length * W + (FILTERS.length - 1) * GAP;
   const n = sel.length;
   const step = mode === "and" ? W - HUG : W + LINK;
   const cluster = n ? (n - 1) * step + W : 0;
@@ -43,12 +46,15 @@ export function HugFilter({
   mode = "and",
   shuffle = 0,
   clear = 0,
+  filters: FILTERS = DEFAULT_FILTERS,
 }: {
   mode?: "and" | "or";
   shuffle?: number;
   clear?: number;
+  /** The chips, four fit the row. The first two start selected. */
+  filters?: HugFilterItem[];
 }) {
-  const [sel, setSel] = useState<string[]>(["design", "urgent"]);
+  const [sel, setSel] = useState<string[]>(() => FILTERS.slice(0, 2).map((f) => f.id));
   const [wind, setWind] = useState<{ id: string; dir: number } | null>(null);
   const [squeeze, setSqueeze] = useState<string | null>(null);
   const selRef = useRef(sel);
@@ -87,7 +93,7 @@ export function HugFilter({
     const next = cur.includes(id) ? cur.filter((s) => s !== id) : [...cur, id];
     if (still()) { apply(next); return; }
     /* anticipation: lean away from where it is about to go */
-    const dir = Math.sign(layout(next, modeRef.current).x[id] - layout(cur, modeRef.current).x[id]);
+    const dir = Math.sign(layout(next, modeRef.current, FILTERS).x[id] - layout(cur, modeRef.current, FILTERS).x[id]);
     setWind({ id, dir });
     pending.current = { next, id, t: setTimeout(() => { pending.current = null; apply(next, id); }, 110) };
   };
@@ -118,8 +124,8 @@ export function HugFilter({
     if (sqT.current) clearTimeout(sqT.current);
   }, []);
 
-  const { x, seams } = layout(sel, mode);
-  const names = sel.map((id) => FILTERS.find((f) => f.id === id)!.label);
+  const { x, seams } = layout(sel, mode, FILTERS);
+  const names = sel.map((id) => FILTERS.find((f) => f.id === id)?.label ?? id);
   const said = names.length ? names.join(mode === "and" ? " and " : " or ") : "No filters";
 
   return (

@@ -61,10 +61,23 @@ npx shadcn@latest add @maito/baseline-line
 Every version of every item stays at the same URL and never changes:
 
 ```sh
-npx shadcn@latest add https://maito.dev/r/v/2.0.0/baseline-line.json
+npx shadcn@latest add https://maito.dev/r/v/2.2.0/baseline-line.json
 ```
 
 The versions are in [CHANGELOG.md](CHANGELOG.md).
+
+## Theme
+
+Components are neutral by default and take their colors from your site. Set one accent; every tint, gradient and focus ring follows. Set it on `:root` or on any wrapper:
+
+```css
+:root {
+  --maito-accent: #16a34a;
+  --maito-accent-2: #0d9488; /* optional second gradient stop */
+}
+```
+
+The other tokens are `--maito-bg`, `--maito-fg`, `--maito-muted` and `--maito-border`. Dark values apply under `.dark` or `[data-theme="dark"]`.
 
 ## Components
 

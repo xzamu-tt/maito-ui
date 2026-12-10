@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-dog-ear-version-peel{
-  --dvp-bg:var(--maito-surface,#ffffff);
-  --dvp-ink:var(--maito-ink,#121016);
-  --dvp-line:var(--maito-line,rgba(18,16,22,.08));
-  --dvp-haze:var(--maito-haze,#dccbf8);
-  --dvp-accent:var(--maito-accent,#8f3df2);
-  --dvp-indigo:var(--maito-indigo,#6b4cf6);
-  --dvp-orchid:var(--maito-orchid,#b25cf0);
+  --dvp-bg:var(--maito-bg, #ffffff);
+  --dvp-ink:var(--maito-fg, #111111);
+  --dvp-line:var(--maito-border, rgba(17,17,17,.1));
+  --dvp-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --dvp-accent:var(--maito-accent, #111111);
+  --dvp-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --dvp-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   box-sizing:border-box;position:relative;width:100%;max-width:372px;margin:0 auto;overflow-x:clip;
   font-family:inherit;font-weight:500;font-size:16px;line-height:1.2;letter-spacing:-.01em;color:var(--dvp-ink);
 }
@@ -23,7 +23,7 @@
   mask-composite:intersect}
 .maito-dog-ear-version-peel-air .maito-dog-ear-version-peel-flap,.maito-dog-ear-version-peel-air .maito-dog-ear-version-peel-cast{top:16px}
 .maito-dog-ear-version-peel-sheet{background:var(--dvp-bg);border:1px solid var(--dvp-line)}
-.maito-dog-ear-version-peel-sheet[data-depth="3"],.maito-dog-ear-version-peel-sheet[data-depth="4"]{box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22)}
+.maito-dog-ear-version-peel-sheet[data-depth="3"],.maito-dog-ear-version-peel-sheet[data-depth="4"]{box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent)}
 .maito-dog-ear-version-peel-sheet[data-depth="4"]{opacity:0}
 .maito-dog-ear-version-peel-inner{padding:20px}
 .maito-dog-ear-version-peel-ver{display:block;height:24px;margin-bottom:18px;font-size:15px;font-weight:600;line-height:24px;font-variant-numeric:tabular-nums}
@@ -34,7 +34,7 @@
 .maito-dog-ear-version-peel-shade{position:absolute;left:0;top:0;width:1400px;height:100px;transform-origin:0 0;opacity:0;
   background:linear-gradient(to bottom,var(--dvp-bg) 0%,var(--dvp-haze) 20%,var(--dvp-orchid) 64%,var(--dvp-indigo) 100%)}
 .maito-dog-ear-version-peel-cast{z-index:15;border-radius:0;opacity:0}
-.maito-dog-ear-version-peel-glow{width:100%;background:rgb(59,36,102);transform-origin:0 0;clip-path:polygon(0 0)}
+.maito-dog-ear-version-peel-glow{width:100%;background:var(--maito-fg, #111111);transform-origin:0 0;clip-path:polygon(0 0)}
 .maito-dog-ear-version-peel-corner{position:absolute;top:0;z-index:22;width:48px;height:48px;border:0;padding:0;background:none;cursor:grab;border-radius:0 16px 0 12px;touch-action:none;-webkit-tap-highlight-color:transparent}
 .maito-dog-ear-version-peel-corner:active{cursor:grabbing}
 .maito-dog-ear-version-peel-corner:focus-visible{outline:2px solid var(--dvp-accent);outline-offset:2px}

@@ -29,18 +29,17 @@ import { ChipBunch } from "@/components/maito/chip-bunch/ChipBunch";
 | `layout` | Layout | `ChipBunchLayout` | `"open"` | "open", "bunch" | Chips open as a list, or folded into a bunch. One of: open, bunch. |
 | `count` | Chips | `number` | `4` | 0–5 | Number of chips in the bunch, from none to five. From 0 to 5. |
 | `className` | — | `string` | — | — |  |
+| `labels` | — | `string[]` | — | — | Chip labels, up to 5. |
+| `name` | — | `string` | `"Brand"` | — | Name on the pill. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

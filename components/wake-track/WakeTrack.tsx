@@ -35,7 +35,7 @@ export type WakeTrackProps = {
 
 const SLOTS = 96;
 const STAGGER = 30;
-const DEFAULT_SLOTS: WakeSlot[] = Array.from({ length: SLOTS }, (_, i) =>
+export const DEFAULT_SLOTS: WakeSlot[] = Array.from({ length: SLOTS }, (_, i) =>
   (i >= 36 && i < 40) || i === 56 || i === 57 ? "planned" : "empty",
 );
 

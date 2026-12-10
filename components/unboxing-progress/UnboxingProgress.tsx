@@ -20,17 +20,20 @@ export type UnboxingProgressProps = {
   fail?: number;
   /** Called when the third step ends. */
   onDone?: () => void;
+  /** The three step names, each as [name, running form]. */
+  steps?: UnboxingStep[];
   className?: string;
 };
 
-const STEPS: [string, string][] = [["Upload", "Uploading"], ["Process", "Processing"], ["Finish", "Finishing"]];
+export type UnboxingStep = [name: string, running: string];
+export const DEFAULT_STEPS: UnboxingStep[] = [["Upload", "Uploading"], ["Process", "Processing"], ["Finish", "Finishing"]];
 /* same 15:23:11 rhythm, short enough that the mount run settles within 3 s */
 const DURS = [0.9, 1.4, 0.7];
 
 type Phase = "run" | "done" | "fail";
 type Mode = "idle" | "rewind" | "run" | "drain";
 
-export function UnboxingProgress({ size = "card", label = "Annual Report", restart = 0, fail = 0, onDone, className }: UnboxingProgressProps) {
+export function UnboxingProgress({ size = "card", label = "Annual Report", restart = 0, fail = 0, onDone, steps: STEPS = DEFAULT_STEPS, className }: UnboxingProgressProps) {
   const tileRef = useRef<HTMLDivElement>(null);
   const fillRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const retryRef = useRef<HTMLButtonElement>(null);
@@ -42,6 +45,8 @@ export function UnboxingProgress({ size = "card", label = "Annual Report", resta
   doneRef.current = onDone;
   const labelRef = useRef(label);
   labelRef.current = label;
+  const stepsRef = useRef(STEPS);
+  stepsRef.current = STEPS;
 
   const paint = () => {
     const v = run.current.vals;
@@ -94,7 +99,7 @@ export function UnboxingProgress({ size = "card", label = "Annual Report", resta
         if (r.step === 3) return land(true);
         r.t0 = now;
         setStep(r.step);
-        setLive(`${STEPS[k][0]} done`);
+        setLive(`${stepsRef.current[k][0]} done`);
       }
     } else if (r.mode === "drain") {
       const k = r.step;

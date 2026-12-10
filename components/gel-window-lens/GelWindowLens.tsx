@@ -17,7 +17,7 @@ export interface GelWindowLensProps {
   className?: string;
 }
 
-const DEFAULT_ROWS: GelRow[] = [
+export const DEFAULT_ROWS: GelRow[] = [
   { name: "Studio rent", value: "$2,400" },
   { name: "Stock photos", value: "$180", match: true },
   { name: "Font license", value: "$96" },

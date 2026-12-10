@@ -16,13 +16,16 @@ export type DayBudgetRibbonProps = {
   add?: number;
   /** Bump to remove the last 15 minutes. */
   remove?: number;
+  /** Time already logged, as [first 15-minute cell, number of cells] runs. */
+  logged?: LoggedRun[];
 };
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
 const N = 96, STEP = 15, DAY = N * STEP;
 /* simulated log: [first cell, cells] */
-const SAMPLE: [number, number][] = [[36, 6], [43, 7], [56, 4], [64, 6]];
+export type LoggedRun = [number, number];
+export const DEFAULT_LOGGED: LoggedRun[] = [[36, 6], [43, 7], [56, 4], [64, 6]];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const hm = (cell: number) => `${pad(Math.floor((cell * STEP) / 60) % 24)}:${pad((cell * STEP) % 60)}`;
@@ -47,14 +50,14 @@ function derive(used: boolean[], nowIdx: number, goalCells: number) {
   return { plan, count, runOf };
 }
 
-export function DayBudgetRibbon({ goal = 8, now = 14.5, add = 0, remove = 0 }: DayBudgetRibbonProps) {
+export function DayBudgetRibbon({ goal = 8, now = 14.5, add = 0, remove = 0, logged = DEFAULT_LOGGED }: DayBudgetRibbonProps) {
   const goalCells = Math.max(1, Math.round(goal * 4));
   const nowMin = Math.max(0, Math.min(DAY - 1, Math.round(now * 60)));
   const nowIdx = Math.min(N - 1, Math.floor(nowMin / STEP));
 
   const [used, setUsed] = useState<boolean[]>(() => {
     const c = Array<boolean>(N).fill(false);
-    SAMPLE.forEach(([s, len]) => { for (let i = s; i < s + len; i++) if (i <= nowIdx) c[i] = true; });
+    logged.forEach(([s, len]) => { for (let i = s; i < s + len; i++) if (i <= nowIdx) c[i] = true; });
     return c;
   });
   const [cursor, setCursor] = useState<number | null>(null);

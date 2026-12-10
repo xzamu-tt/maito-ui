@@ -1,6 +1,6 @@
 # Gilded Heir
 
-A cover picker for React where a purple frame is dragged or sent onto a thumbnail and carries the chosen picture back up.
+A cover picker for React where an accent frame is dragged or sent onto a thumbnail and carries the chosen picture back up.
 
 [Live demo](https://maito.dev/components/gilded-heir) · Drag interaction
 
@@ -27,17 +27,15 @@ import { GildedHeir } from "@/components/maito/gilded-heir/GildedHeir";
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
 | `plaque` | Label | `string` | `"Cover"` | up to 12 characters | Word on the frame. Up to 12 characters. |
+| `labels` | — | `string[]` | — | — | Names of the five pictures, read by screen readers; the cover comes first. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

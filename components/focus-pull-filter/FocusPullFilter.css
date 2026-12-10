@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-focus-pull-filter {
-  --fpf-bg: var(--maito-surface, #ffffff);
-  --fpf-ink: var(--maito-ink, #121016);
-  --fpf-ink-2: var(--maito-ink-2, #6e6880);
-  --fpf-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --fpf-haze: var(--maito-haze, #dccbf8);
-  --fpf-accent: var(--maito-accent, #8f3df2);
-  --fpf-indigo: var(--maito-indigo, #6b4cf6);
-  --fpf-orchid: var(--maito-orchid, #b25cf0);
+  --fpf-bg: var(--maito-bg, #ffffff);
+  --fpf-ink: var(--maito-fg, #111111);
+  --fpf-ink-2: var(--maito-muted, #6b6b6b);
+  --fpf-line: var(--maito-border, rgba(17,17,17,.1));
+  --fpf-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --fpf-accent: var(--maito-accent, #111111);
+  --fpf-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --fpf-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --fpf-feedback: cubic-bezier(0.22, 1, 0.36, 1);
   --fpf-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   /* Dips below the start before it overshoots the end: counter-move, pull, follow-through. */
@@ -19,6 +19,7 @@
   box-sizing: border-box;
   width: 100%;
   max-width: 420px;
+  container: maito-focus-pull-filter / inline-size;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -36,7 +37,7 @@
   border: 1px solid var(--fpf-line);
   border-radius: 999px;
   background: var(--fpf-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font: inherit;
   font-size: 15px;
   letter-spacing: inherit;
@@ -94,7 +95,7 @@
   border: 1px solid var(--fpf-line);
   border-radius: 999px;
   background: var(--fpf-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   font-size: 14px;
   white-space: nowrap;
   transition: transform 420ms var(--fpf-spring);
@@ -113,7 +114,7 @@
 
 .maito-focus-pull-filter-item:active .maito-focus-pull-filter-chip {
   transform: scale(0.97);
-  box-shadow: 0 1px 1px rgba(59, 36, 102, 0.1);
+  box-shadow: 0 1px 1px color-mix(in oklch, #000 10%, transparent);
   transition: transform 140ms var(--fpf-feedback);
 }
 
@@ -144,6 +145,16 @@
   opacity: 1;
   transform: scale(1);
   transition: opacity 160ms var(--fpf-feedback), transform 440ms var(--fpf-spring);
+}
+
+/* narrow: the rim fades in at size and stays inside the piece */
+@container maito-focus-pull-filter (max-width: 340px) {
+  .maito-focus-pull-filter-list {
+    padding-inline: 2px;
+  }
+  .maito-focus-pull-filter-item::before {
+    transform: scale(1);
+  }
 }
 
 .maito-focus-pull-filter-sr {

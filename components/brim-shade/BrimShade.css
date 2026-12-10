@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-brim-shade {
-  --mbs-bg: var(--maito-surface, #ffffff);
-  --mbs-mist: var(--maito-mist, #fbfaff);
-  --mbs-ink: var(--maito-ink, #121016);
-  --mbs-ink-2: var(--maito-ink-2, #6e6880);
-  --mbs-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --mbs-haze: var(--maito-haze, #dccbf8);
-  --mbs-accent: var(--maito-accent, #8f3df2);
-  --mbs-indigo: var(--maito-indigo, #6b4cf6);
-  --mbs-orchid: var(--maito-orchid, #b25cf0);
+  --mbs-bg: var(--maito-bg, #ffffff);
+  --mbs-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --mbs-ink: var(--maito-fg, #111111);
+  --mbs-ink-2: var(--maito-muted, #6b6b6b);
+  --mbs-line: var(--maito-border, rgba(17,17,17,.1));
+  --mbs-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --mbs-accent: var(--maito-accent, #111111);
+  --mbs-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --mbs-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --mbs-p: 0;
   --mbs-lift: 58px;
   position: relative;
@@ -35,7 +35,7 @@
   border: 1px solid var(--mbs-line);
   border-radius: 16px;
   background: var(--mbs-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   color: var(--mbs-ink);
   font: inherit;
   letter-spacing: inherit;
@@ -53,7 +53,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   pointer-events: none;
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -103,7 +103,7 @@
   border: 1px solid var(--mbs-line);
   border-radius: 999px;
   background: var(--mbs-mist);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transform-origin: 12% 50%;
   transform: translateY(calc(var(--mbs-p) * var(--mbs-lift) * -1)) rotate(calc(var(--mbs-p) * -7deg));
   overflow: hidden;

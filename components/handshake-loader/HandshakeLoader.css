@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-handshake-loader-hs {
-  --hl-bg: var(--maito-surface, #ffffff);
-  --hl-ink: var(--maito-ink, #121016);
-  --hl-ink-2: var(--maito-ink-2, #6e6880);
-  --hl-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --hl-haze: var(--maito-haze, #dccbf8);
-  --hl-accent: var(--maito-accent, #8f3df2);
-  --hl-indigo: var(--maito-indigo, #6b4cf6);
-  --hl-orchid: var(--maito-orchid, #b25cf0);
+  --hl-bg: var(--maito-bg, #ffffff);
+  --hl-ink: var(--maito-fg, #111111);
+  --hl-ink-2: var(--maito-muted, #6b6b6b);
+  --hl-line: var(--maito-border, rgba(17,17,17,.1));
+  --hl-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --hl-accent: var(--maito-accent, #111111);
+  --hl-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --hl-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --hl-fill: 0;
   --hl-cut: 25%;
   --hl-d: 0ms;
@@ -25,7 +25,7 @@
   background: var(--hl-bg);
   border: 1px solid var(--hl-line);
   border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   color: var(--hl-ink);
   font: inherit;
   font-weight: 500;

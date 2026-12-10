@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-title-bar-field{
-  --tbf-bg:var(--maito-surface,#ffffff);
-  --tbf-ink:var(--maito-ink,#121016);
-  --tbf-line:var(--maito-line,rgba(18,16,22,.08));
-  --tbf-haze:var(--maito-haze,#dccbf8);
-  --tbf-accent:var(--maito-accent,#8f3df2);
-  --tbf-indigo:var(--maito-indigo,#6b4cf6);
-  --tbf-orchid:var(--maito-orchid,#b25cf0);
+  --tbf-bg:var(--maito-bg, #ffffff);
+  --tbf-ink:var(--maito-fg, #111111);
+  --tbf-line:var(--maito-border, rgba(17,17,17,.1));
+  --tbf-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --tbf-accent:var(--maito-accent, #111111);
+  --tbf-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --tbf-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --tbf-bar:26px;
   --tbf-box:44px;
   --tbf-spring:cubic-bezier(.34,1.56,.64,1);
@@ -26,14 +26,14 @@
 /* the title bar waits behind the box and rises out of its top edge */
 .maito-title-bar-field-bar{position:absolute;z-index:0;top:0;left:0;right:0;height:calc(var(--tbf-bar) + 16px);overflow:hidden;
   border-radius:16px 16px 0 0;
-  background:linear-gradient(100deg,#ffffff 0%,var(--tbf-haze) 32%,var(--tbf-orchid) 76%,var(--tbf-indigo) 100%);
+  background:linear-gradient(100deg,var(--tbf-bg) 0%,var(--tbf-haze) 32%,var(--tbf-orchid) 76%,var(--tbf-indigo) 100%);
   box-shadow:inset 0 0 0 1px var(--tbf-line);
   opacity:0;transform:translateY(var(--tbf-bar));pointer-events:none;
   transition:transform 200ms var(--tbf-out),opacity 80ms linear 120ms}
 .maito-title-bar-field[data-phase="open"] .maito-title-bar-field-bar{opacity:1;transform:none;
   transition:transform 460ms var(--tbf-spring) 50ms,opacity 60ms linear 50ms}
 .maito-title-bar-field-bar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:36%;
-  background:linear-gradient(100deg,transparent,#ffffff 50%,transparent);opacity:0;transform:translateX(-110%)}
+  background:linear-gradient(100deg,transparent,var(--tbf-bg) 50%,transparent);opacity:0;transform:translateX(-110%)}
 .maito-title-bar-field[data-phase="open"] .maito-title-bar-field-bar::after{animation:maito-title-bar-field-sheen 760ms ease-in-out 260ms 1 both}
 
 /* one label element: inside the box at rest, the window name when up */
@@ -49,8 +49,8 @@
 .maito-title-bar-field[data-phase="open"] .maito-title-bar-field-text{animation:maito-title-bar-field-dip 240ms var(--tbf-out) 1 both}
 
 .maito-title-bar-field-box{position:relative;z-index:1;box-sizing:border-box;height:var(--tbf-box);border:1px solid var(--tbf-line);border-radius:16px;
-  background:var(--tbf-bg);box-shadow:0 1px 2px rgba(59,36,102,.08)}
-.maito-title-bar-field-box::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  background:var(--tbf-bg);box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent)}
+.maito-title-bar-field-box::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   pointer-events:none;transition:opacity 160ms var(--tbf-out)}
 .maito-title-bar-field-input{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;margin:0;padding:0 14px;border:0;border-radius:inherit;
   background:none;outline:none;font:inherit;font-size:15px;letter-spacing:inherit;color:var(--tbf-ink);caret-color:var(--tbf-accent)}

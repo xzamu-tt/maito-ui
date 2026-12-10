@@ -12,15 +12,17 @@ export type FolioPromptProps = {
   effort?: number;
   onEffortChange?: (effort: number) => void;
   className?: string;
+  /** Name shown for each of the six levels. */
+  levelNames?: string[];
 };
 
 const COLUMNS = 6;
 const STEP_MS = 40;
-const LEVEL_NAMES = ["Fast", "Fast", "Think", "Think", "Deep", "Deep"];
+export const DEFAULT_LEVEL_NAMES = ["Fast", "Fast", "Think", "Think", "Deep", "Deep"];
 
 const clampEffort = (n: number) => Math.min(COLUMNS, Math.max(1, Math.round(n) || 1));
 
-export function FolioPrompt({ effort = 3, onEffortChange = undefined, className = "" }: FolioPromptProps) {
+export function FolioPrompt({ effort = 3, onEffortChange = undefined, className = "", levelNames: LEVEL_NAMES = DEFAULT_LEVEL_NAMES }: FolioPromptProps) {
   const [level, setLevel] = useState(() => clampEffort(effort));
   const [pressed, setPressed] = useState(false);
   const cols = useRef<HTMLDivElement>(null);

@@ -10,6 +10,8 @@ import "../../tokens.css";
 export interface CutoutPickerProps {
   /** How many items can be picked. */
   max?: number;
+  /** The items: a name and a line drawing path in a 100 by 100 box. */
+  items?: CutoutItem[];
   className?: string;
 }
 
@@ -18,7 +20,9 @@ const COLS = 3;
 const CUT_MS = 240;
 const ring = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
 /* each item: one line drawing in a 100 × 100 box */
-const ITEMS = [
+export type CutoutItem = { name: string; d: string };
+
+export const DEFAULT_ITEMS: CutoutItem[] = [
   { name: "mug", d: "M28 34h40v38a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8zM68 42h6a8 8 0 0 1 0 16h-6M40 27c-4-6 4-8 0-14M52 27c-4-6 4-8 0-14M28 42h40" },
   { name: "camera", d: "M16 36h68v42H16zM34 36l6-9h20l6 9" + ring(50, 57, 14) + ring(50, 57, 7) + "M70 43h8" },
   { name: "sneakers", d: "M14 76V68c0-10 4-22 10-28l16 4c6 8 16 12 30 14 10 2 18 6 18 12v6zM14 68h74M30 47l9 6M35 43l9 6M40 40l8 6" },
@@ -33,7 +37,7 @@ const EDGES = ["top", "right", "bottom", "left"];
 
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function CutoutPicker({ max = 4, className }: CutoutPickerProps) {
+export function CutoutPicker({ max = 4, items = DEFAULT_ITEMS, className }: CutoutPickerProps) {
   const cap = Math.max(1, Math.min(9, Math.round(max)));
   const [picked, setPicked] = useState<number[]>([]);
   const [cutting, setCutting] = useState<number[]>([]);
@@ -63,7 +67,7 @@ export function CutoutPicker({ max = 4, className }: CutoutPickerProps) {
     }
     const next = has ? picked.filter(x => x !== i) : [...picked, i];
     setPicked(next);
-    setMsg(`${ITEMS[i].name} ${has ? "put back" : "cut out"}, ${next.length} of ${cap}`);
+    setMsg(`${items[i].name} ${has ? "put back" : "cut out"}, ${next.length} of ${cap}`);
     if (has) endCut(i);
     else if (!reduced()) {
       /* the tile stays pressed while the cut line runs, then springs up */
@@ -74,9 +78,9 @@ export function CutoutPicker({ max = 4, className }: CutoutPickerProps) {
   const focusCell = (i: number) => { setFocus(i); cells.current[i]?.focus(); };
   const onKey = (i: number) => (e: KeyboardEvent<HTMLDivElement>) => {
     const moves: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: COLS, ArrowUp: -COLS };
-    if (moves[e.key] !== undefined) { const j = i + moves[e.key]; if (j >= 0 && j < ITEMS.length) focusCell(j); }
+    if (moves[e.key] !== undefined) { const j = i + moves[e.key]; if (j >= 0 && j < items.length) focusCell(j); }
     else if (e.key === "Home") focusCell(0);
-    else if (e.key === "End") focusCell(ITEMS.length - 1);
+    else if (e.key === "End") focusCell(items.length - 1);
     else if (e.key === " " || e.key === "Enter") toggle(i);
     else return;
     e.preventDefault();
@@ -86,7 +90,7 @@ export function CutoutPicker({ max = 4, className }: CutoutPickerProps) {
   return (
     <div className={[P, className].filter(Boolean).join(" ")}>
       <div className={`${P}-grid`} role="listbox" aria-multiselectable="true" aria-label="Items">
-        {ITEMS.map((it, i) => {
+        {items.map((it, i) => {
           const on = picked.includes(i);
           const cls = [`${P}-cell`, on && `${P}-on`, cutting.includes(i) && `${P}-cutting`, !on && full && `${P}-off`].filter(Boolean).join(" ");
           return (

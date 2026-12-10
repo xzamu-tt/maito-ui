@@ -28,17 +28,16 @@ import { GhostAddRow } from "@/components/maito/ghost-add-row/GhostAddRow";
 |---|---|---|---|---|---|
 | `count` | Tasks | `number` | `2` | 0–5 | Number of example tasks. Changing it adds or removes one at the end. From 0 to 5. |
 | `className` | — | `string` | `""` | — |  |
+| `tasks` | — | `string[]` | — | — | Task texts used for the rows, in order. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

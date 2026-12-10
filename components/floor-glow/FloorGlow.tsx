@@ -17,9 +17,13 @@ export interface FloorGlowProps {
   preset?: "calm" | "busy" | "incident";
   add?: number;
   resolve?: number;
+  /** Name shown on the card. */
+  name?: string;
 }
 
-export function FloorGlow({ preset = "busy", add = 0, resolve = 0 }: FloorGlowProps) {
+export const DEFAULT_NAME = "Billing";
+
+export function FloorGlow({ preset = "busy", add = 0, resolve = 0, name = DEFAULT_NAME }: FloorGlowProps) {
   const [count, setCount] = useState(START[preset]);
   const [phase, setPhase] = useState<"idle" | "absorb" | "caught">("idle");
   const [live, setLive] = useState("");
@@ -36,7 +40,7 @@ export function FloorGlow({ preset = "busy", add = 0, resolve = 0 }: FloorGlowPr
     stop();
     setPhase("idle");
     setCount(n);
-    setLive(`Billing, ${say(n)}`);
+    setLive(`${name}, ${say(n)}`);
   };
 
   useEffect(() => stop, []);
@@ -66,7 +70,7 @@ export function FloorGlow({ preset = "busy", add = 0, resolve = 0 }: FloorGlowPr
     setPhase("absorb");
     timer.current = setTimeout(() => {
       setCount(0);
-      setLive("Billing, all read");
+      setLive(`${name}, all read`);
       setPhase("caught");
       timer.current = setTimeout(() => setPhase("idle"), 480);
     }, 440);
@@ -78,7 +82,7 @@ export function FloorGlow({ preset = "busy", add = 0, resolve = 0 }: FloorGlowPr
     <div className={`maito-floor-glow maito-floor-glow-${phase}`}>
       <div className="maito-floor-glow-stage">
         <span className="maito-floor-glow-pool" style={pool} aria-hidden="true" />
-        <button type="button" className="maito-floor-glow-card" aria-label={`Billing, ${say(count)}`} onClick={read}>
+        <button type="button" className="maito-floor-glow-card" aria-label={`${name}, ${say(count)}`} onClick={read}>
           <span className="maito-floor-glow-rim" aria-hidden="true" />
           <span className="maito-floor-glow-count" aria-hidden="true">
             <span className="maito-floor-glow-digits" style={{ "--fg-n": count } as CSSProperties}>
@@ -87,7 +91,7 @@ export function FloorGlow({ preset = "busy", add = 0, resolve = 0 }: FloorGlowPr
               ))}
             </span>
           </span>
-          <span className="maito-floor-glow-name">Billing</span>
+          <span className="maito-floor-glow-name">{name}</span>
         </button>
       </div>
       <div className="maito-floor-glow-sr" aria-live="polite">

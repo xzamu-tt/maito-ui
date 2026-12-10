@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-single-stroke-hub{
-  --ssh-bg:var(--maito-surface,#ffffff);
-  --ssh-ink:var(--maito-ink,#121016);
-  --ssh-ink-2:var(--maito-ink-2,#6e6880);
-  --ssh-haze:var(--maito-haze,#dccbf8);
-  --ssh-accent:var(--maito-accent,#8f3df2);
-  --ssh-indigo:var(--maito-indigo,#6b4cf6);
-  --ssh-orchid:var(--maito-orchid,#b25cf0);
+  --ssh-bg:var(--maito-bg, #ffffff);
+  --ssh-ink:var(--maito-fg, #111111);
+  --ssh-ink-2:var(--maito-muted, #6b6b6b);
+  --ssh-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ssh-accent:var(--maito-accent, #111111);
+  --ssh-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --ssh-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ssh-spring:cubic-bezier(.34,1.56,.64,1);
   --ssh-ease:cubic-bezier(.22,1,.36,1);
   position:relative;box-sizing:border-box;
@@ -51,7 +51,7 @@
 .maito-single-stroke-hub-dot::after{
   content:"";position:absolute;inset:-1.6px;border-radius:999px;
   background:linear-gradient(135deg,var(--ssh-bg) -10%,var(--ssh-haze) 22%,var(--ssh-orchid) 60%,var(--ssh-indigo) 100%);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 6px 14px -6px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 6px 14px -6px color-mix(in oklch, #000 22%, transparent);
   opacity:0;transition:opacity .18s var(--ssh-ease);
 }
 .maito-single-stroke-hub-node:hover .maito-single-stroke-hub-dot{transform:scale(1.14)}

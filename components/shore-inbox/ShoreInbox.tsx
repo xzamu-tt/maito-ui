@@ -15,12 +15,14 @@ export type ShoreInboxProps = {
   tide?: number;
   /** Most notifications in the stack before the oldest is pushed out. */
   max?: number;
+  /** Notification texts; the first three start in the stack, the rest arrive in turn. */
+  notices?: string[];
   className?: string;
 };
 
 const P = "maito-shore-inbox-";
 const ROW = 52;
-const POOL = [
+export const DEFAULT_NOTICES = [
   "New comment", "Deploy finished", "Storage 90% full", "Reply in #launch", "Payment received",
   "Invoice due", "You were mentioned", "Backup complete", "File shared",
 ];
@@ -36,7 +38,9 @@ type Item = {
   ms: number;
 };
 
-const START: Item[] = [0, 1, 2].map((i) => ({ id: i + 1, text: POOL[i], fresh: false, state: "in", x: 0, y: 0, ms: 0 }));
+const START_COUNT = 3;
+const startOf = (pool: string[]): Item[] =>
+  pool.slice(0, START_COUNT).map((text, i) => ({ id: i + 1, text, fresh: false, state: "in", x: 0, y: 0, ms: 0 }));
 const isLive = (it: Item) => it.state === "in" || it.state === "enter";
 
 /* everything past the limit is pushed off the end of the stack */
@@ -49,17 +53,19 @@ function sweep(list: Item[], max: number): Item[] {
   });
 }
 
-export function ShoreInbox({ wave = 0, tide = 0, max = 5, className = "" }: ShoreInboxProps) {
+export function ShoreInbox({ wave = 0, tide = 0, max = 5, notices = DEFAULT_NOTICES, className = "" }: ShoreInboxProps) {
+  const POOL = notices.length ? notices : DEFAULT_NOTICES;
   const limit = Math.max(1, Math.round(max));
-  const [items, setItems] = useState<Item[]>(START);
+  const [items, setItems] = useState<Item[]>(() => startOf(POOL));
   const [dip, setDip] = useState(false);
   const [arriving, setArriving] = useState(false);
   const [drag, setDrag] = useState<{ id: number; dx: number } | null>(null);
   const [focusId, setFocusId] = useState(1);
   const [said, setSaid] = useState("");
 
-  const uid = useRef(START.length);
-  const pool = useRef(START.length);
+  const startLen = Math.min(START_COUNT, POOL.length);
+  const uid = useRef(startLen);
+  const pool = useRef(startLen);
   const limitRef = useRef(limit);
   limitRef.current = limit;
   const seen = useRef({ wave, tide });
@@ -240,7 +246,7 @@ export function ShoreInbox({ wave = 0, tide = 0, max = 5, className = "" }: Shor
               onPointerUp={onUp}
               onPointerCancel={onUp}
             >
-              {it.id > START.length && <span className={P + "glow"} aria-hidden="true" />}
+              {it.id > startLen && <span className={P + "glow"} aria-hidden="true" />}
               <span className={P + "pill"}>
                 <span className={`${P}dot${it.fresh ? ` ${P}fresh` : ""}`} aria-hidden="true" />
                 <span className={P + "txt"}>{it.text}</span>

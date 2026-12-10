@@ -28,18 +28,17 @@ import { QuadrantBloom } from "@/components/maito/quadrant-bloom/QuadrantBloom";
 |---|---|---|---|---|---|
 | `shape` | Shape | `QuadrantBloomShape` | `"petals"` | "petals", "squares" | Round petals or rounded squares. One of: petals, squares. |
 | `count` | Tasks | `number` | `13` | 0–19 | Number of simulated tasks shown. From 0 to 19. |
+| `quadrants` | — | `string[]` | — | — | The four quadrant names: top right, top left, bottom left, bottom right. |
+| `tasks` | — | `QuadrantTask[]` | — | — | The task dots. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

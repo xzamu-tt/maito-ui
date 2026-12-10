@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-jargon-tip-root {
-  --jt-bg: var(--maito-surface, #ffffff);
-  --jt-ink: var(--maito-ink, #121016);
-  --jt-ink-2: var(--maito-ink-2, #6e6880);
-  --jt-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --jt-haze: var(--maito-haze, #dccbf8);
-  --jt-accent: var(--maito-accent, #8f3df2);
-  --jt-indigo: var(--maito-indigo, #6b4cf6);
-  --jt-orchid: var(--maito-orchid, #b25cf0);
+  --jt-bg: var(--maito-bg, #ffffff);
+  --jt-ink: var(--maito-fg, #111111);
+  --jt-ink-2: var(--maito-muted, #6b6b6b);
+  --jt-line: var(--maito-border, rgba(17,17,17,.1));
+  --jt-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --jt-accent: var(--maito-accent, #111111);
+  --jt-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --jt-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --jt-spring: cubic-bezier(.34, 1.56, .64, 1);
   --jt-feedback: cubic-bezier(.22, 1, .36, 1);
   position: relative;
@@ -60,7 +60,7 @@
   z-index: -1;
   border-radius: inherit;
   background: var(--jt-bg);
-  box-shadow: inset 0 0 0 1px var(--jt-line), 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: inset 0 0 0 1px var(--jt-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-jargon-tip-term-t {
   display: block;
@@ -75,7 +75,7 @@
   transition-timing-function: var(--jt-feedback);
 }
 .maito-jargon-tip-term:active::after {
-  box-shadow: inset 0 0 0 1px var(--jt-line), 0 1px 2px rgba(59, 36, 102, .14);
+  box-shadow: inset 0 0 0 1px var(--jt-line), 0 1px 2px color-mix(in oklch, #000 14%, transparent);
 }
 .maito-jargon-tip-term:focus-visible {
   box-shadow: 0 0 0 4px var(--jt-bg), 0 0 0 6px var(--jt-accent);
@@ -107,7 +107,7 @@
   padding: 14px 16px;
   border-radius: 16px;
   background: var(--jt-bg);
-  box-shadow: 0 0 0 1px var(--jt-line), 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 0 0 1px var(--jt-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-size: 14px;
   line-height: 1.45;
   text-align: left;

@@ -104,10 +104,10 @@ export function MonogramTile({ mono = "P", size = 72 }: MonogramTileProps) {
           <defs>
             <clipPath id={`g${id}`}>{text}</clipPath>
             <linearGradient id={`a${id}`} gradientUnits="userSpaceOnUse" x1="22" y1="14" x2="78" y2="86">
-              <stop offset="0" stopColor="#ffffff" />
-              <stop offset=".28" stopColor="#dccbf8" />
-              <stop offset=".64" stopColor="#b25cf0" />
-              <stop offset="1" stopColor="#6b4cf6" />
+              <stop offset="0" style={{ stopColor: "var(--mt-bg)" }} />
+              <stop offset=".28" style={{ stopColor: "var(--mt-haze)" }} />
+              <stop offset=".64" style={{ stopColor: "var(--mt-orchid)" }} />
+              <stop offset="1" style={{ stopColor: "var(--mt-indigo)" }} />
             </linearGradient>
           </defs>
           <g className="maito-monogram-tile-glass">{text}</g>

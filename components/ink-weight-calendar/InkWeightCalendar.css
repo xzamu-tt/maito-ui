@@ -2,21 +2,21 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-ink-weight-calendar{
-  --iwc-bg:var(--maito-surface,#ffffff);
-  --iwc-ink:var(--maito-ink,#121016);
-  --iwc-ink-2:var(--maito-ink-2,#6e6880);
-  --iwc-line:var(--maito-line,rgba(18,16,22,.08));
-  --iwc-haze:var(--maito-haze,#dccbf8);
-  --iwc-accent:var(--maito-accent,#8f3df2);
-  --iwc-indigo:var(--maito-indigo,#6b4cf6);
-  --iwc-orchid:var(--maito-orchid,#b25cf0);
+  --iwc-bg:var(--maito-bg, #ffffff);
+  --iwc-ink:var(--maito-fg, #111111);
+  --iwc-ink-2:var(--maito-muted, #6b6b6b);
+  --iwc-line:var(--maito-border, rgba(17,17,17,.1));
+  --iwc-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --iwc-accent:var(--maito-accent, #111111);
+  --iwc-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --iwc-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --iwc-spring:cubic-bezier(.34,1.56,.64,1);
   --iwc-ease:cubic-bezier(.22,1,.36,1);
   --iwc-gap:4px;
   --iwc-w:500;--iwc-i:0;--iwc-c:0;--iwc-r:0;
   position:relative;box-sizing:border-box;width:100%;max-width:372px;padding:20px;
   background:var(--iwc-bg);border:1px solid var(--iwc-line);border-radius:16px;
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-family:inherit;font-size:14px;line-height:1.2;font-weight:500;letter-spacing:-.01em;
   color:var(--iwc-ink);-webkit-font-smoothing:antialiased;
 }
@@ -64,7 +64,7 @@
 .maito-ink-weight-calendar-ring{
   position:absolute;inset:0;border-radius:999px;
   background:linear-gradient(135deg,var(--iwc-bg),var(--iwc-haze) 28%,var(--iwc-orchid) 64%,var(--iwc-indigo));
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 8px 18px -8px rgba(59,36,102,.34);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 8px 18px -8px color-mix(in oklch, #000 34%, transparent);
   animation:maito-ink-weight-calendar-squeeze .52s var(--iwc-ease) backwards;
 }
 .maito-ink-weight-calendar-ring::after{content:"";position:absolute;inset:2px;border-radius:999px;background:var(--iwc-bg)}

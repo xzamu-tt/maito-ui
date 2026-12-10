@@ -21,7 +21,7 @@ export type FoldOutActionPanelProps = {
   onAction?: (id: string) => void;
 };
 
-const DEFAULT_ACTIONS: FoldAction[] = [
+export const DEFAULT_ACTIONS: FoldAction[] = [
   { id: "duplicate", label: "Duplicate" },
   { id: "rename", label: "Rename" },
   { id: "link", label: "Copy link" },

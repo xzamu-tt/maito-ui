@@ -20,7 +20,7 @@ export interface WindUpRingProps {
   onToggle?: (index: number, done: boolean) => void;
 }
 
-const STEPS = ["Sign up", "Add photo", "Invite someone", "Link calendar", "Publish"];
+export const DEFAULT_STEPS = ["Sign up", "Add photo", "Invite someone", "Link calendar", "Publish"];
 
 type Pt = [number, number];
 
@@ -57,7 +57,7 @@ function loop(i: number) {
   return smooth(pts);
 }
 
-export function WindUpRing({ steps = STEPS, count: countProp = 2, label = "Getting started", onToggle }: WindUpRingProps) {
+export function WindUpRing({ steps = DEFAULT_STEPS, count: countProp = 2, label = "Getting started", onToggle }: WindUpRingProps) {
   const total = steps.length;
   const clamp = (n: number) => Math.max(0, Math.min(total, Math.round(n)));
   const [own, setOwn] = useState(countProp);

@@ -21,7 +21,7 @@ const s = {
 
 /** Soft stand-in picture so the frame has something to reveal out of the box. */
 const PLACEHOLDER =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30' preserveAspectRatio='none'%3E%3CradialGradient id='g' cx='.3' cy='.25' r='1'%3E%3Cstop stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23fbfaff'/%3E%3Cstop offset='1' stop-color='%23dccbf8'/%3E%3C/radialGradient%3E%3Crect width='40' height='30' fill='url(%23g)'/%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30' preserveAspectRatio='none'%3E%3CradialGradient id='g' cx='.3' cy='.25' r='1'%3E%3Cstop stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23f7f7f7'/%3E%3Cstop offset='1' stop-color='%23dcdcdc'/%3E%3C/radialGradient%3E%3Crect width='40' height='30' fill='url(%23g)'/%3E%3C/svg%3E";
 
 export type WarmUpRatio = "16-9" | "4-3" | "1-1" | "3-4";
 

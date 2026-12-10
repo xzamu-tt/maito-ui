@@ -19,7 +19,7 @@ export type DiscardItem = { id: string; name: string };
 type Gone = { id: string; from: number };
 type Move = { rects: Map<string, DOMRect>; fly: { from: string; to: string } };
 
-const DEFAULT_ITEMS: DiscardItem[] = [
+export const DEFAULT_ITEMS: DiscardItem[] = [
   { id: "a", name: "March invoice" },
   { id: "b", name: "New lead" },
   { id: "c", name: "Design review" },

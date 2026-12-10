@@ -13,15 +13,17 @@ export interface FrameBreakChartProps {
   /** Increment to play the entrance again. */
   replay?: number;
   className?: string;
+  /** Bars as [label, value] pairs; values share the goal scale (about 0 to 135). */
+  data?: FrameBreakDatum[];
 }
+
+export type FrameBreakDatum = [label: string, value: number];
 
 const P = "maito-frame-break-chart";
 /* simulated data: one quarter of sales per rep, in thousands */
-const DATA: [string, number][] = [["A", 62], ["B", 88], ["C", 104], ["D", 71], ["E", 96], ["F", 118], ["G", 79]];
-const N = DATA.length, FLOOR = 280, UNIT = 2, SLOT = 41, W = 26, LINE_END = 310;
+export const DEFAULT_DATA: FrameBreakDatum[] = [["A", 62], ["B", 88], ["C", 104], ["D", 71], ["E", 96], ["F", 118], ["G", 79]];
+const FLOOR = 280, UNIT = 2, LINE_END = 310;
 const GOAL_MIN = 92, GOAL_MAX = 124, STEP = 4;
-const xs = DATA.map((_, i) => 12 + i * SLOT + (SLOT - W) / 2);
-const tops = DATA.map(d => FLOOR - d[1] * UNIT);
 const lineY = (goal: number) => FLOOR - goal * UNIT;
 const Y_MIN = lineY(GOAL_MAX), Y_MAX = lineY(GOAL_MIN);
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -30,7 +32,11 @@ const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-
 
 type Bar = { y: number; v: number; phase: 0 | 1 | 2; at: number; broke: boolean };
 
-export function FrameBreakChart({ goal = 100, replay = 0, className }: FrameBreakChartProps) {
+export function FrameBreakChart({ goal = 100, replay = 0, className, data: DATA = DEFAULT_DATA }: FrameBreakChartProps) {
+  /* seven bars fill 287 units in slots of 41; other counts share the same span */
+  const N = DATA.length, SLOT = 287 / Math.max(1, N), W = Math.min(26, SLOT * 26 / 41);
+  const xs = DATA.map((_, i) => 12 + i * SLOT + (SLOT - W) / 2);
+  const tops = DATA.map(d => FLOOR - d[1] * UNIT);
   const uid = "fb" + useId().replace(/[^A-Za-z0-9_-]/g, "");
   const g = clamp(goal, GOAL_MIN, GOAL_MAX);
   const [goalNow, setGoalNow] = useState(g);
@@ -44,6 +50,8 @@ export function FrameBreakChart({ goal = 100, replay = 0, className }: FrameBrea
   const joltRef = useRef<SVGGElement>(null);
   const numRef = useRef<SVGTextElement>(null);
   const bars = useRef<Bar[]>(DATA.map(() => ({ y: FLOOR, v: 0, phase: 0, at: 0, broke: false })));
+  while (bars.current.length < N) bars.current.push({ y: FLOOR, v: 0, phase: 0, at: 0, broke: false });
+  bars.current.length = N;
   const line = useRef({ y: lineY(g), v: 0, to: lineY(g) });
   const drag = useRef<{ y0: number; ly0: number; t: number } | null>(null);
   const raf = useRef(0);

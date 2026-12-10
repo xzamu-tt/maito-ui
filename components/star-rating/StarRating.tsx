@@ -10,7 +10,7 @@ import "../../tokens.css";
 const P = "maito-star-rating-";
 const N = 5;
 const STAGGER = 35;
-const WORDS = ["Not rated", "Poor", "Fair", "Good", "Very good", "Excellent"];
+export const DEFAULT_WORDS = ["Not rated", "Poor", "Fair", "Good", "Very good", "Excellent"];
 
 /* five-point star with rounded tips */
 const STAR = (() => {
@@ -36,10 +36,12 @@ export type StarRatingProps = {
   /** Large stars or a small row. */
   size?: "large" | "small";
   onChange?: (value: number) => void;
+  /** Spoken word for each rating, 0 to 5. */
+  words?: string[];
   className?: string;
 };
 
-export function StarRating({ value = 4, size = "large", onChange, className }: StarRatingProps) {
+export function StarRating({ value = 4, size = "large", onChange, words = DEFAULT_WORDS, className }: StarRatingProps) {
   const gid = useId();
   /* prev = the rating before the last change; it sets the direction of the stagger */
   const [state, setState] = useState(() => ({ val: clamp(value), prev: clamp(value), n: 0 }));
@@ -96,7 +98,7 @@ export function StarRating({ value = 4, size = "large", onChange, className }: S
     <div
       className={cls}
       role="slider" tabIndex={0} aria-label="Rating"
-      aria-valuemin={0} aria-valuemax={N} aria-valuenow={val} aria-valuetext={`${val} of ${N}, ${WORDS[val]}`}
+      aria-valuemin={0} aria-valuemax={N} aria-valuenow={val} aria-valuetext={`${val} of ${N}, ${words[val]}`}
       onPointerMove={(e: PointerEvent<HTMLDivElement>) => { if (e.pointerType === "mouse") setPreview(starOf(e)); }}
       onPointerLeave={() => setPreview(null)}
       onClick={(e) => { const v = starOf(e); if (v === null) return; set(v === val ? v - 1 : v); setPreview(null); }}

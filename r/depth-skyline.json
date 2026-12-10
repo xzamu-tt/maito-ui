@@ -3,7 +3,7 @@
   "name": "depth-skyline",
   "type": "registry:component",
   "title": "Depth Skyline",
-  "description": "A time-series bar chart for React where older periods recede in perspective and the bar in front lights up in an aurora gradient.",
+  "description": "A time-series bar chart for React where older periods recede in perspective and the bar in front lights up in an accent gradient.",
   "author": "Maito <https://maito.dev>",
   "registryDependencies": [
     "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
@@ -19,7 +19,7 @@
       "path": "components/depth-skyline/DepthSkyline.css",
       "type": "registry:file",
       "target": "@components/maito/depth-skyline/DepthSkyline.css",
-      "content": ".maito-depth-skyline {\n  --ds-bg: var(--maito-surface, #ffffff);\n  --ds-ink: var(--maito-ink, #121016);\n  --ds-ink-2: var(--maito-ink-2, #6e6880);\n  --ds-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --ds-haze: var(--maito-haze, #dccbf8);\n  --ds-accent: var(--maito-accent, #8f3df2);\n  --ds-indigo: var(--maito-indigo, #6b4cf6);\n  --ds-orchid: var(--maito-orchid, #b25cf0);\n  --ds-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --ds-feedback: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  width: 100%;\n  max-width: 760px;\n  margin: 0 auto;\n  font-family: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  font-variant-numeric: tabular-nums;\n  color: var(--ds-ink);\n}\n\n.maito-depth-skyline-stage {\n  position: relative;\n  height: 320px;\n  overflow: hidden;\n  background: var(--ds-bg);\n  border: 1px solid var(--ds-line);\n  border-radius: 16px;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  cursor: grab;\n  touch-action: pan-y;\n  user-select: none;\n  -webkit-user-select: none;\n  outline: none;\n}\n.maito-depth-skyline-stage:focus-visible {\n  outline: 2px solid var(--ds-accent);\n  outline-offset: 3px;\n}\n.maito-depth-skyline-dragging { cursor: grabbing; }\n\n/* position, scale and fade are written every frame by the spring: no transition here */\n.maito-depth-skyline-bar {\n  position: absolute;\n  left: 0;\n  bottom: 16px;\n  transform-origin: 0 100%;\n  cursor: pointer;\n}\n.maito-depth-skyline-body {\n  position: absolute;\n  inset: 0 2px;\n  transform-origin: 50% 100%;\n  transition: transform 420ms var(--ds-spring);\n}\n.maito-depth-skyline-bar:active .maito-depth-skyline-body {\n  transform: scaleY(.97);\n  transition: transform 120ms var(--ds-feedback);\n}\n.maito-depth-skyline-dragging .maito-depth-skyline-body { transform: none; }\n\n.maito-depth-skyline-tint,\n.maito-depth-skyline-active {\n  position: absolute;\n  inset: 0;\n  border-radius: 6px 6px 0 0;\n}\n.maito-depth-skyline-tint { background: var(--ds-haze); }\n/* aurora: only on the bar that stands in front */\n.maito-depth-skyline-active {\n  background: linear-gradient(0deg, var(--ds-bg) -25%, var(--ds-haze) 8%, var(--ds-orchid) 58%, var(--ds-indigo) 100%);\n}\n\n.maito-depth-skyline-head {\n  position: absolute;\n  top: 18px;\n  left: 20px;\n  z-index: 200;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  pointer-events: none;\n}\n.maito-depth-skyline-period {\n  font-size: 13px;\n  line-height: 18px;\n  color: var(--ds-ink-2);\n}\n.maito-depth-skyline-num {\n  font-size: 34px;\n  line-height: 40px;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n}\n\n.maito-depth-skyline-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n@media (hover: hover) {\n  .maito-depth-skyline-bar:hover:not(:active) .maito-depth-skyline-body {\n    transform: translateY(-2px);\n    transition: transform 160ms var(--ds-feedback);\n  }\n  .maito-depth-skyline-dragging .maito-depth-skyline-bar:hover .maito-depth-skyline-body { transform: none; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-depth-skyline-body { transition: none; }\n}\n"
+      "content": ".maito-depth-skyline {\n  --ds-bg: var(--maito-bg, #ffffff);\n  --ds-ink: var(--maito-fg, #111111);\n  --ds-ink-2: var(--maito-muted, #6b6b6b);\n  --ds-line: var(--maito-border, rgba(17,17,17,.1));\n  --ds-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --ds-accent: var(--maito-accent, #111111);\n  --ds-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --ds-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  --ds-spring: cubic-bezier(.34, 1.56, .64, 1);\n  --ds-feedback: cubic-bezier(.22, 1, .36, 1);\n  position: relative;\n  width: 100%;\n  max-width: 760px;\n  margin: 0 auto;\n  font-family: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  font-variant-numeric: tabular-nums;\n  color: var(--ds-ink);\n}\n\n.maito-depth-skyline-stage {\n  position: relative;\n  height: 320px;\n  overflow: hidden;\n  background: var(--ds-bg);\n  border: 1px solid var(--ds-line);\n  border-radius: 16px;\n  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);\n  cursor: grab;\n  touch-action: pan-y;\n  user-select: none;\n  -webkit-user-select: none;\n  outline: none;\n}\n.maito-depth-skyline-stage:focus-visible {\n  outline: 2px solid var(--ds-accent);\n  outline-offset: 3px;\n}\n.maito-depth-skyline-dragging { cursor: grabbing; }\n\n/* position, scale and fade are written every frame by the spring: no transition here */\n.maito-depth-skyline-bar {\n  position: absolute;\n  left: 0;\n  bottom: 16px;\n  transform-origin: 0 100%;\n  cursor: pointer;\n}\n.maito-depth-skyline-body {\n  position: absolute;\n  inset: 0 2px;\n  transform-origin: 50% 100%;\n  transition: transform 420ms var(--ds-spring);\n}\n.maito-depth-skyline-bar:active .maito-depth-skyline-body {\n  transform: scaleY(.97);\n  transition: transform 120ms var(--ds-feedback);\n}\n.maito-depth-skyline-dragging .maito-depth-skyline-body { transform: none; }\n\n.maito-depth-skyline-tint,\n.maito-depth-skyline-active {\n  position: absolute;\n  inset: 0;\n  border-radius: 6px 6px 0 0;\n}\n.maito-depth-skyline-tint { background: var(--ds-haze); }\n/* aurora: only on the bar that stands in front */\n.maito-depth-skyline-active {\n  background: linear-gradient(0deg, var(--ds-bg) -25%, var(--ds-haze) 8%, var(--ds-orchid) 58%, var(--ds-indigo) 100%);\n}\n\n.maito-depth-skyline-head {\n  position: absolute;\n  top: 18px;\n  left: 20px;\n  z-index: 200;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  pointer-events: none;\n}\n.maito-depth-skyline-period {\n  font-size: 13px;\n  line-height: 18px;\n  color: var(--ds-ink-2);\n}\n.maito-depth-skyline-num {\n  font-size: 34px;\n  line-height: 40px;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n}\n\n.maito-depth-skyline-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n@media (hover: hover) {\n  .maito-depth-skyline-bar:hover:not(:active) .maito-depth-skyline-body {\n    transform: translateY(-2px);\n    transition: transform 160ms var(--ds-feedback);\n  }\n  .maito-depth-skyline-dragging .maito-depth-skyline-bar:hover .maito-depth-skyline-body { transform: none; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-depth-skyline-body { transition: none; }\n}\n"
     }
   ],
   "categories": [
@@ -33,12 +33,12 @@
   "docs": "Live: https://maito.dev/components/depth-skyline\n\n```tsx\nimport { DepthSkyline } from \"@/components/maito/depth-skyline/DepthSkyline\";\n\n<DepthSkyline />\n```\n\nProps:\n\n- `metric` (`DepthSkylineMetric`): Which simulated weekly series to show. One of: visits, sales, commits.\n- `periods` (`number`): How many weeks the series has. From 8 to 40.\n- `front` (`number`): How many recent weeks stay at full tint. From 1 to 6.\n- `depth` (`number`): How many weeks fit before the past fades out. From 6 to 24.\n- `data` (`DepthPoint[]`): Your own series, oldest first. Replaces the simulated one.\n",
   "meta": {
     "url": "https://maito.dev/components/depth-skyline",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/depth-skyline.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/depth-skyline.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "drag",
-    "changes": "Reduced to the perspective bar row alone, in the light purple base style, with one spring driving every move.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "DepthSkyline",
       "files": [
@@ -54,13 +54,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

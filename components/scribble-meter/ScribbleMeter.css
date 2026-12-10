@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-scribble-meter {
-  --sm-bg: var(--maito-surface, #ffffff);
-  --sm-ink: var(--maito-ink, #121016);
-  --sm-ink-2: var(--maito-ink-2, #6e6880);
-  --sm-haze: var(--maito-haze, #dccbf8);
-  --sm-accent: var(--maito-accent, #8f3df2);
-  --sm-indigo: var(--maito-indigo, #6b4cf6);
-  --sm-orchid: var(--maito-orchid, #b25cf0);
+  --sm-bg: var(--maito-bg, #ffffff);
+  --sm-ink: var(--maito-fg, #111111);
+  --sm-ink-2: var(--maito-muted, #6b6b6b);
+  --sm-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --sm-accent: var(--maito-accent, #111111);
+  --sm-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --sm-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --sm-d: 0ms;
   display: flex;
   flex-direction: column;
@@ -56,7 +56,7 @@
 
 .maito-scribble-meter-paper {
   fill: var(--sm-bg);
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 10px 14px rgba(59, 36, 102, .14));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 14%, transparent));
 }
 
 .maito-scribble-meter-layer {

@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-flashcard-deck {
-  --fd-bg: var(--maito-surface, #ffffff);
-  --fd-mist: var(--maito-mist, #fbfaff);
-  --fd-ink: var(--maito-ink, #121016);
-  --fd-ink-2: var(--maito-ink-2, #6e6880);
-  --fd-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --fd-haze: var(--maito-haze, #dccbf8);
-  --fd-accent: var(--maito-accent, #8f3df2);
-  --fd-indigo: var(--maito-indigo, #6b4cf6);
-  --fd-orchid: var(--maito-orchid, #b25cf0);
+  --fd-bg: var(--maito-bg, #ffffff);
+  --fd-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --fd-ink: var(--maito-fg, #111111);
+  --fd-ink-2: var(--maito-muted, #6b6b6b);
+  --fd-line: var(--maito-border, rgba(17,17,17,.1));
+  --fd-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --fd-accent: var(--maito-accent, #111111);
+  --fd-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --fd-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --fd-known: 0;
   --fd-again: 0;
   position: relative;
@@ -74,7 +74,7 @@
 }
 .maito-flashcard-deck-shade {
   inset: 0;
-  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .maito-flashcard-deck-pressed .maito-flashcard-deck-shade {
@@ -108,7 +108,7 @@
   border: 1px solid var(--fd-line);
   border-radius: 16px;
   background: var(--fd-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   text-align: center;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;

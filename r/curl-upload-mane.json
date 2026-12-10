@@ -3,7 +3,7 @@
   "name": "curl-upload-mane",
   "type": "registry:component",
   "title": "Curl Upload",
-  "description": "An upload button for React with a curl that rolls up as the file uploads and turns to an aurora gradient when it lands.",
+  "description": "An upload button for React with a curl that rolls up as the file uploads and turns to an accent gradient when it lands.",
   "author": "Maito <https://maito.dev>",
   "registryDependencies": [
     "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
@@ -19,7 +19,7 @@
       "path": "components/curl-upload-mane/CurlUploadMane.css",
       "type": "registry:file",
       "target": "@components/maito/curl-upload-mane/CurlUploadMane.css",
-      "content": ".maito-curl-upload-mane {\n  --cum-bg: var(--maito-surface, #ffffff);\n  --cum-ink: var(--maito-ink, #121016);\n  --cum-ink-2: var(--maito-ink-2, #6e6880);\n  --cum-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --cum-haze: var(--maito-haze, #dccbf8);\n  --cum-accent: var(--maito-accent, #8f3df2);\n  --cum-indigo: var(--maito-indigo, #6b4cf6);\n  --cum-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  display: inline-flex;\n  max-width: 100%;\n  font: inherit;\n  letter-spacing: -0.01em;\n}\n\n.maito-curl-upload-mane-btn {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 12px;\n  max-width: 100%;\n  height: 64px;\n  margin: 0;\n  padding: 0 24px 0 14px;\n  border: 1px solid var(--cum-line);\n  border-radius: 999px;\n  background: var(--cum-bg);\n  color: var(--cum-ink);\n  font: inherit;\n  font-weight: 600;\n  font-size: 16px;\n  letter-spacing: inherit;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);\n}\n\n/* the shadow lives on its own layer, so pressing only changes opacity and transform */\n.maito-curl-upload-mane-btn::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  border-radius: inherit;\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 160ms cubic-bezier(.22, 1, .36, 1);\n  pointer-events: none;\n}\n\n@media (hover: hover) {\n  .maito-curl-upload-mane-btn:hover { transform: translateY(-1px); }\n}\n\n.maito-curl-upload-mane-btn:active {\n  transform: scale(.97);\n  transition-duration: 140ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-curl-upload-mane-btn:active::before {\n  opacity: .45;\n  transform: translateY(-3px) scale(.96);\n}\n\n.maito-curl-upload-mane-btn:focus-visible {\n  outline: 2px solid var(--cum-accent);\n  outline-offset: 3px;\n}\n\n.maito-curl-upload-mane-svg {\n  flex: none;\n  width: 40px;\n  height: 44px;\n  overflow: visible;\n}\n\n/* both layers swing from the root of the stem */\n.maito-curl-upload-mane-sway,\n.maito-curl-upload-mane-roll {\n  transform-origin: 0px 16px;\n}\n\n.maito-curl-upload-mane-track,\n.maito-curl-upload-mane-seg,\n.maito-curl-upload-mane-aurora {\n  fill: none;\n  stroke-width: 3.4;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.maito-curl-upload-mane-track { stroke: var(--cum-line); }\n.maito-curl-upload-mane-seg { stroke: var(--cum-ink); }\n\n.maito-curl-upload-mane-aurora {\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-curl-upload-mane-btn[data-s=\"done\"] .maito-curl-upload-mane-aurora {\n  opacity: 1;\n  transition: opacity 700ms ease-in-out;\n}\n\n.maito-curl-upload-mane-g0 { stop-color: var(--cum-bg); }\n.maito-curl-upload-mane-g1 { stop-color: var(--cum-haze); }\n.maito-curl-upload-mane-g2 { stop-color: var(--cum-orchid); }\n.maito-curl-upload-mane-g3 { stop-color: var(--cum-indigo); }\n\n.maito-curl-upload-mane-title {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.maito-curl-upload-mane-value {\n  flex: none;\n  min-width: 4ch;\n  color: var(--cum-ink-2);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  text-align: right;\n}\n\n.maito-curl-upload-mane-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-curl-upload-mane-btn,\n  .maito-curl-upload-mane-btn::before,\n  .maito-curl-upload-mane-aurora,\n  .maito-curl-upload-mane-btn[data-s=\"done\"] .maito-curl-upload-mane-aurora {\n    transition: none;\n  }\n}\n"
+      "content": ".maito-curl-upload-mane {\n  --cum-bg: var(--maito-bg, #ffffff);\n  --cum-ink: var(--maito-fg, #111111);\n  --cum-ink-2: var(--maito-muted, #6b6b6b);\n  --cum-line: var(--maito-border, rgba(17,17,17,.1));\n  --cum-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --cum-accent: var(--maito-accent, #111111);\n  --cum-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --cum-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position: relative;\n  display: inline-flex;\n  max-width: 100%;\n  font: inherit;\n  letter-spacing: -0.01em;\n}\n\n.maito-curl-upload-mane-btn {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 12px;\n  max-width: 100%;\n  height: 64px;\n  margin: 0;\n  padding: 0 24px 0 14px;\n  border: 1px solid var(--cum-line);\n  border-radius: 999px;\n  background: var(--cum-bg);\n  color: var(--cum-ink);\n  font: inherit;\n  font-weight: 600;\n  font-size: 16px;\n  letter-spacing: inherit;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);\n}\n\n/* the shadow lives on its own layer, so pressing only changes opacity and transform */\n.maito-curl-upload-mane-btn::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  border-radius: inherit;\n  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 160ms cubic-bezier(.22, 1, .36, 1);\n  pointer-events: none;\n}\n\n@media (hover: hover) {\n  .maito-curl-upload-mane-btn:hover { transform: translateY(-1px); }\n}\n\n.maito-curl-upload-mane-btn:active {\n  transform: scale(.97);\n  transition-duration: 140ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-curl-upload-mane-btn:active::before {\n  opacity: .45;\n  transform: translateY(-3px) scale(.96);\n}\n\n.maito-curl-upload-mane-btn:focus-visible {\n  outline: 2px solid var(--cum-accent);\n  outline-offset: 3px;\n}\n\n.maito-curl-upload-mane-svg {\n  flex: none;\n  width: 40px;\n  height: 44px;\n  overflow: visible;\n}\n\n/* both layers swing from the root of the stem */\n.maito-curl-upload-mane-sway,\n.maito-curl-upload-mane-roll {\n  transform-origin: 0px 16px;\n}\n\n.maito-curl-upload-mane-track,\n.maito-curl-upload-mane-seg,\n.maito-curl-upload-mane-aurora {\n  fill: none;\n  stroke-width: 3.4;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.maito-curl-upload-mane-track { stroke: var(--cum-line); }\n.maito-curl-upload-mane-seg { stroke: var(--cum-ink); }\n\n.maito-curl-upload-mane-aurora {\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-curl-upload-mane-btn[data-s=\"done\"] .maito-curl-upload-mane-aurora {\n  opacity: 1;\n  transition: opacity 700ms ease-in-out;\n}\n\n.maito-curl-upload-mane-g0 { stop-color: var(--cum-bg); }\n.maito-curl-upload-mane-g1 { stop-color: var(--cum-haze); }\n.maito-curl-upload-mane-g2 { stop-color: var(--cum-orchid); }\n.maito-curl-upload-mane-g3 { stop-color: var(--cum-indigo); }\n\n.maito-curl-upload-mane-title {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.maito-curl-upload-mane-value {\n  flex: none;\n  min-width: 4ch;\n  color: var(--cum-ink-2);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  text-align: right;\n}\n\n.maito-curl-upload-mane-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-curl-upload-mane-btn,\n  .maito-curl-upload-mane-btn::before,\n  .maito-curl-upload-mane-aurora,\n  .maito-curl-upload-mane-btn[data-s=\"done\"] .maito-curl-upload-mane-aurora {\n    transition: none;\n  }\n}\n"
     }
   ],
   "categories": [
@@ -33,12 +33,12 @@
   "docs": "Live: https://maito.dev/components/curl-upload-mane\n\n```tsx\nimport { CurlUploadMane } from \"@/components/maito/curl-upload-mane/CurlUploadMane\";\n\n<CurlUploadMane />\n```\n\nProps:\n\n- `title` (`string`): Name of the file on the button. Up to 24 characters.\n- `replay` (`number`): Play the upload again. A counter. Each increase runs the action once.\n- `className` (`string`):\n",
   "meta": {
     "url": "https://maito.dev/components/curl-upload-mane",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/curl-upload-mane.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/curl-upload-mane.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "press",
-    "changes": "Reduced to one upload button whose curl rolls up with the progress, in the light purple base style.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "CurlUploadMane",
       "files": [
@@ -52,13 +52,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

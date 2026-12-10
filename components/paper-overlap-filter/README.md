@@ -1,6 +1,6 @@
 # Paper Overlap Filter
 
-Draggable filter discs for React: slide one over another and the overlap fills with an aurora gradient and a rolling count of matches.
+Draggable filter discs for React: slide one over another and the overlap fills with an accent gradient and a rolling count of matches.
 
 [Live demo](https://maito.dev/components/paper-overlap-filter) · Drag interaction
 
@@ -31,17 +31,16 @@ import { PaperOverlapFilter } from "@/components/maito/paper-overlap-filter/Pape
 | `showCounts` | Counts | `boolean` | `true` | true / false | Show the count on each overlap. True or false. |
 | `ariaLabel` | — | `string` | `"Overlap filter"` | — |  |
 | `className` | — | `string` | `""` | — |  |
+| `names` | — | `string[]` | — | — | Names of the three filters, in order. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

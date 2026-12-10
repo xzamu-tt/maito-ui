@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-watchful-login {
-  --wl-bg: var(--maito-surface, #ffffff);
-  --wl-ink: var(--maito-ink, #121016);
-  --wl-ink-2: var(--maito-ink-2, #6e6880);
-  --wl-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --wl-haze: var(--maito-haze, #dccbf8);
-  --wl-accent: var(--maito-accent, #8f3df2);
-  --wl-indigo: var(--maito-indigo, #6b4cf6);
-  --wl-orchid: var(--maito-orchid, #b25cf0);
+  --wl-bg: var(--maito-bg, #ffffff);
+  --wl-ink: var(--maito-fg, #111111);
+  --wl-ink-2: var(--maito-muted, #6b6b6b);
+  --wl-line: var(--maito-border, rgba(17,17,17,.1));
+  --wl-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --wl-accent: var(--maito-accent, #111111);
+  --wl-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --wl-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --wl-x: 0px;
   --wl-lid: 1;
   box-sizing: border-box;
@@ -34,7 +34,7 @@
   border-radius: 999px;
   background: var(--wl-bg);
   border: 1px solid var(--wl-line);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 
 /* focus ring fades in on its own layer */

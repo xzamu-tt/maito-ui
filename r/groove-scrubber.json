@@ -19,7 +19,7 @@
       "path": "components/groove-scrubber/GrooveScrubber.css",
       "type": "registry:file",
       "target": "@components/maito/groove-scrubber/GrooveScrubber.css",
-      "content": ".maito-groove-scrubber-root{\n  --gs-bg:var(--maito-surface, #ffffff);\n  --gs-ink:var(--maito-ink, #121016);\n  --gs-ink-2:var(--maito-ink-2, #6e6880);\n  --gs-line:var(--maito-line, rgba(18,16,22,.08));\n  --gs-haze:var(--maito-haze, #dccbf8);\n  --gs-accent:var(--maito-accent, #8f3df2);\n  --gs-indigo:var(--maito-indigo, #6b4cf6);\n  --gs-orchid:var(--maito-orchid, #b25cf0);\n  position:relative;width:100%;max-width:320px;margin:0 auto;\n  font-family:inherit;\n  user-select:none;-webkit-user-select:none;\n}\n.maito-groove-scrubber-dial{\n  position:relative;display:block;border-radius:999px;outline:none;cursor:grab;touch-action:none;\n  background:var(--gs-bg);border:1px solid var(--gs-line);\n  box-shadow:0 1px 2px rgba(59,36,102,.08);\n  transition:transform 460ms cubic-bezier(.34,1.56,.64,1);\n}\n/* the soft far shadow lives on its own layer so a press can tighten it with opacity */\n.maito-groove-scrubber-dial::before{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;pointer-events:none;\n  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);\n  transition:opacity 460ms ease-in-out;\n}\n.maito-groove-scrubber-dial:focus-visible{outline:2px solid var(--gs-accent);outline-offset:3px}\n@media (hover:hover){\n  .maito-groove-scrubber-dial:hover{transform:translateY(-1px)}\n}\n.maito-groove-scrubber-dragging .maito-groove-scrubber-dial{\n  cursor:grabbing;transform:scale(.97);\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-groove-scrubber-dragging .maito-groove-scrubber-dial::before{opacity:.35;transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n\n.maito-groove-scrubber-svg{position:relative;display:block;width:100%;height:auto}\n.maito-groove-scrubber-groove{fill:none;stroke:var(--gs-ink-2);stroke-width:1.25;opacity:.26}\n.maito-groove-scrubber-played{fill:none;stroke-width:5;stroke-linecap:round}\n.maito-groove-scrubber-thumb{\n  fill:var(--gs-bg);stroke:var(--gs-accent);stroke-width:3;\n  filter:drop-shadow(0 2px 4px rgba(59,36,102,.28));\n  transition:transform 460ms cubic-bezier(.34,1.56,.64,1);\n}\n.maito-groove-scrubber-dragging .maito-groove-scrubber-thumb{transform:scale(1.3);transition:transform 160ms cubic-bezier(.22,1,.36,1)}\n.maito-groove-scrubber-value{\n  fill:var(--gs-ink);font-size:44px;font-weight:600;letter-spacing:-0.01em;\n  text-anchor:middle;font-variant-numeric:tabular-nums;pointer-events:none;\n}\n.maito-groove-scrubber-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-groove-scrubber-dial,.maito-groove-scrubber-dial::before,.maito-groove-scrubber-thumb{transition:none}\n  .maito-groove-scrubber-dial:hover,.maito-groove-scrubber-dragging .maito-groove-scrubber-dial{transform:none}\n  .maito-groove-scrubber-dragging .maito-groove-scrubber-thumb{transform:none}\n}\n"
+      "content": ".maito-groove-scrubber-root{\n  --gs-bg:var(--maito-bg, #ffffff);\n  --gs-ink:var(--maito-fg, #111111);\n  --gs-ink-2:var(--maito-muted, #6b6b6b);\n  --gs-line:var(--maito-border, rgba(17,17,17,.1));\n  --gs-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --gs-accent:var(--maito-accent, #111111);\n  --gs-indigo:var(--maito-accent-2, var(--maito-accent, #111111));\n  --gs-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position:relative;width:100%;max-width:320px;margin:0 auto;\n  font-family:inherit;\n  user-select:none;-webkit-user-select:none;\n}\n.maito-groove-scrubber-dial{\n  position:relative;display:block;border-radius:999px;outline:none;cursor:grab;touch-action:none;\n  background:var(--gs-bg);border:1px solid var(--gs-line);\n  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);\n  transition:transform 460ms cubic-bezier(.34,1.56,.64,1);\n}\n/* the soft far shadow lives on its own layer so a press can tighten it with opacity */\n.maito-groove-scrubber-dial::before{\n  content:\"\";position:absolute;inset:0;border-radius:inherit;pointer-events:none;\n  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);\n  transition:opacity 460ms ease-in-out;\n}\n.maito-groove-scrubber-dial:focus-visible{outline:2px solid var(--gs-accent);outline-offset:3px}\n@media (hover:hover){\n  .maito-groove-scrubber-dial:hover{transform:translateY(-1px)}\n}\n.maito-groove-scrubber-dragging .maito-groove-scrubber-dial{\n  cursor:grabbing;transform:scale(.97);\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-groove-scrubber-dragging .maito-groove-scrubber-dial::before{opacity:.35;transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n\n.maito-groove-scrubber-svg{position:relative;display:block;width:100%;height:auto}\n.maito-groove-scrubber-groove{fill:none;stroke:var(--gs-ink-2);stroke-width:1.25;opacity:.26}\n.maito-groove-scrubber-played{fill:none;stroke-width:5;stroke-linecap:round}\n.maito-groove-scrubber-thumb{\n  fill:var(--gs-bg);stroke:var(--gs-accent);stroke-width:3;\n  filter:drop-shadow(0 2px 4px color-mix(in oklch, #000 28%, transparent));\n  transition:transform 460ms cubic-bezier(.34,1.56,.64,1);\n}\n.maito-groove-scrubber-dragging .maito-groove-scrubber-thumb{transform:scale(1.3);transition:transform 160ms cubic-bezier(.22,1,.36,1)}\n.maito-groove-scrubber-value{\n  fill:var(--gs-ink);font-size:44px;font-weight:600;letter-spacing:-0.01em;\n  text-anchor:middle;font-variant-numeric:tabular-nums;pointer-events:none;\n}\n.maito-groove-scrubber-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-groove-scrubber-dial,.maito-groove-scrubber-dial::before,.maito-groove-scrubber-thumb{transition:none}\n  .maito-groove-scrubber-dial:hover,.maito-groove-scrubber-dragging .maito-groove-scrubber-dial{transform:none}\n  .maito-groove-scrubber-dragging .maito-groove-scrubber-thumb{transform:none}\n}\n"
     }
   ],
   "categories": [
@@ -34,12 +34,12 @@
   "docs": "Live: https://maito.dev/components/groove-scrubber\n\n```tsx\nimport { GrooveScrubber } from \"@/components/maito/groove-scrubber/GrooveScrubber\";\n\n<GrooveScrubber />\n```\n\nProps:\n\n- `position` (`number`): Where the needle sits, from rim to center. From 0 to 100.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `onScrub` (`(value: number) => void`): Called with the value under the needle, 0 to 100.\n",
   "meta": {
     "url": "https://maito.dev/components/groove-scrubber",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/groove-scrubber.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/groove-scrubber.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "drag",
-    "changes": "Reduced to a single spiral dial in the light purple base style, with inertia, rubber-band limits and a spring settle.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "GrooveScrubber",
       "files": [
@@ -54,13 +54,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

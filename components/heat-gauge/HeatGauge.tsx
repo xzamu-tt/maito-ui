@@ -53,19 +53,29 @@ export function HeatGauge({ value = 64, title = "Load", pitch = 6 }: HeatGaugePr
 
     /* ramp from the piece tokens: haze -> orchid -> indigo */
     const css = getComputedStyle(el);
+    /* tokens can be color-mix() or oklch(): the browser computes each one, one painted pixel gives the channels */
+    const px = document.createElement("canvas");
+    px.width = px.height = 1;
+    const pctx = px.getContext("2d", { willReadFrequently: true })!;
     const rgb = (name: string) => {
-      ctx.fillStyle = "#000";
-      ctx.fillStyle = css.getPropertyValue(name).trim() || "#000";
-      const s = String(ctx.fillStyle);
-      if (s[0] === "#") return [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
-      return (s.match(/[\d.]+/g) ?? ["0", "0", "0"]).slice(0, 3).map(Number);
+      const probe = document.createElement("i");
+      probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
+      probe.style.color = `var(${name})`;
+      el.appendChild(probe);
+      const computed = getComputedStyle(probe).color;
+      probe.remove();
+      pctx.clearRect(0, 0, 1, 1);
+      pctx.fillStyle = computed;
+      pctx.fillRect(0, 0, 1, 1);
+      const d = pctx.getImageData(0, 0, 1, 1).data;
+      return [d[0], d[1], d[2]];
     };
     const stops = [rgb("--hg-haze"), rgb("--hg-orchid"), rgb("--hg-indigo")];
     const colors = Array.from({ length: LEVELS }, (_, i) => {
       const p = (i / (LEVELS - 1)) * (stops.length - 1), k = Math.min(stops.length - 2, Math.floor(p)), f = p - k;
       return `rgb(${stops[k].map((c, j) => Math.round(c + (stops[k + 1][j] - c) * f)).join(",")})`;
     });
-    const offColor = css.getPropertyValue("--hg-line").trim() || "rgba(18,16,22,.08)";
+    const offColor = css.getPropertyValue("--hg-line").trim() || "rgba(17,17,17,.1)";
 
     let W = 0, H = 0, dots: Dot[] = [];
     let box = { cx: 0, cy: 0, a: 1, b: 1 };

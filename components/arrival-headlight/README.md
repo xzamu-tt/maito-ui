@@ -1,6 +1,6 @@
 # Arrival Headlight
 
-An arrival progress bar for React where a light travels a thin rail as the minutes roll down, then leaps to the end and turns aurora.
+An arrival progress bar for React where a light travels a thin rail as the minutes roll down, then leaps to the end and turns to the accent gradient.
 
 [Live demo](https://maito.dev/components/arrival-headlight) · Hover interaction
 
@@ -36,13 +36,11 @@ import { ArrivalHeadlight } from "@/components/maito/arrival-headlight/ArrivalHe
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

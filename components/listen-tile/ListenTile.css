@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-listen-tile-root {
-  --lt-bg: var(--maito-surface, #ffffff);
-  --lt-ink: var(--maito-ink, #121016);
-  --lt-ink-2: var(--maito-ink-2, #6e6880);
-  --lt-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --lt-haze: var(--maito-haze, #dccbf8);
-  --lt-accent: var(--maito-accent, #8f3df2);
-  --lt-indigo: var(--maito-indigo, #6b4cf6);
-  --lt-orchid: var(--maito-orchid, #b25cf0);
+  --lt-bg: var(--maito-bg, #ffffff);
+  --lt-ink: var(--maito-fg, #111111);
+  --lt-ink-2: var(--maito-muted, #6b6b6b);
+  --lt-line: var(--maito-border, rgba(17,17,17,.1));
+  --lt-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --lt-accent: var(--maito-accent, #111111);
+  --lt-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --lt-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --lt-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --lt-feedback: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
@@ -24,7 +24,7 @@
   border-radius: 999px;
   background: var(--lt-bg);
   color: var(--lt-ink);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font: inherit;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -41,7 +41,7 @@
   border-radius: 999px;
   background: var(--lt-bg);
   color: var(--lt-ink);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 6px 14px -8px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 6px 14px -8px color-mix(in oklch, #000 22%, transparent);
   cursor: pointer;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
@@ -52,16 +52,16 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background: radial-gradient(circle at 26% 18%, #ffffff 0%, var(--lt-haze) 16%, var(--lt-orchid) 52%, var(--lt-indigo) 100%);
+  background: radial-gradient(circle at 26% 18%, var(--lt-bg) 0%, var(--lt-haze) 16%, var(--lt-orchid) 52%, var(--lt-indigo) 100%);
   opacity: 0;
   transition: opacity 200ms var(--lt-feedback);
 }
-.maito-listen-tile-on .maito-listen-tile-play { color: #ffffff; }
+.maito-listen-tile-on .maito-listen-tile-play { color: var(--lt-bg); }
 .maito-listen-tile-on .maito-listen-tile-play::before { opacity: 1; }
 .maito-listen-tile-play:hover { transform: translateY(-1px); }
 .maito-listen-tile-play:active {
   transform: scale(0.97);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.12);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 12%, transparent);
   transition-duration: 140ms;
   transition-timing-function: var(--lt-feedback);
 }
@@ -116,7 +116,7 @@
 }
 .maito-listen-tile-wave i::before { background: var(--lt-ink-2); opacity: 0.28; }
 .maito-listen-tile-wave i::after {
-  background-image: linear-gradient(90deg, #ffffff -25%, var(--lt-haze) 0%, var(--lt-orchid) 50%, var(--lt-indigo) 100%);
+  background-image: linear-gradient(90deg, var(--lt-bg) -25%, var(--lt-haze) 0%, var(--lt-orchid) 50%, var(--lt-indigo) 100%);
   background-size: 3600% 100%;
   background-position: calc(var(--i) / 35 * 100%) 0;
   opacity: 0;

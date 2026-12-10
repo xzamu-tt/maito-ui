@@ -14,6 +14,8 @@ const c = (...n: (string | false | undefined)[]) => n.filter(Boolean).map((x) =>
 export type StatusFaceProps = {
   /** Health, 0 to 100. The face changes gesture as it crosses each state. */
   health?: number;
+  /** Names for the five states, healthiest first. */
+  names?: string[];
   className?: string;
 };
 
@@ -39,11 +41,12 @@ const FACES = [
     `<path ${st} d="M13.5 16.5L19.5 22.5M19.5 16.5L13.5 22.5M28.5 16.5L34.5 22.5M34.5 16.5L28.5 22.5"/>` +
     `<path ${st} d="M16.5 31Q23 29.5 31.5 33.5"/>` },
 ];
+export const DEFAULT_NAMES = FACES.map((f) => f.name);
 const expr = (h: number) => (h >= 85 ? 0 : h >= 65 ? 1 : h >= 45 ? 2 : h >= 20 ? 3 : 4);
 const clampH = (h: number) => Math.min(100, Math.max(0, Math.round(h)));
 const SPRING = "cubic-bezier(.34,1.56,.64,1)";
 
-export function StatusFace({ health = 72, className }: StatusFaceProps) {
+export function StatusFace({ health = 72, names = DEFAULT_NAMES, className }: StatusFaceProps) {
   const [h, setH] = useState(() => clampH(health));
   const [said, setSaid] = useState("");
   const gid = P + "aurora-" + useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -60,7 +63,7 @@ export function StatusFace({ health = 72, className }: StatusFaceProps) {
   useEffect(() => {
     if (prevE.current === e) return;
     prevE.current = e;
-    setSaid(`${FACES[e].name}, ${h} percent`);
+    setSaid(`${names[e] ?? FACES[e].name}, ${h} percent`);
     const body = bodyRef.current;
     if (!body?.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     body.animate(
@@ -124,7 +127,7 @@ export function StatusFace({ health = 72, className }: StatusFaceProps) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={h}
-        aria-valuetext={`${FACES[e].name}, ${h} percent`}
+        aria-valuetext={`${names[e] ?? FACES[e].name}, ${h} percent`}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}

@@ -19,7 +19,7 @@
       "path": "components/trail-number/TrailNumber.css",
       "type": "registry:file",
       "target": "@components/maito/trail-number/TrailNumber.css",
-      "content": ".maito-trail-number{\n  --tn-bg:var(--maito-surface, #ffffff);\n  --tn-ink:var(--maito-ink, #121016);\n  --tn-haze:var(--maito-haze, #dccbf8);\n  --tn-accent:var(--maito-accent, #8f3df2);\n  --tn-indigo:var(--maito-indigo, #6b4cf6);\n  --tn-orchid:var(--maito-orchid, #b25cf0);\n  position:relative; box-sizing:border-box; display:block;\n  width:3ch; max-width:100%; height:244px; /* 100 points × 1.8px + 64px digit */\n  border-radius:16px; outline:none;\n  color:var(--tn-ink);\n  font-family:inherit; font-weight:600; font-size:64px; line-height:1;\n  letter-spacing:-0.01em; font-variant-numeric:tabular-nums;\n  -webkit-font-smoothing:antialiased;\n}\n.maito-trail-number:focus-visible{outline:2px solid var(--tn-accent); outline-offset:8px}\n\n.maito-trail-number-now,\n.maito-trail-number-ghost{position:absolute; left:0; top:0; white-space:nowrap}\n.maito-trail-number-now{pointer-events:none}\n\n/* Aurora only while the number travels; it settles back to ink at rest. */\n.maito-trail-number-ink,\n.maito-trail-number-aurora{display:block; transition:opacity 700ms ease-in-out}\n.maito-trail-number-aurora{\n  position:absolute; left:0; top:0; opacity:0;\n  background:linear-gradient(160deg, var(--tn-bg) -30%, var(--tn-haze) 5%, var(--tn-orchid) 50%, var(--tn-indigo) 100%);\n  -webkit-background-clip:text; background-clip:text;\n  color:transparent; -webkit-text-fill-color:transparent;\n}\n.maito-trail-number-now[data-moving] .maito-trail-number-ink{opacity:0; transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n.maito-trail-number-now[data-moving] .maito-trail-number-aurora{opacity:1; transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n\n.maito-trail-number-fade{\n  display:block; color:var(--tn-accent); opacity:var(--tn-o);\n  animation:maito-trail-number-in 480ms cubic-bezier(.34,1.56,.64,1) both;\n  transition:opacity 180ms cubic-bezier(.22,1,.36,1), transform 180ms cubic-bezier(.22,1,.36,1);\n}\n.maito-trail-number-ghost:hover .maito-trail-number-fade{opacity:.85; transform:translateX(2px)}\n\n@keyframes maito-trail-number-in{from{opacity:0; transform:scale(.94)}}\n\n.maito-trail-number-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-trail-number-ink,\n  .maito-trail-number-aurora,\n  .maito-trail-number-fade{animation:none; transition:none}\n}\n"
+      "content": ".maito-trail-number{\n  --tn-bg:var(--maito-bg, #ffffff);\n  --tn-ink:var(--maito-fg, #111111);\n  --tn-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --tn-accent:var(--maito-accent, #111111);\n  --tn-indigo:var(--maito-accent-2, var(--maito-accent, #111111));\n  --tn-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position:relative; box-sizing:border-box; display:block;\n  width:3ch; max-width:100%; height:244px; /* 100 points × 1.8px + 64px digit */\n  border-radius:16px; outline:none;\n  color:var(--tn-ink);\n  font-family:inherit; font-weight:600; font-size:64px; line-height:1;\n  letter-spacing:-0.01em; font-variant-numeric:tabular-nums;\n  -webkit-font-smoothing:antialiased;\n}\n.maito-trail-number:focus-visible{outline:2px solid var(--tn-accent); outline-offset:8px}\n\n.maito-trail-number-now,\n.maito-trail-number-ghost{position:absolute; left:0; top:0; white-space:nowrap}\n.maito-trail-number-now{pointer-events:none}\n\n/* Aurora only while the number travels; it settles back to ink at rest. */\n.maito-trail-number-ink,\n.maito-trail-number-aurora{display:block; transition:opacity 700ms ease-in-out}\n.maito-trail-number-aurora{\n  position:absolute; left:0; top:0; opacity:0;\n  background:linear-gradient(160deg, var(--tn-bg) -30%, var(--tn-haze) 5%, var(--tn-orchid) 50%, var(--tn-indigo) 100%);\n  -webkit-background-clip:text; background-clip:text;\n  color:transparent; -webkit-text-fill-color:transparent;\n}\n.maito-trail-number-now[data-moving] .maito-trail-number-ink{opacity:0; transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n.maito-trail-number-now[data-moving] .maito-trail-number-aurora{opacity:1; transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n\n.maito-trail-number-fade{\n  display:block; color:var(--tn-accent); opacity:var(--tn-o);\n  animation:maito-trail-number-in 480ms cubic-bezier(.34,1.56,.64,1) both;\n  transition:opacity 180ms cubic-bezier(.22,1,.36,1), transform 180ms cubic-bezier(.22,1,.36,1);\n}\n.maito-trail-number-ghost:hover .maito-trail-number-fade{opacity:.85; transform:translateX(2px)}\n\n@keyframes maito-trail-number-in{from{opacity:0; transform:scale(.94)}}\n\n.maito-trail-number-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-trail-number-ink,\n  .maito-trail-number-aurora,\n  .maito-trail-number-fade{animation:none; transition:none}\n}\n"
     }
   ],
   "categories": [
@@ -30,12 +30,12 @@
   "docs": "Live: https://maito.dev/components/trail-number\n\n```tsx\nimport { TrailNumber } from \"@/components/maito/trail-number/TrailNumber\";\n\n<TrailNumber />\n```\n\nProps:\n\n- `value` (`number`): The number shown now, from 0 to 100. From 0 to 100.\n- `trail` (`number`): How many earlier values stay behind. From 0 to 4.\n- `label` (`string`): Name read by screen readers. Up to 24 characters.\n- `className` (`string`):\n",
   "meta": {
     "url": "https://maito.dev/components/trail-number",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/trail-number.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/trail-number.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "hover",
-    "changes": "Reduced to the bare number and its trail of faded copies, restyled in the light purple base, with a spring move that winds up, overshoots and rests.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "TrailNumber",
       "files": [
@@ -50,11 +50,9 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-fg"
       ]
     }
   }

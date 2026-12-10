@@ -27,18 +27,16 @@ import { StickerUndoSheet } from "@/components/maito/sticker-undo-sheet/StickerU
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
 | `threshold` | Peel | `number` | `45` | 25–75 | How far, in percent, the sticker must be peeled to undo. From 25 to 75. |
+| `item` | — | `string` | — | — | Name of the deleted item shown on the sheet. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

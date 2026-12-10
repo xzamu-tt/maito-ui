@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-gel-window-lens-root {
-  --gwl-bg: var(--maito-surface, #ffffff);
-  --gwl-ink: var(--maito-ink, #121016);
-  --gwl-ink-2: var(--maito-ink-2, #6e6880);
-  --gwl-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --gwl-haze: var(--maito-haze, #dccbf8);
-  --gwl-accent: var(--maito-accent, #8f3df2);
-  --gwl-indigo: var(--maito-indigo, #6b4cf6);
-  --gwl-orchid: var(--maito-orchid, #b25cf0);
+  --gwl-bg: var(--maito-bg, #ffffff);
+  --gwl-ink: var(--maito-fg, #111111);
+  --gwl-ink-2: var(--maito-muted, #6b6b6b);
+  --gwl-line: var(--maito-border, rgba(17,17,17,.1));
+  --gwl-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --gwl-accent: var(--maito-accent, #111111);
+  --gwl-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --gwl-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --gwl-w: 220px;
   --gwl-h: 136px;
   position: relative;
@@ -21,7 +21,7 @@
   overflow: hidden;
   border-radius: 16px;
   background: var(--gwl-bg);
-  box-shadow: 0 0 0 1px var(--gwl-line), 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 0 0 1px var(--gwl-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   color: var(--gwl-ink);
   font: inherit;
   font-weight: 500;
@@ -54,7 +54,7 @@
   width: var(--gwl-w);
   height: var(--gwl-h);
   border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   cursor: grab;
   touch-action: none;
   outline: none;
@@ -68,7 +68,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-gel-window-lens-held::before { opacity: 0; }

@@ -19,7 +19,7 @@ export interface MirrorballPickerProps {
   className?: string;
 }
 
-const ITEMS = ["Fox", "Owl", "Lynx", "Koi", "Wren", "Yak", "Moth", "Elk", "Newt", "Bee", "Crab", "Mole"];
+export const DEFAULT_ITEMS = ["Fox", "Owl", "Lynx", "Koi", "Wren", "Yak", "Moth", "Elk", "Newt", "Bee", "Crab", "Mole"];
 const PULL = 64;
 const CORD = 28;
 const STIFF = 260;
@@ -32,9 +32,9 @@ function rubber(raw: number) {
   return PULL + 28 * (1 - 1 / ((raw - PULL) / 50 + 1));
 }
 
-export function MirrorballPicker({ count = 8, reset = 0, items = ITEMS, onPick, className }: MirrorballPickerProps) {
+export function MirrorballPicker({ count = 8, reset = 0, items = DEFAULT_ITEMS, onPick, className }: MirrorballPickerProps) {
   const n = Math.max(3, Math.min(12, Math.round(count)));
-  const labels = Array.from({ length: n }, (_, i) => items[i] ?? ITEMS[i % ITEMS.length]);
+  const labels = Array.from({ length: n }, (_, i) => items[i] ?? DEFAULT_ITEMS[i % DEFAULT_ITEMS.length]);
   const signature = `${reset}|${labels.join("|")}`;
 
   const [lit, setLit] = useState<number | null>(null);

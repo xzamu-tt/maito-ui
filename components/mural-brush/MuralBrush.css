@@ -2,9 +2,10 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-mural-brush{
-  --mbr-bg:var(--maito-surface, #ffffff);
-  --mbr-line:var(--maito-line, rgba(18,16,22,.08));
-  --mbr-accent:var(--maito-accent, #8f3df2);
+  --mbr-bg:var(--maito-bg, #ffffff);
+  --mbr-line:var(--maito-border, rgba(17,17,17,.1));
+  --mbr-accent:var(--maito-accent, #111111);
+  --mbr-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
   position:relative;
   box-sizing:border-box;
   display:block;
@@ -13,7 +14,7 @@
   border:1px solid var(--mbr-line);
   border-radius:16px;
   background:var(--mbr-bg);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   touch-action:pan-y pinch-zoom;
   cursor:crosshair;
   isolation:isolate;
@@ -24,6 +25,7 @@
 .maito-mural-brush-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .maito-mural-brush-paint{position:absolute;inset:0;pointer-events:none}
 .maito-mural-brush-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.maito-mural-brush-ink-dark{flood-color:var(--mbr-indigo)}
 .maito-mural-brush-seam{fill:none;stroke:var(--mbr-bg);stroke-width:2;stroke-linejoin:round}
 
 .maito-mural-brush-flood{cursor:default;transition:none}

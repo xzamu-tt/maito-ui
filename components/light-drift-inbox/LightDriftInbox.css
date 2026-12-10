@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-light-drift-inbox-root{
-  --ldi-bg:var(--maito-surface,#ffffff);
-  --ldi-ink:var(--maito-ink,#121016);
-  --ldi-ink-2:var(--maito-ink-2,#6e6880);
-  --ldi-line:var(--maito-line,rgba(18,16,22,.08));
-  --ldi-haze:var(--maito-haze,#dccbf8);
-  --ldi-accent:var(--maito-accent,#8f3df2);
-  --ldi-indigo:var(--maito-indigo,#6b4cf6);
-  --ldi-orchid:var(--maito-orchid,#b25cf0);
+  --ldi-bg:var(--maito-bg, #ffffff);
+  --ldi-ink:var(--maito-fg, #111111);
+  --ldi-ink-2:var(--maito-muted, #6b6b6b);
+  --ldi-line:var(--maito-border, rgba(17,17,17,.1));
+  --ldi-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ldi-accent:var(--maito-accent, #111111);
+  --ldi-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --ldi-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ldi-spring:cubic-bezier(.34,1.56,.64,1);
   --ldi-snap:cubic-bezier(.22,1,.36,1);
   position:relative;box-sizing:border-box;width:min(100%,320px);height:84px;margin:0 auto;
@@ -42,14 +42,14 @@
   position:relative;display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;height:100%;
   margin:0;padding:0 18px 0 16px;border:1px solid var(--ldi-line);border-radius:16px;
   background:var(--ldi-bg);color:inherit;font:inherit;letter-spacing:inherit;text-align:left;
-  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y;pointer-events:none;
 }
 .maito-light-drift-inbox-top .maito-light-drift-inbox-face{pointer-events:auto;cursor:grab}
 .maito-light-drift-inbox-held .maito-light-drift-inbox-face{cursor:grabbing}
 .maito-light-drift-inbox-face::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);opacity:0;transition:opacity 180ms var(--ldi-snap);
+  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);opacity:0;transition:opacity 180ms var(--ldi-snap);
 }
 .maito-light-drift-inbox-top .maito-light-drift-inbox-face::after{opacity:1}
 .maito-light-drift-inbox-top:active .maito-light-drift-inbox-face::after{opacity:.35}

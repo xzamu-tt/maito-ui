@@ -10,7 +10,7 @@ import "../../tokens.css";
 const p = "maito-silk-loom-uploader";
 const DUR = { slow: 2.2, normal: 1.7, fast: 1.1 };
 const PACE = [1, 0.82, 1.15, 0.9, 1.25, 0.76, 1.05, 0.95, 1.2];
-const NAMES = ["brief.pdf", "cover.jpg", "notes.md", "deck.key", "palette.ase", "budget.xlsx", "logo.svg", "demo.mp4", "fonts.zip"];
+export const DEFAULT_NAMES = ["brief.pdf", "cover.jpg", "notes.md", "deck.key", "palette.ase", "budget.xlsx", "logo.svg", "demo.mp4", "fonts.zip"];
 
 export type SilkLoomUploaderSpeed = keyof typeof DUR;
 type State = "wait" | "up" | "done" | "error";
@@ -23,15 +23,17 @@ export type SilkLoomUploaderProps = {
   failures?: number;
   /** How fast the cloth is woven. */
   speed?: SilkLoomUploaderSpeed;
+  /** File names shown on the threads, reused in order. */
+  names?: string[];
   /** Change this number to weave again from scratch. */
   replay?: number;
   className?: string;
 };
 
-const seed = (n: number, failures: number): Thread[] => {
+const seed = (n: number, failures: number, names: string[]): Thread[] => {
   const fail = [1, n - 1].slice(0, failures);
   return Array.from({ length: n }, (_, i) => ({
-    id: i + 1, name: NAMES[i % NAMES.length], state: "wait", p: 0, delay: 0.1 + i * 0.12, pace: PACE[i % PACE.length],
+    id: i + 1, name: names[i % names.length], state: "wait", p: 0, delay: 0.1 + i * 0.12, pace: PACE[i % PACE.length],
     failAt: fail[0] === i ? 0.46 : fail[1] === i ? 0.71 : 0,
   }));
 };
@@ -43,11 +45,12 @@ export function SilkLoomUploader({
   failures = 1,
   speed = "normal",
   replay = 0,
+  names = DEFAULT_NAMES,
   className,
 }: SilkLoomUploaderProps) {
   const n0 = Math.max(3, Math.min(9, Math.round(files)));
   const f0 = Math.max(0, Math.min(2, Math.round(failures)));
-  const [threads, setThreads] = useState<Thread[]>(() => seed(n0, f0));
+  const [threads, setThreads] = useState<Thread[]>(() => seed(n0, f0, names));
   const rootRef = useRef<HTMLDivElement>(null);
   const first = useRef(true);
   const dur = DUR[speed] ?? DUR.normal;
@@ -55,7 +58,7 @@ export function SilkLoomUploader({
   /* a new loom when the setup changes */
   useEffect(() => {
     if (first.current) { first.current = false; return; }
-    setThreads(seed(n0, f0));
+    setThreads(seed(n0, f0, names));
   }, [n0, f0, replay]);
 
   /* the simulated upload: a frame loop that only runs while something is still weaving */

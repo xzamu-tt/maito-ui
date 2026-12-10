@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-iso-meter {
-  --im-bg: var(--maito-surface, #ffffff);
-  --im-mist: var(--maito-mist, #fbfaff);
-  --im-ink: var(--maito-ink, #121016);
-  --im-ink-2: var(--maito-ink-2, #6e6880);
-  --im-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --im-haze: var(--maito-haze, #dccbf8);
-  --im-accent: var(--maito-accent, #8f3df2);
-  --im-indigo: var(--maito-indigo, #6b4cf6);
-  --im-orchid: var(--maito-orchid, #b25cf0);
+  --im-bg: var(--maito-bg, #ffffff);
+  --im-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --im-ink: var(--maito-fg, #111111);
+  --im-ink-2: var(--maito-muted, #6b6b6b);
+  --im-line: var(--maito-border, rgba(17,17,17,.1));
+  --im-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --im-accent: var(--maito-accent, #111111);
+  --im-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --im-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   display: inline-block;
   box-sizing: border-box;
   max-width: 100%;
@@ -34,12 +34,12 @@
   max-width: 100%;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 10px 14px rgba(59, 36, 102, .22));
+  filter: drop-shadow(0 10px 14px color-mix(in oklch, #000 22%, transparent));
   transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1), filter 460ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-iso-meter:active .maito-iso-meter-svg {
   transform: scale(.97);
-  filter: drop-shadow(0 3px 5px rgba(59, 36, 102, .2));
+  filter: drop-shadow(0 3px 5px color-mix(in oklch, #000 20%, transparent));
   transition-duration: 140ms;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }

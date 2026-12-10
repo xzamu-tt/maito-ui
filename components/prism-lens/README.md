@@ -27,17 +27,17 @@ import { PrismLens } from "@/components/maito/prism-lens/PrismLens";
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
 | `open` | Open | `boolean` | `true` | true / false | Split the total into its parts. True or false. |
+| `parts` | — | `PrismPart[]` | — | — | The rays, one per part of the total. |
+| `total` | — | `PrismTotal` | — | — | The figure in the pill. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

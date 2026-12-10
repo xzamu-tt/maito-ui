@@ -14,13 +14,15 @@ export interface RuleCalloutProps {
   scene?: RuleCalloutScene;
   /** Number of ticks asked for, 0 to 40. The rule holds the value at its limit. */
   level?: number;
+  /** The rule behind each scene: label, unit, tick count, value per tick, limit tick and side. */
+  scenes?: Record<RuleCalloutScene, RuleCalloutRule>;
   className?: string;
 }
 
 /* side 1: the value may not pass the limit; side -1: it may not fall under it */
-type Scene = { label: string; unit: string; ticks: number; step: number; limit: number; side: 1 | -1 };
+export type RuleCalloutRule = { label: string; unit: string; ticks: number; step: number; limit: number; side: 1 | -1 };
 
-const SCENES: Record<RuleCalloutScene, Scene> = {
+export const DEFAULT_SCENES: Record<RuleCalloutScene, RuleCalloutRule> = {
   file: { label: "Upload size", unit: "MB", ticks: 40, step: 1, limit: 25, side: 1 },
   spend: { label: "Expense amount", unit: "USD", ticks: 40, step: 15, limit: 30, side: 1 },
   pass: { label: "Password length", unit: "chars", ticks: 24, step: 1, limit: 10, side: -1 },
@@ -36,12 +38,12 @@ const FOLLOW = { k: 900, c: 60 };
 const RETURN = { k: 220, c: 20 };
 const STRETCH = 10; // the furthest the value can be pulled past the limit
 
-export function RuleCallout({ scene = "file", level = 31, className }: RuleCalloutProps) {
-  return <Slider key={scene} scene={scene} level={level} className={className} />;
+export function RuleCallout({ scene = "file", level = 31, scenes = DEFAULT_SCENES, className }: RuleCalloutProps) {
+  return <Slider key={scene} rule={scenes[scene] ?? DEFAULT_SCENES[scene] ?? DEFAULT_SCENES.file} level={level} className={className} />;
 }
 
-function Slider({ scene, level, className }: { scene: RuleCalloutScene; level: number; className?: string }) {
-  const sc = SCENES[scene];
+function Slider({ rule, level, className }: { rule: RuleCalloutRule; level: number; className?: string }) {
+  const sc = rule;
   const lo = sc.side > 0 ? 0 : sc.limit;
   const hi = sc.side > 0 ? sc.limit : sc.ticks;
   const allow = (t: number) => clamp(Math.round(t), lo, hi);

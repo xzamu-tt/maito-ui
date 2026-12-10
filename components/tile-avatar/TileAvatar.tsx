@@ -47,7 +47,7 @@ function pattern(name: string, rows: number): Tile[] {
 const sig = (t: Tile) => `${t.shape}-${t.rot}-${t.flip ? 1 : 0}`;
 
 /* simulated names, one mosaic each */
-const PEOPLE = ["Ana Lopez", "Bruno Diaz", "Carla Mendez", "Diego Rios", "Elena Soto", "Fabian Cruz", "Gina Navarro", "Hugo Pena"];
+export const DEFAULT_PEOPLE = ["Ana Lopez", "Bruno Diaz", "Carla Mendez", "Diego Rios", "Elena Soto", "Fabian Cruz", "Gina Navarro", "Hugo Pena"];
 
 type Layer = { t: Tile; id: number; state: "pre" | "in" | "out" };
 
@@ -93,12 +93,15 @@ export type TileAvatarProps = {
   shape?: "square" | "column";
   /** Index of the shown name, starting at 0. */
   selected?: number;
-  /** Ink color of the tiles. */
+  /** Ink color of the tiles. Leave it unset to follow the site text color. */
   color?: string;
+  /** Names to cycle through; each name draws its own tile pattern. */
+  people?: string[];
 };
 
-export function TileAvatar({ shape = "square", selected = 0, color = "#121016" }: TileAvatarProps) {
-  const n = PEOPLE.length;
+export function TileAvatar({ shape = "square", selected = 0, color, people = DEFAULT_PEOPLE }: TileAvatarProps) {
+  const PEOPLE = people;
+  const n = Math.max(1, PEOPLE.length);
   const wrap = (i: number) => ((i % n) + n) % n;
   const [index, setIndex] = useState(wrap(selected));
   const [lit, setLit] = useState(false);

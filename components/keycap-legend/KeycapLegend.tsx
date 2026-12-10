@@ -31,7 +31,7 @@ export type KeycapLegendProps = {
   className?: string;
 };
 
-const DEFAULT_SHORTCUTS: Shortcut[] = [
+export const DEFAULT_SHORTCUTS: Shortcut[] = [
   { keys: ["mod", "k"], action: "Search" },
   { keys: ["mod", "z"], action: "Undo" },
   { keys: ["mod", "shift", "z"], action: "Redo" },

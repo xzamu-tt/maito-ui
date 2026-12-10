@@ -13,13 +13,15 @@ export type DensitySwitchProps = {
   /** Selected density. */
   density?: Density;
   ariaLabel?: string;
+  /** Names of the three options, in order: comfortable, default, compact. */
+  labels?: [string, string, string];
   /** Called when the pointer or the keyboard changes the density. */
   onDensityChange?: (density: Density) => void;
   className?: string;
 };
 
 const DENSITIES: Density[] = ["comfortable", "default", "compact"];
-const LABELS = ["Comfortable", "Default", "Compact"];
+export const DEFAULT_LABELS: [string, string, string] = ["Comfortable", "Default", "Compact"];
 const ICONS = ["M6 6h12M6 18h12", "M6 6h12M6 12h12M6 18h12", "M6 5h12M6 9.67h12M6 14.33h12M6 19h12"];
 
 const toIndex = (d: Density) => Math.max(0, DENSITIES.indexOf(d));
@@ -27,6 +29,7 @@ const toIndex = (d: Density) => Math.max(0, DENSITIES.indexOf(d));
 export function DensitySwitch({
   density = "comfortable",
   ariaLabel = "List density",
+  labels = DEFAULT_LABELS,
   onDensityChange,
   className,
 }: DensitySwitchProps) {
@@ -43,7 +46,7 @@ export function DensitySwitch({
     setLean(0);
     if (next === d) return;
     setD(next);
-    setNotice(`${LABELS[next]} density`);
+    setNotice(`${labels[next]} density`);
     onDensityChange?.(DENSITIES[next]);
     radios.current[next]?.focus();
   };
@@ -74,7 +77,7 @@ export function DensitySwitch({
             className="maito-density-switch-option"
             type="button"
             role="radio"
-            aria-label={LABELS[i]}
+            aria-label={labels[i]}
             aria-checked={i === d}
             tabIndex={i === d ? 0 : -1}
             onPointerDown={() => setLean(i === d ? 0 : i > d ? -1 : 1)}

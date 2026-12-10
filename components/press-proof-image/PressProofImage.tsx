@@ -43,12 +43,12 @@ const SPHERES =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
 <defs>
-<radialGradient id="a" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#dccbf8"/><stop offset=".65" stop-color="#b25cf0"/><stop offset="1" stop-color="#6b4cf6"/></radialGradient>
-<radialGradient id="b" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#dccbf8"/><stop offset=".55" stop-color="#8f3df2"/><stop offset="1" stop-color="#121016"/></radialGradient>
-<radialGradient id="c" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dccbf8"/></radialGradient>
+<radialGradient id="a" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#a9dbe0"/><stop offset=".65" stop-color="#2f9fb0"/><stop offset="1" stop-color="#1d5f8a"/></radialGradient>
+<radialGradient id="b" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffd9b3"/><stop offset=".55" stop-color="#f07a3c"/><stop offset="1" stop-color="#111111"/></radialGradient>
+<radialGradient id="c" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3d65c"/></radialGradient>
 </defs>
-<rect width="400" height="500" fill="#fbfaff"/>
-<ellipse cx="210" cy="438" rx="170" ry="22" fill="#121016" opacity=".16"/>
+<rect width="400" height="500" fill="#fafafa"/>
+<ellipse cx="210" cy="438" rx="170" ry="22" fill="#111111" opacity=".16"/>
 <circle cx="300" cy="150" r="64" fill="url(#c)"/>
 <circle cx="170" cy="270" r="140" fill="url(#a)"/>
 <circle cx="296" cy="352" r="76" fill="url(#b)"/>
@@ -147,7 +147,7 @@ function stamp(canvas: HTMLCanvasElement | null, sep: Separation, w: number, h: 
 export function PressProofImage({
   src = SPHERES,
   preview,
-  alt = "Violet spheres on white",
+  alt = "Blue, orange and yellow spheres on white",
   size = "card",
   inks = 3,
   ratio = "4 / 5",
@@ -189,7 +189,7 @@ export function PressProofImage({
       (img) => {
         if (!live) return;
         const sep = separate(img, box.w, box.h, count);
-        const ink = (paperRef.current && getComputedStyle(paperRef.current).getPropertyValue("--ppi-ink").trim()) || "#121016";
+        const ink = (paperRef.current && getComputedStyle(paperRef.current).getPropertyValue("--ppi-ink").trim()) || "#111111";
         stamp(inkRef.current, sep, box.w, box.h, (r, g, b) => {
           const d = 1 - lum(r, g, b);
           return d < 0.3 ? 0 : 1 + (2 * (d - 0.3)) / 0.7;

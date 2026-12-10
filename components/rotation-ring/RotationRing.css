@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-rotation-ring-root {
-  --rr-bg: var(--maito-surface, #ffffff);
-  --rr-ink: var(--maito-ink, #121016);
-  --rr-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --rr-haze: var(--maito-haze, #dccbf8);
-  --rr-accent: var(--maito-accent, #8f3df2);
-  --rr-indigo: var(--maito-indigo, #6b4cf6);
-  --rr-orchid: var(--maito-orchid, #b25cf0);
+  --rr-bg: var(--maito-bg, #ffffff);
+  --rr-ink: var(--maito-fg, #111111);
+  --rr-line: var(--maito-border, rgba(17,17,17,.1));
+  --rr-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --rr-accent: var(--maito-accent, #111111);
+  --rr-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --rr-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --rr-cw: 56px;
   --rr-ch: 74px;
   position: relative;
@@ -47,7 +47,7 @@
   border: 1px solid var(--rr-line);
   border-radius: 16px;
   background: var(--rr-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
@@ -59,7 +59,7 @@
   content: "";
   position: absolute; inset: 0;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   pointer-events: none;
   transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
 }

@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import "./BalanceCarousel.css";
 import "../../tokens.css";
 
@@ -13,17 +13,17 @@ const K = 170;
 const C = 20;
 
 /* simulated data, balances in minor units */
-const ACCOUNTS = [
+export type BalanceAccount = { name: string; currency: string; balance: number };
+
+export const DEFAULT_ACCOUNTS: BalanceAccount[] = [
   { name: "Main", currency: "EUR", balance: 1248050 },
   { name: "Savings", currency: "EUR", balance: 421000 },
   { name: "Travel", currency: "USD", balance: 193624 },
   { name: "Freelance", currency: "GBP", balance: 86075 },
 ];
-const N = ACCOUNTS.length;
-const clamp = (n: number) => Math.max(0, Math.min(N - 1, n));
 
 type Token = { cls: string; digit?: number; text?: string };
-const FACES = ACCOUNTS.map((a) => {
+const faces = (accounts: BalanceAccount[]) => accounts.map((a) => {
   const ps = new Intl.NumberFormat("en-US", { style: "currency", currency: a.currency, currencyDisplay: "narrowSymbol" }).formatToParts(a.balance / 100);
   const tokens: Token[] = ps.flatMap(({ type, value }): Token[] => {
     const zone = type === "decimal" || type === "fraction" ? " " + P + "small" : "";
@@ -36,9 +36,14 @@ const FACES = ACCOUNTS.map((a) => {
 export interface BalanceCarouselProps {
   /** Index of the account shown, starting at 0. */
   page?: number;
+  /** Accounts to show; balances are in minor units (cents). */
+  accounts?: BalanceAccount[];
 }
 
-export function BalanceCarousel({ page: pageProp = 0 }: BalanceCarouselProps) {
+export function BalanceCarousel({ page: pageProp = 0, accounts = DEFAULT_ACCOUNTS }: BalanceCarouselProps) {
+  const FACES = useMemo(() => faces(accounts), [accounts]);
+  const N = FACES.length;
+  const clamp = (n: number) => Math.max(0, Math.min(N - 1, n));
   const first = useRef(clamp(Math.round(pageProp))).current;
   const [page, setPage] = useState(first);
   const [live, setLive] = useState("");

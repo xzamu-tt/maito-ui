@@ -31,18 +31,16 @@ import { ValveRouter } from "@/components/maito/valve-router/ValveRouter";
 | `pending` | Pending | `boolean` | `true` | true / false | First valve: take pending results. True or false. |
 | `month` | This month | `boolean` | `true` | true / false | Second valve: take this month's results. True or false. |
 | `big` | Over $500 | `boolean` | `false` | true / false | Third valve: take results over $500. True or false. |
+| `valves` | — | `string[]` | — | — | Names of the three filters, in order. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

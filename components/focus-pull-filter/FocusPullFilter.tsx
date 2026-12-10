@@ -20,7 +20,7 @@ export interface FocusPullFilterProps {
   onSelect?: (item: FocusItem) => void;
 }
 
-const DEFAULT_ITEMS: FocusItem[] = [
+export const DEFAULT_ITEMS: FocusItem[] = [
   { id: "d1", label: "Invoice" },
   { id: "m1", label: "Moodboard" },
   { id: "p1", label: "Design team" },

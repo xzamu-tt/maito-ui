@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-crescent-quota-moon-root {
-  --cqm-bg: var(--maito-surface, #ffffff);
-  --cqm-mist: var(--maito-mist, #fbfaff);
-  --cqm-ink: var(--maito-ink, #121016);
-  --cqm-ink-2: var(--maito-ink-2, #6e6880);
-  --cqm-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --cqm-haze: var(--maito-haze, #dccbf8);
-  --cqm-accent: var(--maito-accent, #8f3df2);
-  --cqm-indigo: var(--maito-indigo, #6b4cf6);
-  --cqm-orchid: var(--maito-orchid, #b25cf0);
+  --cqm-bg: var(--maito-bg, #ffffff);
+  --cqm-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --cqm-ink: var(--maito-fg, #111111);
+  --cqm-ink-2: var(--maito-muted, #6b6b6b);
+  --cqm-line: var(--maito-border, rgba(17,17,17,.1));
+  --cqm-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --cqm-accent: var(--maito-accent, #111111);
+  --cqm-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --cqm-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   box-sizing: border-box;
   display: inline-flex;
@@ -42,7 +42,7 @@
   border-radius: 999px;
   overflow: hidden;
   background: var(--cqm-ink);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1);
 }
 .maito-crescent-quota-moon-disc::after { content: ""; position: absolute; inset: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--cqm-line); pointer-events: none; }

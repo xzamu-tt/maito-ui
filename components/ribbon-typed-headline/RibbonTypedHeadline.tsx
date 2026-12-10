@@ -23,7 +23,7 @@ export type RibbonTypedHeadlineProps = {
   className?: string;
 };
 
-const PHRASES: HeadlineSegment[][] = [
+export const PHRASES: HeadlineSegment[][] = [
   [{ text: "Connections build " }, { text: "relationships", accent: true }, { text: " that last." }],
   [{ text: "We don't ship and leave. We stay for " }, { text: "15 years", accent: true }, { text: "." }],
   [{ text: "From idea to " }, { text: "launch", accent: true }, { text: ", all in one place." }],

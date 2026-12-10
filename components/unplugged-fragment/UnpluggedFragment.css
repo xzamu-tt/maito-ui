@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-unplugged-fragment-root {
-  --uf-bg: var(--maito-surface, #ffffff);
-  --uf-mist: var(--maito-mist, #fbfaff);
-  --uf-ink: var(--maito-ink, #121016);
-  --uf-ink-2: var(--maito-ink-2, #6e6880);
-  --uf-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --uf-haze: var(--maito-haze, #dccbf8);
-  --uf-accent: var(--maito-accent, #8f3df2);
-  --uf-indigo: var(--maito-indigo, #6b4cf6);
-  --uf-orchid: var(--maito-orchid, #b25cf0);
+  --uf-bg: var(--maito-bg, #ffffff);
+  --uf-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --uf-ink: var(--maito-fg, #111111);
+  --uf-ink-2: var(--maito-muted, #6b6b6b);
+  --uf-line: var(--maito-border, rgba(17,17,17,.1));
+  --uf-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --uf-accent: var(--maito-accent, #111111);
+  --uf-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --uf-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --uf-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --uf-feedback: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
@@ -79,7 +79,7 @@
 .maito-unplugged-fragment-socket {
   background: var(--uf-mist);
   border: 1px solid var(--uf-line);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: opacity 700ms ease-in-out;
 }
 .maito-unplugged-fragment-frag:active .maito-unplugged-fragment-socket {

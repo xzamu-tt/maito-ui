@@ -30,17 +30,17 @@ import { SuspendedQuota } from "@/components/maito/suspended-quota/SuspendedQuot
 | `add` | Add file | `number` | `0` | counter, +1 per press | Drops a new file into the bar. A counter. Each increase runs the action once. |
 | `remove` | Remove file | `number` | `0` | counter, +1 per press | Pulls the focused or last file out. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `files` | — | `QuotaFile[]` | — | — | Files in the meter at the start, sizes in GB. |
+| `pool` | — | `QuotaFile[]` | — | — | Files dropped in by `add`, reused in order. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

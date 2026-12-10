@@ -41,7 +41,7 @@ export type OmakaseBranchTreeProps = {
   style?: CSSProperties;
 };
 
-const SAMPLE: PlanBranch[] = [
+export const DEFAULT_BRANCHES: PlanBranch[] = [
   {
     id: "dual",
     label: "Dual write",
@@ -85,7 +85,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export const OmakaseBranchTree = forwardRef<HTMLDivElement, OmakaseBranchTreeProps>(function OmakaseBranchTree(
-  { branches = SAMPLE, size = "regular", defaultPath = [], onChoose, className, style },
+  { branches = DEFAULT_BRANCHES, size = "regular", defaultPath = [], onChoose, className, style },
   ref,
 ) {
   const [state, setState] = useState<State>({ path: defaultPath, prev: defaultPath, leaving: [] });

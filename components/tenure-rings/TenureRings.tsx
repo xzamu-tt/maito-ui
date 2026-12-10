@@ -3,17 +3,16 @@
 
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import "./TenureRings.css";
 import "../../tokens.css";
 
 const P = "maito-tenure-rings-";
 
 /* simulated activity per year */
-const VALUES = [34, 52, 41, 136, 88, 47, 97, 71, 118, 64, 92, 125, 58, 103, 79, 112, 69, 94];
-const MAX = VALUES.length;
+export const DEFAULT_VALUES = [34, 52, 41, 136, 88, 47, 97, 71, 118, 64, 92, 125, 58, 103, 79, 112, 69, 94];
 const VISIBLE = 12;
-const START_YEAR = 2021;
+export const DEFAULT_START_YEAR = 2021;
 const CORE_R = 7, GAP = 3, POINTS = 144;
 
 type Ring = { t: number; rc: number; outer: number; nat: { d: string; len: number }; ex: { d: string; len: number } };
@@ -35,15 +34,14 @@ const ringPath = (i: number, r0: number, organic: boolean) => {
   len += Math.hypot(x0 - px, y0 - py);
   return { d: d + "Z", len };
 };
-const RINGS: Ring[] = (() => {
+const buildRings = (values: number[]): Ring[] => {
   let cursor = CORE_R + GAP;
-  return VALUES.map((v, i) => {
+  return values.map((v, i) => {
     const t = 3 + Math.min(8, (8 * v) / 160), rc = cursor + t / 2, outer = cursor + t;
     cursor += t + GAP;
     return { t, rc, outer, nat: ringPath(i, rc, true), ex: ringPath(i, rc, false) };
   });
-})();
-const scaleFor = (n: number) => Math.min(1.5, 90 / RINGS[n - 1].outer);
+};
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
@@ -54,9 +52,18 @@ export type TenureRingsProps = {
   years?: number;
   /** How far the current year has run, in percent. */
   progress?: number;
+  /** Activity per year, oldest first; one ring each. */
+  values?: number[];
+  /** Year of the first ring. */
+  startYear?: number;
 };
 
-export function TenureRings({ mode = "natural", years = 6, progress = 60 }: TenureRingsProps) {
+export function TenureRings({ mode = "natural", years = 6, progress = 60, values = DEFAULT_VALUES, startYear = DEFAULT_START_YEAR }: TenureRingsProps) {
+  const VALUES = values;
+  const MAX = Math.max(1, values.length);
+  const START_YEAR = startYear;
+  const RINGS = useMemo(() => buildRings(values), [values]);
+  const scaleFor = (n: number) => Math.min(1.5, 90 / RINGS[n - 1].outer);
   const count = Math.max(1, Math.min(MAX, Math.round(years)));
   const prog = Math.max(0, Math.min(100, progress)) / 100;
   const merged = Math.max(0, count - VISIBLE);

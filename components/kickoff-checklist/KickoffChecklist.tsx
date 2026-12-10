@@ -10,17 +10,19 @@ import "../../tokens.css";
 const P = "maito-kickoff-checklist-";
 
 /* simulated data */
-const STEPS = ["Create profile", "Connect calendar", "Invite team", "First project", "Turn on alerts"];
-const TOTAL = STEPS.length;
+export const DEFAULT_STEPS = ["Create profile", "Connect calendar", "Invite team", "First project", "Turn on alerts"];
 
 export interface KickoffChecklistProps {
   /** Show every step or only the next one. */
   mode?: "list" | "next";
   /** Steps already done when it loads. */
   done?: number;
+  /** Step names, in order. */
+  steps?: string[];
 }
 
-export function KickoffChecklist({ mode = "list", done: doneProp = 2 }: KickoffChecklistProps) {
+export function KickoffChecklist({ mode = "list", done: doneProp = 2, steps: STEPS = DEFAULT_STEPS }: KickoffChecklistProps) {
+  const TOTAL = STEPS.length;
   const init = (n: number) => STEPS.map((_, i) => i < Math.max(0, Math.min(TOTAL, Math.round(n))));
   const [checked, setChecked] = useState(() => init(doneProp));
   const [seen, setSeen] = useState(doneProp);
@@ -51,7 +53,7 @@ export function KickoffChecklist({ mode = "list", done: doneProp = 2 }: KickoffC
     <div className={P + "root" + (compact ? " " + P + "compact" : "")}>
       <ul className={P + "steps"} aria-label="Setup steps" onKeyDown={onKey}>
         {STEPS.map((text, i) => (
-          <li key={text} className={P + "item"} hidden={!visible.includes(i)}>
+          <li key={i} className={P + "item"} hidden={!visible.includes(i)}>
             <button
               ref={(el) => { rowRefs.current[i] = el; }}
               type="button"

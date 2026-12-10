@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-signal-tab-carousel{
-  --stc-bg:var(--maito-surface,#ffffff);
-  --stc-ink:var(--maito-ink,#121016);
-  --stc-line:var(--maito-line,rgba(18,16,22,.08));
-  --stc-haze:var(--maito-haze,#dccbf8);
-  --stc-accent:var(--maito-accent,#8f3df2);
-  --stc-indigo:var(--maito-indigo,#6b4cf6);
-  --stc-orchid:var(--maito-orchid,#b25cf0);
-  --stc-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  --stc-bg:var(--maito-bg, #ffffff);
+  --stc-ink:var(--maito-fg, #111111);
+  --stc-line:var(--maito-border, rgba(17,17,17,.1));
+  --stc-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --stc-accent:var(--maito-accent, #111111);
+  --stc-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --stc-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
+  --stc-shadow:0 1px 2px color-mix(in oklch, var(--maito-fg, #111111) 8%, transparent),0 10px 28px -10px color-mix(in oklch, var(--maito-fg, #111111) 22%, transparent);
   --stc-spring:cubic-bezier(.34,1.56,.64,1);
   --stc-feedback:cubic-bezier(.22,1,.36,1);
   position:relative;box-sizing:border-box;

@@ -1,6 +1,6 @@
 # Coloring Progress
 
-A segmented form progress row for React: one pill per section that fills field by field and turns aurora when the section is complete.
+A segmented form progress row for React: one pill per section that fills field by field and turns to the accent gradient when the section is complete.
 
 [Live demo](https://maito.dev/components/coloring-progress) · Press interaction
 
@@ -29,18 +29,16 @@ import { ColoringProgress } from "@/components/maito/coloring-progress/ColoringP
 | `sections` | Sections | `number` | `4` | 3–5 | Number of form sections, one segment each. From 3 to 5. |
 | `filled` | Filled | `number` | `40` | 0–100 % | Share of fields already filled. From 0% to 100%. |
 | `next` | Fill next | `number` | `0` | counter, +1 per press | Fill the next open field. A counter. Each increase runs the action once. |
+| `items` | — | `ColoringSection[]` | — | — | The sections: label and number of fields. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

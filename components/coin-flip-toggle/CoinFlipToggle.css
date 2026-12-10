@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-coin-flip-toggle-root{
-  --cft-bg:var(--maito-surface,#ffffff);
-  --cft-ink:var(--maito-ink,#121016);
-  --cft-line:var(--maito-line,rgba(18,16,22,.08));
-  --cft-haze:var(--maito-haze,#dccbf8);
-  --cft-accent:var(--maito-accent,#8f3df2);
-  --cft-indigo:var(--maito-indigo,#6b4cf6);
-  --cft-orchid:var(--maito-orchid,#b25cf0);
+  --cft-bg:var(--maito-bg, #ffffff);
+  --cft-ink:var(--maito-fg, #111111);
+  --cft-line:var(--maito-border, rgba(17,17,17,.1));
+  --cft-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --cft-accent:var(--maito-accent, #111111);
+  --cft-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --cft-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --cft-size:76px;--cft-t:calc(var(--cft-size) * .1);
   box-sizing:border-box;position:relative;display:grid;place-items:center;padding:28px;max-width:100%;
   color:var(--cft-ink);font:inherit;font-weight:600;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
@@ -25,7 +25,7 @@
 /* soft violet shadow: it narrows while the coin is on its edge and tightens on press */
 .maito-coin-flip-toggle-shadow{
   position:absolute;inset:0;border-radius:999px;pointer-events:none;
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-coin-flip-toggle-press{
   position:absolute;inset:0;perspective:420px;

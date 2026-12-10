@@ -1,6 +1,6 @@
 # Game Track Format Bar
 
-A text-formatting toolbar for React: round toggle buttons on a white bar, where each applied format fills with an aurora disc that springs in.
+A text-formatting toolbar for React: round toggle buttons on a bar, where each applied format fills with an accent disc that springs in.
 
 [Live demo](https://maito.dev/components/game-track-format-bar) · Press interaction
 
@@ -38,14 +38,11 @@ import { GameTrackFormatBar } from "@/components/maito/game-track-format-bar/Gam
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

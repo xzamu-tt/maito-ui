@@ -29,17 +29,16 @@ import { ChalkWitness } from "@/components/maito/chalk-witness/ChalkWitness";
 | `depth` | History | `number` | `4` | 2–6 | How many earlier versions a rub can reach. From 2 to 6. |
 | `eraser` | Lens | `number` | `56` | 32–96 | Size of the rubbing lens in pixels. From 32 to 96. |
 | `className` | — | `string` | — | — |  |
+| `history` | — | `string[]` | — | — | Versions of the line, oldest first; the last one is shown. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

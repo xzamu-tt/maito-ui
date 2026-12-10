@@ -31,17 +31,19 @@ export type GhostAddRowProps = {
   /** Number of example tasks. Changing it adds or removes example tasks; tasks you add yourself stay. */
   count?: number;
   className?: string;
+  /** Task texts used for the rows, in order. */
+  tasks?: string[];
 };
 
 type Task = { id: number; text: string; fresh: boolean };
 
-const SAMPLES = ["Review pull request", "Design onboarding", "Send invoice", "Update the README", "Plan the sprint", "Test on mobile"];
+export const DEFAULT_TASKS = ["Review pull request", "Design onboarding", "Send invoice", "Update the README", "Plan the sprint", "Test on mobile"];
 
-const initial = (count: number): Task[] =>
-  Array.from({ length: count }, (_, i) => ({ id: i + 1, text: SAMPLES[i % SAMPLES.length], fresh: false }));
+const initial = (count: number, samples: string[]): Task[] =>
+  Array.from({ length: count }, (_, i) => ({ id: i + 1, text: samples[i % samples.length], fresh: false }));
 
-export function GhostAddRow({ count = 2, className = "" }: GhostAddRowProps) {
-  const [tasks, setTasks] = useState<Task[]>(() => initial(Math.max(0, Math.round(count))));
+export function GhostAddRow({ count = 2, className = "", tasks: SAMPLES = DEFAULT_TASKS }: GhostAddRowProps) {
+  const [tasks, setTasks] = useState<Task[]>(() => initial(Math.max(0, Math.round(count)), SAMPLES));
   const [editing, setEditing] = useState(false);
   const [said, setSaid] = useState("");
   const nextId = useRef(tasks.length + 1);

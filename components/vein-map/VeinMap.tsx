@@ -11,7 +11,8 @@ type Vars = CSSProperties & Record<`--${string}`, string>;
 type Pt = { x: number; y: number };
 type Status = "done" | "avail" | "wait";
 
-const TASKS = [
+export type VeinTask = { id: string; name: string; p: string | null };
+export const DEFAULT_TASKS: VeinTask[] = [
   { id: "a", name: "Provision cluster", p: null },
   { id: "b", name: "Configure DNS", p: "a" },
   { id: "c", name: "Issue certificates", p: "b" },
@@ -24,20 +25,26 @@ const TASKS = [
   { id: "i", name: "Sign contract", p: "h" },
   { id: "j", name: "Notify vendors", p: "i" },
   { id: "l", name: "Update pricing", p: "h" },
-] as { id: string; name: string; p: string | null }[];
-const T = Object.fromEntries(TASKS.map(t => [t.id, t]));
-const kids = (id: string | null) => TASKS.filter(t => t.p === id).map(t => t.id);
-const ORDER: string[] = [];
-(function dfs(p: string | null) { kids(p).forEach(k => { ORDER.push(k); dfs(k); }); })(null);
-const HISTORY = ["a", "b", "k", "d", "e", "g", "h", "l", "c", "f", "i", "j"];
-const DEPTH = (id: string): number => (T[id].p ? 1 + DEPTH(T[id].p as string) : 1);
+];
+const DEFAULT_HISTORY = ["a", "b", "k", "d", "e", "g", "h", "l", "c", "f", "i", "j"];
+function build(tasks: VeinTask[]) {
+  const T: Record<string, VeinTask> = Object.fromEntries(tasks.map(t => [t.id, t]));
+  const kids = (id: string | null) => tasks.filter(t => t.p === id).map(t => t.id);
+  const ORDER: string[] = [];
+  (function dfs(p: string | null) { kids(p).forEach(k => { ORDER.push(k); dfs(k); }); })(null);
+  const HISTORY = tasks === DEFAULT_TASKS ? DEFAULT_HISTORY : ORDER;
+  const DEPTH = (id: string): number => (T[id].p ? 1 + DEPTH(T[id].p as string) : 1);
+  return { T, kids, ORDER, HISTORY, DEPTH };
+}
+type Model = ReturnType<typeof build>;
+const DEFAULT_MODEL = build(DEFAULT_TASKS);
 const LABEL: Record<Status, string> = { done: "done", avail: "ready", wait: "waiting" };
 
 function hash(s: string) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 1000) / 1000; }
 const bez = (b: Pt[], t: number) => { const m = 1 - t, k = [m * m * m, 3 * m * m * t, 3 * m * t * t, t * t * t]; return { x: k.reduce((s, q, i) => s + q * b[i].x, 0), y: k.reduce((s, q, i) => s + q * b[i].y, 0) }; };
 const dstr = (b: Pt[]) => `M${b[0].x.toFixed(1)} ${b[0].y.toFixed(1)}C${b.slice(1).map(p => p.x.toFixed(1) + " " + p.y.toFixed(1)).join(" ")}`;
 
-function geometry(mode: "branch" | "radial", narrow: boolean) {
+function geometry(mode: "branch" | "radial", narrow: boolean, { T, kids, ORDER }: Model) {
   const W = narrow ? 360 : 680, H = mode === "branch" ? (narrow ? 300 : 280) : narrow ? 330 : 300;
   const nLeaves = ORDER.filter(id => !kids(id).length).length;
   const pos: Record<string, { v: number; depth: number }> = {};
@@ -87,9 +94,13 @@ function geometry(mode: "branch" | "radial", narrow: boolean) {
 export interface VeinMapProps {
   layout?: "branch" | "radial";
   done?: number;
+  /** Tasks of the tree; p is the parent id, null for a top-level task. */
+  tasks?: VeinTask[];
 }
 
-export function VeinMap({ layout = "branch", done = 7 }: VeinMapProps) {
+export function VeinMap({ layout = "branch", done = 7, tasks = DEFAULT_TASKS }: VeinMapProps) {
+  const model = useMemo(() => (tasks === DEFAULT_TASKS ? DEFAULT_MODEL : build(tasks)), [tasks]);
+  const { T, kids, ORDER, HISTORY, DEPTH } = model;
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const clamp = (n: number) => Math.max(0, Math.min(ORDER.length, Math.round(n)));
   const [doneSet, setDoneSet] = useState<string[]>(() => HISTORY.slice(0, clamp(done)));
@@ -100,7 +111,7 @@ export function VeinMap({ layout = "branch", done = 7 }: VeinMapProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<string, SVGGElement | null>>({});
 
-  useEffect(() => { setDoneSet(HISTORY.slice(0, clamp(done))); setLate([]); }, [done]);
+  useEffect(() => { setDoneSet(HISTORY.slice(0, clamp(done))); setLate([]); }, [done, model]);
   useLayoutEffect(() => {
     const el = rootRef.current;
     if (!el) return;
@@ -109,7 +120,7 @@ export function VeinMap({ layout = "branch", done = 7 }: VeinMapProps) {
     return () => ro.disconnect();
   }, []);
 
-  const geo = useMemo(() => geometry(layout, narrow), [layout, narrow]);
+  const geo = useMemo(() => geometry(layout, narrow, model), [layout, narrow, model]);
   const status = (id: string): Status => {
     if (doneSet.includes(id)) return "done";
     const p = T[id].p;

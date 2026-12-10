@@ -18,10 +18,14 @@ export type SustainedNoteProps = {
   duration?: number;
   /** Called when the hold completes. */
   onConfirm?: () => void;
+  /** Pill text while waiting; defaults to the action's own words. */
+  holdLabel?: string;
+  /** Pill text once confirmed; defaults to the action's own words. */
+  doneLabel?: string;
   className?: string;
 };
 
-const ACTIONS = {
+export const ACTIONS = {
   delete: { hold: "Hold to delete", done: "Deleted", icon: "M7 2h6v2h4v2H3V4h4zM4.5 7h11l-1 11h-9z" },
   publish: { hold: "Hold to publish", done: "Published", icon: "M2 9.2 18 2l-5.5 16-3-6.3zM9.5 11.7 18 2" },
 };
@@ -32,6 +36,8 @@ export function SustainedNote({
   action = "delete",
   duration = 1.2,
   onConfirm,
+  holdLabel,
+  doneLabel,
   className,
 }: SustainedNoteProps) {
   const dur = Math.round(Math.max(0.8, Math.min(3, duration)) * 10) / 10;
@@ -39,8 +45,8 @@ export function SustainedNote({
   const [say, setSay] = useState("");
   const fill = useRef<HTMLSpanElement>(null);
   const st = useRef({ phase: "idle" as Phase, p: 0, v: 0, last: 0, raf: 0, halfSaid: false, timer: 0 });
-  const props = useRef({ dur, onConfirm, done: ACTIONS[action].done });
-  props.current = { dur, onConfirm, done: ACTIONS[action].done };
+  const props = useRef({ dur, onConfirm, done: doneLabel ?? ACTIONS[action].done });
+  props.current = { dur, onConfirm, done: doneLabel ?? ACTIONS[action].done };
 
   const go = (ph: Phase) => { st.current.phase = ph; setPhase(ph); };
   const draw = () => {
@@ -98,7 +104,7 @@ export function SustainedNote({
     return () => { window.clearTimeout(s.timer); cancelAnimationFrame(s.raf); };
   }, [action, dur]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const a = ACTIONS[action];
+  const a = { ...ACTIONS[action], hold: holdLabel ?? ACTIONS[action].hold, done: doneLabel ?? ACTIONS[action].done };
   const done = phase === "done";
   const state = phase === "holding" ? ` ${p}-held` : phase === "settle" ? ` ${p}-back` : "";
 

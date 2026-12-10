@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-wedge-slider-root {
-  --ws-bg: var(--maito-surface, #ffffff);
-  --ws-mist: var(--maito-mist, #fbfaff);
-  --ws-ink: var(--maito-ink, #121016);
-  --ws-ink-2: var(--maito-ink-2, #6e6880);
-  --ws-line: var(--maito-line, rgba(18,16,22,.08));
-  --ws-haze: var(--maito-haze, #dccbf8);
-  --ws-accent: var(--maito-accent, #8f3df2);
-  --ws-indigo: var(--maito-indigo, #6b4cf6);
-  --ws-orchid: var(--maito-orchid, #b25cf0);
+  --ws-bg: var(--maito-bg, #ffffff);
+  --ws-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --ws-ink: var(--maito-fg, #111111);
+  --ws-ink-2: var(--maito-muted, #6b6b6b);
+  --ws-line: var(--maito-border, rgba(17,17,17,.1));
+  --ws-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ws-accent: var(--maito-accent, #111111);
+  --ws-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --ws-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ws-spring: cubic-bezier(.34, 1.56, .64, 1);
   --ws-feedback: cubic-bezier(.22, 1, .36, 1);
   position: relative;
@@ -60,14 +60,14 @@
   position: absolute; left: 0; top: 0; width: 72px; height: 68px;
   pointer-events: auto; cursor: grab; outline: none; border-radius: 8px;
   transform-origin: 0 100%;
-  filter: drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 12px rgba(59,36,102,.22));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 12px color-mix(in oklch, #000 22%, transparent));
   transition: transform 440ms var(--ws-spring), filter 440ms var(--ws-feedback);
 }
 .maito-wedge-slider-thumb:hover { transform: translateY(-1px); }
 .maito-wedge-slider-active .maito-wedge-slider-thumb {
   cursor: grabbing;
   transform: scale(.97);
-  filter: drop-shadow(0 1px 1px rgba(59,36,102,.08)) drop-shadow(0 3px 5px rgba(59,36,102,.22));
+  filter: drop-shadow(0 1px 1px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 3px 5px color-mix(in oklch, #000 22%, transparent));
   transition: transform 160ms var(--ws-feedback), filter 160ms var(--ws-feedback);
 }
 .maito-wedge-slider-thumb:focus-visible { outline: 2px solid var(--ws-accent); outline-offset: 4px; }

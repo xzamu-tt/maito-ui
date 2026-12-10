@@ -1,6 +1,6 @@
 # Spotlight Handoff
 
-A React switch for shared agent and human work: one aurora light sits under whoever is in control, and you drag or tap it to hand over.
+A React switch for shared agent and human work: one accent light sits under whoever is in control, and you drag or tap it to hand over.
 
 [Live demo](https://maito.dev/components/spotlight-handoff) · Drag interaction
 
@@ -37,13 +37,11 @@ import { SpotlightHandoff } from "@/components/maito/spotlight-handoff/Spotlight
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

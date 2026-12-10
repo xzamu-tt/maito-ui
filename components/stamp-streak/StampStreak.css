@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-stamp-streak {
-  --ss-bg: var(--maito-surface, #ffffff);
-  --ss-ink-2: var(--maito-ink-2, #6e6880);
-  --ss-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --ss-haze: var(--maito-haze, #dccbf8);
-  --ss-accent: var(--maito-accent, #8f3df2);
-  --ss-indigo: var(--maito-indigo, #6b4cf6);
-  --ss-orchid: var(--maito-orchid, #b25cf0);
+  --ss-bg: var(--maito-bg, #ffffff);
+  --ss-ink-2: var(--maito-muted, #6b6b6b);
+  --ss-line: var(--maito-border, rgba(17,17,17,.1));
+  --ss-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ss-accent: var(--maito-accent, #111111);
+  --ss-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --ss-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ss-spring: cubic-bezier(.34, 1.56, .64, 1);
   --ss-feedback: cubic-bezier(.22, 1, .36, 1);
   position: relative;
@@ -32,7 +32,7 @@
 .maito-stamp-streak-today { border-color: var(--ss-ink-2); }
 .maito-stamp-streak-halo::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   opacity: 0; transition: opacity 180ms var(--ss-feedback);
 }
 .maito-stamp-streak-halo:hover { transform: translateY(-1px); }

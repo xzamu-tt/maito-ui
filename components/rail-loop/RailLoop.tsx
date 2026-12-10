@@ -48,13 +48,13 @@ export type RailLoopProps = {
   className?: string;
 };
 
-const DEFAULT_CATEGORIES: RailCategory[] = [
+export const DEFAULT_CATEGORIES: RailCategory[] = [
   { name: "Food", values: [420, 5240] },
   { name: "Home", values: [860, 10320] },
   { name: "Travel", values: [310, 4180] },
   { name: "Leisure", values: [190, 2930] },
 ];
-const DEFAULT_PERIODS: RailPeriod[] = [
+export const DEFAULT_PERIODS: RailPeriod[] = [
   { id: "month", label: "Month" },
   { id: "year", label: "Year" },
 ];

@@ -14,11 +14,15 @@ export interface ColoringProgressProps {
   filled?: number;
   /** Counter: each change fills the next open field. */
   next?: number;
+  /** The sections: label and number of fields. */
+  items?: ColoringSection[];
 }
 
 const P = "maito-coloring-progress";
 
-const SECTIONS = [
+export type ColoringSection = { label: string; fields: number };
+
+export const DEFAULT_SECTIONS: ColoringSection[] = [
   { label: "Profile", fields: 3 },
   { label: "Address", fields: 4 },
   { label: "Payment", fields: 3 },
@@ -28,8 +32,8 @@ const SECTIONS = [
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-function preset(count: number, filled: number): number[] {
-  const secs = SECTIONS.slice(0, count);
+function preset(items: ColoringSection[], count: number, filled: number): number[] {
+  const secs = items.slice(0, count);
   const total = secs.reduce((n, s) => n + s.fields, 0);
   let left = Math.round((clamp(filled, 0, 100) / 100) * total);
   return secs.map((s) => {
@@ -39,12 +43,12 @@ function preset(count: number, filled: number): number[] {
   });
 }
 
-export function ColoringProgress({ sections = 4, filled = 40, next = 0 }: ColoringProgressProps) {
+export function ColoringProgress({ sections = 4, filled = 40, next = 0, items = DEFAULT_SECTIONS }: ColoringProgressProps) {
   const count = clamp(Math.round(sections), 3, 5);
-  const secs = SECTIONS.slice(0, count);
+  const secs = items.slice(0, count);
 
-  const [counts, setCounts] = useState(() => preset(count, filled));
-  const [pops, setPops] = useState<number[]>(() => SECTIONS.map(() => 0));
+  const [counts, setCounts] = useState(() => preset(items, count, filled));
+  const [pops, setPops] = useState<number[]>(() => items.map(() => 0));
   const [wave, setWave] = useState(0);
   const [news, setNews] = useState("");
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -58,7 +62,7 @@ export function ColoringProgress({ sections = 4, filled = 40, next = 0 }: Colori
     const p = prevProps.current;
     if (p.count === count && p.filled === filled) return;
     prevProps.current = { count, filled };
-    setCounts(preset(count, filled));
+    setCounts(preset(items, count, filled));
   }, [count, filled]);
 
   /* the next open field fills itself */
@@ -67,7 +71,7 @@ export function ColoringProgress({ sections = 4, filled = 40, next = 0 }: Colori
     if (prevNext.current === next) return;
     prevNext.current = next;
     setCounts((cur) => {
-      const i = cur.findIndex((n, si) => n < SECTIONS[si].fields);
+      const i = cur.findIndex((n, si) => n < (secs[si]?.fields ?? 0));
       return i < 0 ? cur : cur.map((n, si) => (si === i ? n + 1 : n));
     });
   }, [next]);
@@ -90,7 +94,7 @@ export function ColoringProgress({ sections = 4, filled = 40, next = 0 }: Colori
 
   /* one more field; a full segment starts over */
   const press = (i: number) =>
-    setCounts((cur) => cur.map((n, si) => (si !== i ? n : n >= SECTIONS[i].fields ? 0 : n + 1)));
+    setCounts((cur) => cur.map((n, si) => (si !== i ? n : n >= secs[i].fields ? 0 : n + 1)));
 
   const onKey = (e: KeyboardEvent, i: number) => {
     const to = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? count - 1 : null;

@@ -29,17 +29,16 @@ import { TickOutline } from "@/components/maito/tick-outline/TickOutline";
 | `mode` | Style | `TickOutlineMode` | `"position"` | "position", "progress" | Mark only the current tick, or tint every tick before it. One of: position, progress. |
 | `section` | Section | `number` | `1` | 1–8 | Moves the thumb to this section, from 1 to 8. From 1 to 8. |
 | `className` | — | `string` | — | — |  |
+| `sections` | — | `OutlineSection[]` | — | — | Outline entries; level 1 to 3 sets the indent. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

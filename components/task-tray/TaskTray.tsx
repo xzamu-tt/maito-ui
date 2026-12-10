@@ -19,6 +19,8 @@ export type TaskTrayProps = {
   count?: number;
   /** Number that puts every task back to its starting progress each time it increases. */
   restart?: number;
+  /** Task names, one per ring in order; the icons stay. */
+  names?: string[];
   className?: string;
 };
 
@@ -35,11 +37,14 @@ const TASKS = [
   { name: "Backup", dur: 6800, start: 0.72, icon: "M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.7 1.2A3.5 3.5 0 0 1 17 18z" },
 ];
 const MAX = TASKS.length;
+export const DEFAULT_NAMES = TASKS.map((t) => t.name);
 const ANTICIPATE = 120; /* ms the ring pulls in before it springs to done */
 const fresh = (): Sim[] => TASKS.map((t) => ({ p: t.start, d: 0, v: 0, t: 0 }));
 const allRunning = (): Status[] => TASKS.map(() => "running");
 
-export function TaskTray({ size = "regular", count = 5, restart = 0, className }: TaskTrayProps) {
+export function TaskTray({ size = "regular", count = 5, restart = 0, names = DEFAULT_NAMES, className }: TaskTrayProps) {
+  const namesRef = useRef(names);
+  namesRef.current = names;
   const n = Math.max(0, Math.min(MAX, Math.round(count)));
   const [status, setStatus] = useState<Status[]>(allRunning);
   const [said, setSaid] = useState("");
@@ -82,7 +87,7 @@ export function TaskTray({ size = "regular", count = 5, restart = 0, className }
           next = (next ?? statusRef.current).slice();
           next[i] = st = "done";
           s.t = 0;
-          setSaid(TASKS[i].name + " done");
+          setSaid((namesRef.current[i] ?? TASKS[i].name) + " done");
         } else active = true;
       }
       /* done: counter-move first, then an underdamped spring to 1 (overshoot = follow-through) */
@@ -168,7 +173,7 @@ export function TaskTray({ size = "regular", count = 5, restart = 0, className }
             type="button"
             className={c("ring", status[i])}
             style={{ animationDelay: i * 40 + "ms" }}
-            aria-label={t.name + ", " + status[i]}
+            aria-label={(names[i] ?? t.name) + ", " + status[i]}
             onClick={() => press(i)}
           >
             <span className={c("core")} ref={(el) => { cores.current[i] = el; }}>

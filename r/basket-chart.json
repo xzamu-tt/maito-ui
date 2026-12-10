@@ -3,7 +3,7 @@
   "name": "basket-chart",
   "type": "registry:component",
   "title": "Stacked Bars",
-  "description": "A stacked bar chart for React whose picked bar dips, springs up and fills with an aurora gradient while a value pill glides to it.",
+  "description": "A stacked bar chart for React whose picked bar dips, springs up and fills with an accent gradient while a value pill glides to it.",
   "author": "Maito <https://maito.dev>",
   "registryDependencies": [
     "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
@@ -19,7 +19,7 @@
       "path": "components/basket-chart/BasketChart.css",
       "type": "registry:file",
       "target": "@components/maito/basket-chart/BasketChart.css",
-      "content": ".maito-basket-chart-root{\n  --bc-bg:var(--maito-surface,#ffffff);\n  --bc-ink:var(--maito-ink,#121016);\n  --bc-ink-2:var(--maito-ink-2,#6e6880);\n  --bc-line:var(--maito-line,rgba(18,16,22,.08));\n  --bc-haze:var(--maito-haze,#dccbf8);\n  --bc-accent:var(--maito-accent,#8f3df2);\n  --bc-indigo:var(--maito-indigo,#6b4cf6);\n  --bc-orchid:var(--maito-orchid,#b25cf0);\n  --bc-spring:cubic-bezier(.34,1.56,.64,1);\n  --bc-feedback:cubic-bezier(.22,1,.36,1);\n  position:relative;box-sizing:border-box;width:min(360px,100%);max-width:100%;color:var(--bc-ink);\n  font:inherit;font-weight:500;font-size:13px;line-height:1;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;\n  -webkit-font-smoothing:antialiased;\n}\n.maito-basket-chart-chart{position:relative;border-radius:16px;outline:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}\n.maito-basket-chart-chart:focus-visible{outline:2px solid var(--bc-accent);outline-offset:4px}\n.maito-basket-chart-chart svg{display:block;width:100%;height:auto;overflow:visible}\n.maito-basket-chart-base{stroke:var(--bc-line);stroke-width:1}\n\n/* columns slide to their slot; slabs rise and fall from where they are */\n.maito-basket-chart-col{transition:transform 700ms ease-in-out}\n.maito-basket-chart-slab{transition:transform 480ms var(--bc-spring)}\n.maito-basket-chart-top{fill:var(--bc-haze);fill-opacity:.5}\n.maito-basket-chart-mid{fill:var(--bc-haze)}\n.maito-basket-chart-low{fill:var(--bc-ink-2);fill-opacity:.42}\n\n/* signature: the picked bar dips, springs up and turns aurora; it springs back on release */\n.maito-basket-chart-bar{transition:transform 420ms var(--bc-spring)}\n.maito-basket-chart-lift{transform:translateY(-4px);transition:transform 460ms cubic-bezier(.5,-.6,.3,1.7)}\n.maito-basket-chart-aurora{opacity:0;transition:transform 480ms var(--bc-spring),opacity 180ms var(--bc-feedback)}\n.maito-basket-chart-inner{transition:opacity 180ms var(--bc-feedback)}\n.maito-basket-chart-lift .maito-basket-chart-aurora{opacity:1}\n.maito-basket-chart-lift .maito-basket-chart-inner{opacity:.3}\n.maito-basket-chart-stop-0{stop-color:var(--bc-bg)}\n.maito-basket-chart-stop-1{stop-color:var(--bc-haze)}\n.maito-basket-chart-stop-2{stop-color:var(--bc-orchid)}\n.maito-basket-chart-stop-3{stop-color:var(--bc-indigo)}\n\n.maito-basket-chart-tip{position:absolute;z-index:1;left:0;top:0;display:flex;gap:6px;align-items:center;pointer-events:none;white-space:nowrap;\n  height:28px;padding:0 11px;border-radius:999px;background:var(--bc-bg);color:var(--bc-ink-2);\n  box-shadow:0 0 0 1px var(--bc-line),0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);\n  opacity:0;transition:transform 200ms var(--bc-feedback),opacity 140ms var(--bc-feedback)}\n.maito-basket-chart-on{opacity:1}\n.maito-basket-chart-num{color:var(--bc-ink);font-weight:600;min-width:2ch;text-align:right}\n.maito-basket-chart-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-basket-chart-col,.maito-basket-chart-slab,.maito-basket-chart-bar,.maito-basket-chart-lift,.maito-basket-chart-aurora,.maito-basket-chart-inner,.maito-basket-chart-tip{transition:none}\n}\n"
+      "content": ".maito-basket-chart-root{\n  --bc-bg:var(--maito-bg, #ffffff);\n  --bc-ink:var(--maito-fg, #111111);\n  --bc-ink-2:var(--maito-muted, #6b6b6b);\n  --bc-line:var(--maito-border, rgba(17,17,17,.1));\n  --bc-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --bc-accent:var(--maito-accent, #111111);\n  --bc-indigo:var(--maito-accent-2, var(--maito-accent, #111111));\n  --bc-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  --bc-spring:cubic-bezier(.34,1.56,.64,1);\n  --bc-feedback:cubic-bezier(.22,1,.36,1);\n  position:relative;box-sizing:border-box;width:min(360px,100%);max-width:100%;color:var(--bc-ink);\n  font:inherit;font-weight:500;font-size:13px;line-height:1;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;\n  -webkit-font-smoothing:antialiased;\n}\n.maito-basket-chart-chart{position:relative;border-radius:16px;outline:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}\n.maito-basket-chart-chart:focus-visible{outline:2px solid var(--bc-accent);outline-offset:4px}\n.maito-basket-chart-chart svg{display:block;width:100%;height:auto;overflow:visible}\n.maito-basket-chart-base{stroke:var(--bc-line);stroke-width:1}\n\n/* columns slide to their slot; slabs rise and fall from where they are */\n.maito-basket-chart-col{transition:transform 700ms ease-in-out}\n.maito-basket-chart-slab{transition:transform 480ms var(--bc-spring)}\n.maito-basket-chart-top{fill:var(--bc-haze);fill-opacity:.5}\n.maito-basket-chart-mid{fill:var(--bc-haze)}\n.maito-basket-chart-low{fill:var(--bc-ink-2);fill-opacity:.42}\n\n/* signature: the picked bar dips, springs up and turns aurora; it springs back on release */\n.maito-basket-chart-bar{transition:transform 420ms var(--bc-spring)}\n.maito-basket-chart-lift{transform:translateY(-4px);transition:transform 460ms cubic-bezier(.5,-.6,.3,1.7)}\n.maito-basket-chart-aurora{opacity:0;transition:transform 480ms var(--bc-spring),opacity 180ms var(--bc-feedback)}\n.maito-basket-chart-inner{transition:opacity 180ms var(--bc-feedback)}\n.maito-basket-chart-lift .maito-basket-chart-aurora{opacity:1}\n.maito-basket-chart-lift .maito-basket-chart-inner{opacity:.3}\n.maito-basket-chart-stop-0{stop-color:var(--bc-bg)}\n.maito-basket-chart-stop-1{stop-color:var(--bc-haze)}\n.maito-basket-chart-stop-2{stop-color:var(--bc-orchid)}\n.maito-basket-chart-stop-3{stop-color:var(--bc-indigo)}\n\n.maito-basket-chart-tip{position:absolute;z-index:1;left:0;top:0;display:flex;gap:6px;align-items:center;pointer-events:none;white-space:nowrap;\n  height:28px;padding:0 11px;border-radius:999px;background:var(--bc-bg);color:var(--bc-ink-2);\n  box-shadow:0 0 0 1px var(--bc-line),0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);\n  opacity:0;transition:transform 200ms var(--bc-feedback),opacity 140ms var(--bc-feedback)}\n.maito-basket-chart-on{opacity:1}\n.maito-basket-chart-num{color:var(--bc-ink);font-weight:600;min-width:2ch;text-align:right}\n.maito-basket-chart-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-basket-chart-col,.maito-basket-chart-slab,.maito-basket-chart-bar,.maito-basket-chart-lift,.maito-basket-chart-aurora,.maito-basket-chart-inner,.maito-basket-chart-tip{transition:none}\n}\n"
     }
   ],
   "categories": [
@@ -32,12 +32,12 @@
   "docs": "Live: https://maito.dev/components/basket-chart\n\n```tsx\nimport { BasketChart } from \"@/components/maito/basket-chart/BasketChart\";\n\n<BasketChart />\n```\n\nProps:\n\n- `period` (`BasketPeriod`): Daily bars for a week or weekly bars for a month. One of: week, month.\n- `extra` (`number`): Orders added to the latest bar, one at a time to its smallest segment. From 0 to 12.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `data` (`BasketData`):\n- `series` (`BasketSeries[]`):\n",
   "meta": {
     "url": "https://maito.dev/components/basket-chart",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/basket-chart.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/basket-chart.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "hover",
-    "changes": "Reduced to the stacked bars alone, in the light purple base style, with a dip-and-spring aurora pick as the signature motion.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "BasketChart",
       "files": [
@@ -54,13 +54,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

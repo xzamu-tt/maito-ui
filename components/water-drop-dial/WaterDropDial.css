@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-water-drop-dial-root{
-  --wdd-bg:var(--maito-surface,#ffffff);
-  --wdd-ink:var(--maito-ink,#121016);
-  --wdd-ink-2:var(--maito-ink-2,#6e6880);
-  --wdd-line:var(--maito-line,rgba(18,16,22,.08));
-  --wdd-haze:var(--maito-haze,#dccbf8);
-  --wdd-accent:var(--maito-accent,#8f3df2);
-  --wdd-indigo:var(--maito-indigo,#6b4cf6);
-  --wdd-orchid:var(--maito-orchid,#b25cf0);
+  --wdd-bg:var(--maito-bg, #ffffff);
+  --wdd-ink:var(--maito-fg, #111111);
+  --wdd-ink-2:var(--maito-muted, #6b6b6b);
+  --wdd-line:var(--maito-border, rgba(17,17,17,.1));
+  --wdd-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --wdd-accent:var(--maito-accent, #111111);
+  --wdd-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --wdd-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --wdd-fs:64px;
   position:relative;box-sizing:border-box;width:100%;max-width:520px;margin:0 auto;height:calc(var(--wdd-fs) * 3.2);overflow:hidden;
   border-radius:16px;color:var(--wdd-ink);font-family:inherit;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
@@ -26,8 +26,8 @@
 .maito-water-drop-dial-dragging .maito-water-drop-dial-lift,
 .maito-water-drop-dial-root.maito-water-drop-dial-dragging:hover .maito-water-drop-dial-lift{transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1)}
 .maito-water-drop-dial-drop{position:relative;width:100%;height:100%;border-radius:52% 48% 56% 44% / 46% 54% 46% 54%;
-  background:var(--wdd-bg);box-shadow:0 0 0 1px var(--wdd-line),0 1px 2px rgba(59,36,102,.08)}
-.maito-water-drop-dial-drop::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  background:var(--wdd-bg);box-shadow:0 0 0 1px var(--wdd-line),0 1px 2px color-mix(in oklch, #000 8%, transparent)}
+.maito-water-drop-dial-drop::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:opacity 440ms cubic-bezier(.34,1.56,.64,1)}
 .maito-water-drop-dial-dragging .maito-water-drop-dial-drop::before{opacity:.35;transition:opacity 140ms cubic-bezier(.22,1,.36,1)}
 

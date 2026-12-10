@@ -9,12 +9,14 @@ import "../../tokens.css";
 
 const p = "maito-index-rearranger-";
 const C = Math.sqrt(3) / 2, PITCH = 66, A = 20, W = C * A, H = A / 2, HMAX = 28, HMIN = 8;
-const TASKS = ["Logo", "Pricing", "Onboarding", "Bug triage", "Release notes", "Billing", "Search", "Dark mode", "Invoices", "Analytics", "Mobile nav", "Emails", "Permissions", "API docs", "Caching", "Webhooks"];
+/* simulated data: one label per slot, 16 covers the 4 × 4 grid */
+export const DEFAULT_TASKS = ["Logo", "Pricing", "Onboarding", "Bug triage", "Release notes", "Billing", "Search", "Dark mode", "Invoices", "Analytics", "Mobile nav", "Emails", "Permissions", "API docs", "Caching", "Webhooks"];
 const FEEDBACK = "cubic-bezier(.22,1,.36,1)";
 
 type Engine = { shuffle: () => void; destroy: () => void };
 type Flight = { el: HTMLDivElement; x: number; y: number; vx: number; vy: number };
 
+const esc = (t: string) => t.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
 const PTS = (arr: number[][]) => arr.map((q) => q.join(",")).join(" ");
 const prism = (grad: string) =>
   `<g transform="translate(28 42)">` +
@@ -25,7 +27,8 @@ const prism = (grad: string) =>
   `<g class="${p}top"><polygon class="${p}tf" points="${PTS([[0, -H], [W, 0], [0, H], [-W, 0]])}"/>` +
   `<g transform="matrix(${C},.5,${-C},.5,0,0)"><text class="${p}dig ${p}out"></text><text class="${p}dig ${p}in"></text></g></g></g>`;
 
-function createGrid(root: HTMLElement, n: number, uid: string): Engine {
+function createGrid(root: HTMLElement, n: number, uid: string, tasks: string[]): Engine {
+  const name = (id: number) => tasks[id] ?? DEFAULT_TASKS[id] ?? "";
   const q = <T extends Element>(r: string) => root.querySelector(`[data-r="${r}"]`) as T;
   const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const grid = q<HTMLDivElement>("grid"), live = q<HTMLElement>("live");
@@ -64,7 +67,7 @@ function createGrid(root: HTMLElement, n: number, uid: string): Engine {
     el = document.createElement("div");
     el.className = `${p}item`; el.id = `${uid}-${id}`;
     el.setAttribute("role", "gridcell"); el.tabIndex = -1;
-    el.innerHTML = `<div class="${p}lift"><svg viewBox="0 0 56 52" aria-hidden="true">${prism(`${uid}-g`)}</svg><div class="${p}lbl">${TASKS[id]}</div></div>`;
+    el.innerHTML = `<div class="${p}lift"><svg viewBox="0 0 56 52" aria-hidden="true">${prism(`${uid}-g`)}</svg><div class="${p}lbl">${esc(name(id))}</div></div>`;
     el.dataset.id = String(id);
     wire(el);
     grid.appendChild(el); els.set(id, el);
@@ -96,7 +99,7 @@ function createGrid(root: HTMLElement, n: number, uid: string): Engine {
       if (drag?.id !== id && !flights.has(id)) el.style.transform = `translate(${x}px,${y}px)`;
       el.style.setProperty("--ir-hp", heightOf(i).toFixed(2));
       roll(el, String(i + 1), delay);
-      el.setAttribute("aria-label", `${TASKS[id]}, priority ${i + 1}`);
+      el.setAttribute("aria-label", `${name(id)}, priority ${i + 1}`);
       if (hop && moved && !reduce) { el.classList.remove(`${p}jump`); void el.offsetWidth; el.classList.add(`${p}jump`); }
     });
     rows.forEach((r, ri) => r.setAttribute("aria-owns", order.slice(ri * n, ri * n + n).map((x) => `${uid}-${x}`).join(" ")));
@@ -161,7 +164,7 @@ function createGrid(root: HTMLElement, n: number, uid: string): Engine {
         if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
       }
       const to = order.indexOf(d.id);
-      if (to !== d.from) say(`${TASKS[d.id]}: priority ${d.from + 1} to ${to + 1}`);
+      if (to !== d.from) say(`${name(d.id)}: priority ${d.from + 1} to ${to + 1}`);
     };
     el.addEventListener("pointerup", end);
     el.addEventListener("pointercancel", end);
@@ -171,8 +174,8 @@ function createGrid(root: HTMLElement, n: number, uid: string): Engine {
   function drop(commit: boolean, refocus = true) {
     const l = lifted!; lifted = null;
     l.el.classList.remove(`${p}held`);
-    if (!commit) { move(l.id, l.from); say(`${TASKS[l.id]}: back to priority ${l.from + 1}`); }
-    else { const to = order.indexOf(l.id); say(to === l.from ? `${TASKS[l.id]}: priority ${to + 1}` : `${TASKS[l.id]}: priority ${l.from + 1} to ${to + 1}`); }
+    if (!commit) { move(l.id, l.from); say(`${name(l.id)}: back to priority ${l.from + 1}`); }
+    else { const to = order.indexOf(l.id); say(to === l.from ? `${name(l.id)}: priority ${to + 1}` : `${name(l.id)}: priority ${l.from + 1} to ${to + 1}`); }
     focusIdx = order.indexOf(l.id); syncTabs();
     if (refocus) l.el.focus();
   }
@@ -185,12 +188,12 @@ function createGrid(root: HTMLElement, n: number, uid: string): Engine {
     if (step !== undefined || e.key === "Home" || e.key === "End") {
       e.preventDefault();
       if (j < 0 || j >= count || j === i) return;
-      if (lifted) { move(id, j); focusIdx = j; syncTabs(); say(`${TASKS[id]}: priority ${j + 1}`); }
+      if (lifted) { move(id, j); focusIdx = j; syncTabs(); say(`${name(id)}: priority ${j + 1}`); }
       else { focusIdx = j; syncTabs(); els.get(order[j])?.focus(); }
     } else if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       if (lifted) drop(true);
-      else { lifted = { id, el, from: i }; el.classList.add(`${p}held`); say(`${TASKS[id]} lifted, priority ${i + 1}`); }
+      else { lifted = { id, el, from: i }; el.classList.add(`${p}held`); say(`${name(id)} lifted, priority ${i + 1}`); }
     } else if (e.key === "Escape" && lifted) {
       e.preventDefault(); drop(false);
     }
@@ -214,20 +217,25 @@ export type IndexRearrangerProps = {
   size?: "3x3" | "4x4";
   /** Raise by one to shuffle the blocks. */
   shuffle?: number;
+  /** Block labels in starting order; 9 for 3 × 3, 16 for 4 × 4. */
+  tasks?: string[];
   className?: string;
 };
 
-export function IndexRearranger({ size = "3x3", shuffle = 0, className }: IndexRearrangerProps) {
+export function IndexRearranger({ size = "3x3", shuffle = 0, tasks = DEFAULT_TASKS, className }: IndexRearrangerProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const api = useRef<Engine | null>(null);
   const uid = `${p}${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const n = size === "4x4" ? 4 : 3;
+  const tasksRef = useRef(tasks);
+  tasksRef.current = tasks;
+  const tasksKey = tasks.join("\n");
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
-    api.current = createGrid(el, n, uid);
+    api.current = createGrid(el, n, uid, tasksRef.current);
     return () => { api.current?.destroy(); api.current = null; };
-  }, [n, uid]);
+  }, [n, uid, tasksKey]);
   const seen = useRef(shuffle);
   useEffect(() => {
     if (shuffle > seen.current) api.current?.shuffle();

@@ -28,17 +28,16 @@ import { TileAvatar } from "@/components/maito/tile-avatar/TileAvatar";
 |---|---|---|---|---|---|
 | `shape` | Shape | `"square" \| "column"` | `"square"` | "square", "column" | Square of three rows or a column of five. One of: square, column. |
 | `selected` | Name | `number` | `0` | 0–7 | Index of the shown name, starting at 0. From 0 to 7. |
-| `color` | Ink | `string` | `"#121016"` | #rrggbb | Ink color of the tiles. A hex color. |
+| `color` | Ink | `string` | `"#111111"` | #rrggbb | Ink color of the tiles. A hex color. |
+| `people` | — | `string[]` | — | — | Names to cycle through; each name draws its own tile pattern. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

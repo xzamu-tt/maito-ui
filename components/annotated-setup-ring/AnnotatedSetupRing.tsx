@@ -40,7 +40,7 @@ export type AnnotatedSetupRingProps = {
   style?: CSSProperties;
 };
 
-const DEFAULT_STEPS: SetupStep[] = [
+export const DEFAULT_STEPS: SetupStep[] = [
   { id: "profile", label: "Add your photo", done: true },
   { id: "workspace", label: "Name the workspace", done: true },
   { id: "import", label: "Import contacts", done: true },

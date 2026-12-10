@@ -27,7 +27,7 @@ import { GazeCitations } from "@/components/maito/gaze-citations/GazeCitations";
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
 | `number` | Number | `number` | `1` | 1–9 | Citation number shown in the pupil. From 1 to 9. |
-| `selected` | Selected | `boolean` | `false` | true / false | Fills the pupil with the aurora. True or false. |
+| `selected` | Selected | `boolean` | `false` | true / false | Fills the pupil with the accent gradient. True or false. |
 | `size` | Size | `"compact" \| "regular"` | `"regular"` | "regular", "compact" | Regular or compact eye. One of: regular, compact. |
 | `verify` | Verify again | `number` | `0` | counter, +1 per press | Closes the eye and opens it again. A counter. Each increase runs the action once. |
 | `ariaLabel` | — | `string` | `"Source"` | — |  |
@@ -38,13 +38,10 @@ import { GazeCitations } from "@/components/maito/gaze-citations/GazeCitations";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

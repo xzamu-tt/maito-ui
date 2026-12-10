@@ -26,7 +26,7 @@ export interface LightDriftInboxProps {
   className?: string;
 }
 
-const DEFAULT_ITEMS: InboxItem[] = [
+export const DEFAULT_ITEMS: InboxItem[] = [
   { title: "Invoice due", meta: "Fri" },
   { title: "Build failed", meta: "main" },
   { title: "New comment", meta: "2" },

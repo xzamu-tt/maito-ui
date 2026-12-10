@@ -15,15 +15,30 @@ export type JargonTipVariant = "full" | "compact";
 export type JargonTipProps = {
   /** Full tip with an example, or a compact tip with the definition only. */
   variant?: JargonTipVariant;
+  /** The word in the text that opens the tip. */
+  term?: string;
+  /** Full name of the term, first line of the tip. */
+  name?: string;
+  /** Plain definition. */
+  definition?: string;
+  /** Worked example, shown in the full variant. */
+  example?: string;
   className?: string;
 };
 
-const TERM = "APR";
-const NAME = "Annual percentage rate";
-const SIMPLE = "What the loan costs you in a year, with interest and fees included.";
-const EXAMPLE = "At 12% you pay $1,200 a year for every $10,000.";
+export const DEFAULT_TERM = "APR";
+export const DEFAULT_NAME = "Annual percentage rate";
+export const DEFAULT_DEFINITION = "What the loan costs you in a year, with interest and fees included.";
+export const DEFAULT_EXAMPLE = "At 12% you pay $1,200 a year for every $10,000.";
 
-export function JargonTip({ variant = "full", className }: JargonTipProps) {
+export function JargonTip({
+  variant = "full",
+  term: TERM = DEFAULT_TERM,
+  name: NAME = DEFAULT_NAME,
+  definition: SIMPLE = DEFAULT_DEFINITION,
+  example: EXAMPLE = DEFAULT_EXAMPLE,
+  className,
+}: JargonTipProps) {
   const uid = "maito-jargon-tip-" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const [open, setOpen] = useState(false);
   const [pinned, setPinned] = useState(false);

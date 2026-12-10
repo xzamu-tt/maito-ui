@@ -9,7 +9,7 @@ import "../../tokens.css";
 
 const P = "maito-setup-checklist-";
 const BARS = 10;
-const TASKS = ["Create profile", "Invite team", "Connect calendar", "Import data", "Publish page"];
+export const DEFAULT_TASKS = ["Create profile", "Invite team", "Connect calendar", "Import data", "Publish page"];
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -20,9 +20,12 @@ export type SetupChecklistProps = {
   next?: number;
   /** Raise by one to uncheck the last checked step. */
   undo?: number;
+  /** One name per setup step. */
+  tasks?: string[];
 };
 
-export function SetupChecklist({ done = 2, next = 0, undo = 0 }: SetupChecklistProps) {
+export function SetupChecklist({ done = 2, next = 0, undo = 0, tasks = DEFAULT_TASKS }: SetupChecklistProps) {
+  const TASKS = tasks;
   const n = TASKS.length;
   const start = Math.max(0, Math.min(n, done));
   /* order[i] > 0 means done; a larger number means done later */

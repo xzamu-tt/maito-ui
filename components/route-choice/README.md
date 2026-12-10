@@ -28,17 +28,16 @@ import { RouteChoice } from "@/components/maito/route-choice/RouteChoice";
 |---|---|---|---|---|---|
 | `orient` | Direction | `"wide" \| "tall"` | `"wide"` | "wide", "tall" | Routes run across or down. One of: wide, tall. |
 | `selected` | Selected | `number` | `0` | 0–2 | Index of the chosen route, starting at 0. From 0 to 2. |
+| `routes` | — | `RouteChoiceRoutes` | — | — | The three routes. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

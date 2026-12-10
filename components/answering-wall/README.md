@@ -1,6 +1,6 @@
 # Answering Wall
 
-A search field for React over a wall of tiles: misses shrink back, and the picked tile dips, springs out with an aurora ring and sends a wave across the wall.
+A search field for React over a wall of tiles: misses shrink back, and the picked tile dips, springs out with an accent ring and sends a wave across the wall.
 
 [Live demo](https://maito.dev/components/answering-wall) · Press interaction
 
@@ -34,14 +34,11 @@ import { AnsweringWall } from "@/components/maito/answering-wall/AnsweringWall";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

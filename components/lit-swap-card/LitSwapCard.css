@@ -2,19 +2,19 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-lit-swap-card{
-  --lsc-bg:var(--maito-surface,#ffffff);
-  --lsc-mist:var(--maito-mist,#fbfaff);
-  --lsc-ink:var(--maito-ink,#121016);
-  --lsc-ink-2:var(--maito-ink-2,#6e6880);
-  --lsc-line:var(--maito-line,rgba(18,16,22,.08));
-  --lsc-haze:var(--maito-haze,#dccbf8);
-  --lsc-accent:var(--maito-accent,#8f3df2);
-  --lsc-indigo:var(--maito-indigo,#6b4cf6);
-  --lsc-orchid:var(--maito-orchid,#b25cf0);
+  --lsc-bg:var(--maito-bg, #ffffff);
+  --lsc-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --lsc-ink:var(--maito-fg, #111111);
+  --lsc-ink-2:var(--maito-muted, #6b6b6b);
+  --lsc-line:var(--maito-border, rgba(17,17,17,.1));
+  --lsc-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --lsc-accent:var(--maito-accent, #111111);
+  --lsc-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --lsc-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --lsc-row:80px;
   position:relative;box-sizing:border-box;width:340px;max-width:100%;
   border:1px solid var(--lsc-line);border-radius:16px;background:var(--lsc-bg);color:var(--lsc-ink);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-family:inherit;font-weight:500;letter-spacing:-.01em;
   -webkit-font-smoothing:antialiased;
 }
@@ -64,14 +64,14 @@
 .maito-lit-swap-card-flip{
   display:grid;place-items:center;padding:0;margin:0;cursor:pointer;
   border:1px solid var(--lsc-line);background:var(--lsc-bg);color:var(--lsc-ink);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 6px 14px -6px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 6px 14px -6px color-mix(in oklch, #000 22%, transparent);
   transition:transform 380ms cubic-bezier(.34,1.56,.64,1);
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;
 }
 .maito-lit-swap-card-flip:hover{transform:translateY(-1px)}
 .maito-lit-swap-card-flip:active{
   transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1);
-  box-shadow:0 1px 2px rgba(59,36,102,.12);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 12%, transparent);
 }
 .maito-lit-swap-card-flip:focus-visible{outline:2px solid var(--lsc-accent);outline-offset:3px}
 .maito-lit-swap-card-icon{display:block;transform:rotate(calc(var(--p) * 180deg))}

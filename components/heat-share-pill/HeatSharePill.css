@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-heat-share-pill {
-  --hsp-bg: var(--maito-surface, #ffffff);
-  --hsp-ink: var(--maito-ink, #121016);
-  --hsp-ink-2: var(--maito-ink-2, #6e6880);
-  --hsp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --hsp-haze: var(--maito-haze, #dccbf8);
-  --hsp-accent: var(--maito-accent, #8f3df2);
-  --hsp-indigo: var(--maito-indigo, #6b4cf6);
-  --hsp-orchid: var(--maito-orchid, #b25cf0);
+  --hsp-bg: var(--maito-bg, #ffffff);
+  --hsp-ink: var(--maito-fg, #111111);
+  --hsp-ink-2: var(--maito-muted, #6b6b6b);
+  --hsp-line: var(--maito-border, rgba(17,17,17,.1));
+  --hsp-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --hsp-accent: var(--maito-accent, #111111);
+  --hsp-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --hsp-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --hsp-aurora: linear-gradient(135deg, var(--hsp-bg) -10%, var(--hsp-haze) 14%, var(--hsp-orchid) 52%, var(--hsp-indigo) 100%);
   --hsp-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --hsp-snap: cubic-bezier(0.22, 1, 0.36, 1);
@@ -48,7 +48,7 @@
   letter-spacing: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 420ms var(--hsp-spring), box-shadow 420ms var(--hsp-snap);
 }
 .maito-heat-share-pill-button:hover {
@@ -56,7 +56,7 @@
 }
 .maito-heat-share-pill-button:active {
   transform: scale(0.97);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 3px 8px -4px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
   transition-duration: 140ms;
   transition-timing-function: var(--hsp-snap);
 }

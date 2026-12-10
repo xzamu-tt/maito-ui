@@ -1,6 +1,6 @@
 # Folio Effort
 
-An effort slider for React with six columns that rise and fill with a purple gradient, one after another.
+An effort slider for React with six columns that rise and fill with an accent gradient, one after another.
 
 [Live demo](https://maito.dev/components/folio-prompt) · Drag interaction
 
@@ -28,19 +28,17 @@ import { FolioPrompt } from "@/components/maito/folio-prompt/FolioPrompt";
 |---|---|---|---|---|---|
 | `effort` | Effort | `number` | `3` | 1–6 | How many columns are lit, from fast to deep. From 1 to 6. |
 | `className` | — | `string` | `""` | — |  |
+| `levelNames` | — | `string[]` | — | — | Name shown for each of the six levels. |
 | `onEffortChange` | — | `(effort: number) => void` | — | — |  |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

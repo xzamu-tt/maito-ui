@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-ink-seal-confirm {
-  --isc-bg: var(--maito-surface, #ffffff);
-  --isc-ink: var(--maito-ink, #121016);
-  --isc-ink-2: var(--maito-ink-2, #6e6880);
-  --isc-line: var(--maito-line, rgba(18,16,22,.08));
-  --isc-haze: var(--maito-haze, #dccbf8);
-  --isc-accent: var(--maito-accent, #8f3df2);
-  --isc-indigo: var(--maito-indigo, #6b4cf6);
-  --isc-orchid: var(--maito-orchid, #b25cf0);
+  --isc-bg: var(--maito-bg, #ffffff);
+  --isc-ink: var(--maito-fg, #111111);
+  --isc-ink-2: var(--maito-muted, #6b6b6b);
+  --isc-line: var(--maito-border, rgba(17,17,17,.1));
+  --isc-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --isc-accent: var(--maito-accent, #111111);
+  --isc-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --isc-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --isc-p: 0;
   position: relative;
   display: inline-flex;
@@ -40,7 +40,7 @@
   height: 88px;
   border-radius: 999px;
   background: var(--isc-bg);
-  box-shadow: 0 0 0 1px var(--isc-line), 0 1px 2px rgba(59,36,102,.08);
+  box-shadow: 0 0 0 1px var(--isc-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transition: transform 380ms cubic-bezier(.34,1.56,.64,1);
 }
 /* the wide shadow lives on its own layer so the press can tighten it with opacity */
@@ -49,7 +49,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: opacity 160ms cubic-bezier(.22,1,.36,1);
 }
 .maito-ink-seal-confirm-button:hover .maito-ink-seal-confirm-seal { transform: translateY(-1px); }

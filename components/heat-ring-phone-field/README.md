@@ -1,6 +1,6 @@
 # Heat Ring Phone Field
 
-A phone input for React framed by a ring of dots that fills as you type and sweeps to an aurora when the number is complete.
+A phone input for React framed by a ring of dots that fills as you type and sweeps to the accent gradient when the number is complete.
 
 [Live demo](https://maito.dev/components/heat-ring-phone-field) · Press interaction
 
@@ -40,12 +40,10 @@ import { HeatRingPhoneField } from "@/components/maito/heat-ring-phone-field/Hea
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

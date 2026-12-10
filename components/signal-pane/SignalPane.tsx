@@ -20,7 +20,7 @@ export interface SignalPaneProps {
   ping?: number;
 }
 
-const NAMES = ["API", "Payments", "Search", "Auth", "Storage", "Email", "CDN", "Queue", "Database", "Webhooks", "Billing", "Analytics"];
+export const NAMES = ["API", "Payments", "Search", "Auth", "Storage", "Email", "CDN", "Queue", "Database", "Webhooks", "Billing", "Analytics"];
 const WORD: Record<SignalStatus, string> = { up: "Up", slow: "Slow", down: "Down" };
 const RANK: Record<SignalStatus, number> = { down: 0, slow: 1, up: 2 };
 /** How close a light sits: 0 is far and soft, 1 is right at the front. */

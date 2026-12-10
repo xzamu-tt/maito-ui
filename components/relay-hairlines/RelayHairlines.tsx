@@ -42,7 +42,7 @@ export type RelayHairlinesProps = {
   style?: CSSProperties;
 };
 
-const DEMO_LANES: RelayLane[] = [{ name: "Scout" }, { name: "Quill" }, { name: "Lens" }, { name: "Ada" }];
+export const DEMO_LANES: RelayLane[] = [{ name: "Scout" }, { name: "Quill" }, { name: "Lens" }, { name: "Ada" }];
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const STIFF = 190;

@@ -29,16 +29,15 @@ import { SectionRail } from "@/components/maito/section-rail/SectionRail";
 | `mode` | Sections | `SectionRailMode` | `"read"` | "read", "watch" | Section set of a reading guide or of a video workshop. One of: read, watch. |
 | `position` | Minutes done | `number` | `7` | 0–17 | Moves the thumb to this minute; it springs there. From 0 to 17. |
 | `className` | — | `string` | — | — |  |
+| `sets` | — | `Record<SectionRailMode, SectionRailSection[]>` | — | — | The sections behind each mode, as [name, minutes] pairs. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

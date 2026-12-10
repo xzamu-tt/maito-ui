@@ -30,17 +30,16 @@ import { LuckyPick } from "@/components/maito/lucky-pick/LuckyPick";
 | `tokens` | Tokens | `number` | `12` | 3–24 | How many tokens are on the board. From 3 to 24. |
 | `pick` | Pick | `number` | `0` | counter, +1 per press | Run one random draw. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `names` | — | `string[]` | — | — | Names on the tokens; the first `tokens` are shown. |
 | `onPick` | — | `(names: string[]) => void` | — | — | Called with the names that were picked. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

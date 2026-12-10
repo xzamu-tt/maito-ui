@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-blink-copy-field{
-  --bcf-bg:var(--maito-surface,#ffffff);
-  --bcf-mist:var(--maito-mist,#fbfaff);
-  --bcf-ink:var(--maito-ink,#121016);
-  --bcf-line:var(--maito-line,rgba(18,16,22,.08));
-  --bcf-haze:var(--maito-haze,#dccbf8);
-  --bcf-accent:var(--maito-accent,#8f3df2);
-  --bcf-indigo:var(--maito-indigo,#6b4cf6);
-  --bcf-orchid:var(--maito-orchid,#b25cf0);
+  --bcf-bg:var(--maito-bg, #ffffff);
+  --bcf-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --bcf-ink:var(--maito-fg, #111111);
+  --bcf-line:var(--maito-border, rgba(17,17,17,.1));
+  --bcf-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --bcf-accent:var(--maito-accent, #111111);
+  --bcf-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --bcf-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --bcf-spring:cubic-bezier(.34,1.56,.64,1);
   --bcf-feedback:cubic-bezier(.22,1,.36,1);
   /* geometry: eye hole and pupil */
@@ -17,7 +17,7 @@
   position:relative;box-sizing:border-box;display:flex;align-items:center;
   width:100%;max-width:360px;height:48px;padding:0 8px 0 0;
   border:1px solid var(--bcf-line);border-radius:999px;background:var(--bcf-bg);color:var(--bcf-ink);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-family:inherit;font-weight:500;font-size:14px;letter-spacing:-.01em;
   -webkit-font-smoothing:antialiased;
 }

@@ -3,7 +3,7 @@
   "name": "hatch-loader",
   "type": "registry:component",
   "title": "Hatch Loader",
-  "description": "A three-step progress loader for React that fills one plate with three crossing hatching passes and turns them aurora when the task is done.",
+  "description": "A three-step progress loader for React that fills one plate with three crossing hatching passes and turns them to the accent gradient when the task is done.",
   "author": "Maito <https://maito.dev>",
   "registryDependencies": [
     "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
@@ -19,7 +19,7 @@
       "path": "components/hatch-loader/HatchLoader.css",
       "type": "registry:file",
       "target": "@components/maito/hatch-loader/HatchLoader.css",
-      "content": ".maito-hatch-loader {\n  --hl-bg: var(--maito-surface, #ffffff);\n  --hl-ink: var(--maito-ink, #121016);\n  --hl-line: var(--maito-line, rgba(18,16,22,.08));\n  --hl-haze: var(--maito-haze, #dccbf8);\n  --hl-accent: var(--maito-accent, #8f3df2);\n  --hl-indigo: var(--maito-indigo, #6b4cf6);\n  --hl-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  box-sizing: border-box;\n  width: min(100%, 280px);\n  aspect-ratio: 8 / 5;\n  margin: 0 auto;\n  border: 1px solid var(--hl-line);\n  border-radius: 16px;\n  background: var(--hl-bg);\n  box-shadow: 0 1px 2px rgba(59,36,102,.08), 0 10px 28px -10px rgba(59,36,102,.22);\n}\n.maito-hatch-loader-plate {\n  display: block;\n  width: 100%;\n  height: 100%;\n  transition: opacity 700ms ease-in-out;\n}\n.maito-hatch-loader-hatch { stroke: var(--hl-ink); stroke-width: 1; }\n.maito-hatch-loader-pass { transition: opacity 700ms ease-in-out; }\n.maito-hatch-loader-stall { opacity: .4; }\n.maito-hatch-loader-edge {\n  stroke: var(--hl-accent);\n  stroke-width: 2;\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-hatch-loader-edge-on { opacity: 1; }\n.maito-hatch-loader-error .maito-hatch-loader-plate { opacity: .35; }\n/* screen blend: the ink lines take the aurora, the white stays white */\n.maito-hatch-loader-aurora {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  background: linear-gradient(135deg, var(--hl-bg) -45%, var(--hl-haze) -5%, var(--hl-orchid) 45%, var(--hl-indigo) 100%);\n  mix-blend-mode: screen;\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-hatch-loader-done .maito-hatch-loader-aurora {\n  opacity: 1;\n  transition: opacity 700ms ease-in-out;\n}\n@media (prefers-reduced-motion: reduce) {\n  .maito-hatch-loader-plate,\n  .maito-hatch-loader-pass,\n  .maito-hatch-loader-edge,\n  .maito-hatch-loader-aurora,\n  .maito-hatch-loader-done .maito-hatch-loader-aurora { transition: none; }\n}\n"
+      "content": ".maito-hatch-loader {\n  --hl-bg: var(--maito-bg, #ffffff);\n  --hl-ink: var(--maito-fg, #111111);\n  --hl-line: var(--maito-border, rgba(17,17,17,.1));\n  --hl-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --hl-accent: var(--maito-accent, #111111);\n  --hl-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --hl-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  box-sizing: border-box;\n  width: min(100%, 280px);\n  aspect-ratio: 8 / 5;\n  margin: 0 auto;\n  border: 1px solid var(--hl-line);\n  border-radius: 16px;\n  background: var(--hl-bg);\n  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);\n}\n.maito-hatch-loader-plate {\n  display: block;\n  width: 100%;\n  height: 100%;\n  transition: opacity 700ms ease-in-out;\n}\n.maito-hatch-loader-hatch { stroke: var(--hl-ink); stroke-width: 1; }\n.maito-hatch-loader-pass { transition: opacity 700ms ease-in-out; }\n.maito-hatch-loader-stall { opacity: .4; }\n.maito-hatch-loader-edge {\n  stroke: var(--hl-accent);\n  stroke-width: 2;\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-hatch-loader-edge-on { opacity: 1; }\n.maito-hatch-loader-error .maito-hatch-loader-plate { opacity: .35; }\n/* screen blend: the ink lines take the aurora, the white stays white */\n.maito-hatch-loader-aurora {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  background: linear-gradient(135deg, var(--hl-bg) -45%, var(--hl-haze) -5%, var(--hl-orchid) 45%, var(--hl-indigo) 100%);\n  mix-blend-mode: screen;\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-hatch-loader-done .maito-hatch-loader-aurora {\n  opacity: 1;\n  transition: opacity 700ms ease-in-out;\n}\n@media (prefers-reduced-motion: reduce) {\n  .maito-hatch-loader-plate,\n  .maito-hatch-loader-pass,\n  .maito-hatch-loader-edge,\n  .maito-hatch-loader-aurora,\n  .maito-hatch-loader-done .maito-hatch-loader-aurora { transition: none; }\n}\n"
     }
   ],
   "categories": [
@@ -32,12 +32,12 @@
   "docs": "Live: https://maito.dev/components/hatch-loader\n\n```tsx\nimport { HatchLoader } from \"@/components/maito/hatch-loader/HatchLoader\";\n\n<HatchLoader />\n```\n\nProps:\n\n- `auto` (`boolean`): Run a simulated task on its own. True or false.\n- `value` (`number`): Progress from 0 to 3 when Simulate is off. From 0 to 3.\n- `fail` (`boolean`): Break the pass in progress. True or false.\n- `replay` (`number`): Restarts the simulated task. A counter. Each increase runs the action once.\n- `className` (`string`):\n- `stages` (`[string, string, string]`): Stage names, one per pass.\n",
   "meta": {
     "url": "https://maito.dev/components/hatch-loader",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/hatch-loader.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/hatch-loader.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "press",
-    "changes": "Reduced to a single hatched progress plate in the light purple base style with a spring confirmation.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "HatchLoader",
       "files": [
@@ -54,12 +54,10 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg"
       ]
     }
   }

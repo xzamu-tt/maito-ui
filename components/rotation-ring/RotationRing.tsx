@@ -11,8 +11,7 @@ const P = "maito-rotation-ring-";
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
 /* simulated data */
-const PEOPLE = ["Ana", "Leo", "Mar", "Sofia", "Ivan", "Noa", "Luz", "Teo", "Eli", "Rafa"];
-const N = PEOPLE.length;
+export const DEFAULT_PEOPLE = ["Ana", "Leo", "Mar", "Sofia", "Ivan", "Noa", "Luz", "Teo", "Eli", "Rafa"];
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
@@ -21,11 +20,15 @@ export interface RotationRingProps {
   turn?: number;
   /** Each change passes the turn to the next person. */
   pass?: number;
+  /** Names on the tiles, in rotation order. */
+  people?: string[];
 }
 
 type Geo = { r: number; cw: number; ch: number };
 
-export function RotationRing({ turn: turnProp = 0, pass = 0 }: RotationRingProps) {
+export function RotationRing({ turn: turnProp = 0, pass = 0, people = DEFAULT_PEOPLE }: RotationRingProps) {
+  const PEOPLE = people.length ? people : DEFAULT_PEOPLE;
+  const N = PEOPLE.length;
   const start = mod(Math.round(turnProp), N);
   const [turn, setTurn] = useState(start);
   const [pos, setPos] = useState(start);

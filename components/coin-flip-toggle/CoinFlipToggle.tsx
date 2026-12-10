@@ -8,14 +8,17 @@ import "./CoinFlipToggle.css";
 import "../../tokens.css";
 
 const P = "maito-coin-flip-toggle-";
-const UNITS = [
+export type CoinFlipUnit = { label: string; name: string };
+export const DEFAULT_UNITS: [CoinFlipUnit, CoinFlipUnit] = [
   { label: "MXN", name: "Mexican pesos" },
   { label: "USD", name: "US dollars" },
-] as const;
+];
 
 export type CoinFlipToggleProps = {
   /** Show the second face (USD) instead of the first (MXN). */
   flipped?: boolean;
+  /** The two faces: short label and spoken name. */
+  units?: [CoinFlipUnit, CoinFlipUnit];
   ariaLabel?: string;
   /** Called when the coin is flipped by the pointer or the keyboard. */
   onFlip?: (unit: 0 | 1) => void;
@@ -67,6 +70,7 @@ function makeAnim(tilt: HTMLElement, coin: HTMLElement, shadow: HTMLElement) {
 export function CoinFlipToggle({
   flipped = false,
   ariaLabel = "Currency",
+  units = DEFAULT_UNITS,
   onFlip,
   className,
 }: CoinFlipToggleProps) {
@@ -92,8 +96,8 @@ export function CoinFlipToggle({
     if (prevFlips.current === flips) return;
     prevFlips.current = flips;
     animRef.current?.flipTo(flips);
-    setNotice(UNITS[flips % 2].name);
-  }, [flips]);
+    setNotice(units[flips % 2].name);
+  }, [flips]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* the flipped prop sets the face */
   useEffect(() => {
@@ -117,8 +121,8 @@ export function CoinFlipToggle({
               {[8, 7, 6, 5, 4, 3, 2, 1, 0].map((i) => (
                 <span key={i} className={`${P}slice`} style={{ transform: `translateZ(calc(var(--cft-t) * ${((i / 8 - 0.5) * 0.9).toFixed(3)}))` }} />
               ))}
-              <span className={`${P}face ${P}front`}><span className={`${P}lbl`}>{UNITS[0].label}</span></span>
-              <span className={`${P}face ${P}back`}><span className={`${P}lbl`}>{UNITS[1].label}</span></span>
+              <span className={`${P}face ${P}front`}><span className={`${P}lbl`}>{units[0].label}</span></span>
+              <span className={`${P}face ${P}back`}><span className={`${P}lbl`}>{units[1].label}</span></span>
             </span>
           </span>
         </span>

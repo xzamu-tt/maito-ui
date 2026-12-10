@@ -10,11 +10,12 @@ import "../../tokens.css";
 const P = "maito-train-track-chart-";
 
 /* simulated data */
-const CATS = ["Food", "Home", "Travel", "Fun"];
-const PERIODS = [
-  [420, 860, 310, 190],
-  [5240, 10320, 4180, 2930],
-];
+export type TrainTrackValues = { month: number[]; year: number[] };
+export const DEFAULT_CATEGORIES = ["Food", "Home", "Travel", "Fun"];
+export const DEFAULT_VALUES: TrainTrackValues = {
+  month: [420, 860, 310, 190],
+  year: [5240, 10320, 4180, 2930],
+};
 
 /* track geometry: an oval sampled by arc length */
 const CX = 180, CY = 120, RX = 156, RY = 96, M = 960;
@@ -71,17 +72,21 @@ export interface TrainTrackChartProps {
   period?: "month" | "year";
   /** Index of the selected category, starting at 0. */
   selected?: number;
+  /** Category names, one per segment. */
+  categories?: string[];
+  /** Amounts per category for each period, in the same order as categories. */
+  values?: TrainTrackValues;
 }
 
 type Frame = { values: number[]; pos: number; shown: number };
 
-export function TrainTrackChart({ period = "month", selected = 0 }: TrainTrackChartProps) {
+export function TrainTrackChart({ period = "month", selected = 0, categories: CATS = DEFAULT_CATEGORIES, values = DEFAULT_VALUES }: TrainTrackChartProps) {
   const gid = P + useId().replace(/[^a-zA-Z0-9_-]/g, "") + "-aurora";
   const n = CATS.length;
   const clampSel = (i: number) => ((Math.round(i) % n) + n) % n;
   const [sel, setSel] = useState(clampSel(selected));
   const [frame, setFrame] = useState<Frame>(() => {
-    const v = PERIODS[period === "year" ? 1 : 0], s = clampSel(selected);
+    const v = values[period], s = clampSel(selected);
     return { values: v, pos: center(v, s), shown: v[s] };
   });
 
@@ -151,7 +156,7 @@ export function TrainTrackChart({ period = "month", selected = 0 }: TrainTrackCh
     const a = anim.current;
     if (a.period !== period) {
       a.period = period;
-      const to = PERIODS[period === "year" ? 1 : 0].slice();
+      const to = values[period].slice();
       if (a.reduced) { a.values = to; a.data = null; }
       else a.data = { from: a.values.slice(), to, t0: performance.now() };
       a.shownFrom = a.shown;

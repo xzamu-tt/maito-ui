@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-loose-plate-trial{
-  --lpt-bg:var(--maito-surface,#ffffff);
-  --lpt-ink:var(--maito-ink,#121016);
-  --lpt-ink-2:var(--maito-ink-2,#6e6880);
-  --lpt-line:var(--maito-line,rgba(18,16,22,.08));
-  --lpt-haze:var(--maito-haze,#dccbf8);
-  --lpt-accent:var(--maito-accent,#8f3df2);
-  --lpt-indigo:var(--maito-indigo,#6b4cf6);
-  --lpt-orchid:var(--maito-orchid,#b25cf0);
+  --lpt-bg:var(--maito-bg, #ffffff);
+  --lpt-ink:var(--maito-fg, #111111);
+  --lpt-ink-2:var(--maito-muted, #6b6b6b);
+  --lpt-line:var(--maito-border, rgba(17,17,17,.1));
+  --lpt-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --lpt-accent:var(--maito-accent, #111111);
+  --lpt-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --lpt-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --lpt-spring:cubic-bezier(.34,1.56,.64,1);
   --lpt-feedback:cubic-bezier(.22,1,.36,1);
   --lpt-width:420px;
@@ -32,7 +32,7 @@
 }
 .maito-loose-plate-trial-plate::before{
   content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
-  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:opacity 200ms var(--lpt-feedback);
 }
 @media (hover:hover){
@@ -51,7 +51,7 @@
   position:absolute;inset:0;box-sizing:border-box;overflow:hidden;
   display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
   padding:20px 22px;border:1px solid var(--lpt-line);border-radius:16px;
-  background:var(--lpt-bg);box-shadow:0 1px 2px rgba(59,36,102,.08);
+  background:var(--lpt-bg);box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
 }
 .maito-loose-plate-trial-face::after{
   content:"";position:absolute;inset:0;border-radius:15px;padding:2px;pointer-events:none;

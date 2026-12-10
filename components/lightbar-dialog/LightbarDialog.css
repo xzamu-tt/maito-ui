@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-lightbar-dialog-root{
-  --ld-bg:var(--maito-surface,#ffffff);
-  --ld-ink:var(--maito-ink,#121016);
-  --ld-ink-2:var(--maito-ink-2,#6e6880);
-  --ld-line:var(--maito-line,rgba(18,16,22,.08));
-  --ld-haze:var(--maito-haze,#dccbf8);
-  --ld-accent:var(--maito-accent,#8f3df2);
-  --ld-indigo:var(--maito-indigo,#6b4cf6);
-  --ld-orchid:var(--maito-orchid,#b25cf0);
+  --ld-bg:var(--maito-bg, #ffffff);
+  --ld-ink:var(--maito-fg, #111111);
+  --ld-ink-2:var(--maito-muted, #6b6b6b);
+  --ld-line:var(--maito-border, rgba(17,17,17,.1));
+  --ld-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ld-accent:var(--maito-accent, #111111);
+  --ld-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --ld-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ld-spring:cubic-bezier(.34,1.56,.64,1);
   --ld-snap:cubic-bezier(.22,1,.36,1);
   display:inline-block;
@@ -25,13 +25,13 @@
 .maito-lightbar-dialog-trigger{
   position:relative;display:inline-flex;align-items:center;height:40px;padding:0 20px;
   border:1px solid var(--ld-line);border-radius:999px;background:var(--ld-bg);color:var(--ld-ink);cursor:pointer;
-  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transition:transform 420ms var(--ld-spring);
 }
 /* the deep shadow lives on its own layer so a press can tighten it with opacity alone */
 .maito-lightbar-dialog-trigger::after{
   content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
-  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:opacity 420ms var(--ld-spring);
 }
 .maito-lightbar-dialog-trigger:hover{transform:translateY(-1px)}
@@ -55,7 +55,7 @@
 .maito-lightbar-dialog-body{
   overflow:hidden;border-radius:16px;opacity:0;transform-origin:50% 0;
   background:var(--ld-bg);border:1px solid var(--ld-line);color:var(--ld-ink);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-lightbar-dialog-inner{padding:28px 24px 20px;transform-origin:50% 0}
 .maito-lightbar-dialog-beam{

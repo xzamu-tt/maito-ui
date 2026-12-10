@@ -15,8 +15,12 @@ const RANK = Array.from({ length: SLOTS }, (_, s) => ORDER.indexOf(s));
 const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
 type Pt = [number, number];
 
+/** One route: its name, its lane (-1 above, 0 middle, 1 below) and how many days it takes (1 to 20). */
+export type RouteOption = { name: string; lane: number; days: number };
+export type RouteChoiceRoutes = [RouteOption, RouteOption, RouteOption];
+
 /* simulated data */
-const ROUTES = [
+export const DEFAULT_ROUTES: RouteChoiceRoutes = [
   { name: "Standard", lane: -1, days: 5 },
   { name: "Express", lane: 0, days: 1 },
   { name: "Economy", lane: 1, days: 14 },
@@ -74,16 +78,18 @@ const pointAt = (pts: Pt[], frac: number): Pt => {
   }
   return pts[pts.length - 1];
 };
-const say = (i: number) => `${ROUTES[i].name}, ${ROUTES[i].days} ${ROUTES[i].days === 1 ? "day" : "days"}`;
+const say = (ROUTES: RouteOption[], i: number) => `${ROUTES[i].name}, ${ROUTES[i].days} ${ROUTES[i].days === 1 ? "day" : "days"}`;
 
 export interface RouteChoiceProps {
   /** Routes run left to right or top to bottom. */
   orient?: "wide" | "tall";
   /** Index of the chosen route, starting at 0. */
   selected?: number;
+  /** The three routes. */
+  routes?: RouteChoiceRoutes;
 }
 
-export function RouteChoice({ orient = "wide", selected = 0 }: RouteChoiceProps) {
+export function RouteChoice({ orient = "wide", selected = 0, routes: ROUTES = DEFAULT_ROUTES }: RouteChoiceProps) {
   const gid = P + "g" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const first = clamp(Math.round(selected), 0, ROUTES.length - 1);
   const tall = orient === "tall";
@@ -140,7 +146,7 @@ export function RouteChoice({ orient = "wide", selected = 0 }: RouteChoiceProps)
     if (i === a.sel) return;
     a.sel = i;
     setSel(i);
-    setLive(say(i));
+    setLive(say(ROUTES, i));
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       a.p = ROUTES.map((_, k) => (k === i ? 1 : 0));
       a.v = ROUTES.map(() => 0);
@@ -178,7 +184,7 @@ export function RouteChoice({ orient = "wide", selected = 0 }: RouteChoiceProps)
 
   const [W, H] = size;
   const geo = makeGeo(W, H, tall);
-  const routes = ROUTES.map((r, i) => {
+  const drawn = ROUTES.map((r, i) => {
     const pts = points(geo, r.lane, r.days);
     const [mx, my] = pointAt(pts, tall ? SPOT[i] : 0.5);
     return { d: roundPath(pts), hit: roundPath(pts.slice(2, -2)), x: clamp(mx, 52, W - 52), y: my };
@@ -197,10 +203,10 @@ export function RouteChoice({ orient = "wide", selected = 0 }: RouteChoiceProps)
             <stop className={P + "s3"} offset="1" />
           </linearGradient>
         </defs>
-        {routes.map((r, i) => (
+        {drawn.map((r, i) => (
           <path key={i} className={P + "dots" + (i === hover || i === sel ? " " + P + "hv" : "")} d={r.d} />
         ))}
-        {routes.map((r, i) => (
+        {drawn.map((r, i) => (
           <path
             key={i}
             ref={(el) => { lineRefs.current[i] = el; }}
@@ -211,7 +217,7 @@ export function RouteChoice({ orient = "wide", selected = 0 }: RouteChoiceProps)
             style={{ strokeDashoffset: 1 - clamp(p[i], 0, 1), opacity: p[i] > 0.004 ? 1 : 0 }}
           />
         ))}
-        {routes.map((r, i) => (
+        {drawn.map((r, i) => (
           <path key={i} className={P + "hit"} d={r.hit} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)} onClick={() => select(i)} />
         ))}
         <g transform={`translate(${ox} ${oy})`}>
@@ -227,7 +233,7 @@ export function RouteChoice({ orient = "wide", selected = 0 }: RouteChoiceProps)
         <circle className={P + "runner"} ref={runnerRef} r={5} />
       </svg>
       {ROUTES.map((rt, i) => (
-        <span key={rt.name} className={P + "spot"} style={{ transform: `translate(${routes[i].x.toFixed(2)}px,${routes[i].y.toFixed(2)}px)` }}>
+        <span key={rt.name} className={P + "spot"} style={{ transform: `translate(${drawn[i].x.toFixed(2)}px,${drawn[i].y.toFixed(2)}px)` }}>
           <span className={P + "anchor"}>
             <button
               type="button"
@@ -235,7 +241,7 @@ export function RouteChoice({ orient = "wide", selected = 0 }: RouteChoiceProps)
               className={P + "pill" + (i === sel ? " " + P + "sel" : "") + (i === hover ? " " + P + "hv" : "")}
               role="radio"
               aria-checked={i === sel}
-              aria-label={say(i)}
+              aria-label={say(ROUTES, i)}
               tabIndex={i === sel ? 0 : -1}
               onPointerEnter={() => setHover(i)}
               onPointerLeave={() => setHover(null)}

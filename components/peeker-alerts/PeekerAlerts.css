@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-peeker-alerts {
-  --pa-bg: var(--maito-surface, #ffffff);
-  --pa-ink: var(--maito-ink, #121016);
-  --pa-ink-2: var(--maito-ink-2, #6e6880);
-  --pa-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --pa-haze: var(--maito-haze, #dccbf8);
-  --pa-accent: var(--maito-accent, #8f3df2);
-  --pa-indigo: var(--maito-indigo, #6b4cf6);
-  --pa-orchid: var(--maito-orchid, #b25cf0);
+  --pa-bg: var(--maito-bg, #ffffff);
+  --pa-ink: var(--maito-fg, #111111);
+  --pa-ink-2: var(--maito-muted, #6b6b6b);
+  --pa-line: var(--maito-border, rgba(17,17,17,.1));
+  --pa-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --pa-accent: var(--maito-accent, #111111);
+  --pa-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --pa-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --pa-s: 44px;
   --pa-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --pa-snap: cubic-bezier(0.22, 1, 0.36, 1);
@@ -70,7 +70,7 @@
   border: 1px solid var(--pa-line);
   border-radius: 999px;
   background: var(--pa-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -168,7 +168,7 @@
   border: 1px solid var(--pa-line);
   border-radius: 16px;
   background: var(--pa-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   text-align: left;
   font-size: 13px;
   line-height: 1.35;
@@ -226,7 +226,7 @@
   border: 1px solid var(--pa-line);
   border-radius: 999px;
   background: var(--pa-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   pointer-events: none;
 }
 

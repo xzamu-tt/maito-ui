@@ -17,7 +17,7 @@ export type StrideStepperProps = {
   className?: string;
 };
 
-const DEFAULT_STEPS = ["Cart", "Account", "Shipping", "Delivery", "Payment", "Review"];
+export const DEFAULT_STEPS = ["Cart", "Account", "Shipping", "Delivery", "Payment", "Review"];
 
 /* layout, px */
 const DOT = 30;

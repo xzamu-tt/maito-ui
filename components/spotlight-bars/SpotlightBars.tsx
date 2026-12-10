@@ -9,26 +9,41 @@ import "../../tokens.css";
 
 export type SpotlightBarsRange = "week" | "month";
 
-const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+export const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const RHYTHM = [1, 0.94, 0.9, 0.86, 0.7, 0.48, 0.62];
 const TODAY = 3; /* the last day is a Thursday */
 const HEIGHT = 150;
 
-/* simulated data: 30 days with a weekly rhythm */
-const DAYS = (() => {
+const weekdayOf = (i: number) => (TODAY - (29 - i) % 7 + 7) % 7;
+
+/* simulated data: 30 days with a weekly rhythm, oldest first, the last one is today */
+export const DEFAULT_VALUES: number[] = (() => {
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  return Array.from({ length: 30 }, (_, i) => {
-    const wd = (TODAY - (29 - i) % 7 + 7) % 7;
-    return { wd, value: Math.round(900 * RHYTHM[wd] + rnd() * 380) };
-  });
+  return Array.from({ length: 30 }, (_, i) => Math.round(900 * RHYTHM[weekdayOf(i)] + rnd() * 380));
 })();
+
+export type SpotlightBarsProps = {
+  range?: SpotlightBarsRange;
+  /** 30 daily totals, oldest first; the last one is today (a Thursday). */
+  values?: number[];
+  /** Weekday names, Monday first. */
+  weekdays?: string[];
+  /** Name for the last day. */
+  todayLabel?: string;
+};
 
 const fmt = new Intl.NumberFormat("en-US");
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
-export function SpotlightBars({ range = "week" }: { range?: SpotlightBarsRange }) {
+export function SpotlightBars({
+  range = "week",
+  values = DEFAULT_VALUES,
+  weekdays = WEEKDAYS,
+  todayLabel = "Today",
+}: SpotlightBarsProps) {
+  const DAYS = Array.from({ length: 30 }, (_, i) => ({ wd: weekdayOf(i), value: values[i] ?? 0 }));
   const span = range === "month" ? 30 : 7;
   const first = 30 - span;
   const [sel, setSel] = useState(29);
@@ -74,7 +89,7 @@ export function SpotlightBars({ range = "week" }: { range?: SpotlightBarsRange }
     e.preventDefault();
   };
 
-  const text = `${first + k === 29 ? "Today" : WEEK[day.wd]}: ${fmt.format(day.value)}`;
+  const text = `${first + k === 29 ? todayLabel : weekdays[day.wd]}: ${fmt.format(day.value)}`;
   const vars: Vars = {
     "--sb-n": String(span),
     "--sb-k": String(k),

@@ -16,6 +16,8 @@ export interface GlassWordFieldProps {
   value?: string;
   /** Called on every change with the value and its strength from 0 to 4. */
   onChange?: (value: string, level: GlassWordLevel) => void;
+  /** Strength words for levels 0 to 4, announced on change; replaces the mode's words. */
+  strengthWords?: string[];
 }
 
 const MAX = 24;
@@ -23,7 +25,7 @@ const BASE = 44;
 const STEP = 28;
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-const WORDS: Record<"password" | "text", string[]> = {
+export const DEFAULT_STRENGTH_WORDS: Record<"password" | "text", string[]> = {
   password: ["", "Weak", "Fair", "Good", "Strong"],
   text: ["", "Short", "Short", "Good", "Great"],
 };
@@ -43,7 +45,7 @@ function judge(v: string, mode: "password" | "text"): GlassWordLevel {
   return level as GlassWordLevel;
 }
 
-export function GlassWordField({ mode = "password", value = "", onChange }: GlassWordFieldProps) {
+export function GlassWordField({ mode = "password", value = "", onChange, strengthWords }: GlassWordFieldProps) {
   const uid = useId().replace(/:/g, "");
   const rootRef = useRef<HTMLDivElement>(null);
   const ctx = useRef<CanvasRenderingContext2D | null>(null);
@@ -94,7 +96,7 @@ export function GlassWordField({ mode = "password", value = "", onChange }: Glas
     if (level === lastLevel.current) return;
     lastLevel.current = level;
     setWave(level === 4);
-    setSay(level ? `Strength: ${WORDS[mode][level].toLowerCase()}` : "");
+    setSay(level ? `Strength: ${((strengthWords ?? DEFAULT_STRENGTH_WORDS[mode])[level] ?? "").toLowerCase()}` : "");
   }, [level, mode]);
 
   function edit(v: string) {

@@ -1,6 +1,6 @@
 # Eclipse Tour
 
-A step indicator for React whose aurora ring leans back, rolls to the chosen step and settles around it.
+A step indicator for React whose accent ring leans back, rolls to the chosen step and settles around it.
 
 [Live demo](https://maito.dev/components/eclipse-tour) · Press interaction
 
@@ -37,14 +37,11 @@ import { EclipseTour } from "@/components/maito/eclipse-tour/EclipseTour";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -40,7 +40,7 @@ export type BacktrackBoardProps = {
   style?: CSSProperties;
 };
 
-const DEMO_STEPS: BacktrackStep[] = [
+export const DEMO_STEPS: BacktrackStep[] = [
   { id: "d1", label: "Cropped to 4:5" },
   { id: "d2", label: "Warmed the tones" },
   { id: "d3", label: "Painted the sky" },

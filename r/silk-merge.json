@@ -19,7 +19,7 @@
       "path": "components/silk-merge/SilkMerge.css",
       "type": "registry:file",
       "target": "@components/maito/silk-merge/SilkMerge.css",
-      "content": ".maito-silk-merge-root {\n  --sm-bg: var(--maito-surface, #ffffff);\n  --sm-ink: var(--maito-ink, #121016);\n  --sm-ink-2: var(--maito-ink-2, #6e6880);\n  --sm-haze: var(--maito-haze, #dccbf8);\n  --sm-accent: var(--maito-accent, #8f3df2);\n  --sm-indigo: var(--maito-indigo, #6b4cf6);\n  --sm-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  width: 320px;\n  max-width: 100%;\n  aspect-ratio: 320 / 128;\n  font: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--sm-ink);\n}\n\n.maito-silk-merge-stage {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n  touch-action: none;\n  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, .08)) drop-shadow(0 8px 10px rgba(59, 36, 102, .16));\n}\n\n.maito-silk-merge-ribbon > path {\n  fill: none;\n  stroke-width: 8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.maito-silk-merge-casing { stroke: var(--sm-bg); stroke-width: 12px !important; stroke-linecap: butt !important; }\n.maito-silk-merge-base { stroke: var(--sm-haze); }\n.maito-silk-merge-tint { stroke: var(--sm-accent); opacity: 0; transition: opacity 160ms cubic-bezier(.22, 1, .36, 1); }\n.maito-silk-merge-aurora { opacity: 0; transition: opacity 700ms ease-in-out; }\n.maito-silk-merge-hot { cursor: grab; }\n.maito-silk-merge-hot > .maito-silk-merge-tint { opacity: .55; }\n.maito-silk-merge-kept > .maito-silk-merge-aurora { opacity: 1; }\n.maito-silk-merge-kept > .maito-silk-merge-tint { opacity: 0; }\n\n.maito-silk-merge-s0 { stop-color: var(--sm-bg); stop-opacity: 0; }\n.maito-silk-merge-s1 { stop-color: var(--sm-haze); }\n.maito-silk-merge-s2 { stop-color: var(--sm-orchid); }\n.maito-silk-merge-s3 { stop-color: var(--sm-indigo); }\n\n.maito-silk-merge-side {\n  position: absolute;\n  right: 77.5%;\n  top: 26.5%;\n  max-width: 22.5%;\n  margin: 0;\n  padding: 4px 8px;\n  border: 0;\n  border-radius: 999px;\n  background: none;\n  font: inherit;\n  font-size: 13px;\n  font-weight: 500;\n  line-height: 1.2;\n  letter-spacing: inherit;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  color: var(--sm-ink-2);\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), opacity 160ms cubic-bezier(.22, 1, .36, 1);\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-silk-merge-low { top: 73.5%; }\n.maito-silk-merge-side:hover { transform: translateY(calc(-50% - 1px)); }\n.maito-silk-merge-side:active { transform: translateY(-50%) scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }\n.maito-silk-merge-side:focus-visible { outline: 2px solid var(--sm-accent); outline-offset: 1px; }\n.maito-silk-merge-on { color: var(--sm-ink); font-weight: 600; }\n.maito-silk-merge-off { opacity: .55; }\n\n.maito-silk-merge-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-silk-merge-tint,\n  .maito-silk-merge-aurora,\n  .maito-silk-merge-side { transition: none; }\n}\n"
+      "content": ".maito-silk-merge-root {\n  --sm-bg: var(--maito-bg, #ffffff);\n  --sm-ink: var(--maito-fg, #111111);\n  --sm-ink-2: var(--maito-muted, #6b6b6b);\n  --sm-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --sm-accent: var(--maito-accent, #111111);\n  --sm-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --sm-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position: relative;\n  width: 320px;\n  max-width: 100%;\n  aspect-ratio: 320 / 128;\n  font: inherit;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--sm-ink);\n}\n\n.maito-silk-merge-stage {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n  touch-action: none;\n  filter: drop-shadow(0 1px 1px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 8px 10px color-mix(in oklch, #000 16%, transparent));\n}\n\n.maito-silk-merge-ribbon > path {\n  fill: none;\n  stroke-width: 8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.maito-silk-merge-casing { stroke: var(--sm-bg); stroke-width: 12px !important; stroke-linecap: butt !important; }\n.maito-silk-merge-base { stroke: var(--sm-haze); }\n.maito-silk-merge-tint { stroke: var(--sm-accent); opacity: 0; transition: opacity 160ms cubic-bezier(.22, 1, .36, 1); }\n.maito-silk-merge-aurora { opacity: 0; transition: opacity 700ms ease-in-out; }\n.maito-silk-merge-hot { cursor: grab; }\n.maito-silk-merge-hot > .maito-silk-merge-tint { opacity: .55; }\n.maito-silk-merge-kept > .maito-silk-merge-aurora { opacity: 1; }\n.maito-silk-merge-kept > .maito-silk-merge-tint { opacity: 0; }\n\n.maito-silk-merge-s0 { stop-color: var(--sm-bg); stop-opacity: 0; }\n.maito-silk-merge-s1 { stop-color: var(--sm-haze); }\n.maito-silk-merge-s2 { stop-color: var(--sm-orchid); }\n.maito-silk-merge-s3 { stop-color: var(--sm-indigo); }\n\n.maito-silk-merge-side {\n  position: absolute;\n  right: 77.5%;\n  top: 26.5%;\n  max-width: 22.5%;\n  margin: 0;\n  padding: 4px 8px;\n  border: 0;\n  border-radius: 999px;\n  background: none;\n  font: inherit;\n  font-size: 13px;\n  font-weight: 500;\n  line-height: 1.2;\n  letter-spacing: inherit;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  color: var(--sm-ink-2);\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), opacity 160ms cubic-bezier(.22, 1, .36, 1);\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-silk-merge-low { top: 73.5%; }\n.maito-silk-merge-side:hover { transform: translateY(calc(-50% - 1px)); }\n.maito-silk-merge-side:active { transform: translateY(-50%) scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }\n.maito-silk-merge-side:focus-visible { outline: 2px solid var(--sm-accent); outline-offset: 1px; }\n.maito-silk-merge-on { color: var(--sm-ink); font-weight: 600; }\n.maito-silk-merge-off { opacity: .55; }\n\n.maito-silk-merge-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-silk-merge-tint,\n  .maito-silk-merge-aurora,\n  .maito-silk-merge-side { transition: none; }\n}\n"
     }
   ],
   "categories": [
@@ -30,12 +30,12 @@
   "docs": "Live: https://maito.dev/components/silk-merge\n\n```tsx\nimport { SilkMerge } from \"@/components/maito/silk-merge/SilkMerge\";\n\n<SilkMerge />\n```\n\nProps:\n\n- `reset` (`number`): Undo the choice. A counter. Each increase runs the action once.\n- `branches` (`[string, string]`): Names of the two branches, shown at the ribbon ends.\n- `className` (`string`):\n- `onKeep` (`(index: number, side: 0 | 1) => void`): Called with 0 and the kept side, 0 or 1.\n",
   "meta": {
     "url": "https://maito.dev/components/silk-merge",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/silk-merge.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/silk-merge.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "drag",
-    "changes": "Reduced to a single pair of ribbons in the light purple style, with a spring-driven pull that keeps one branch.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "SilkMerge",
       "files": [
@@ -50,12 +50,10 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

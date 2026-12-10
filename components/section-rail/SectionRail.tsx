@@ -14,11 +14,16 @@ export interface SectionRailProps {
   mode?: SectionRailMode;
   /** Minutes already done. The thumb springs to this point whenever it changes. */
   position?: number;
+  /** The sections behind each mode, as [name, minutes] pairs. */
+  sets?: Record<SectionRailMode, SectionRailSection[]>;
   className?: string;
 }
 
+/** One section: its name and its length in minutes. */
+export type SectionRailSection = [string, number];
+
 /* sample data: each section weighs its length in minutes */
-const DATA: Record<SectionRailMode, [string, number][]> = {
+export const DEFAULT_SETS: Record<SectionRailMode, SectionRailSection[]> = {
   read: [["Introduction", 1], ["Concepts", 3], ["First steps", 4], ["Pricing", 2], ["Integrations", 5], ["FAQ", 2]],
   watch: [["Hook", 1], ["Context", 2], ["Demo", 6], ["Practice", 4], ["Results", 2], ["Wrap-up", 1]],
 };
@@ -31,16 +36,16 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-export function SectionRail({ mode = "read", position = 7, className }: SectionRailProps) {
+export function SectionRail({ mode = "read", position = 7, sets = DEFAULT_SETS, className }: SectionRailProps) {
   const model = useMemo(() => {
     let acc = 0;
-    const sections = DATA[mode].map(([name, w]) => {
+    const sections = (sets[mode] ?? DEFAULT_SETS[mode] ?? DEFAULT_SETS.read).map(([name, w]) => {
       const sec = { name, w, start: acc };
       acc += w;
       return sec;
     });
     return { sections, total: acc };
-  }, [mode]);
+  }, [mode, sets]);
   const total = model.total;
 
   const [t, setT] = useState(() => clamp(position, 0, total));

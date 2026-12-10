@@ -2,9 +2,11 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-cycle-coil-root {
-  --cc-bg: var(--maito-surface, #ffffff);
-  --cc-haze: var(--maito-haze, #dccbf8);
-  --cc-accent: var(--maito-accent, #8f3df2);
+  --cc-bg: var(--maito-bg, #ffffff);
+  --cc-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --cc-accent: var(--maito-accent, #111111);
+  --cc-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --cc-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   width: 100%;
   margin: 0 auto;
@@ -52,7 +54,7 @@
   stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 6px 10px rgba(59, 36, 102, .22));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 6px 10px color-mix(in oklch, #000 22%, transparent));
   transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1), filter 440ms cubic-bezier(.34, 1.56, .64, 1);
 }
 @media (hover: hover) {
@@ -60,7 +62,7 @@
 }
 .maito-cycle-coil-root.maito-cycle-coil-held .maito-cycle-coil-dot {
   transform: scale(.9);
-  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, .08)) drop-shadow(0 2px 3px rgba(59, 36, 102, .22));
+  filter: drop-shadow(0 1px 1px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 2px 3px color-mix(in oklch, #000 22%, transparent));
   transition-duration: 140ms;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }

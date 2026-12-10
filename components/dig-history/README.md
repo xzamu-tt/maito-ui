@@ -30,17 +30,16 @@ import { DigHistory } from "@/components/maito/dig-history/DigHistory";
 | `dig` | Dig | `number` | `0` | counter, +1 per press | Step one version deeper. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
 | `onRestore` | — | `(depth: number) => void` | — | — | Called with the restored version's position (1 = just under the current one). |
+| `versions` | — | `DigVersion[]` | — | — | Saved versions, newest first; each id is its index in the list. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

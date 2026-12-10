@@ -13,6 +13,8 @@ export interface ThermalPrintProps {
   ridges?: boolean;
   /** Increment to clear your print. */
   reset?: number;
+  /** Words for the four heat levels, from none to the hottest. */
+  words?: string[];
 }
 
 type Level = 0 | 1 | 2 | 3;
@@ -20,7 +22,7 @@ type Mode = "heat" | "erase";
 interface Hold { mode: Mode; start: number; level: Level; from: number; pointer: number | null }
 
 const c = "maito-thermal-print";
-const WORDS = ["None", "Warm", "Hot", "Red-hot"] as const;
+export const DEFAULT_WORDS = ["None", "Warm", "Hot", "Red-hot"];
 const SCALE = [0.7, 0.8, 0.9, 1];
 const RIDGES = [8, 15, 22, 29, 36, 43];
 const HEAT_S = 2;
@@ -28,7 +30,9 @@ const COOL_S = 0.9;
 
 const levelFor = (t: number): Level => (t < 0.6 ? 1 : t < 1.4 ? 2 : 3);
 
-export function ThermalPrint({ ridges = true, reset = 0 }: ThermalPrintProps) {
+export function ThermalPrint({ ridges = true, reset = 0, words = DEFAULT_WORDS }: ThermalPrintProps) {
+  const wordsRef = useRef(words);
+  wordsRef.current = words;
   const printRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLSpanElement>(null);
   const holdRef = useRef<Hold | null>(null);
@@ -120,7 +124,7 @@ export function ThermalPrint({ ridges = true, reset = 0 }: ThermalPrintProps) {
     if (h.mode !== "heat") return;
     setLevelState(h.level);
     setStamp((n) => n + 1);
-    setMsg(`Your print: ${WORDS[h.level]}`);
+    setMsg(`Your print: ${wordsRef.current[h.level]}`);
   };
 
   const cancel = () => {
@@ -157,7 +161,7 @@ export function ThermalPrint({ ridges = true, reset = 0 }: ThermalPrintProps) {
     if (next === level || holdRef.current) return;
     setLevelState(next as Level);
     if (next > 0) setStamp((n) => n + 1);
-    setMsg(next > 0 ? `Your print: ${WORDS[next]}` : "Print removed");
+    setMsg(next > 0 ? `Your print: ${wordsRef.current[next]}` : "Print removed");
   };
 
   const onKeyUp = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -166,7 +170,7 @@ export function ThermalPrint({ ridges = true, reset = 0 }: ThermalPrintProps) {
 
   const heating = mode === "heat";
   const lit: Level = heating ? holdLevel : level;
-  const word = heating ? WORDS[holdLevel] : mode === "erase" ? "Cool" : WORDS[level];
+  const word = heating ? words[holdLevel] : mode === "erase" ? "Cool" : words[level];
   const lines = RIDGES.map((r, i) => (
     <ellipse key={r} cx={i % 2 ? 1 : -1} cy={-i * 0.8} rx={r} ry={r * 1.2} pathLength={100} strokeDasharray={`${70 + i * 4} ${8 + i} ${12 - i} 6`} strokeDashoffset={i * 17} />
   ));
@@ -181,7 +185,7 @@ export function ThermalPrint({ ridges = true, reset = 0 }: ThermalPrintProps) {
         aria-valuemin={0}
         aria-valuemax={3}
         aria-valuenow={level}
-        aria-valuetext={WORDS[level]}
+        aria-valuetext={words[level]}
         data-pressing={mode ? "" : undefined}
         data-heating={heating ? "" : undefined}
         onPointerDown={onPointerDown}

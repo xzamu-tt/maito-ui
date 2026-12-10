@@ -23,7 +23,7 @@ export type TrackSwitchVisibilityProps = {
   onLevelChange?: (level: number) => void;
 };
 
-const LEVELS: TrackLevel[] = [
+export const DEFAULT_LEVELS: TrackLevel[] = [
   { label: "Only me", reach: 1 },
   { label: "My team", reach: 6 },
   { label: "Company", reach: 48 },
@@ -38,12 +38,12 @@ function reduced() {
 }
 
 export function TrackSwitchVisibility({
-  levels = LEVELS,
+  levels = DEFAULT_LEVELS,
   level,
   defaultLevel = 1,
   onLevelChange,
 }: TrackSwitchVisibilityProps) {
-  const list = levels.length ? levels : LEVELS;
+  const list = levels.length ? levels : DEFAULT_LEVELS;
   const last = Math.max(1, list.length - 1);
   const clamp = (l: number) => Math.min(list.length - 1, Math.max(0, l));
   const [own, setOwn] = useState(defaultLevel);

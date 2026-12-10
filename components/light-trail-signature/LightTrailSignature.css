@@ -2,21 +2,21 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-light-trail-signature{
-  --lts-bg:var(--maito-surface,#ffffff);
-  --lts-ink:var(--maito-ink,#121016);
-  --lts-ink-2:var(--maito-ink-2,#6e6880);
-  --lts-line:var(--maito-line,rgba(18,16,22,.08));
-  --lts-haze:var(--maito-haze,#dccbf8);
-  --lts-accent:var(--maito-accent,#8f3df2);
-  --lts-indigo:var(--maito-indigo,#6b4cf6);
-  --lts-orchid:var(--maito-orchid,#b25cf0);
+  --lts-bg:var(--maito-bg, #ffffff);
+  --lts-ink:var(--maito-fg, #111111);
+  --lts-ink-2:var(--maito-muted, #6b6b6b);
+  --lts-line:var(--maito-border, rgba(17,17,17,.1));
+  --lts-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --lts-accent:var(--maito-accent, #111111);
+  --lts-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --lts-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --lts-h:200px;
   --lts-btn:40px;
   position:relative;box-sizing:border-box;overflow:hidden;
   width:100%;max-width:560px;height:var(--lts-h);
   border:1px solid var(--lts-line);border-radius:16px;
   background:var(--lts-bg);color:var(--lts-ink);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font:inherit;font-weight:500;letter-spacing:-.01em;
   -webkit-font-smoothing:antialiased;
 }
@@ -50,13 +50,13 @@
 .maito-light-trail-signature-undo{
   display:grid;place-items:center;padding:0;cursor:pointer;touch-action:none;
   border:1px solid var(--lts-line);background:var(--lts-bg);color:var(--lts-ink);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 6px 16px -8px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 6px 16px -8px color-mix(in oklch, #000 22%, transparent);
   transition:transform .42s cubic-bezier(.34,1.56,.64,1),box-shadow .16s cubic-bezier(.22,1,.36,1),opacity .18s cubic-bezier(.22,1,.36,1);
 }
 .maito-light-trail-signature-undo[aria-disabled="true"]{opacity:.4;cursor:default}
 .maito-light-trail-signature-undo:not([aria-disabled="true"]):hover{transform:translateY(-1px)}
 .maito-light-trail-signature-undo:not([aria-disabled="true"]):active{
-  transform:scale(.97);box-shadow:0 1px 2px rgba(59,36,102,.12);
+  transform:scale(.97);box-shadow:0 1px 2px color-mix(in oklch, #000 12%, transparent);
   transition-duration:.14s;transition-timing-function:cubic-bezier(.22,1,.36,1);
 }
 .maito-light-trail-signature-undo:focus-visible{outline:2px solid var(--lts-accent);outline-offset:3px}

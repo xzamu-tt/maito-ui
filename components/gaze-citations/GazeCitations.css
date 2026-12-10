@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-gaze-citations {
-  --gzc-bg: var(--maito-surface, #ffffff);
-  --gzc-mist: var(--maito-mist, #fbfaff);
-  --gzc-ink: var(--maito-ink, #121016);
-  --gzc-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --gzc-haze: var(--maito-haze, #dccbf8);
-  --gzc-accent: var(--maito-accent, #8f3df2);
-  --gzc-indigo: var(--maito-indigo, #6b4cf6);
-  --gzc-orchid: var(--maito-orchid, #b25cf0);
+  --gzc-bg: var(--maito-bg, #ffffff);
+  --gzc-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --gzc-ink: var(--maito-fg, #111111);
+  --gzc-line: var(--maito-border, rgba(17,17,17,.1));
+  --gzc-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --gzc-accent: var(--maito-accent, #111111);
+  --gzc-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --gzc-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --gzc-w: 76px;
   --gzc-h: 48px;
   --gzc-pad: 6px;
@@ -43,7 +43,7 @@
   border: 1px solid var(--gzc-line);
   border-radius: 999px;
   background: var(--gzc-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   color: var(--gzc-bg);
   font: inherit;
   cursor: pointer;
@@ -58,7 +58,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   pointer-events: none;
   transition: opacity 160ms var(--gzc-snap);
 }

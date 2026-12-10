@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-sticker-reactions-root{
-  --msr-bg:var(--maito-surface,#ffffff);
-  --msr-ink:var(--maito-ink,#121016);
-  --msr-line:var(--maito-line,rgba(18,16,22,.08));
-  --msr-haze:var(--maito-haze,#dccbf8);
-  --msr-accent:var(--maito-accent,#8f3df2);
-  --msr-indigo:var(--maito-indigo,#6b4cf6);
-  --msr-orchid:var(--maito-orchid,#b25cf0);
+  --msr-bg:var(--maito-bg, #ffffff);
+  --msr-ink:var(--maito-fg, #111111);
+  --msr-line:var(--maito-border, rgba(17,17,17,.1));
+  --msr-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --msr-accent:var(--maito-accent, #111111);
+  --msr-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --msr-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --msr-spring:cubic-bezier(.34,1.56,.64,1);
   --msr-snap:cubic-bezier(.22,1,.36,1);
   --msr-h:56px;--msr-s:32px;--msr-f:20px;--msr-px:20px;--msr-gap:12px;
@@ -30,7 +30,7 @@
   position:relative;box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--msr-gap);
   height:var(--msr-h);padding:0 var(--msr-px);margin:0;
   border:1px solid var(--msr-line);border-radius:999px;background:var(--msr-bg);color:var(--msr-ink);
-  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   font:inherit;font-weight:600;font-size:var(--msr-f);line-height:1;letter-spacing:inherit;
   cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;appearance:none;
@@ -38,7 +38,7 @@
 }
 .maito-sticker-reactions-btn::before,.maito-sticker-reactions-btn::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none}
 /* soft far shadow: fades when pressed so the shadow tightens */
-.maito-sticker-reactions-btn::before{box-shadow:0 10px 28px -10px rgba(59,36,102,.22);transition:opacity 160ms var(--msr-snap)}
+.maito-sticker-reactions-btn::before{box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);transition:opacity 160ms var(--msr-snap)}
 /* accent ring: only while your reaction is on */
 .maito-sticker-reactions-btn::after{box-shadow:inset 0 0 0 1.5px var(--msr-accent);opacity:0;transition:opacity 200ms var(--msr-snap)}
 .maito-sticker-reactions-on::after{opacity:1}
@@ -52,13 +52,13 @@
 /* the sticker: flat at rest, peels up on press, slaps down tilted when on */
 .maito-sticker-reactions-stk{
   position:relative;display:block;width:var(--msr-s);height:var(--msr-s);flex:none;
-  filter:drop-shadow(0 1px 1.5px rgba(59,36,102,.28));
+  filter:drop-shadow(0 1px 1.5px color-mix(in oklch, #000 28%, transparent));
   transition:transform 480ms var(--msr-spring),filter 480ms var(--msr-snap);
 }
 .maito-sticker-reactions-on .maito-sticker-reactions-stk{transform:rotate(-9deg) scale(1.06)}
 .maito-sticker-reactions-btn.maito-sticker-reactions-lift .maito-sticker-reactions-stk{
   transform:translateY(-14%) rotate(11deg) scale(1.2);
-  filter:drop-shadow(0 6px 6px rgba(59,36,102,.3));
+  filter:drop-shadow(0 6px 6px color-mix(in oklch, #000 30%, transparent));
   transition:transform 150ms var(--msr-snap),filter 150ms var(--msr-snap);
 }
 .maito-sticker-reactions-ly{

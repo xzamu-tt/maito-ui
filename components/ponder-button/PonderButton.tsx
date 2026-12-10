@@ -20,9 +20,13 @@ const s = {
 
 export type PonderMode = "publish" | "delete";
 
+export type PonderLabels = { rest?: string; done?: string };
+
 export interface PonderButtonProps {
   /** The action to confirm. Delete asks for a longer hold than publish. */
   mode?: PonderMode;
+  /** Text at rest and once done; each part falls back to the mode's own words. */
+  labels?: PonderLabels;
   className?: string;
   style?: CSSProperties;
 }
@@ -36,12 +40,14 @@ const CLEAR_MS = 700;
 
 type Phase = "rest" | "hold" | "armed" | "done" | "clear";
 
-export function PonderButton({ mode = "publish", className, style }: PonderButtonProps) {
+export function PonderButton({ mode = "publish", labels, className, style }: PonderButtonProps) {
   const [phase, setPhase] = useState<Phase>("rest");
   const [announce, setAnnounce] = useState("");
   const phaseRef = useRef<Phase>("rest");
   const modeRef = useRef(mode);
   modeRef.current = mode;
+  const labelsRef = useRef(labels);
+  labelsRef.current = labels;
 
   const fillRef = useRef<HTMLSpanElement>(null);
   const p = useRef(0); /* hold progress, 0 to 1 */
@@ -64,7 +70,7 @@ export function PonderButton({ mode = "publish", className, style }: PonderButto
     p.current = 1;
     paint();
     go("done");
-    setAnnounce(MODES[modeRef.current].done);
+    setAnnounce(labelsRef.current?.done ?? MODES[modeRef.current].done);
     const rest = () => { p.current = 0; paint(); go("rest"); };
     timer.current = window.setTimeout(() => {
       if (reduced.current) return rest();
@@ -135,7 +141,7 @@ export function PonderButton({ mode = "publish", className, style }: PonderButto
     return stop;
   }, [mode]);
 
-  const m = MODES[mode];
+  const m = { ...MODES[mode], rest: labels?.rest ?? MODES[mode].rest, done: labels?.done ?? MODES[mode].done };
 
   return (
     <div className={[s.root, className].filter(Boolean).join(" ")} style={style}>

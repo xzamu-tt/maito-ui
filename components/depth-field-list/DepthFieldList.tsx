@@ -20,7 +20,7 @@ export interface DepthFieldListProps {
   onChange?: (items: DepthItem[]) => void;
 }
 
-const DEFAULT_ITEMS: DepthItem[] = [
+export const DEFAULT_ITEMS: DepthItem[] = [
   { id: "a", label: "Renew domain", layer: 0 },
   { id: "b", label: "Fix login bug", layer: 0 },
   { id: "c", label: "Review draft", layer: 1 },

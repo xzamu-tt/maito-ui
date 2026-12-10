@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-activity-tunnel-root{
-  --at-bg:var(--maito-surface,#ffffff);
-  --at-ink:var(--maito-ink,#121016);
-  --at-ink-2:var(--maito-ink-2,#6e6880);
-  --at-line:var(--maito-line,rgba(18,16,22,.08));
-  --at-haze:var(--maito-haze,#dccbf8);
-  --at-accent:var(--maito-accent,#8f3df2);
-  --at-indigo:var(--maito-indigo,#6b4cf6);
-  --at-orchid:var(--maito-orchid,#b25cf0);
+  --at-bg:var(--maito-bg, #ffffff);
+  --at-ink:var(--maito-fg, #111111);
+  --at-ink-2:var(--maito-muted, #6b6b6b);
+  --at-line:var(--maito-border, rgba(17,17,17,.1));
+  --at-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --at-accent:var(--maito-accent, #111111);
+  --at-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --at-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position:relative;width:min(440px,100%);aspect-ratio:1;margin:0 auto;box-sizing:border-box;container-type:inline-size;
   color:var(--at-ink);font-family:inherit;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
 }
@@ -21,12 +21,12 @@
   position:absolute;inset:0;margin:auto;aspect-ratio:1;box-sizing:border-box;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;
   border:1px solid var(--at-line);border-radius:999px;background:var(--at-bg);color:var(--at-ink);font:inherit;letter-spacing:inherit;cursor:pointer;
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:transform 440ms cubic-bezier(.34,1.56,.64,1),box-shadow 160ms cubic-bezier(.22,1,.36,1);
 }
 .maito-activity-tunnel-hole:hover{transform:translateY(-1px)}
 .maito-activity-tunnel-hole:active{
-  transform:scale(.97);box-shadow:0 1px 2px rgba(59,36,102,.12),0 3px 8px -4px rgba(59,36,102,.22);
+  transform:scale(.97);box-shadow:0 1px 2px color-mix(in oklch, #000 12%, transparent),0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
   transition:transform 140ms cubic-bezier(.22,1,.36,1),box-shadow 140ms cubic-bezier(.22,1,.36,1);
 }
 .maito-activity-tunnel-hole:focus-visible{outline:2px solid var(--at-accent);outline-offset:2px}

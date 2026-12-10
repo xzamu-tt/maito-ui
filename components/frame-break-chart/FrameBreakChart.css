@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-frame-break-chart {
-  --fbc-bg: var(--maito-surface, #ffffff);
-  --fbc-ink: var(--maito-ink, #121016);
-  --fbc-ink-2: var(--maito-ink-2, #6e6880);
-  --fbc-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --fbc-haze: var(--maito-haze, #dccbf8);
-  --fbc-accent: var(--maito-accent, #8f3df2);
-  --fbc-indigo: var(--maito-indigo, #6b4cf6);
-  --fbc-orchid: var(--maito-orchid, #b25cf0);
+  --fbc-bg: var(--maito-bg, #ffffff);
+  --fbc-ink: var(--maito-fg, #111111);
+  --fbc-ink-2: var(--maito-muted, #6b6b6b);
+  --fbc-line: var(--maito-border, rgba(17,17,17,.1));
+  --fbc-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --fbc-accent: var(--maito-accent, #111111);
+  --fbc-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --fbc-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   display: block;
   width: 100%;
@@ -58,7 +58,7 @@
 .maito-frame-break-chart-pill {
   transform-box: fill-box;
   transform-origin: center;
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 6px 10px rgba(59, 36, 102, .16));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 6px 10px color-mix(in oklch, #000 16%, transparent));
   transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1), filter 440ms cubic-bezier(.34, 1.56, .64, 1);
 }
 .maito-frame-break-chart-stage:hover .maito-frame-break-chart-pill {
@@ -66,7 +66,7 @@
 }
 .maito-frame-break-chart-stage.maito-frame-break-chart-drag .maito-frame-break-chart-pill {
   transform: scale(.97);
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 2px 3px rgba(59, 36, 102, .16));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 2px 3px color-mix(in oklch, #000 16%, transparent));
   transition-duration: 140ms;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }

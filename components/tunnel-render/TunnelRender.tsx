@@ -81,13 +81,22 @@ const canvas = (w: number, h: number) => {
 
 type Palette = { bg: string; mist: string; ink: string; haze: string; accent: string; indigo: string; orchid: string };
 
-const TOKENS: Palette = { bg: "#ffffff", mist: "#fbfaff", ink: "#121016", haze: "#dccbf8", accent: "#8f3df2", indigo: "#6b4cf6", orchid: "#b25cf0" };
+const TOKENS: Palette = { bg: "#ffffff", mist: "#f4f4f4", ink: "#111111", haze: "#cecece", accent: "#111111", indigo: "#111111", orchid: "#111111" };
 
 function readPalette(el: Element | null): Palette {
   if (!el) return TOKENS;
   const cs = getComputedStyle(el);
   const out = { ...TOKENS };
-  for (const k of Object.keys(TOKENS) as (keyof Palette)[]) out[k] = cs.getPropertyValue(`--tr-${k}`).trim() || TOKENS[k];
+  /* addColorStop throws on a color it cannot parse (color-mix() in older engines):
+     paint each token on one pixel and pass the read-back rgba() on */
+  const px = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  for (const k of Object.keys(TOKENS) as (keyof Palette)[]) {
+    const v = cs.getPropertyValue(`--tr-${k}`).trim() || TOKENS[k];
+    if (!px) continue;
+    px.clearRect(0, 0, 1, 1); px.fillStyle = TOKENS[k]; px.fillStyle = v; px.fillRect(0, 0, 1, 1);
+    const d = px.getImageData(0, 0, 1, 1).data;
+    out[k] = `rgba(${d[0]},${d[1]},${d[2]},${(d[3] / 255).toFixed(3)})`;
+  }
   return out;
 }
 

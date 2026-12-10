@@ -1,6 +1,6 @@
 # Follow-Along Text
 
-A read-along passage for React: an aurora marker springs from word to word at a reading pace, and tapping any word jumps there.
+A read-along passage for React: an accent marker springs from word to word at a reading pace, and tapping any word jumps there.
 
 [Live demo](https://maito.dev/components/follow-along-text) · Press interaction
 
@@ -35,11 +35,9 @@ import { FollowAlongText } from "@/components/maito/follow-along-text/FollowAlon
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

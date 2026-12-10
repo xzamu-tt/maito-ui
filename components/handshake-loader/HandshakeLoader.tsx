@@ -23,15 +23,17 @@ export interface HandshakeLoaderProps {
   /** Called when a stage dot is pressed. */
   onStageChange?: (stage: number) => void;
   className?: string;
+  /** Names of the three stages, in order. */
+  stages?: string[];
 }
 
-const STAGES = ["Sent", "Received", "Replying"];
+export const DEFAULT_STAGES = ["Sent", "Received", "Replying"];
 const TRAVEL = 600; /* ms the line takes to reach its new length; matches the stylesheet */
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 interface State { stage: number; from: number; outcome: HandshakeOutcome }
 
-export function HandshakeLoader({ stage = 2, outcome = "waiting", restart = 0, onStageChange, className }: HandshakeLoaderProps) {
+export function HandshakeLoader({ stage = 2, outcome = "waiting", restart = 0, onStageChange, className, stages: STAGES = DEFAULT_STAGES }: HandshakeLoaderProps) {
   const stageProp = clamp(Math.round(stage) || 1, 1, 3);
   const [s, setS] = useState<State>(() => ({ stage: outcome === "accepted" ? 3 : stageProp, from: outcome === "accepted" ? 3 : stageProp, outcome }));
   const [live, setLive] = useState("");

@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-spotlight-handoff{
-  --sh-bg:var(--maito-surface,#ffffff);
-  --sh-ink:var(--maito-ink,#121016);
-  --sh-ink-2:var(--maito-ink-2,#6e6880);
-  --sh-line:var(--maito-line,rgba(18,16,22,.08));
-  --sh-haze:var(--maito-haze,#dccbf8);
-  --sh-accent:var(--maito-accent,#8f3df2);
-  --sh-indigo:var(--maito-indigo,#6b4cf6);
-  --sh-orchid:var(--maito-orchid,#b25cf0);
+  --sh-bg:var(--maito-bg, #ffffff);
+  --sh-ink:var(--maito-fg, #111111);
+  --sh-ink-2:var(--maito-muted, #6b6b6b);
+  --sh-line:var(--maito-border, rgba(17,17,17,.1));
+  --sh-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --sh-accent:var(--maito-accent, #111111);
+  --sh-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --sh-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --sh-w:96px;
   --sh-p:0;
   --sh-l:0;
@@ -24,7 +24,7 @@
 .maito-spotlight-handoff-track{
   position:relative;display:flex;box-sizing:border-box;margin:0;padding:5px;
   border:1px solid var(--sh-line);border-radius:999px;background:var(--sh-bg);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font:inherit;letter-spacing:inherit;color:inherit;cursor:grab;
   touch-action:pan-y;-webkit-tap-highlight-color:transparent;appearance:none;outline:none;
 }
@@ -39,13 +39,13 @@
 }
 .maito-spotlight-handoff-puck{
   position:absolute;inset:0;border-radius:999px;
-  background:linear-gradient(120deg,var(--sh-bg) 0%,var(--sh-haze) 34%,var(--sh-orchid) 78%,var(--sh-indigo) 100%);
-  box-shadow:0 1px 2px rgba(59,36,102,.18);
+  background:linear-gradient(120deg,var(--sh-bg) 0%,var(--sh-haze) 34%,color-mix(in oklch,var(--sh-orchid) 45%,var(--sh-bg)) 78%,color-mix(in oklch,var(--sh-indigo) 60%,var(--sh-bg)) 100%);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 18%, transparent);
   transition:transform 420ms var(--sh-spring);
 }
 .maito-spotlight-handoff-puck::after{
   content:"";position:absolute;inset:0;border-radius:inherit;
-  box-shadow:0 8px 18px -8px rgba(59,36,102,.45);
+  box-shadow:0 8px 18px -8px color-mix(in oklch, #000 45%, transparent);
   transition:opacity 160ms var(--sh-feedback);
 }
 .maito-spotlight-handoff-track:hover .maito-spotlight-handoff-puck{transform:translateY(-1px)}

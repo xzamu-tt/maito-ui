@@ -16,12 +16,16 @@ export type BasketRepliesProps = {
   options?: number;
   /** Counter: each increase clears the reply and deals the chips again. */
   replay?: number;
+  /** The question text and replies for each set. */
+  questions?: Record<BasketRepliesQuestion, BasketRepliesSet>;
   /** Called with the chosen reply. */
   onReply?: (reply: string) => void;
   className?: string;
 };
 
-const QUESTIONS: Record<BasketRepliesQuestion, { text: string; replies: string[] }> = {
+export type BasketRepliesSet = { text: string; replies: string[] };
+
+export const DEFAULT_QUESTIONS: Record<BasketRepliesQuestion, BasketRepliesSet> = {
   format: { text: "Which format?", replies: ["PDF", "Word", "Both", "Plain text"] },
   support: { text: "What is it about?", replies: ["An order", "A payment", "A return", "Other"] },
 };
@@ -33,10 +37,11 @@ export function BasketReplies({
   question = "format",
   options = 3,
   replay = 0,
+  questions = DEFAULT_QUESTIONS,
   onReply,
   className,
 }: BasketRepliesProps) {
-  const q = QUESTIONS[question] ?? QUESTIONS.format;
+  const q = questions[question] ?? questions.format;
   const n = Math.max(2, Math.min(4, Math.round(options)));
   const replies = q.replies.slice(0, n);
 

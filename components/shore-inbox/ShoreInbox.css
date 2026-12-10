@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-shore-inbox {
-  --si-bg: var(--maito-surface, #ffffff);
-  --si-ink: var(--maito-ink, #121016);
-  --si-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --si-haze: var(--maito-haze, #dccbf8);
-  --si-accent: var(--maito-accent, #8f3df2);
-  --si-indigo: var(--maito-indigo, #6b4cf6);
-  --si-orchid: var(--maito-orchid, #b25cf0);
+  --si-bg: var(--maito-bg, #ffffff);
+  --si-ink: var(--maito-fg, #111111);
+  --si-line: var(--maito-border, rgba(17,17,17,.1));
+  --si-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --si-accent: var(--maito-accent, #111111);
+  --si-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --si-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --si-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --si-quick: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
@@ -73,7 +73,7 @@
   border: 1px solid var(--si-line);
   border-radius: 999px;
   background: var(--si-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 420ms var(--si-spring);
 }
 .maito-shore-inbox-item:hover .maito-shore-inbox-pill {
@@ -82,7 +82,7 @@
 .maito-shore-inbox-item:active .maito-shore-inbox-pill,
 .maito-shore-inbox-held .maito-shore-inbox-pill {
   transform: scale(0.97);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 4px 10px -6px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 4px 10px -6px color-mix(in oklch, #000 22%, transparent);
   transition: transform 140ms var(--si-quick);
 }
 .maito-shore-inbox-item:focus-visible .maito-shore-inbox-pill {

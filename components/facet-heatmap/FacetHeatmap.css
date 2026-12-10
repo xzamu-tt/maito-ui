@@ -2,9 +2,9 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-facet-heatmap-root{
-  --fh-bg:var(--maito-surface,#ffffff); --fh-ink:var(--maito-ink,#121016); --fh-ink-2:var(--maito-ink-2,#6e6880);
-  --fh-line:var(--maito-line,rgba(18,16,22,.08)); --fh-haze:var(--maito-haze,#dccbf8);
-  --fh-accent:var(--maito-accent,#8f3df2); --fh-indigo:var(--maito-indigo,#6b4cf6); --fh-orchid:var(--maito-orchid,#b25cf0);
+  --fh-bg:var(--maito-bg, #ffffff); --fh-ink:var(--maito-fg, #111111); --fh-ink-2:var(--maito-muted, #6b6b6b);
+  --fh-line:var(--maito-border, rgba(17,17,17,.1)); --fh-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --fh-accent:var(--maito-accent, #111111); --fh-indigo:var(--maito-accent-2, var(--maito-accent, #111111)); --fh-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --fh-spring:cubic-bezier(.34,1.56,.64,1); --fh-feedback:cubic-bezier(.22,1,.36,1);
   position:relative;width:min(100%,560px);margin:0 auto;padding:16px;
   color:var(--fh-ink);font-family:inherit;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
@@ -29,7 +29,7 @@
 .maito-facet-heatmap-cell::before,.maito-facet-heatmap-cell::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
 .maito-facet-heatmap-cell::before{
   background:linear-gradient(135deg,var(--fh-bg),var(--fh-haze) 30%,var(--fh-orchid) 62%,var(--fh-indigo));
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   opacity:0;transition:opacity 180ms var(--fh-feedback);
 }
 .maito-facet-heatmap-cell::after{
@@ -57,7 +57,7 @@
 .maito-facet-heatmap-pill{
   display:flex;align-items:baseline;gap:8px;padding:6px 12px;border-radius:999px;overflow:hidden;
   background:var(--fh-bg);border:1px solid var(--fh-line);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-size:13px;line-height:18px;white-space:nowrap;
   opacity:0;transform:translateY(4px) scale(.92);
   transition:opacity 140ms var(--fh-feedback),transform 140ms var(--fh-feedback);

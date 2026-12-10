@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-neon-arch-gauge {
-  --nag-bg: var(--maito-surface, #ffffff);
-  --nag-ink: var(--maito-ink, #121016);
-  --nag-ink-2: var(--maito-ink-2, #6e6880);
-  --nag-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --nag-haze: var(--maito-haze, #dccbf8);
-  --nag-accent: var(--maito-accent, #8f3df2);
-  --nag-indigo: var(--maito-indigo, #6b4cf6);
-  --nag-orchid: var(--maito-orchid, #b25cf0);
+  --nag-bg: var(--maito-bg, #ffffff);
+  --nag-ink: var(--maito-fg, #111111);
+  --nag-ink-2: var(--maito-muted, #6b6b6b);
+  --nag-line: var(--maito-border, rgba(17,17,17,.1));
+  --nag-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --nag-accent: var(--maito-accent, #111111);
+  --nag-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --nag-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   width: min(220px, 100%);
   aspect-ratio: 300 / 372;
@@ -56,7 +56,7 @@
   stroke-width: 1;
   transform-box: fill-box;
   transform-origin: center;
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 6px 8px rgba(59, 36, 102, .22));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 6px 8px color-mix(in oklch, #000 22%, transparent));
   /* release springs back */
   transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), filter 420ms cubic-bezier(.22, 1, .36, 1);
 }
@@ -65,7 +65,7 @@
 }
 .maito-neon-arch-gauge-held .maito-neon-arch-gauge-sensor + .maito-neon-arch-gauge-art .maito-neon-arch-gauge-knob {
   transform: scale(.9);
-  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, .08)) drop-shadow(0 2px 3px rgba(59, 36, 102, .22));
+  filter: drop-shadow(0 1px 1px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 2px 3px color-mix(in oklch, #000 22%, transparent));
   transition: transform 160ms cubic-bezier(.22, 1, .36, 1), filter 160ms cubic-bezier(.22, 1, .36, 1);
 }
 

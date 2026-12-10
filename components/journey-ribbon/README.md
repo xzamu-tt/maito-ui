@@ -31,16 +31,15 @@ import { JourneyRibbon } from "@/components/maito/journey-ribbon/JourneyRibbon";
 | `back` | Move back | `number` | `0` | counter, +1 per press | Sends the item one station back. A counter. Each increase runs the action once. |
 | `reset` | Restart | `number` | `0` | counter, +1 per press | Starts the journey over and draws it again. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `stations` | — | `string[]` | — | — | Station names, left to right; three or more. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

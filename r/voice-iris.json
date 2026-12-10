@@ -3,7 +3,7 @@
   "name": "voice-iris",
   "type": "registry:component",
   "title": "Voice Iris",
-  "description": "A voice button for React drawn as an iris of 32 white pleats that takes an aurora tint, ripples while listening, closes while thinking and opens with a bounce.",
+  "description": "A voice button for React drawn as an iris of 32 white pleats that takes an accent tint, ripples while listening, closes while thinking and opens with a bounce.",
   "author": "Maito <https://maito.dev>",
   "registryDependencies": [
     "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
@@ -19,7 +19,7 @@
       "path": "components/voice-iris/VoiceIris.css",
       "type": "registry:file",
       "target": "@components/maito/voice-iris/VoiceIris.css",
-      "content": ".maito-voice-iris-root {\n  --vi-bg: var(--maito-surface, #ffffff);\n  --vi-mist: var(--maito-mist, #fbfaff);\n  --vi-ink: var(--maito-ink, #121016);\n  --vi-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --vi-haze: var(--maito-haze, #dccbf8);\n  --vi-accent: var(--maito-accent, #8f3df2);\n  --vi-indigo: var(--maito-indigo, #6b4cf6);\n  --vi-orchid: var(--maito-orchid, #b25cf0);\n  --vi-feedback: cubic-bezier(.22, 1, .36, 1);\n  --vi-spring: cubic-bezier(.34, 1.56, .64, 1);\n  position: relative;\n  box-sizing: border-box;\n  display: grid;\n  place-items: center;\n  width: 100%;\n  max-width: 320px;\n  color: var(--vi-ink);\n}\n.maito-voice-iris-iris {\n  position: relative; width: 200px; height: 200px; padding: 0; border: 0; border-radius: 999px;\n  background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;\n  user-select: none; -webkit-user-select: none;\n  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 10px 14px rgba(59, 36, 102, .18));\n  transition: transform 420ms var(--vi-spring), filter 420ms var(--vi-feedback);\n}\n.maito-voice-iris-iris:focus-visible { outline: 2px solid var(--vi-accent); outline-offset: 6px; }\n.maito-voice-iris-iris:active {\n  transform: scale(.97);\n  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 3px 6px rgba(59, 36, 102, .22));\n  transition-duration: 120ms; transition-timing-function: var(--vi-feedback);\n}\n@media (hover: hover) {\n  .maito-voice-iris-iris:hover:not(:active) { transform: translateY(-1px); }\n}\n.maito-voice-iris-svg { display: block; width: 100%; height: 100%; overflow: visible; }\n.maito-voice-iris-medium .maito-voice-iris-iris { width: 72px; height: 72px; }\n.maito-voice-iris-inline .maito-voice-iris-iris { width: 28px; height: 28px; }\n\n/* rest: white pleats with hairlines */\n.maito-voice-iris-blade { fill: var(--vi-bg); stroke: var(--vi-line); stroke-width: 1; stroke-linejoin: round; }\n.maito-voice-iris-crest { fill: var(--vi-mist); }\n.maito-voice-iris-valley { fill: none; stroke: var(--vi-ink); stroke-opacity: .16; stroke-width: 1.6; stroke-linecap: round; }\n\n/* active: the aurora settles on the pleats */\n.maito-voice-iris-aurora { opacity: 0; transition: opacity 700ms ease-in-out; }\n.maito-voice-iris-root:not([data-state=\"idle\"]) .maito-voice-iris-aurora { opacity: 1; transition: opacity 200ms var(--vi-feedback); }\n.maito-voice-iris-haze { fill: var(--vi-haze); }\n.maito-voice-iris-orchid { fill: var(--vi-orchid); }\n.maito-voice-iris-indigo { fill: var(--vi-indigo); }\n.maito-voice-iris-sheen { fill: var(--vi-bg); opacity: .22; }\n.maito-voice-iris-pulse { fill: var(--vi-bg); }\n\n.maito-voice-iris-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-voice-iris-iris, .maito-voice-iris-aurora { transition: none !important; }\n  .maito-voice-iris-iris:hover:not(:active), .maito-voice-iris-iris:active { transform: none; }\n}\n"
+      "content": ".maito-voice-iris-root {\n  --vi-bg: var(--maito-bg, #ffffff);\n  --vi-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));\n  --vi-ink: var(--maito-fg, #111111);\n  --vi-line: var(--maito-border, rgba(17,17,17,.1));\n  --vi-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --vi-accent: var(--maito-accent, #111111);\n  --vi-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --vi-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  --vi-feedback: cubic-bezier(.22, 1, .36, 1);\n  --vi-spring: cubic-bezier(.34, 1.56, .64, 1);\n  position: relative;\n  box-sizing: border-box;\n  display: grid;\n  place-items: center;\n  width: 100%;\n  max-width: 320px;\n  color: var(--vi-ink);\n}\n.maito-voice-iris-iris {\n  position: relative; width: 200px; height: 200px; padding: 0; border: 0; border-radius: 999px;\n  background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;\n  user-select: none; -webkit-user-select: none;\n  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 18%, transparent));\n  transition: transform 420ms var(--vi-spring), filter 420ms var(--vi-feedback);\n}\n.maito-voice-iris-iris:focus-visible { outline: 2px solid var(--vi-accent); outline-offset: 6px; }\n.maito-voice-iris-iris:active {\n  transform: scale(.97);\n  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 3px 6px color-mix(in oklch, #000 22%, transparent));\n  transition-duration: 120ms; transition-timing-function: var(--vi-feedback);\n}\n@media (hover: hover) {\n  .maito-voice-iris-iris:hover:not(:active) { transform: translateY(-1px); }\n}\n.maito-voice-iris-svg { display: block; width: 100%; height: 100%; overflow: visible; }\n.maito-voice-iris-medium .maito-voice-iris-iris { width: 72px; height: 72px; }\n.maito-voice-iris-inline .maito-voice-iris-iris { width: 28px; height: 28px; }\n\n/* rest: white pleats with hairlines */\n.maito-voice-iris-blade { fill: var(--vi-bg); stroke: var(--vi-line); stroke-width: 1; stroke-linejoin: round; }\n.maito-voice-iris-crest { fill: var(--vi-mist); }\n.maito-voice-iris-valley { fill: none; stroke: var(--vi-ink); stroke-opacity: .16; stroke-width: 1.6; stroke-linecap: round; }\n\n/* active: the aurora settles on the pleats */\n.maito-voice-iris-aurora { opacity: 0; transition: opacity 700ms ease-in-out; }\n.maito-voice-iris-root:not([data-state=\"idle\"]) .maito-voice-iris-aurora { opacity: 1; transition: opacity 200ms var(--vi-feedback); }\n.maito-voice-iris-haze { fill: var(--vi-haze); }\n.maito-voice-iris-orchid { fill: var(--vi-orchid); }\n.maito-voice-iris-indigo { fill: var(--vi-indigo); }\n.maito-voice-iris-sheen { fill: var(--vi-bg); opacity: .22; }\n.maito-voice-iris-pulse { fill: var(--vi-bg); }\n\n.maito-voice-iris-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-voice-iris-iris, .maito-voice-iris-aurora { transition: none !important; }\n  .maito-voice-iris-iris:hover:not(:active), .maito-voice-iris-iris:active { transform: none; }\n}\n"
     }
   ],
   "categories": [
@@ -33,12 +33,12 @@
   "docs": "Live: https://maito.dev/components/voice-iris\n\n```tsx\nimport { VoiceIris } from \"@/components/maito/voice-iris/VoiceIris\";\n\n<VoiceIris />\n```\n\nProps:\n\n- `size` (`\"inline\" | \"large\" | \"medium\"`): Size of the iris button. One of: large, medium, inline.\n- `talk` (`number`): Starts or stops listening. A counter. Each increase runs the action once.\n- `cancel` (`number`): Returns to ready. A counter. Each increase runs the action once.\n",
   "meta": {
     "url": "https://maito.dev/components/voice-iris",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/voice-iris.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/voice-iris.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "press",
-    "changes": "Reduced to the iris button alone in the light purple base style, with a staggered blade motion that winds back before each move.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "VoiceIris",
       "files": [
@@ -52,13 +52,10 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-line",
-        "--maito-mist",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg"
       ]
     }
   }

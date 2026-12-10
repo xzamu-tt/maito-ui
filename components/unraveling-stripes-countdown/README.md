@@ -1,6 +1,6 @@
 # Unraveling Stripes Countdown
 
-A countdown timer for React where each minute is a stripe that unravels into an aurora strand, and a press knits minutes back.
+A countdown timer for React where each minute is a stripe that unravels into an accent strand, and a press knits minutes back.
 
 [Live demo](https://maito.dev/components/unraveling-stripes-countdown) · Press interaction
 
@@ -37,13 +37,11 @@ import { UnravelingStripesCountdown } from "@/components/maito/unraveling-stripe
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

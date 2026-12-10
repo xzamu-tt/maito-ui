@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-billow-headline{
-  --bh-bg:var(--maito-surface, #ffffff);
-  --bh-ink:var(--maito-ink, #121016);
-  --bh-haze:var(--maito-haze, #dccbf8);
-  --bh-accent:var(--maito-accent, #8f3df2);
-  --bh-indigo:var(--maito-indigo, #6b4cf6);
-  --bh-orchid:var(--maito-orchid, #b25cf0);
+  --bh-bg:var(--maito-bg, #ffffff);
+  --bh-ink:var(--maito-fg, #111111);
+  --bh-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --bh-accent:var(--maito-accent, #111111);
+  --bh-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --bh-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --bh-spring:cubic-bezier(.34,1.56,.64,1);
   --bh-feedback:cubic-bezier(.22,1,.36,1);
   position:relative;width:100%;max-width:340px;
@@ -22,13 +22,13 @@
 /* press commits, release springs back */
 .maito-billow-headline-wedge{
   transform-box:fill-box;transform-origin:50% 60%;
-  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 14px rgba(59,36,102,.22));
+  filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 22%, transparent));
   transition:transform .44s var(--bh-spring), filter .44s var(--bh-feedback);
 }
 .maito-billow-headline-button:hover .maito-billow-headline-wedge{transform:translateY(-2px)}
 .maito-billow-headline-button:active .maito-billow-headline-wedge{
   transform:scale(.97) rotate(-.6deg);
-  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 3px 5px rgba(59,36,102,.22));
+  filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 3px 5px color-mix(in oklch, #000 22%, transparent));
   transition-duration:.14s;transition-timing-function:var(--bh-feedback);
 }
 

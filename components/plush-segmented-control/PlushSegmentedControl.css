@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-plush-segmented-control-root{
-  --psc-bg:var(--maito-surface,#ffffff);
-  --psc-mist:var(--maito-mist,#fbfaff);
-  --psc-ink:var(--maito-ink,#121016);
-  --psc-ink-2:var(--maito-ink-2,#6e6880);
-  --psc-line:var(--maito-line,rgba(18,16,22,.08));
-  --psc-haze:var(--maito-haze,#dccbf8);
-  --psc-accent:var(--maito-accent,#8f3df2);
-  --psc-indigo:var(--maito-indigo,#6b4cf6);
-  --psc-orchid:var(--maito-orchid,#b25cf0);
+  --psc-bg:var(--maito-bg, #ffffff);
+  --psc-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --psc-ink:var(--maito-fg, #111111);
+  --psc-ink-2:var(--maito-muted, #6b6b6b);
+  --psc-line:var(--maito-border, rgba(17,17,17,.1));
+  --psc-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --psc-accent:var(--maito-accent, #111111);
+  --psc-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --psc-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --psc-spring:cubic-bezier(.34,1.56,.64,1);
   --psc-feedback:cubic-bezier(.22,1,.36,1);
   box-sizing:border-box;position:relative;display:block;width:min(100%,400px);margin:0 auto;
@@ -57,8 +57,8 @@
 }
 /* picked face: the aurora, with the soft violet shadow */
 .maito-plush-segmented-control-pop{
-  background:linear-gradient(118deg,#ffffff -18%,var(--psc-haze) 6%,var(--psc-orchid) 46%,var(--psc-indigo) 100%);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  background:linear-gradient(118deg,var(--maito-bg, #ffffff) -18%,var(--psc-haze) 6%,var(--psc-orchid) 46%,var(--psc-indigo) 100%);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   opacity:0;transition:opacity 180ms var(--psc-feedback);
 }
 .maito-plush-segmented-control-seg[aria-checked="true"] .maito-plush-segmented-control-pop{opacity:1}

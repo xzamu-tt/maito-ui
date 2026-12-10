@@ -3,7 +3,7 @@
   "name": "ghost-frame-loader",
   "type": "registry:component",
   "title": "Ghost Frame Loader",
-  "description": "A progress frame for React: a purple ribbon springs clockwise around an empty frame, the percent rolls with it, and at 100 the frame closes in aurora.",
+  "description": "A progress frame for React: an accent ribbon springs clockwise around an empty frame, the percent rolls with it, and at 100 the frame closes in accent.",
   "author": "Maito <https://maito.dev>",
   "registryDependencies": [
     "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
@@ -19,7 +19,7 @@
       "path": "components/ghost-frame-loader/GhostFrameLoader.css",
       "type": "registry:file",
       "target": "@components/maito/ghost-frame-loader/GhostFrameLoader.css",
-      "content": ".maito-ghost-frame-loader{\n  --gfl-ink:var(--maito-ink, #121016);\n  --gfl-ink-2:var(--maito-ink-2, #6e6880);\n  --gfl-line:var(--maito-line, rgba(18,16,22,.08));\n  --gfl-haze:var(--maito-haze, #dccbf8);\n  --gfl-accent:var(--maito-accent, #8f3df2);\n  --gfl-indigo:var(--maito-indigo, #6b4cf6);\n  --gfl-orchid:var(--maito-orchid, #b25cf0);\n  --gfl-spring:cubic-bezier(.34,1.56,.64,1);\n  position:relative;box-sizing:border-box;\n  display:inline-flex;align-items:center;gap:10px;vertical-align:middle;\n  font-family:inherit;font-weight:600;font-size:12px;line-height:1;letter-spacing:-.01em;\n  color:var(--gfl-ink-2);font-variant-numeric:tabular-nums;\n}\n.maito-ghost-frame-loader[data-size=\"inline\"],.maito-ghost-frame-loader[data-size=\"button\"]{gap:8px}\n.maito-ghost-frame-loader[data-size=\"page\"]{flex-direction:column;gap:14px;font-size:15px}\n\n.maito-ghost-frame-loader-frame{position:relative;flex:none;display:block}\n.maito-ghost-frame-loader-svg{display:block;overflow:visible}\n.maito-ghost-frame-loader-track,.maito-ghost-frame-loader-fill,.maito-ghost-frame-loader-aurora{fill:none}\n.maito-ghost-frame-loader-track{stroke:var(--gfl-line);stroke-width:1.5}\n.maito-ghost-frame-loader-fill,.maito-ghost-frame-loader-aurora{stroke-linecap:round}\n.maito-ghost-frame-loader-fill{stroke:var(--gfl-accent)}\n.maito-ghost-frame-loader-aurora{opacity:0;transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n.maito-ghost-frame-loader-stop-a{stop-color:var(--gfl-haze)}\n.maito-ghost-frame-loader-stop-b{stop-color:var(--gfl-orchid)}\n.maito-ghost-frame-loader-stop-c{stop-color:var(--gfl-indigo)}\n\n.maito-ghost-frame-loader-pct{min-width:4ch;transition:color 160ms cubic-bezier(.22,1,.36,1)}\n.maito-ghost-frame-loader[data-size=\"page\"] .maito-ghost-frame-loader-pct{min-width:0;text-align:center}\n\n/* Confirmed: the ribbon closes, turns aurora and the frame lands with a spring. */\n.maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-aurora{opacity:1}\n.maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-pct{color:var(--gfl-ink)}\n.maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-frame{\n  animation:maito-ghost-frame-loader-land 480ms var(--gfl-spring) both;\n}\n@keyframes maito-ghost-frame-loader-land{\n  0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(59,36,102,0))}\n  22%{transform:scale(.92)}\n  100%{transform:scale(1);filter:drop-shadow(0 6px 10px rgba(59,36,102,.22))}\n}\n\n.maito-ghost-frame-loader-sr{\n  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;\n  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-ghost-frame-loader-aurora,.maito-ghost-frame-loader-pct{transition:none}\n  .maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-frame{\n    animation:none;filter:drop-shadow(0 6px 10px rgba(59,36,102,.22));\n  }\n}\n"
+      "content": ".maito-ghost-frame-loader{\n  --gfl-ink:var(--maito-fg, #111111);\n  --gfl-ink-2:var(--maito-muted, #6b6b6b);\n  --gfl-line:var(--maito-border, rgba(17,17,17,.1));\n  --gfl-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --gfl-accent:var(--maito-accent, #111111);\n  --gfl-indigo:var(--maito-accent-2, var(--maito-accent, #111111));\n  --gfl-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  --gfl-spring:cubic-bezier(.34,1.56,.64,1);\n  position:relative;box-sizing:border-box;\n  display:inline-flex;align-items:center;gap:10px;vertical-align:middle;\n  font-family:inherit;font-weight:600;font-size:12px;line-height:1;letter-spacing:-.01em;\n  color:var(--gfl-ink-2);font-variant-numeric:tabular-nums;\n}\n.maito-ghost-frame-loader[data-size=\"inline\"],.maito-ghost-frame-loader[data-size=\"button\"]{gap:8px}\n.maito-ghost-frame-loader[data-size=\"page\"]{flex-direction:column;gap:14px;font-size:15px}\n\n.maito-ghost-frame-loader-frame{position:relative;flex:none;display:block}\n.maito-ghost-frame-loader-svg{display:block;overflow:visible}\n.maito-ghost-frame-loader-track,.maito-ghost-frame-loader-fill,.maito-ghost-frame-loader-aurora{fill:none}\n.maito-ghost-frame-loader-track{stroke:var(--gfl-line);stroke-width:1.5}\n.maito-ghost-frame-loader-fill,.maito-ghost-frame-loader-aurora{stroke-linecap:round}\n.maito-ghost-frame-loader-fill{stroke:var(--gfl-accent)}\n.maito-ghost-frame-loader-aurora{opacity:0;transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n.maito-ghost-frame-loader-stop-a{stop-color:var(--gfl-haze)}\n.maito-ghost-frame-loader-stop-b{stop-color:var(--gfl-orchid)}\n.maito-ghost-frame-loader-stop-c{stop-color:var(--gfl-indigo)}\n\n.maito-ghost-frame-loader-pct{min-width:4ch;transition:color 160ms cubic-bezier(.22,1,.36,1)}\n.maito-ghost-frame-loader[data-size=\"page\"] .maito-ghost-frame-loader-pct{min-width:0;text-align:center}\n\n/* Confirmed: the ribbon closes, turns aurora and the frame lands with a spring. */\n.maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-aurora{opacity:1}\n.maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-pct{color:var(--gfl-ink)}\n.maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-frame{\n  animation:maito-ghost-frame-loader-land 480ms var(--gfl-spring) both;\n}\n@keyframes maito-ghost-frame-loader-land{\n  0%{transform:scale(1);filter:drop-shadow(0 0 0 color-mix(in oklch, #000 0%, transparent))}\n  22%{transform:scale(.92)}\n  100%{transform:scale(1);filter:drop-shadow(0 6px 10px color-mix(in oklch, #000 22%, transparent))}\n}\n\n.maito-ghost-frame-loader-sr{\n  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;\n  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-ghost-frame-loader-aurora,.maito-ghost-frame-loader-pct{transition:none}\n  .maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-frame{\n    animation:none;filter:drop-shadow(0 6px 10px color-mix(in oklch, #000 22%, transparent));\n  }\n}\n"
     }
   ],
   "categories": [
@@ -31,15 +31,15 @@
     "spring",
     "svg"
   ],
-  "docs": "Live: https://maito.dev/components/ghost-frame-loader\n\n```tsx\nimport { GhostFrameLoader } from \"@/components/maito/ghost-frame-loader/GhostFrameLoader\";\n\n<GhostFrameLoader />\n```\n\nProps:\n\n- `progress` (`number`): Progress from 0 to 100; 100 confirms in aurora. From 0% to 100%.\n- `shape` (`GhostFrameLoaderShape`): Square frame, or a circle for avatars and round buttons. One of: square, circle.\n- `size` (`GhostFrameLoaderSize`): 16px inline, 20px button, 36px card or 64px page. One of: inline, button, card, page.\n- `className` (`string`):\n- `label` (`string`):\n",
+  "docs": "Live: https://maito.dev/components/ghost-frame-loader\n\n```tsx\nimport { GhostFrameLoader } from \"@/components/maito/ghost-frame-loader/GhostFrameLoader\";\n\n<GhostFrameLoader />\n```\n\nProps:\n\n- `progress` (`number`): Progress from 0 to 100; 100 confirms in the accent gradient. From 0% to 100%.\n- `shape` (`GhostFrameLoaderShape`): Square frame, or a circle for avatars and round buttons. One of: square, circle.\n- `size` (`GhostFrameLoaderSize`): 16px inline, 20px button, 36px card or 64px page. One of: inline, button, card, page.\n- `className` (`string`):\n- `label` (`string`):\n",
   "meta": {
     "url": "https://maito.dev/components/ghost-frame-loader",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/ghost-frame-loader.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/ghost-frame-loader.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "press",
-    "changes": "Reduced to the single progress frame in the light purple base style, with a spring-driven fill and an aurora landing at 100.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "GhostFrameLoader",
       "files": [
@@ -55,12 +55,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-orchid"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

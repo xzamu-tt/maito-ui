@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-cradle-dropzone {
-  --cd-bg: var(--maito-surface, #ffffff);
-  --cd-ink: var(--maito-ink, #121016);
-  --cd-ink-2: var(--maito-ink-2, #6e6880);
-  --cd-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --cd-haze: var(--maito-haze, #dccbf8);
-  --cd-accent: var(--maito-accent, #8f3df2);
-  --cd-indigo: var(--maito-indigo, #6b4cf6);
-  --cd-orchid: var(--maito-orchid, #b25cf0);
+  --cd-bg: var(--maito-bg, #ffffff);
+  --cd-ink: var(--maito-fg, #111111);
+  --cd-ink-2: var(--maito-muted, #6b6b6b);
+  --cd-line: var(--maito-border, rgba(17,17,17,.1));
+  --cd-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --cd-accent: var(--maito-accent, #111111);
+  --cd-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --cd-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --cd-spring: cubic-bezier(.34, 1.56, .64, 1);
   --cd-feedback: cubic-bezier(.22, 1, .36, 1);
   --cd-core: 56px;
@@ -22,7 +22,7 @@
   position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px;
   width: 100%; margin: 0; padding: 28px 20px 22px; border: 0; border-radius: 16px;
   background: var(--cd-bg); color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer;
-  box-shadow: 0 0 0 1px var(--cd-line), 0 1px 2px rgba(59, 36, 102, .08);
+  box-shadow: 0 0 0 1px var(--cd-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   transition: transform 420ms var(--cd-spring);
 }
@@ -33,7 +33,7 @@
 /* soft shadow lives on its own layer so the press can tighten it with opacity */
 .maito-cradle-dropzone-zone::after {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: opacity 160ms var(--cd-feedback);
 }
 /* accent ring while a file hovers */
@@ -51,7 +51,7 @@
 .maito-cradle-dropzone-core {
   position: relative; display: grid; place-items: center; overflow: hidden;
   width: var(--cd-core); height: var(--cd-core); margin-bottom: 10px; border-radius: 999px;
-  background: var(--cd-bg); box-shadow: inset 0 0 0 1px var(--cd-line), 0 1px 2px rgba(59, 36, 102, .08);
+  background: var(--cd-bg); box-shadow: inset 0 0 0 1px var(--cd-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   will-change: transform;
 }
 .maito-cradle-dropzone-fill,

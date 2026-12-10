@@ -1,6 +1,6 @@
 # Tower Stepper
 
-A vertical step indicator for React: one pill floor per step, a new floor lands when a step is finished, and an aurora ring marks the current one.
+A vertical step indicator for React: one pill floor per step, a new floor lands when a step is finished, and an accent ring marks the current one.
 
 [Live demo](https://maito.dev/components/tower-stepper) · Press interaction
 
@@ -35,13 +35,11 @@ import { TowerStepper } from "@/components/maito/tower-stepper/TowerStepper";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

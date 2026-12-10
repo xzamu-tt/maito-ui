@@ -11,12 +11,14 @@ export interface FlashFreezeDropzoneProps {
   /** Increment to upload a sample file. */
   add?: number;
   className?: string;
+  /** File names used by the sample uploads. */
+  files?: string[];
 }
 
 const P = "maito-flash-freeze-dropzone";
 const BRACKETS = ["M36 11.5H54.5A7 7 0 0 1 61.5 18.5V36", "M61.5 36V53.5A7 7 0 0 1 54.5 60.5H36", "M36 60.5H17.5A7 7 0 0 1 10.5 53.5V36", "M10.5 36V18.5A7 7 0 0 1 17.5 11.5H36"];
 const RECT_PATH = "M17.5 11.5H54.5A7 7 0 0 1 61.5 18.5V53.5A7 7 0 0 1 54.5 60.5H17.5A7 7 0 0 1 10.5 53.5V18.5A7 7 0 0 1 17.5 11.5Z";
-const SAMPLES = ["brief.pdf", "moodboard.png", "teaser.mp4", "voice-note.m4a"];
+export const DEFAULT_FILES = ["brief.pdf", "moodboard.png", "teaser.mp4", "voice-note.m4a"];
 const SPRING = "cubic-bezier(.34,1.56,.64,1)", OUT = "cubic-bezier(.22,1,.36,1)";
 
 /* ---- geometry: a liquid blob that firms up into a rounded square ---- */
@@ -55,7 +57,7 @@ const BLOB_REST = blobPath(1, 0, 0, 0, 0);
 
 type Phase = "idle" | "liquid" | "frozen";
 
-export function FlashFreezeDropzone({ add = 0, className }: FlashFreezeDropzoneProps) {
+export function FlashFreezeDropzone({ add = 0, className, files = DEFAULT_FILES }: FlashFreezeDropzoneProps) {
   const uid = useId().replace(/:/g, "");
   const [phase, setPhase] = useState<Phase>("idle");
   const [over, setOver] = useState(false);
@@ -146,7 +148,7 @@ export function FlashFreezeDropzone({ add = 0, className }: FlashFreezeDropzoneP
     zone.addEventListener("pointermove", onMove); zone.addEventListener("pointerenter", onIn); zone.addEventListener("pointerleave", onOut);
     picker.addEventListener("change", onPick);
 
-    api.current = { sample: () => start(SAMPLES[sampleI++ % SAMPLES.length], .5) };
+    api.current = { sample: () => start(files[sampleI++ % files.length], .5) };
     timer = window.setTimeout(() => api.current?.sample(), 300);
     return () => {
       cancelAnimationFrame(raf); clearTimeout(timer); api.current = null;

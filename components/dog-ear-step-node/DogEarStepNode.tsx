@@ -25,6 +25,10 @@ export type StepNodeSize = "full" | "compact";
 export type DogEarStepNodeProps = {
   /** Full card with a kind line, or a small card with only the title. */
   size?: StepNodeSize;
+  /** The step name. */
+  title?: string;
+  /** The kind line shown above the title on the full card. */
+  kind?: string;
   className?: string;
 };
 
@@ -34,7 +38,10 @@ const STIFF = 320, DAMP = 22;
 const fold = (t: number) => `translate(${S} 0) scale(${(t / S).toFixed(4)}) translate(${-S} 0)`;
 const band = (t: number) => (t < REST ? REST - (REST - t) * 0.35 : t > S ? S + (t - S) * 0.35 : t);
 
-export function DogEarStepNode({ size = "full", className }: DogEarStepNodeProps) {
+export const DEFAULT_TITLE = "Invoices inbox";
+export const DEFAULT_KIND = "Email received";
+
+export function DogEarStepNode({ size = "full", title = DEFAULT_TITLE, kind = DEFAULT_KIND, className }: DogEarStepNodeProps) {
   const [marked, setMarked] = useState(false);
   const [said, setSaid] = useState("");
   const gradId = useId();
@@ -148,9 +155,9 @@ export function DogEarStepNode({ size = "full", className }: DogEarStepNodeProps
 
   return (
     <div className={`${s.root}${className ? " " + className : ""}`}>
-      <div className={`${s.step}${size === "compact" ? " " + s.compact : ""}`} role="group" aria-label="Invoices inbox step">
-        {size !== "compact" && <span className={s.kind}>Email received</span>}
-        <span className={s.title}>Invoices inbox</span>
+      <div className={`${s.step}${size === "compact" ? " " + s.compact : ""}`} role="group" aria-label={`${title} step`}>
+        {size !== "compact" && <span className={s.kind}>{kind}</span>}
+        <span className={s.title}>{title}</span>
         <button
           type="button"
           className={s.ear}

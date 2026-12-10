@@ -29,17 +29,16 @@ import { ShareTrail } from "@/components/maito/share-trail/ShareTrail";
 | `mode` | View | `ShareTrailMode` | `"path"` | "path", "tree" | Path folds everyone after you into one count; tree fans them out. One of: path, tree. |
 | `shares` | Extra shares | `number` | `0` | 0–16 | Shares added after you: new people first, then more reach. From 0 to 16. |
 | `className` | — | `string` | — | — |  |
+| `people` | — | `ShareTrailPeople` | — | — | The four people you shared with; `more` is how many they shared with in turn. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -9,7 +9,7 @@ import "../../tokens.css";
 
 const p = "maito-dig-history";
 
-type Version = { id: number; day: number; min: number; who: string };
+export type DigVersion = { id: number; day: number; min: number; who: string };
 
 export type DigHistoryProps = {
   /** Number of saved versions under the current one. */
@@ -18,6 +18,8 @@ export type DigHistoryProps = {
   dig?: number;
   /** Called with the restored version's position (1 = just under the current one). */
   onRestore?: (depth: number) => void;
+  /** Saved versions, newest first; each id is its index in the list. */
+  versions?: DigVersion[];
   className?: string;
 };
 
@@ -25,7 +27,7 @@ const TODAY = 8;
 const ROW = 40;
 const PITCH = 46;
 
-const VERSIONS: Version[] = [
+export const DEFAULT_VERSIONS: DigVersion[] = [
   { id: 0, day: 8, min: 712, who: "You" },
   { id: 1, day: 8, min: 700, who: "You" },
   { id: 2, day: 8, min: 615, who: "Kai" },
@@ -37,16 +39,16 @@ const VERSIONS: Version[] = [
 ];
 
 const hhmm = (min: number) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
-const short = (v: Version) => (v.day === TODAY ? hhmm(v.min) : `Dec ${v.day}`);
-const full = (v: Version) => `Dec ${v.day} · ${hhmm(v.min)}`;
+const short = (v: DigVersion) => (v.day === TODAY ? hhmm(v.min) : `Dec ${v.day}`);
+const full = (v: DigVersion) => `Dec ${v.day} · ${hhmm(v.min)}`;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
-const initial = (count: number) => VERSIONS.slice(0, count + 1).map((v) => v.id);
+const initial = (versions: DigVersion[], count: number) => versions.slice(0, count + 1).map((v) => v.id);
 
-export function DigHistory({ layers = 5, dig = 0, onRestore, className }: DigHistoryProps) {
+export function DigHistory({ layers = 5, dig = 0, onRestore, versions = DEFAULT_VERSIONS, className }: DigHistoryProps) {
   const uid = useId().replace(/:/g, "");
-  const count = clamp(Math.round(layers), 3, VERSIONS.length - 1);
+  const count = clamp(Math.round(layers), 3, versions.length - 1);
   /* order[0] is the current version; the rest lie under it, newest first */
-  const [order, setOrder] = useState<number[]>(() => initial(count));
+  const [order, setOrder] = useState<number[]>(() => initial(versions, count));
   const [depth, setDepth] = useState(0);
   const [drag, setDrag] = useState<number | null>(null);
   const [lifted, setLifted] = useState(-1);
@@ -59,14 +61,14 @@ export function DigHistory({ layers = 5, dig = 0, onRestore, className }: DigHis
   useEffect(() => {
     if (lastCount.current === count) return;
     lastCount.current = count;
-    setOrder(initial(count));
+    setOrder(initial(versions, count));
     setDepth(0);
     setDrag(null);
   }, [count]);
 
   const n = order.length - 1;
   const max = n * PITCH;
-  const at = (d: number) => VERSIONS[order[d]];
+  const at = (d: number) => versions[order[d]];
   const optId = (id: number) => `${uid}-o${id}`;
 
   const preview = (d: number) => {
@@ -170,7 +172,7 @@ export function DigHistory({ layers = 5, dig = 0, onRestore, className }: DigHis
       onKeyDown={onKey}
     >
       <div ref={listRef} className={`${p}-list`} style={{ height: max + ROW }}>
-        {VERSIONS.slice(0, n + 1).map((v) => {
+        {versions.slice(0, n + 1).map((v) => {
           const i = order.indexOf(v.id);
           return (
             <div

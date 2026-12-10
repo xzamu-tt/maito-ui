@@ -15,8 +15,14 @@ export interface SuspendedQuotaProps {
   add?: number;
   /** Increment to pull the focused or last file out. */
   remove?: number;
+  /** Files in the meter at the start, sizes in GB. */
+  files?: QuotaFile[];
+  /** Files dropped in by `add`, reused in order. */
+  pool?: QuotaFile[];
   className?: string;
 }
+
+export type QuotaFile = { name: string; size: number };
 
 const P = "maito-suspended-quota";
 
@@ -25,15 +31,19 @@ interface Body { x: number; y: number; vx: number; vy: number; s: number; o: num
 interface Drag { id: number; ox: number; oy: number; lx: number; ly: number; lt: number; vx: number; vy: number; free: boolean }
 
 /* simulated data: 6 files, 4.6 GB */
-const SEED: Item[] = ([["Launch cut", 1.3], ["Archive", 1], ["Photos", 0.8], ["Stems", 0.6], ["Pitch deck", 0.5], ["Notes", 0.4]] as [string, number][])
-  .map(([name, size], id) => ({ id, name, size, out: false, at: 0 }));
-const POOL: [string, number][] = [["Clip", 0.8], ["Backup", 1.1], ["Draft", 0.5], ["Take", 0.7]];
+export const DEFAULT_FILES: QuotaFile[] = [
+  { name: "Launch cut", size: 1.3 }, { name: "Archive", size: 1 }, { name: "Photos", size: 0.8 },
+  { name: "Stems", size: 0.6 }, { name: "Pitch deck", size: 0.5 }, { name: "Notes", size: 0.4 },
+];
+export const DEFAULT_POOL: QuotaFile[] = [{ name: "Clip", size: 0.8 }, { name: "Backup", size: 1.1 }, { name: "Draft", size: 0.5 }, { name: "Take", size: 0.7 }];
+const seedItems = (files: QuotaFile[]): Item[] => files.map(({ name, size }, id) => ({ id, name, size, out: false, at: 0 }));
 const PULL = 44; /* px of vertical pull before a file lets go */
 const DRAG_GAIN = 0.35; /* resistance while the file is still held by the meter */
 
 const used = (items: Item[]) => Math.round(items.reduce((a, i) => a + (i.out ? 0 : i.size), 0) * 10) / 10;
 
-export function SuspendedQuota({ capacity = 10, add = 0, remove = 0, className }: SuspendedQuotaProps) {
+export function SuspendedQuota({ capacity = 10, add = 0, remove = 0, files = DEFAULT_FILES, pool = DEFAULT_POOL, className }: SuspendedQuotaProps) {
+  const [SEED] = useState(() => seedItems(files));
   const [items, setItems] = useState<Item[]>(SEED);
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(-1);
@@ -161,7 +171,7 @@ export function SuspendedQuota({ capacity = 10, add = 0, remove = 0, className }
     if (add === s.add) return;
     s.add = add;
     const { items: cur, cap: c } = latest.current;
-    const [name, size] = POOL[s.nextId % POOL.length];
+    const { name, size } = pool[s.nextId % pool.length];
     if (used(cur) + size > c + 1e-6) {
       const t = trackRef.current;
       if (t) { t.classList.remove(`${P}-full`); void t.offsetWidth; t.classList.add(`${P}-full`); }

@@ -16,13 +16,15 @@ export interface StaleGhostLoaderProps {
   latency?: number;
   /** Short label above the value. */
   label?: string;
+  /** Value shown before the first refresh. */
+  initial?: number;
   className?: string;
 }
 
 type Phase = "idle" | "stale" | "landing" | "error";
 
 const P = "maito-stale-ghost-loader";
-const START = 1284;
+export const DEFAULT_START = 1284;
 /** How long the landing styles stay on after fresh data arrives. */
 const LAND = 1500;
 const PULSE = 900;
@@ -49,12 +51,13 @@ export function StaleGhostLoader({
   fail = false,
   latency = 1400,
   label = "Inventory",
+  initial = DEFAULT_START,
   className,
 }: StaleGhostLoaderProps) {
   const wait = clamp(Math.round(latency), 300, 4000);
 
-  const [value, setValue] = useState(START);
-  const [was, setWas] = useState(START);
+  const [value, setValue] = useState(initial);
+  const [was, setWas] = useState(initial);
   const [phase, setPhase] = useState<Phase>("idle");
   const [said, setSaid] = useState("");
 

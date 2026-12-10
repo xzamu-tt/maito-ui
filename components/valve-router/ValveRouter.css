@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-valve-router {
-  --vr-bg: var(--maito-surface, #ffffff);
-  --vr-mist: var(--maito-mist, #fbfaff);
-  --vr-ink: var(--maito-ink, #121016);
-  --vr-ink-2: var(--maito-ink-2, #6e6880);
-  --vr-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --vr-haze: var(--maito-haze, #dccbf8);
-  --vr-accent: var(--maito-accent, #8f3df2);
-  --vr-indigo: var(--maito-indigo, #6b4cf6);
-  --vr-orchid: var(--maito-orchid, #b25cf0);
+  --vr-bg: var(--maito-bg, #ffffff);
+  --vr-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --vr-ink: var(--maito-fg, #111111);
+  --vr-ink-2: var(--maito-muted, #6b6b6b);
+  --vr-line: var(--maito-border, rgba(17,17,17,.1));
+  --vr-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --vr-accent: var(--maito-accent, #111111);
+  --vr-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --vr-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --vr-knob: 48px;
   --vr-drop: 30px;
   --vr-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -76,7 +76,7 @@
   height: var(--vr-knob);
   border-radius: 999px;
   background: var(--vr-bg);
-  box-shadow: inset 0 0 0 1px var(--vr-line), 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: inset 0 0 0 1px var(--vr-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 420ms var(--vr-spring), box-shadow 160ms var(--vr-snap);
 }
 
@@ -86,7 +86,7 @@
 
 .maito-valve-router-valve:active .maito-valve-router-knob {
   transform: scale(0.97);
-  box-shadow: inset 0 0 0 1px var(--vr-line), 0 1px 2px rgba(59, 36, 102, 0.12), 0 3px 8px -4px rgba(59, 36, 102, 0.22);
+  box-shadow: inset 0 0 0 1px var(--vr-line), 0 1px 2px color-mix(in oklch, #000 12%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
   transition-duration: 140ms;
   transition-timing-function: var(--vr-snap);
 }

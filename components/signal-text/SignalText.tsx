@@ -33,7 +33,7 @@ export interface SignalTextProps {
   className?: string;
 }
 
-const DEFAULT_PHRASES = ["Made for everyone", "Payments without borders", "Your team in every city"];
+export const DEFAULT_PHRASES = ["Made for everyone", "Payments without borders", "Your team in every city"];
 
 const VOCAB = ("Lima Bogota Madrid Tokyo Berlin Lagos Seoul Quito Oslo Lisbon Austin Santiago Monterrey Nairobi Manila " +
   "Spanish English Portuguese Japanese Korean Swahili French German Hindi Arabic " +

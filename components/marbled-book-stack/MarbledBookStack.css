@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-marbled-book-stack{
-  --mbs-bg:var(--maito-surface,#ffffff);
-  --mbs-mist:var(--maito-mist,#fbfaff);
-  --mbs-ink:var(--maito-ink,#121016);
-  --mbs-ink-2:var(--maito-ink-2,#6e6880);
-  --mbs-line:var(--maito-line,rgba(18,16,22,.08));
-  --mbs-haze:var(--maito-haze,#dccbf8);
-  --mbs-accent:var(--maito-accent,#8f3df2);
-  --mbs-indigo:var(--maito-indigo,#6b4cf6);
-  --mbs-orchid:var(--maito-orchid,#b25cf0);
+  --mbs-bg:var(--maito-bg, #ffffff);
+  --mbs-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --mbs-ink:var(--maito-fg, #111111);
+  --mbs-ink-2:var(--maito-muted, #6b6b6b);
+  --mbs-line:var(--maito-border, rgba(17,17,17,.1));
+  --mbs-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --mbs-accent:var(--maito-accent, #111111);
+  --mbs-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --mbs-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --mbs-spring:cubic-bezier(.34,1.56,.64,1);
   --mbs-snap:cubic-bezier(.22,1,.36,1);
   position:relative;width:100%;max-width:420px;margin:0 auto;container-type:inline-size;
@@ -76,7 +76,7 @@
 .maito-marbled-book-stack-foot{transform:rotateY(-90deg) translateZ(calc(var(--mbs-w) / 2))}
 .maito-marbled-book-stack-shadow{
   transform:rotateX(90deg) translateZ(calc(var(--mbs-t) / -2 - 36px));border:0;
-  background:radial-gradient(closest-side,rgba(59,36,102,.22),rgba(59,36,102,0));opacity:0;transition:opacity 200ms var(--mbs-snap);
+  background:radial-gradient(closest-side,color-mix(in oklch, var(--maito-fg, #111111) 22%, transparent),color-mix(in oklch, var(--maito-fg, #111111) 0%, transparent));opacity:0;transition:opacity 200ms var(--mbs-snap);
 }
 .maito-marbled-book-stack-up .maito-marbled-book-stack-shadow{opacity:1;transition:opacity 700ms ease-in-out 100ms}
 

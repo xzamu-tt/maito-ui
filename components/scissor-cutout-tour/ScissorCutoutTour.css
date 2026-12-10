@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-scissor-cutout-tour {
-  --sct-bg: var(--maito-surface, #ffffff);
-  --sct-mist: var(--maito-mist, #fbfaff);
-  --sct-ink: var(--maito-ink, #121016);
-  --sct-ink-2: var(--maito-ink-2, #6e6880);
-  --sct-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --sct-haze: var(--maito-haze, #dccbf8);
-  --sct-accent: var(--maito-accent, #8f3df2);
-  --sct-indigo: var(--maito-indigo, #6b4cf6);
-  --sct-orchid: var(--maito-orchid, #b25cf0);
+  --sct-bg: var(--maito-bg, #ffffff);
+  --sct-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --sct-ink: var(--maito-fg, #111111);
+  --sct-ink-2: var(--maito-muted, #6b6b6b);
+  --sct-line: var(--maito-border, rgba(17,17,17,.1));
+  --sct-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --sct-accent: var(--maito-accent, #111111);
+  --sct-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --sct-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   display: grid;
   place-items: center;
@@ -34,7 +34,7 @@
   inset: 0;
   border-radius: 999px;
   background: var(--sct-mist);
-  box-shadow: inset 0 0 0 1px var(--sct-line), inset 0 1px 3px rgba(59, 36, 102, .14);
+  box-shadow: inset 0 0 0 1px var(--sct-line), inset 0 1px 3px color-mix(in oklch, #000 14%, transparent);
   opacity: 0;
 }
 
@@ -50,7 +50,7 @@
   inset: 0;
   border-radius: 999px;
   background: var(--sct-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   opacity: 0;
 }
 
@@ -82,7 +82,7 @@
   inset: -1px;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
   pointer-events: none;
 }

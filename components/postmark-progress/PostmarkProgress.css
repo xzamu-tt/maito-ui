@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-postmark-progress {
-  --pp-bg: var(--maito-surface, #ffffff);
-  --pp-ink: var(--maito-ink, #121016);
-  --pp-ink-2: var(--maito-ink-2, #6e6880);
-  --pp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --pp-haze: var(--maito-haze, #dccbf8);
-  --pp-accent: var(--maito-accent, #8f3df2);
-  --pp-indigo: var(--maito-indigo, #6b4cf6);
-  --pp-orchid: var(--maito-orchid, #b25cf0);
+  --pp-bg: var(--maito-bg, #ffffff);
+  --pp-ink: var(--maito-fg, #111111);
+  --pp-ink-2: var(--maito-muted, #6b6b6b);
+  --pp-line: var(--maito-border, rgba(17,17,17,.1));
+  --pp-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --pp-accent: var(--maito-accent, #111111);
+  --pp-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --pp-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --pp-d: 0ms;
   position: relative;
   display: flex;
@@ -18,6 +18,7 @@
   box-sizing: border-box;
   width: 100%;
   padding: 24px 16px;
+  container: maito-postmark-progress / inline-size;
   font-family: inherit;
   letter-spacing: -0.01em;
   color: var(--pp-ink);
@@ -26,12 +27,23 @@
 .maito-postmark-progress-strip {
   display: flex;
   gap: 10px;
+  min-width: 0;
+}
+
+/* narrow: the cancel lines stop at the edge of the piece */
+@container maito-postmark-progress (max-width:340px) {
+  .maito-postmark-progress-strip {
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overflow-x: clip;
+  }
 }
 
 .maito-postmark-progress-day {
   position: relative;
   box-sizing: border-box;
   width: 56px;
+  min-width: 0;
   height: 68px;
   margin: 0;
   padding: 0;
@@ -43,7 +55,7 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   /* release springs back */
   transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
     color 700ms ease-in-out;
@@ -60,7 +72,7 @@
 }
 .maito-postmark-progress-day:active {
   transform: scale(0.97);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 3px 8px -4px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
   transition-duration: 140ms, 140ms, 700ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1), ease-in-out;
 }

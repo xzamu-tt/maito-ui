@@ -1,6 +1,6 @@
 # Silk Loom Uploader
 
-A multi-file upload progress for React where each file is a thread weaving across a small cloth that turns aurora when all are done.
+A multi-file upload progress for React where each file is a thread weaving across a small cloth that turns to the accent gradient when all are done.
 
 [Live demo](https://maito.dev/components/silk-loom-uploader) · Press interaction
 
@@ -31,16 +31,15 @@ import { SilkLoomUploader } from "@/components/maito/silk-loom-uploader/SilkLoom
 | `speed` | Speed | `"normal" \| "slow" \| "fast"` | `"normal"` | "slow", "normal", "fast" | How fast the cloth is woven. One of: slow, normal, fast. |
 | `replay` | Replay | `number` | `0` | counter, +1 per press | Weave the queue again from scratch. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `names` | — | `string[]` | — | — | File names shown on the threads, reused in order. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

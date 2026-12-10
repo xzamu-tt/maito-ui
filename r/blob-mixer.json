@@ -19,7 +19,7 @@
       "path": "components/blob-mixer/BlobMixer.css",
       "type": "registry:file",
       "target": "@components/maito/blob-mixer/BlobMixer.css",
-      "content": ".maito-blob-mixer-root {\n  --bm-bg: var(--maito-surface, #ffffff);\n  --bm-ink: var(--maito-ink, #121016);\n  --bm-ink-2: var(--maito-ink-2, #6e6880);\n  --bm-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --bm-haze: var(--maito-haze, #dccbf8);\n  --bm-accent: var(--maito-accent, #8f3df2);\n  --bm-indigo: var(--maito-indigo, #6b4cf6);\n  --bm-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  width: min(100%, 400px);\n  margin: 0 auto;\n  font-family: inherit;\n  letter-spacing: -0.01em;\n  color: var(--bm-ink);\n}\n.maito-blob-mixer-svg {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n.maito-blob-mixer-blob {\n  cursor: grab;\n  outline: none;\n  touch-action: none;\n  -webkit-tap-highlight-color: transparent;\n  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.08)) drop-shadow(0 8px 12px rgba(59, 36, 102, 0.14));\n  transition: filter 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-blob-mixer-blob[data-held] {\n  cursor: grabbing;\n  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.12)) drop-shadow(0 3px 5px rgba(59, 36, 102, 0.16));\n}\n.maito-blob-mixer-body {\n  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n@media (hover: hover) {\n  .maito-blob-mixer-blob:hover:not([data-held]) .maito-blob-mixer-body {\n    transform: translateY(-1px);\n  }\n}\n.maito-blob-mixer-fill {\n  fill: var(--bm-bg);\n  stroke: var(--bm-line);\n  stroke-width: 1;\n}\n.maito-blob-mixer-aurora {\n  opacity: 0;\n  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-blob-mixer-blob[data-held] .maito-blob-mixer-aurora,\n.maito-blob-mixer-blob:focus-visible .maito-blob-mixer-aurora {\n  opacity: 1;\n}\n.maito-blob-mixer-ring {\n  fill: none;\n  stroke: var(--bm-accent);\n  stroke-width: 2;\n  opacity: 0;\n}\n.maito-blob-mixer-blob:focus-visible .maito-blob-mixer-ring {\n  opacity: 1;\n}\n.maito-blob-mixer-stop-a { stop-color: var(--bm-bg); }\n.maito-blob-mixer-stop-b { stop-color: var(--bm-haze); }\n.maito-blob-mixer-stop-c { stop-color: var(--bm-orchid); }\n.maito-blob-mixer-stop-d { stop-color: var(--bm-indigo); }\n.maito-blob-mixer-name,\n.maito-blob-mixer-value {\n  text-anchor: middle;\n  dominant-baseline: central;\n  pointer-events: none;\n  user-select: none;\n  -webkit-user-select: none;\n}\n.maito-blob-mixer-name {\n  fill: var(--bm-ink-2);\n  font-weight: 500;\n}\n.maito-blob-mixer-value {\n  fill: var(--bm-ink);\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n.maito-blob-mixer-live {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n@media (prefers-reduced-motion: reduce) {\n  .maito-blob-mixer-blob,\n  .maito-blob-mixer-body,\n  .maito-blob-mixer-aurora {\n    transition: none;\n  }\n  .maito-blob-mixer-blob:hover .maito-blob-mixer-body {\n    transform: none;\n  }\n}\n"
+      "content": ".maito-blob-mixer-root {\n  --bm-bg: var(--maito-bg, #ffffff);\n  --bm-ink: var(--maito-fg, #111111);\n  --bm-ink-2: var(--maito-muted, #6b6b6b);\n  --bm-line: var(--maito-border, rgba(17,17,17,.1));\n  --bm-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --bm-accent: var(--maito-accent, #111111);\n  --bm-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --bm-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position: relative;\n  width: min(100%, 400px);\n  margin: 0 auto;\n  font-family: inherit;\n  letter-spacing: -0.01em;\n  color: var(--bm-ink);\n}\n.maito-blob-mixer-svg {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n.maito-blob-mixer-blob {\n  cursor: grab;\n  outline: none;\n  touch-action: none;\n  -webkit-tap-highlight-color: transparent;\n  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 8px 12px color-mix(in oklch, #000 14%, transparent));\n  transition: filter 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-blob-mixer-blob[data-held] {\n  cursor: grabbing;\n  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 12%, transparent)) drop-shadow(0 3px 5px color-mix(in oklch, #000 16%, transparent));\n}\n.maito-blob-mixer-body {\n  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n@media (hover: hover) {\n  .maito-blob-mixer-blob:hover:not([data-held]) .maito-blob-mixer-body {\n    transform: translateY(-1px);\n  }\n}\n.maito-blob-mixer-fill {\n  fill: var(--bm-bg);\n  stroke: var(--bm-line);\n  stroke-width: 1;\n}\n.maito-blob-mixer-aurora {\n  opacity: 0;\n  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n.maito-blob-mixer-blob[data-held] .maito-blob-mixer-aurora,\n.maito-blob-mixer-blob:focus-visible .maito-blob-mixer-aurora {\n  opacity: 1;\n}\n.maito-blob-mixer-ring {\n  fill: none;\n  stroke: var(--bm-accent);\n  stroke-width: 2;\n  opacity: 0;\n}\n.maito-blob-mixer-blob:focus-visible .maito-blob-mixer-ring {\n  opacity: 1;\n}\n.maito-blob-mixer-stop-a { stop-color: var(--bm-bg); }\n.maito-blob-mixer-stop-b { stop-color: var(--bm-haze); }\n.maito-blob-mixer-stop-c { stop-color: var(--bm-orchid); }\n.maito-blob-mixer-stop-d { stop-color: var(--bm-indigo); }\n.maito-blob-mixer-name,\n.maito-blob-mixer-value {\n  text-anchor: middle;\n  dominant-baseline: central;\n  pointer-events: none;\n  user-select: none;\n  -webkit-user-select: none;\n}\n.maito-blob-mixer-name {\n  fill: var(--bm-ink-2);\n  font-weight: 500;\n}\n.maito-blob-mixer-value {\n  fill: var(--bm-ink);\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n.maito-blob-mixer-live {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n@media (prefers-reduced-motion: reduce) {\n  .maito-blob-mixer-blob,\n  .maito-blob-mixer-body,\n  .maito-blob-mixer-aurora {\n    transition: none;\n  }\n  .maito-blob-mixer-blob:hover .maito-blob-mixer-body {\n    transform: none;\n  }\n}\n"
     }
   ],
   "categories": [
@@ -33,12 +33,12 @@
   "docs": "Live: https://maito.dev/components/blob-mixer\n\n```tsx\nimport { BlobMixer } from \"@/components/maito/blob-mixer/BlobMixer\";\n\n<BlobMixer />\n```\n\nProps:\n\n- `count` (`number`): How many blobs share the total. From 2 to 4.\n- `unit` (`\"percent\" | \"amount\"`): Show each share as a percent or as money. One of: percent, amount.\n- `total` (`number`): Budget shown in the money unit. From 1000 to 50000.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `currency` (`string`):\n- `items` (`BlobMixerItem[]`):\n- `onChange` (`(split: { name: string; percent: number; }[])...`): Called with the rounded percent of each item after a change.\n",
   "meta": {
     "url": "https://maito.dev/components/blob-mixer",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/blob-mixer.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/blob-mixer.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "drag",
-    "changes": "Reduced to the blobs alone in the light purple style: drag a blob edge to resize it while the others give way with a spring.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "BlobMixer",
       "files": [
@@ -57,13 +57,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

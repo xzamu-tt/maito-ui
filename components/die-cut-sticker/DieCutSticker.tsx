@@ -44,9 +44,9 @@ const CAP = 29, PAD = 11, H = CAP + PAD * 2;
 const clamp = (v: number) => Math.min(MAX, Math.max(MIN, Math.round(v)));
 
 /* shadow per height above the surface; same function list so they interpolate */
-const REST = "drop-shadow(0 1px 1px rgba(59,36,102,.14)) drop-shadow(0 8px 10px rgba(59,36,102,.2))";
-const TIGHT = "drop-shadow(0 0 1px rgba(59,36,102,.2)) drop-shadow(0 2px 3px rgba(59,36,102,.24))";
-const LIFT = "drop-shadow(0 2px 2px rgba(59,36,102,.08)) drop-shadow(0 20px 18px rgba(59,36,102,.14))";
+const REST = "drop-shadow(0 1px 1px color-mix(in oklch, var(--maito-fg, #111111) 14%, transparent)) drop-shadow(0 8px 10px color-mix(in oklch, var(--maito-fg, #111111) 20%, transparent))";
+const TIGHT = "drop-shadow(0 0 1px color-mix(in oklch, var(--maito-fg, #111111) 20%, transparent)) drop-shadow(0 2px 3px color-mix(in oklch, var(--maito-fg, #111111) 24%, transparent))";
+const LIFT = "drop-shadow(0 2px 2px color-mix(in oklch, var(--maito-fg, #111111) 8%, transparent)) drop-shadow(0 20px 18px color-mix(in oklch, var(--maito-fg, #111111) 14%, transparent))";
 const AWAY = "translateY(-24px) rotate(15deg) scale(1.14)";
 const OUT = "cubic-bezier(.22, 1, .36, 1)";
 

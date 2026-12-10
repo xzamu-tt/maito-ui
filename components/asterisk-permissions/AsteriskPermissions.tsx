@@ -29,6 +29,8 @@ export type AsteriskPermissionsProps = {
   /** What the level applies to; used as the accessible name. */
   label?: string;
   defaultLevel?: AccessLevel;
+  /** Names of the four levels, from no access to admin. */
+  levels?: string[];
   onChange?: (level: AccessLevel) => void;
   className?: string;
   style?: CSSProperties;
@@ -41,7 +43,7 @@ export type AsteriskPermissionsHandle = {
   lower: () => void;
 };
 
-const LEVEL_NAMES = ["No access", "View", "Edit", "Admin"];
+export const DEFAULT_LEVELS = ["No access", "View", "Edit", "Admin"];
 
 /** Three strokes: [angle, length]. A bar, a cross, then a six-armed asterisk. */
 const ARMS: [number, number][][] = [
@@ -52,7 +54,7 @@ const ARMS: [number, number][][] = [
 ];
 
 export const AsteriskPermissions = forwardRef<AsteriskPermissionsHandle, AsteriskPermissionsProps>(function AsteriskPermissions(
-  { label = "Access", defaultLevel = 1, onChange, className, style },
+  { label = "Access", defaultLevel = 1, levels: LEVEL_NAMES = DEFAULT_LEVELS, onChange, className, style },
   ref,
 ) {
   const [state, setState] = useState({ level: defaultLevel, turn: 0 });

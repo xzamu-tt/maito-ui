@@ -108,17 +108,18 @@ export function PresencePenumbra({
   const measure = () => {
     const e = eng.current, b = btnRef.current, cv = cvRef.current;
     if (!b || !cv) return;
-    const D = b.clientWidth, dpr = window.devicePixelRatio || 1, css = getComputedStyle(b);
-    const tok = (n: string, f: string) => css.getPropertyValue(n).trim() || f;
+    const D = b.clientWidth, dpr = window.devicePixelRatio || 1, probe = getComputedStyle(cv);
+    // resolve var() and color-mix() to a plain color the canvas can parse
+    const tok = (n: string, f: string) => { cv.style.color = `var(${n})`; const v = probe.color; cv.style.color = ""; return v || f; };
     e.D = D;
     cv.width = cv.height = Math.round(D * dpr);
-    e.quiet = tok("--pp-ink-2", "#6e6880");
+    e.quiet = tok("--pp-ink-2", "#6b6b6b");
     const c = cv.getContext("2d");
     if (c) {
       const g = c.createRadialGradient(D / 2, D / 2, HOLE * D, D / 2, D / 2, D / 2);
-      g.addColorStop(0, tok("--pp-indigo", "#6b4cf6"));
-      g.addColorStop(.45, tok("--pp-orchid", "#b25cf0"));
-      g.addColorStop(1, tok("--pp-haze", "#dccbf8"));
+      g.addColorStop(0, tok("--pp-indigo", "#111111"));
+      g.addColorStop(.45, tok("--pp-orchid", "#111111"));
+      g.addColorStop(1, tok("--pp-haze", "#dadada"));
       e.grad = g;
     }
   };

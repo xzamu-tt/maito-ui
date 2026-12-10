@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-lenticular-compare-root {
-  --lc-bg: var(--maito-surface, #ffffff);
-  --lc-ink: var(--maito-ink, #121016);
-  --lc-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --lc-haze: var(--maito-haze, #dccbf8);
-  --lc-accent: var(--maito-accent, #8f3df2);
-  --lc-indigo: var(--maito-indigo, #6b4cf6);
-  --lc-orchid: var(--maito-orchid, #b25cf0);
+  --lc-bg: var(--maito-bg, #ffffff);
+  --lc-ink: var(--maito-fg, #111111);
+  --lc-line: var(--maito-border, rgba(17,17,17,.1));
+  --lc-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --lc-accent: var(--maito-accent, #111111);
+  --lc-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --lc-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --lc-bw: 100%;
   --lc-bh: 100%;
   position: relative;
@@ -20,7 +20,7 @@
   border-radius: 16px;
   overflow: hidden;
   background: var(--lc-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   color: var(--lc-ink);
   font-family: inherit;
   font-weight: 600;
@@ -37,7 +37,7 @@
 /* press commits: the sheet sinks and its shadow tightens */
 .maito-lenticular-compare-press {
   transform: scale(.97);
-  box-shadow: 0 1px 1px rgba(59, 36, 102, .12), 0 4px 10px -6px rgba(59, 36, 102, .28);
+  box-shadow: 0 1px 1px color-mix(in oklch, #000 12%, transparent), 0 4px 10px -6px color-mix(in oklch, #000 28%, transparent);
   transition-duration: .16s;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }

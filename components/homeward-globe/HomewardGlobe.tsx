@@ -26,6 +26,17 @@ const RETRACT_MS = 220;
 const RING_DELAY = 320;
 const RING_MS = 800;
 
+/* A token as a colour the canvas accepts: color-mix() is computed by the browser first. */
+function tokenColor(host: Element, name: string): string {
+  const probe = document.createElement("i");
+  probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
+  probe.style.color = `var(${name})`;
+  host.appendChild(probe);
+  const c = getComputedStyle(probe).color;
+  probe.remove();
+  return c;
+}
+
 export type HomewardCity = {
   id: string;
   name: string;
@@ -40,7 +51,7 @@ export type HomewardGlobeProps = {
   className?: string;
 };
 
-const DEFAULT_CITIES: HomewardCity[] = [
+export const DEFAULT_CITIES: HomewardCity[] = [
   { id: "mex", name: "Mexico City", lat: 19.4, lon: -99.1 },
   { id: "bog", name: "Bogotá", lat: 4.7, lon: -74.1 },
   { id: "lis", name: "Lisbon", lat: 38.7, lon: -9.1 },
@@ -201,8 +212,7 @@ export function HomewardGlobe({
     if (!ctx) return;
     const s = live.current;
     const still = reduced();
-    const css = getComputedStyle(root);
-    const tok = (n: string) => css.getPropertyValue(`--hg-${n}`).trim();
+    const tok = (n: string) => tokenColor(root, `--hg-${n}`);
     const C = { bg: tok("bg"), land: tok("ink-2"), arc: tok("accent"), haze: tok("haze"), orchid: tok("orchid"), indigo: tok("indigo") };
     let raf = 0;
     let last = 0;

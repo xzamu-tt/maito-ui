@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-discard-well-root {
-  --dw-bg: var(--maito-surface, #ffffff);
-  --dw-mist: var(--maito-mist, #fbfaff);
-  --dw-ink: var(--maito-ink, #121016);
-  --dw-ink-2: var(--maito-ink-2, #6e6880);
-  --dw-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --dw-haze: var(--maito-haze, #dccbf8);
-  --dw-accent: var(--maito-accent, #8f3df2);
-  --dw-indigo: var(--maito-indigo, #6b4cf6);
-  --dw-orchid: var(--maito-orchid, #b25cf0);
+  --dw-bg: var(--maito-bg, #ffffff);
+  --dw-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --dw-ink: var(--maito-fg, #111111);
+  --dw-ink-2: var(--maito-muted, #6b6b6b);
+  --dw-line: var(--maito-border, rgba(17,17,17,.1));
+  --dw-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --dw-accent: var(--maito-accent, #111111);
+  --dw-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --dw-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --dw-d: 132px;
   --dw-p: 0;
   position: relative;
@@ -42,7 +42,7 @@
   display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; box-sizing: border-box;
   max-width: min(300px, calc(100vw - 64px)); white-space: nowrap;
   background: var(--dw-bg); border: 1px solid var(--dw-line); border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-discard-well-name { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
@@ -50,7 +50,7 @@
 .maito-discard-well-chip:hover .maito-discard-well-face { transform: translateY(-1px); }
 .maito-discard-well-chip:active .maito-discard-well-face {
   transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .1), 0 3px 8px -4px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-discard-well-chip:focus-visible .maito-discard-well-face { outline: 2px solid var(--dw-accent); outline-offset: 3px; }
 
@@ -58,14 +58,14 @@
   appearance: none; position: relative; flex: none; width: var(--dw-d); height: var(--dw-d); padding: 0; margin: 0;
   border: 1px solid var(--dw-line); border-radius: 999px; background: var(--dw-bg); color: inherit; font: inherit;
   cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-discard-well-well[aria-disabled="true"] { cursor: default; }
 .maito-discard-well-well:not([aria-disabled="true"]):hover { transform: translateY(-1px); }
 .maito-discard-well-well:not([aria-disabled="true"]):active {
   transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .1), 0 3px 8px -4px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-discard-well-well:focus-visible { outline: 2px solid var(--dw-accent); outline-offset: 3px; }
 

@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-setup-checklist-root {
-  --sc-bg: var(--maito-surface, #ffffff);
-  --sc-ink: var(--maito-ink, #121016);
-  --sc-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --sc-haze: var(--maito-haze, #dccbf8);
-  --sc-accent: var(--maito-accent, #8f3df2);
-  --sc-indigo: var(--maito-indigo, #6b4cf6);
-  --sc-orchid: var(--maito-orchid, #b25cf0);
+  --sc-bg: var(--maito-bg, #ffffff);
+  --sc-ink: var(--maito-fg, #111111);
+  --sc-line: var(--maito-border, rgba(17,17,17,.1));
+  --sc-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --sc-accent: var(--maito-accent, #111111);
+  --sc-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --sc-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --sc-i: 0;
   position: relative;
   display: flex;
@@ -33,7 +33,7 @@
   background: var(--sc-bg);
   border: 1px solid var(--sc-line);
   border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 
 /* one step = one button made of thin bars */

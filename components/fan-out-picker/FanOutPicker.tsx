@@ -17,6 +17,8 @@ export type FanOutPickerProps = {
   /** Number that restores the selection each time it increases. */
   reset?: number;
   className?: string;
+  /** Destinations to show in place of the set; the first ones start selected. */
+  items?: FanOutItem[];
 };
 
 const ICON: Record<string, ReactNode> = {
@@ -34,9 +36,10 @@ const ICON: Record<string, ReactNode> = {
   shield: <><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></>,
 };
 
-type Item = { id: string; name: string; icon?: string; initials?: string };
+export type FanOutItem = { id: string; name: string; icon?: string; initials?: string };
+type Item = FanOutItem;
 
-const SETS: Record<FanOutSet, { start: string[]; items: Item[] }> = {
+export const DEFAULT_SETS: Record<FanOutSet, { start: string[]; items: Item[] }> = {
   social: {
     start: ["gallery", "audio", "news"],
     items: [
@@ -75,16 +78,17 @@ const SETS: Record<FanOutSet, { start: string[]; items: Item[] }> = {
 const SPRING = "cubic-bezier(.34, 1.56, .64, 1)";
 
 /** The start items come first, then the rest in order, so three selected is the default picture. */
-function fresh(set: FanOutSet, count: number): string[] {
-  const ids = SETS[set].items.map((i) => i.id);
-  const start = SETS[set].start;
+function fresh(set: FanOutSet, count: number, custom?: Item[]): string[] {
+  const ids = (custom ?? DEFAULT_SETS[set].items).map((i) => i.id);
+  const start = custom ? [] : DEFAULT_SETS[set].start;
   const order = [...start, ...ids.filter((id) => !start.includes(id))];
   return order.slice(0, Math.min(ids.length, Math.max(0, Math.round(count))));
 }
 
-export function FanOutPicker({ set = "social", selected = 3, reset = 0, className }: FanOutPickerProps) {
-  const items = SETS[set].items;
-  const [sel, setSel] = useState<string[]>(() => fresh(set, selected));
+export function FanOutPicker({ set = "social", selected = 3, reset = 0, className, items: custom }: FanOutPickerProps) {
+  const list = custom?.length ? custom : undefined;
+  const items = list ?? DEFAULT_SETS[set].items;
+  const [sel, setSel] = useState<string[]>(() => fresh(set, selected, list));
   const [bulk, setBulk] = useState(false);
   const [focusIdx, setFocusIdx] = useState(0);
   const [live, setLive] = useState("");
@@ -98,7 +102,7 @@ export function FanOutPicker({ set = "social", selected = 3, reset = 0, classNam
       return;
     }
     setBulk(true);
-    setSel(fresh(set, selected));
+    setSel(fresh(set, selected, list));
   }, [set, selected, reset]);
 
   function toggle(i: number) {

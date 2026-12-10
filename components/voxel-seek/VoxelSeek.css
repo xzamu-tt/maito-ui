@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-voxel-seek{
-  --vs-bg:var(--maito-surface,#ffffff);
-  --vs-ink:var(--maito-ink,#121016);
-  --vs-ink-2:var(--maito-ink-2,#6e6880);
-  --vs-line:var(--maito-line,rgba(18,16,22,.08));
-  --vs-haze:var(--maito-haze,#dccbf8);
-  --vs-accent:var(--maito-accent,#8f3df2);
-  --vs-indigo:var(--maito-indigo,#6b4cf6);
-  --vs-orchid:var(--maito-orchid,#b25cf0);
+  --vs-bg:var(--maito-bg, #ffffff);
+  --vs-ink:var(--maito-fg, #111111);
+  --vs-ink-2:var(--maito-muted, #6b6b6b);
+  --vs-line:var(--maito-border, rgba(17,17,17,.1));
+  --vs-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --vs-accent:var(--maito-accent, #111111);
+  --vs-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --vs-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --vs-h:48px;
   --vs-w:0px;
   --vs-pad:48px;
@@ -43,7 +43,7 @@
   transition:translate 420ms var(--vs-spring),scale 420ms var(--vs-spring),filter 420ms var(--vs-feedback);
 }
 .maito-voxel-seek-pill{
-  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 8px 12px rgba(59,36,102,.14));
+  filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 8px 12px color-mix(in oklch, #000 14%, transparent));
 }
 .maito-voxel-seek-cap{
   position:absolute;left:0;top:0;width:var(--vs-h);height:var(--vs-h);
@@ -68,7 +68,7 @@
   transition:translate 140ms var(--vs-feedback),scale 140ms var(--vs-feedback),filter 140ms var(--vs-feedback);
 }
 .maito-voxel-seek-lens:active~.maito-voxel-seek-pill{
-  filter:drop-shadow(0 1px 1px rgba(59,36,102,.08)) drop-shadow(0 2px 4px rgba(59,36,102,.14));
+  filter:drop-shadow(0 1px 1px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 2px 4px color-mix(in oklch, #000 14%, transparent));
 }
 
 /* cubes: wind up, travel, pop past full size, rest */

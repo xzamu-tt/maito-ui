@@ -1,6 +1,6 @@
 # Halftone Breath Loader
 
-A React progress loader: a small white plate of halftone dots that takes one breath each time progress moves, and turns aurora when done.
+A React progress loader: a small plate of halftone dots that takes one breath each time progress moves, and turns to the accent gradient when done.
 
 [Live demo](https://maito.dev/components/halftone-breath-loader) · Press interaction
 
@@ -39,11 +39,9 @@ import { HalftoneBreathLoader } from "@/components/maito/halftone-breath-loader/
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -8,27 +8,34 @@ import type { CSSProperties, KeyboardEvent } from "react";
 import "./PrismLens.css";
 import "../../tokens.css";
 
-type Part = { name: string; v: number; a: number };
+/** One ray: its name, its value and the angle it opens at, in degrees. */
+export type PrismPart = { name: string; v: number; a: number };
+export type PrismTotal = { name: string; v: number };
 
-const TOTAL = { name: "Revenue", v: 48200 };
-const PARTS: Part[] = [
+export const DEFAULT_TOTAL: PrismTotal = { name: "Revenue", v: 48200 };
+export const DEFAULT_PARTS: PrismPart[] = [
   { name: "Ads", v: 3300, a: 30 },
   { name: "Services", v: 9800, a: 60 },
   { name: "Subscriptions", v: 26400, a: 90 },
   { name: "Marketplace", v: 7600, a: 120 },
   { name: "Other", v: 1100, a: 150 },
 ];
-const MAX = 26400;
 
 const fmt = (v: number) => "$" + Math.round(v).toLocaleString("en-US");
 const short = (v: number) => "$" + (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace(/\.0$/, "") + "k";
-const pct = (v: number) => Math.round((v / TOTAL.v) * 100);
-
 export interface PrismLensProps {
   open?: boolean;
+  /** The figure in the pill. */
+  total?: PrismTotal;
+  /** The rays, one per part of the total. */
+  parts?: PrismPart[];
 }
 
-export function PrismLens({ open = true }: PrismLensProps) {
+export function PrismLens({ open = true, total = DEFAULT_TOTAL, parts = DEFAULT_PARTS }: PrismLensProps) {
+  const TOTAL = total;
+  const PARTS = parts;
+  const MAX = Math.max(1, ...PARTS.map((p) => p.v));
+  const pct = (v: number) => Math.round((v / TOTAL.v) * 100);
   const [isOpen, setIsOpen] = useState(open);
   const [sel, setSel] = useState(-1);
   const [shown, setShown] = useState(TOTAL.v);

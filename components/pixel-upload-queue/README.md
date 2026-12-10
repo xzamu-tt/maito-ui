@@ -1,6 +1,6 @@
 # Pixel Upload Queue
 
-A segmented upload queue for React: each file fills a track of small segments, and a finished track ripples into a purple aurora.
+A segmented upload queue for React: each file fills a track of small segments, and a finished track ripples into an accent gradient.
 
 [Live demo](https://maito.dev/components/pixel-upload-queue) · Press interaction
 
@@ -28,18 +28,17 @@ import { PixelUploadQueue } from "@/components/maito/pixel-upload-queue/PixelUpl
 |---|---|---|---|---|---|
 | `add` | Add file | `number` | `0` | counter, +1 per press | Queues another simulated file. A counter. Each increase runs the action once. |
 | `speed` | Speed | `number` | `1.8` | 0.5–6 | Upload speed in megabytes per second. From 0.5 to 6. |
+| `extraFiles` | — | `PixelUploadFile[]` | — | — | Files queued, in turn, each time `add` changes. |
+| `files` | — | `PixelUploadFile[]` | — | — | Files in the queue at the start. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

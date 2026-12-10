@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-baseline-line-root{
-  --bl-bg:var(--maito-surface,#ffffff);
-  --bl-ink:var(--maito-ink,#121016);
-  --bl-ink-2:var(--maito-ink-2,#6e6880);
-  --bl-line:var(--maito-line,rgba(18,16,22,.08));
-  --bl-haze:var(--maito-haze,#dccbf8);
-  --bl-accent:var(--maito-accent,#8f3df2);
-  --bl-indigo:var(--maito-indigo,#6b4cf6);
-  --bl-orchid:var(--maito-orchid,#b25cf0);
+  --bl-bg:var(--maito-bg, #ffffff);
+  --bl-ink:var(--maito-fg, #111111);
+  --bl-ink-2:var(--maito-muted, #6b6b6b);
+  --bl-line:var(--maito-border, rgba(17,17,17,.1));
+  --bl-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --bl-accent:var(--maito-accent, #111111);
+  --bl-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --bl-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --bl-spring:cubic-bezier(.34,1.56,.64,1);
   --bl-feedback:cubic-bezier(.22,1,.36,1);
   position:relative;box-sizing:border-box;width:340px;max-width:100%;padding-top:44px;
@@ -26,7 +26,7 @@
 /* press commits, release springs back */
 .maito-baseline-line-dot{
   transform-box:fill-box;transform-origin:center;
-  filter:drop-shadow(0 2px 4px rgba(59,36,102,.28));
+  filter:drop-shadow(0 2px 4px color-mix(in oklch, #000 28%, transparent));
   transition:transform 440ms var(--bl-spring);
 }
 .maito-baseline-line-held .maito-baseline-line-dot{transform:scale(.82);transition:transform 160ms var(--bl-feedback)}
@@ -40,7 +40,7 @@
   position:absolute;left:0;top:0;display:inline-flex;align-items:center;box-sizing:border-box;
   height:30px;padding:0 12px;border-radius:999px;white-space:nowrap;
   background:var(--bl-bg);border:1px solid var(--bl-line);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-size:15px;line-height:20px;font-variant-numeric:tabular-nums;
   transform:translate(-50%,calc(-100% - 14px));transform-origin:50% 100%;
   transition:transform 440ms var(--bl-spring);

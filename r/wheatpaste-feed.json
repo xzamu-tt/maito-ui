@@ -19,7 +19,7 @@
       "path": "components/wheatpaste-feed/WheatpasteFeed.css",
       "type": "registry:file",
       "target": "@components/maito/wheatpaste-feed/WheatpasteFeed.css",
-      "content": ".maito-wheatpaste-feed-root{\n  --wpf-bg:var(--maito-surface, #ffffff); --wpf-mist:var(--maito-mist, #fbfaff);\n  --wpf-ink:var(--maito-ink, #121016); --wpf-ink-2:var(--maito-ink-2, #6e6880);\n  --wpf-line:var(--maito-line, rgba(18,16,22,.08)); --wpf-haze:var(--maito-haze, #dccbf8);\n  --wpf-accent:var(--maito-accent, #8f3df2); --wpf-indigo:var(--maito-indigo, #6b4cf6);\n  --wpf-orchid:var(--maito-orchid, #b25cf0);\n  position:relative;width:100%;min-height:260px;display:grid;place-items:center;\n  padding:16px;box-sizing:border-box;overflow:hidden;\n  font-family:inherit;color:var(--wpf-ink);letter-spacing:-0.01em;\n  user-select:none;-webkit-user-select:none;\n}\n.maito-wheatpaste-feed-stack{position:relative;width:100%;max-width:320px;height:148px}\n\n.maito-wheatpaste-feed-card{\n  position:absolute;inset:0;z-index:2;border-radius:16px;outline:none;touch-action:none;\n  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 14px rgba(59,36,102,.14));\n  transition:transform 460ms cubic-bezier(.34,1.56,.64,1),filter 300ms ease-in-out;\n}\n.maito-wheatpaste-feed-card:focus-visible{outline:2px solid var(--wpf-accent);outline-offset:4px}\n/* the next card waits underneath, a little smaller, and springs up when it becomes the top one */\n.maito-wheatpaste-feed-under{\n  z-index:1;transform:scale(.96);pointer-events:none;\n  filter:drop-shadow(0 1px 2px rgba(59,36,102,0)) drop-shadow(0 10px 14px rgba(59,36,102,0));\n}\n.maito-wheatpaste-feed-fly{\n  z-index:3;opacity:0;pointer-events:none;\n  transition:transform 560ms cubic-bezier(.22,1,.36,1),opacity 420ms ease-out;\n}\n\n.maito-wheatpaste-feed-sheet{\n  position:absolute;inset:0;box-sizing:border-box;padding:20px;border-radius:16px;\n  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;\n  background:var(--wpf-bg);box-shadow:inset 0 0 0 1px var(--wpf-line);\n}\n.maito-wheatpaste-feed-detail{\n  padding:4px 10px;border-radius:999px;background:var(--wpf-mist);box-shadow:inset 0 0 0 1px var(--wpf-line);\n  font-size:12px;font-weight:500;line-height:16px;color:var(--wpf-ink-2);font-variant-numeric:tabular-nums;\n}\n.maito-wheatpaste-feed-title{font-size:20px;font-weight:600;line-height:1.2;text-wrap:balance}\n\n/* the folded-back corner: paper at rest, aurora while it is held */\n.maito-wheatpaste-feed-lift{\n  position:absolute;inset:0;opacity:0;pointer-events:none;\n  filter:drop-shadow(0 2px 5px rgba(59,36,102,.22));\n}\n.maito-wheatpaste-feed-lift-on{opacity:1}\n.maito-wheatpaste-feed-flap{\n  position:absolute;inset:0;border-radius:16px;transform-origin:0 0;\n  background:var(--wpf-mist);box-shadow:inset 0 0 0 1px var(--wpf-line);\n}\n.maito-wheatpaste-feed-aurora{\n  position:absolute;inset:0;border-radius:16px;opacity:0;\n  background:linear-gradient(135deg,var(--wpf-bg),var(--wpf-haze) 30%,var(--wpf-orchid) 65%,var(--wpf-indigo));\n  transition:opacity 420ms ease-in-out;\n}\n.maito-wheatpaste-feed-lift-hot .maito-wheatpaste-feed-aurora{opacity:1;transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n\n.maito-wheatpaste-feed-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-wheatpaste-feed-card,.maito-wheatpaste-feed-fly,.maito-wheatpaste-feed-aurora,\n  .maito-wheatpaste-feed-lift-hot .maito-wheatpaste-feed-aurora{transition:none}\n}\n"
+      "content": ".maito-wheatpaste-feed-root{\n  --wpf-bg:var(--maito-bg, #ffffff); --wpf-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));\n  --wpf-ink:var(--maito-fg, #111111); --wpf-ink-2:var(--maito-muted, #6b6b6b);\n  --wpf-line:var(--maito-border, rgba(17,17,17,.1)); --wpf-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --wpf-accent:var(--maito-accent, #111111); --wpf-indigo:var(--maito-accent-2, var(--maito-accent, #111111));\n  --wpf-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position:relative;width:100%;min-height:260px;display:grid;place-items:center;\n  padding:16px;box-sizing:border-box;overflow:hidden;\n  font-family:inherit;color:var(--wpf-ink);letter-spacing:-0.01em;\n  user-select:none;-webkit-user-select:none;\n}\n.maito-wheatpaste-feed-stack{position:relative;width:100%;max-width:320px;height:148px}\n\n.maito-wheatpaste-feed-card{\n  position:absolute;inset:0;z-index:2;border-radius:16px;outline:none;touch-action:none;\n  filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 14%, transparent));\n  transition:transform 460ms cubic-bezier(.34,1.56,.64,1),filter 300ms ease-in-out;\n}\n.maito-wheatpaste-feed-card:focus-visible{outline:2px solid var(--wpf-accent);outline-offset:4px}\n/* the next card waits underneath, a little smaller, and springs up when it becomes the top one */\n.maito-wheatpaste-feed-under{\n  z-index:1;transform:scale(.96);pointer-events:none;\n  filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 0%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 0%, transparent));\n}\n.maito-wheatpaste-feed-fly{\n  z-index:3;opacity:0;pointer-events:none;\n  transition:transform 560ms cubic-bezier(.22,1,.36,1),opacity 420ms ease-out;\n}\n\n.maito-wheatpaste-feed-sheet{\n  position:absolute;inset:0;box-sizing:border-box;padding:20px;border-radius:16px;\n  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;\n  background:var(--wpf-bg);box-shadow:inset 0 0 0 1px var(--wpf-line);\n}\n.maito-wheatpaste-feed-detail{\n  padding:4px 10px;border-radius:999px;background:var(--wpf-mist);box-shadow:inset 0 0 0 1px var(--wpf-line);\n  font-size:12px;font-weight:500;line-height:16px;color:var(--wpf-ink-2);font-variant-numeric:tabular-nums;\n}\n.maito-wheatpaste-feed-title{font-size:20px;font-weight:600;line-height:1.2;text-wrap:balance}\n\n/* the folded-back corner: paper at rest, aurora while it is held */\n.maito-wheatpaste-feed-lift{\n  position:absolute;inset:0;opacity:0;pointer-events:none;\n  filter:drop-shadow(0 2px 5px color-mix(in oklch, #000 22%, transparent));\n}\n.maito-wheatpaste-feed-lift-on{opacity:1}\n.maito-wheatpaste-feed-flap{\n  position:absolute;inset:0;border-radius:16px;transform-origin:0 0;\n  background:var(--wpf-mist);box-shadow:inset 0 0 0 1px var(--wpf-line);\n}\n.maito-wheatpaste-feed-aurora{\n  position:absolute;inset:0;border-radius:16px;opacity:0;\n  background:linear-gradient(135deg,var(--wpf-bg),var(--wpf-haze) 30%,var(--wpf-orchid) 65%,var(--wpf-indigo));\n  transition:opacity 420ms ease-in-out;\n}\n.maito-wheatpaste-feed-lift-hot .maito-wheatpaste-feed-aurora{opacity:1;transition:opacity 160ms cubic-bezier(.22,1,.36,1)}\n\n.maito-wheatpaste-feed-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-wheatpaste-feed-card,.maito-wheatpaste-feed-fly,.maito-wheatpaste-feed-aurora,\n  .maito-wheatpaste-feed-lift-hot .maito-wheatpaste-feed-aurora{transition:none}\n}\n"
     }
   ],
   "categories": [
@@ -33,12 +33,12 @@
   "docs": "Live: https://maito.dev/components/wheatpaste-feed\n\n```tsx\nimport { WheatpasteFeed } from \"@/components/maito/wheatpaste-feed/WheatpasteFeed\";\n\n<WheatpasteFeed />\n```\n\nProps:\n\n- `tear` (`number`): Peel off the top card. A counter. Each increase runs the action once.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `posters` (`PosterSource[]`): Announcements, shown one at a time, in order.\n",
   "meta": {
     "url": "https://maito.dev/components/wheatpaste-feed",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/wheatpaste-feed.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/wheatpaste-feed.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "drag",
-    "changes": "Reduced to one white announcement card that you peel off by a corner, in the light purple base style.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "WheatpasteFeed",
       "files": [
@@ -53,14 +53,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-mist",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

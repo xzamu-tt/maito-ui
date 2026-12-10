@@ -30,11 +30,11 @@ type RGB = [number, number, number];
 /* token name + fallback for each color the canvas paints with */
 const TOKENS: [string, RGB][] = [
   ["bg", [255, 255, 255]],
-  ["ink", [18, 16, 22]],
-  ["indigo", [107, 76, 246]],
-  ["accent", [143, 61, 242]],
-  ["orchid", [178, 92, 240]],
-  ["haze", [220, 203, 248]],
+  ["ink", [17, 17, 17]],
+  ["indigo", [17, 17, 17]],
+  ["accent", [17, 17, 17]],
+  ["orchid", [17, 17, 17]],
+  ["haze", [205, 205, 205]],
 ];
 const BLOBS = [
   { c: 1, x: .50, y: .50, ax: .20, ay: .16, s: .00017, p: 0.0, r: .34 },
@@ -55,13 +55,6 @@ const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-
 const lin = (c: number) => { c /= 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); };
 const lum = (r: number, g: number, b: number) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
-
-function parse(v: string): RGB | null {
-  const hex = /^#([0-9a-f]{6})$/i.exec(v);
-  if (hex) { const n = parseInt(hex[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
-  const m = /^rgba?\((\d+)[, ]+(\d+)[, ]+(\d+)/.exec(v);
-  return m ? [+m[1], +m[2], +m[3]] : null;
-}
 
 export function LegibleHalo({
   variant = "standard",
@@ -145,20 +138,22 @@ export function LegibleHalo({
     const n = found.length;
     if (!n) return;
     found.sort((a, b) => a.l - b.l);
-    const dark = found[Math.floor(.05 * (n - 1))];
     const [paper, ink] = colors.current;
     const inkL = lum(ink[0], ink[1], ink[2]) + .05;
+    /* light text on a dark paper (dark theme): the worst sample is the lightest one, not the darkest */
+    const lightInk = inkL > lum(paper[0], paper[1], paper[2]) + .05;
+    const worst = found[Math.floor((lightInk ? .95 : .05) * (n - 1))];
+    const contrast = (l: number) => (lightInk ? inkL / (l + .05) : (l + .05) / inkL);
     /* luminance behind the text once the paper-colored halo sits at alpha a */
-    const under = (a: number) => lum(dark.c[0] + (paper[0] - dark.c[0]) * a, dark.c[1] + (paper[1] - dark.c[1]) * a, dark.c[2] + (paper[2] - dark.c[2]) * a);
+    const under = (a: number) => lum(worst.c[0] + (paper[0] - worst.c[0]) * a, worst.c[1] + (paper[1] - worst.c[1]) * a, worst.c[2] + (paper[2] - worst.c[2]) * a);
     const { variant: v, goal: g } = optsRef.current;
-    const need = g * inkL - .05;
     let lo = 0, hi = 1;
-    if (dark.l >= need) hi = 0;
-    else for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (under(mid) < need) lo = mid; else hi = mid; }
+    if (contrast(worst.l) >= g) hi = 0;
+    else for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (contrast(under(mid)) < g) lo = mid; else hi = mid; }
     const alpha = Math.min(VARIANTS[v].cap, hi ? hi + .02 : 0);
     const next = {
-      raw: Math.round((dark.l + .05) / inkL * 10) / 10,
-      ratio: Math.round((under(alpha) + .05) / inkL * 10) / 10,
+      raw: Math.round(contrast(worst.l) * 10) / 10,
+      ratio: Math.round(contrast(under(alpha)) * 10) / 10,
       alpha: Math.round(alpha * 100) / 100,
     };
     setReading(p => (p.raw === next.raw && p.ratio === next.ratio && p.alpha === next.alpha ? p : next));
@@ -196,12 +191,23 @@ export function LegibleHalo({
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       const ctx = cv.getContext("2d");
       if (ctx) {
-        const css = getComputedStyle(stage);
+        /* tokens can be color-mix() or oklch(): the browser computes each one, one painted pixel gives the channels */
+        const px = document.createElement("canvas");
+        px.width = px.height = 1;
+        const pctx = px.getContext("2d", { willReadFrequently: true });
         colors.current = TOKENS.map(([name, fallback]) => {
-          ctx.fillStyle = "#000001";
-          ctx.fillStyle = css.getPropertyValue(`--lh-${name}`).trim();
-          const got = String(ctx.fillStyle);
-          return (got !== "#000001" && parse(got)) || fallback;
+          if (!pctx) return fallback;
+          const probe = document.createElement("i");
+          probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
+          probe.style.color = `var(--lh-${name})`;
+          stage.appendChild(probe);
+          const computed = getComputedStyle(probe).color;
+          probe.remove();
+          pctx.clearRect(0, 0, 1, 1);
+          pctx.fillStyle = computed;
+          pctx.fillRect(0, 0, 1, 1);
+          const d = pctx.getImageData(0, 0, 1, 1).data;
+          return d[3] ? [d[0], d[1], d[2]] as RGB : fallback;
         });
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }

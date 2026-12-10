@@ -19,6 +19,8 @@ export type VogueFrameTourProps = {
   restart?: number;
   /** Called with the new step index. */
   onStepChange?: (step: number) => void;
+  /** Names of the targets, in order; the first five carry the built-in icons. */
+  stops?: string[];
   ariaLabel?: string;
   className?: string;
 };
@@ -26,7 +28,7 @@ export type VogueFrameTourProps = {
 type Box = { x: number; y: number; w: number; h: number };
 type Pose = { x: number; y: number; r: number; s: number; o: number };
 
-const STOPS = ["Search", "Filter", "Alerts", "Profile", "Create"];
+export const DEFAULT_STOPS = ["Search", "Filter", "Alerts", "Profile", "Create"];
 const ICONS = [
   "M10.5 4.5a6 6 0 1 1 0 12 6 6 0 1 1 0-12zM15 15l5 5",
   "M4 5h16l-6 7v6l-4 2v-8z",
@@ -56,6 +58,7 @@ export function VogueFrameTour({
   tilt = 8,
   restart = 0,
   onStepChange,
+  stops: STOPS = DEFAULT_STOPS,
   ariaLabel = "Product tour",
   className,
 }: VogueFrameTourProps) {

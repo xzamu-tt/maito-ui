@@ -30,17 +30,16 @@ import { SyllableProgress } from "@/components/maito/syllable-progress/SyllableP
 | `run` | Run | `number` | `0` | counter, +1 per press | Starts the task from the first step. A counter. Each increase runs the action once. |
 | `fail` | Fail | `number` | `0` | counter, +1 per press | Makes the current step fail. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `tasks` | — | `Record<string, SyllableTask>` | — | — | Task texts by name; `task` picks one. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

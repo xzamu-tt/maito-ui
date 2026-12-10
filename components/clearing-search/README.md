@@ -29,18 +29,17 @@ import { ClearingSearch } from "@/components/maito/clearing-search/ClearingSearc
 | `query` | Query | `string` | `""` | up to 20 characters | Text typed into the field. Up to 20 characters. |
 | `placeholder` | Placeholder | `string` | `"Find a recipe"` | up to 20 characters | Faded hint in the empty field. Up to 20 characters. |
 | `className` | — | `string` | `""` | — |  |
+| `labels` | — | `string[]` | — | — | Option chips around the field. |
 | `onSelect` | — | `(label: string) => void` | — | — | Called with the option that was chosen. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

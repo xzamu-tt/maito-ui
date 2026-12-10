@@ -40,7 +40,7 @@ const s = {
   sr: "maito-hug-carousel-sr",
 };
 
-const PLANS: HugItem[] = [
+export const PLANS: HugItem[] = [
   { title: "Starter", value: "$0", unit: "/mo" },
   { title: "Solo", value: "$9", unit: "/mo" },
   { title: "Team", value: "$24", unit: "/mo" },

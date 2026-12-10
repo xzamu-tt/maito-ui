@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-basket-chart-root{
-  --bc-bg:var(--maito-surface,#ffffff);
-  --bc-ink:var(--maito-ink,#121016);
-  --bc-ink-2:var(--maito-ink-2,#6e6880);
-  --bc-line:var(--maito-line,rgba(18,16,22,.08));
-  --bc-haze:var(--maito-haze,#dccbf8);
-  --bc-accent:var(--maito-accent,#8f3df2);
-  --bc-indigo:var(--maito-indigo,#6b4cf6);
-  --bc-orchid:var(--maito-orchid,#b25cf0);
+  --bc-bg:var(--maito-bg, #ffffff);
+  --bc-ink:var(--maito-fg, #111111);
+  --bc-ink-2:var(--maito-muted, #6b6b6b);
+  --bc-line:var(--maito-border, rgba(17,17,17,.1));
+  --bc-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --bc-accent:var(--maito-accent, #111111);
+  --bc-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --bc-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --bc-spring:cubic-bezier(.34,1.56,.64,1);
   --bc-feedback:cubic-bezier(.22,1,.36,1);
   position:relative;box-sizing:border-box;width:min(360px,100%);max-width:100%;color:var(--bc-ink);
@@ -42,7 +42,7 @@
 
 .maito-basket-chart-tip{position:absolute;z-index:1;left:0;top:0;display:flex;gap:6px;align-items:center;pointer-events:none;white-space:nowrap;
   height:28px;padding:0 11px;border-radius:999px;background:var(--bc-bg);color:var(--bc-ink-2);
-  box-shadow:0 0 0 1px var(--bc-line),0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 0 0 1px var(--bc-line),0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   opacity:0;transition:transform 200ms var(--bc-feedback),opacity 140ms var(--bc-feedback)}
 .maito-basket-chart-on{opacity:1}
 .maito-basket-chart-num{color:var(--bc-ink);font-weight:600;min-width:2ch;text-align:right}

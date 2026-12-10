@@ -108,16 +108,24 @@ function createField(canvas: HTMLCanvasElement, onActive: (a: Active | null) => 
   /* The palette comes from the piece's own tokens, so a themed page recolors the dots. */
   function readPalette() {
     const cs = getComputedStyle(canvas);
+    /* paint each token on one pixel and read it back: works for hex, oklch and color-mix() alike */
+    const px = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
     const rgb = (name: string, fallback: string) => {
-      ctx.fillStyle = fallback;
-      ctx.fillStyle = cs.getPropertyValue(name).trim() || fallback;
-      const s = String(ctx.fillStyle), n = parseInt((/^#[0-9a-f]{6}$/i.test(s) ? s : fallback).slice(1), 16);
-      return [n >> 16, (n >> 8) & 255, n & 255];
+      const g = px ?? ctx;
+      g.fillStyle = fallback;
+      g.fillStyle = cs.getPropertyValue(name).trim() || fallback;
+      if (!px) {
+        const s = String(g.fillStyle), n = parseInt((/^#[0-9a-f]{6}$/i.test(s) ? s : fallback).slice(1), 16);
+        return [n >> 16, (n >> 8) & 255, n & 255];
+      }
+      px.clearRect(0, 0, 1, 1); px.fillRect(0, 0, 1, 1);
+      const d = px.getImageData(0, 0, 1, 1).data;
+      return [d[0], d[1], d[2]];
     };
     const css = (c: number[]) => `rgb(${c.map(Math.round).join()})`;
-    const bg = rgb("--tm-bg", "#ffffff"), ink2 = rgb("--tm-ink-2", "#6e6880");
-    const haze = rgb("--tm-haze", "#dccbf8"), orchid = rgb("--tm-orchid", "#b25cf0");
-    const accent = rgb("--tm-accent", "#8f3df2"), indigo = rgb("--tm-indigo", "#6b4cf6");
+    const bg = rgb("--tm-bg", "#ffffff"), ink2 = rgb("--tm-ink-2", "#6b6b6b");
+    const haze = rgb("--tm-haze", "#cecece"), orchid = rgb("--tm-orchid", "#111111");
+    const accent = rgb("--tm-accent", "#111111"), indigo = rgb("--tm-indigo", "#111111");
     const stops = [bg.map((v, i) => v + (ink2[i] - v) * 0.3), haze, orchid, accent, indigo];
     S.lut = Array.from({ length: LEVELS }, (_, i) => {
       const t = (i / (LEVELS - 1)) * 4, k = Math.min(3, Math.floor(t)), f = t - k;

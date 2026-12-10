@@ -1,6 +1,6 @@
 # Stale Ghost Loader
 
-A stale-while-revalidate number for React: press it and each digit flattens into a lilac bar, then the fresh digits spring back in.
+A stale-while-revalidate number for React: press it and each digit flattens into a soft accent bar, then the fresh digits spring back in.
 
 [Live demo](https://maito.dev/components/stale-ghost-loader) · Press interaction
 
@@ -31,17 +31,16 @@ import { StaleGhostLoader } from "@/components/maito/stale-ghost-loader/StaleGho
 | `latency` | Latency | `number` | `1400` | 300–4000 | How long a refresh takes, in milliseconds. From 300 to 4000. |
 | `label` | Label | `string` | `"Inventory"` | up to 20 characters | Short label above the value. Up to 20 characters. |
 | `className` | — | `string` | — | — |  |
+| `initial` | — | `number` | — | — | Value shown before the first refresh. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

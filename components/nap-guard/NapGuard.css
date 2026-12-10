@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-nap-guard {
-  --ng-bg: var(--maito-surface, #ffffff);
-  --ng-ink: var(--maito-ink, #121016);
-  --ng-ink-2: var(--maito-ink-2, #6e6880);
-  --ng-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --ng-haze: var(--maito-haze, #dccbf8);
-  --ng-accent: var(--maito-accent, #8f3df2);
-  --ng-indigo: var(--maito-indigo, #6b4cf6);
-  --ng-orchid: var(--maito-orchid, #b25cf0);
+  --ng-bg: var(--maito-bg, #ffffff);
+  --ng-ink: var(--maito-fg, #111111);
+  --ng-ink-2: var(--maito-muted, #6b6b6b);
+  --ng-line: var(--maito-border, rgba(17,17,17,.1));
+  --ng-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ng-accent: var(--maito-accent, #111111);
+  --ng-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --ng-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ng-spring: cubic-bezier(.34, 1.56, .64, 1);
   --ng-feedback: cubic-bezier(.22, 1, .36, 1);
   --ng-windup: cubic-bezier(.5, -.6, .3, 1.5);
@@ -41,7 +41,7 @@
   letter-spacing: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 10px 14px rgba(59, 36, 102, .14));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 14%, transparent));
   transition: transform 460ms var(--ng-spring), filter 460ms var(--ng-feedback);
 }
 .maito-nap-guard-pill:hover { transform: translateY(-1px); }
@@ -49,7 +49,7 @@
 .maito-nap-guard-pill:active,
 .maito-nap-guard-kick .maito-nap-guard-pill {
   transform: scale(.97);
-  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, .1)) drop-shadow(0 3px 5px rgba(59, 36, 102, .12));
+  filter: drop-shadow(0 1px 1px color-mix(in oklch, #000 10%, transparent)) drop-shadow(0 3px 5px color-mix(in oklch, #000 12%, transparent));
   transition-duration: 140ms;
   transition-timing-function: var(--ng-feedback);
 }

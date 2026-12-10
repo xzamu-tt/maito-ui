@@ -42,7 +42,7 @@ const STIFFNESS = 320;
 const DAMPING = 26;
 const STAGGER = 30;
 
-const DEMO_STEPS: RewindStep[] = [
+export const DEMO_STEPS: RewindStep[] = [
   { label: "Read issue" },
   { label: "Searched" },
   { label: "Planned" },

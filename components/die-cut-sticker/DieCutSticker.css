@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-die-cut-sticker-root{
-  --dcs-bg:var(--maito-surface,#ffffff);
-  --dcs-mist:var(--maito-mist,#fbfaff);
-  --dcs-haze:var(--maito-haze,#dccbf8);
-  --dcs-accent:var(--maito-accent,#8f3df2);
-  --dcs-indigo:var(--maito-indigo,#6b4cf6);
-  --dcs-orchid:var(--maito-orchid,#b25cf0);
+  --dcs-bg:var(--maito-bg, #ffffff);
+  --dcs-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --dcs-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --dcs-accent:var(--maito-accent, #111111);
+  --dcs-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --dcs-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --dcs-rot:-6deg;
   position:relative;box-sizing:border-box;display:grid;place-items:center;max-width:100%;padding:32px 20px;
   font-family:inherit;-webkit-font-smoothing:antialiased;
@@ -28,11 +28,11 @@
 .maito-die-cut-sticker-art{display:block;overflow:visible;max-width:100%}
 .maito-die-cut-sticker-stick{
   position:absolute;inset:0;display:block;pointer-events:none;transform-origin:30% 70%;
-  filter:drop-shadow(0 1px 1px rgba(59,36,102,.14)) drop-shadow(0 8px 10px rgba(59,36,102,.2));
+  filter:drop-shadow(0 1px 1px color-mix(in oklch, #000 14%, transparent)) drop-shadow(0 8px 10px color-mix(in oklch, #000 20%, transparent));
 }
 .maito-die-cut-sticker-stick[data-stuck="false"]{opacity:0}
 .maito-die-cut-sticker-peel:active .maito-die-cut-sticker-stick{
-  filter:drop-shadow(0 0 1px rgba(59,36,102,.2)) drop-shadow(0 2px 3px rgba(59,36,102,.24));
+  filter:drop-shadow(0 0 1px color-mix(in oklch, #000 20%, transparent)) drop-shadow(0 2px 3px color-mix(in oklch, #000 24%, transparent));
 }
 
 .maito-die-cut-sticker-t{

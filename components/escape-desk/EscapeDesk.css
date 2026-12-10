@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-escape-desk {
-  --ed-bg: var(--maito-surface, #ffffff);
-  --ed-ink: var(--maito-ink, #121016);
-  --ed-ink-2: var(--maito-ink-2, #6e6880);
-  --ed-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --ed-haze: var(--maito-haze, #dccbf8);
-  --ed-accent: var(--maito-accent, #8f3df2);
-  --ed-indigo: var(--maito-indigo, #6b4cf6);
-  --ed-orchid: var(--maito-orchid, #b25cf0);
+  --ed-bg: var(--maito-bg, #ffffff);
+  --ed-ink: var(--maito-fg, #111111);
+  --ed-ink-2: var(--maito-muted, #6b6b6b);
+  --ed-line: var(--maito-border, rgba(17,17,17,.1));
+  --ed-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ed-accent: var(--maito-accent, #111111);
+  --ed-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --ed-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   display: grid;
   place-items: center;
   width: 100%;
@@ -39,7 +39,7 @@
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1);
@@ -50,7 +50,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   pointer-events: none;
   transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
 }

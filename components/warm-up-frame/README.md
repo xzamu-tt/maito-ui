@@ -1,6 +1,6 @@
 # Warm-up Frame
 
-An image frame for React whose four border sides fill with the download, then the photo develops out of an aurora flash.
+An image frame for React whose four border sides fill with the download, then the photo develops out of an accent flash.
 
 [Live demo](https://maito.dev/components/warm-up-frame) · Hover interaction
 
@@ -37,13 +37,10 @@ import { WarmUpFrame } from "@/components/maito/warm-up-frame/WarmUpFrame";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

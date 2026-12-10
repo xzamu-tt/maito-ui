@@ -12,16 +12,18 @@ export type EscapeDeskProps = {
   traffic?: number;
   /** Counter: each change takes the service down for a few seconds. */
   crash?: number;
+  /** Service name shown on the pill. */
+  name?: string;
 };
 
 const P = "maito-escape-desk";
-const NAME = "Payments";
+export const DEFAULT_NAME = "Payments";
 const OUT = -34; /* px: where the dot rests once it has left the pill */
 const ARC = 18; /* px: height of the hop over the edge */
 const KICK = 230; /* px/s: counter-move before the hop */
 const DOWN_MS = 6500;
 
-export function EscapeDesk({ traffic = 55, crash = 0 }: EscapeDeskProps) {
+export function EscapeDesk({ traffic = 55, crash = 0, name: NAME = DEFAULT_NAME }: EscapeDeskProps) {
   const latency = Math.round(48 + Math.max(0, Math.min(100, traffic)) * 2.4);
   const [down, setDown] = useState(false);
   const [recovered, setRecovered] = useState(0);

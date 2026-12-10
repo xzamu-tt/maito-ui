@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-ridgeline-stepper-root {
-  --rs-bg: var(--maito-surface, #ffffff);
-  --rs-ink: var(--maito-ink, #121016);
-  --rs-ink-2: var(--maito-ink-2, #6e6880);
-  --rs-haze: var(--maito-haze, #dccbf8);
-  --rs-accent: var(--maito-accent, #8f3df2);
-  --rs-indigo: var(--maito-indigo, #6b4cf6);
-  --rs-orchid: var(--maito-orchid, #b25cf0);
+  --rs-bg: var(--maito-bg, #ffffff);
+  --rs-ink: var(--maito-fg, #111111);
+  --rs-ink-2: var(--maito-muted, #6b6b6b);
+  --rs-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --rs-accent: var(--maito-accent, #111111);
+  --rs-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --rs-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   width: 100%;
   max-width: 680px;
@@ -64,7 +64,7 @@
   fill: var(--rs-bg);
   stroke: var(--rs-accent);
   stroke-width: 3;
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.08)) drop-shadow(0 6px 10px rgba(59, 36, 102, 0.22));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 6px 10px color-mix(in oklch, #000 22%, transparent));
 }
 
 .maito-ridgeline-stepper-steps {

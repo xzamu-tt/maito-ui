@@ -2,20 +2,20 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-neon-turn-sign-root{
-  --nts-bg:var(--maito-surface,#ffffff);
-  --nts-ink:var(--maito-ink,#121016);
-  --nts-ink-2:var(--maito-ink-2,#6e6880);
-  --nts-line:var(--maito-line,rgba(18,16,22,.08));
-  --nts-haze:var(--maito-haze,#dccbf8);
-  --nts-accent:var(--maito-accent,#8f3df2);
-  --nts-indigo:var(--maito-indigo,#6b4cf6);
-  --nts-orchid:var(--maito-orchid,#b25cf0);
+  --nts-bg:var(--maito-bg, #ffffff);
+  --nts-ink:var(--maito-fg, #111111);
+  --nts-ink-2:var(--maito-muted, #6b6b6b);
+  --nts-line:var(--maito-border, rgba(17,17,17,.1));
+  --nts-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --nts-accent:var(--maito-accent, #111111);
+  --nts-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --nts-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --nts-dir:1;
   box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;
   width:max-content;max-width:100%;margin:0 auto;padding:20px 36px 26px;overflow:hidden;
   border:1px solid var(--nts-line);border-radius:16px;background:var(--nts-bg);color:var(--nts-ink);
   font:inherit;font-weight:500;letter-spacing:-.01em;
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   outline:none;
   /* release springs back */
@@ -29,7 +29,7 @@
 /* press commits: the tile dips before the digits roll */
 .maito-neon-turn-sign-root:active{
   transform:scale(.97);
-  box-shadow:0 1px 2px rgba(59,36,102,.1),0 3px 8px -4px rgba(59,36,102,.24);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 10%, transparent),0 3px 8px -4px color-mix(in oklch, #000 24%, transparent);
   transition-duration:.14s;transition-timing-function:cubic-bezier(.22,1,.36,1);
 }
 

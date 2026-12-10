@@ -10,8 +10,10 @@ import "../../tokens.css";
 
 const p = "maito-syllable-progress-";
 
-type Task = { syl: [string, string]; steps: [string, string, string]; fail: string };
-const TASKS: Record<string, Task> = {
+/** Two syllables before "ing", three step notes, and the failure note. */
+export type SyllableTask = { syl: [string, string]; steps: [string, string, string]; fail: string };
+type Task = SyllableTask;
+export const TASKS: Record<string, Task> = {
   publish: { syl: ["pub", "lish"], steps: ["Checking links", "Optimizing images", "Going live"], fail: "Image too large" },
   upload: { syl: ["up", "load"], steps: ["Reading files", "Sending", "Verifying"], fail: "Connection lost" },
   deploy: { syl: ["de", "ploy"], steps: ["Building", "Running tests", "Shifting traffic"], fail: "Test failed" },
@@ -26,6 +28,8 @@ const IDLE: State = { phase: "idle", step: 0 };
 export type SyllableProgressProps = {
   /** Which simulated task to run. */
   task?: "publish" | "upload" | "deploy";
+  /** Task texts by name; `task` picks one. */
+  tasks?: Record<string, SyllableTask>;
   /** Raise by one to start the task. */
   run?: number;
   /** Raise by one to make the current step fail. */
@@ -33,8 +37,8 @@ export type SyllableProgressProps = {
   className?: string;
 };
 
-export function SyllableProgress({ task = "publish", run = 0, fail = 0, className }: SyllableProgressProps) {
-  const T = TASKS[task] ?? TASKS.publish;
+export function SyllableProgress({ task = "publish", run = 0, fail = 0, tasks = TASKS, className }: SyllableProgressProps) {
+  const T = tasks[task] ?? Object.values(tasks)[0] ?? TASKS.publish;
   const [state, setState] = useState<State>(IDLE);
   const now = useRef<State>(IDLE);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);

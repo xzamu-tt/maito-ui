@@ -2,8 +2,8 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-index-rearranger-root{
-  --ir-bg:var(--maito-surface,#ffffff);--ir-mist:var(--maito-mist,#fbfaff);--ir-ink:var(--maito-ink,#121016);--ir-ink-2:var(--maito-ink-2,#6e6880);
-  --ir-haze:var(--maito-haze,#dccbf8);--ir-accent:var(--maito-accent,#8f3df2);--ir-indigo:var(--maito-indigo,#6b4cf6);--ir-orchid:var(--maito-orchid,#b25cf0);
+  --ir-bg:var(--maito-bg, #ffffff);--ir-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));--ir-ink:var(--maito-fg, #111111);--ir-ink-2:var(--maito-muted, #6b6b6b);
+  --ir-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));--ir-accent:var(--maito-accent, #111111);--ir-indigo:var(--maito-accent-2, var(--maito-accent, #111111));--ir-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ir-spring:cubic-bezier(.34,1.56,.64,1);--ir-feedback:cubic-bezier(.22,1,.36,1);--ir-dl:0ms;--ir-hp:20;
   position:relative;box-sizing:border-box;width:100%;display:grid;justify-items:center;padding:16px;
   user-select:none;-webkit-user-select:none;color:var(--ir-ink);font-family:inherit;font-weight:500;letter-spacing:-.01em;
@@ -25,9 +25,9 @@
 .maito-index-rearranger-item.maito-index-rearranger-press .maito-index-rearranger-lift{transform:translateY(1px) scale(.97);transition:transform .14s var(--ir-feedback)}
 .maito-index-rearranger-item.maito-index-rearranger-held .maito-index-rearranger-lift{transform:translateY(-9px) scale(1.05)}
 .maito-index-rearranger-lift svg{position:absolute;left:0;top:0;width:56px;height:52px;overflow:visible;
-  filter:drop-shadow(0 1px 1px rgba(59,36,102,.08)) drop-shadow(0 6px 7px rgba(59,36,102,.16));transition:filter .3s var(--ir-feedback)}
-.maito-index-rearranger-press .maito-index-rearranger-lift svg{filter:drop-shadow(0 1px 1px rgba(59,36,102,.1)) drop-shadow(0 2px 3px rgba(59,36,102,.18))}
-.maito-index-rearranger-held .maito-index-rearranger-lift svg{filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 14px 12px rgba(59,36,102,.22))}
+  filter:drop-shadow(0 1px 1px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 6px 7px color-mix(in oklch, #000 16%, transparent));transition:filter .3s var(--ir-feedback)}
+.maito-index-rearranger-press .maito-index-rearranger-lift svg{filter:drop-shadow(0 1px 1px color-mix(in oklch, #000 10%, transparent)) drop-shadow(0 2px 3px color-mix(in oklch, #000 18%, transparent))}
+.maito-index-rearranger-held .maito-index-rearranger-lift svg{filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 14px 12px color-mix(in oklch, #000 22%, transparent))}
 .maito-index-rearranger-side,.maito-index-rearranger-top{transition:transform .46s var(--ir-feedback) var(--ir-dl)}
 .maito-index-rearranger-side{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(var(--ir-hp))}
 .maito-index-rearranger-top{transform:translateY(calc(var(--ir-hp) * -1px))}

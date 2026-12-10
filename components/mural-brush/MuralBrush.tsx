@@ -24,7 +24,7 @@ export type MuralBrushHandle = {
 const PLACEHOLDER =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#fbfaff"/><circle cx="290" cy="90" r="42" fill="#ffffff"/><path d="M0 210 Q90 140 180 190 T400 170 V300 H0Z" fill="#6e6880"/><path d="M0 250 Q120 200 240 240 T400 230 V300 H0Z" fill="#121016"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="s" x2="0" y2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset="1" stop-color="#fafafa"/></linearGradient><linearGradient id="h" x2="0" y2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset="1" stop-color="#3a3a3a"/></linearGradient></defs><rect width="400" height="300" fill="url(#s)"/><circle cx="290" cy="90" r="42" fill="#ffffff"/><path d="M0 210 Q90 140 180 190 T400 170 V300 H0Z" fill="url(#h)"/><path d="M0 250 Q120 200 240 240 T400 230 V300 H0Z" fill="#111111"/></svg>',
   );
 
 const MAX_LEN = 480;
@@ -267,11 +267,16 @@ export const MuralBrush = forwardRef<MuralBrushHandle, MuralBrushProps>(function
               <feFuncG type="discrete" tableValues="0 0 .333 .333 .333 .667 .667 .667 1 1" />
               <feFuncB type="discrete" tableValues="0 0 .333 .333 .333 .667 .667 .667 1 1" />
             </feComponentTransfer>
-            <feComponentTransfer in="bands" result="tints">
-              <feFuncR type="discrete" tableValues=".42 .698 .863 1" />
-              <feFuncG type="discrete" tableValues=".298 .361 .796 1" />
-              <feFuncB type="discrete" tableValues=".965 .941 .973 1" />
+            {/* tints: each band mixes the ink (accent-2, else accent) toward white by its lightness */}
+            <feFlood className="maito-mural-brush-ink-dark" result="dark" />
+            <feComposite in="bands" in2="dark" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="lightPart" />
+            <feComponentTransfer in="bands" result="shade">
+              <feFuncR type="linear" slope="-1" intercept="1" />
+              <feFuncG type="linear" slope="-1" intercept="1" />
+              <feFuncB type="linear" slope="-1" intercept="1" />
             </feComponentTransfer>
+            <feComposite in="shade" in2="dark" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="darkPart" />
+            <feComposite in="lightPart" in2="darkPart" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="tints" />
             <feConvolveMatrix in="bands" order="3" kernelMatrix="0 -1 0 -1 4 -1 0 -1 0" preserveAlpha="true" edgeMode="duplicate" result="rise" />
             <feConvolveMatrix in="bands" order="3" kernelMatrix="0 1 0 1 -4 1 0 1 0" preserveAlpha="true" edgeMode="duplicate" result="fall" />
             <feBlend in="rise" in2="fall" mode="lighten" />

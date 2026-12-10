@@ -1,6 +1,6 @@
 # Billow Headline
 
-A hero headline for React where a short word is cut out of a near-black wedge; a click swaps in the next word on a spring with an aurora flash.
+A hero headline for React where a short word is cut out of a near-black wedge; a click swaps in the next word on a spring with an accent flash.
 
 [Live demo](https://maito.dev/components/billow-headline) · Press interaction
 
@@ -35,11 +35,9 @@ import { BillowHeadline } from "@/components/maito/billow-headline/BillowHeadlin
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

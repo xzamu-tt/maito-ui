@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-low-tide-sidebar{
-  --lts-bg:var(--maito-surface,#ffffff);
-  --lts-mist:var(--maito-mist,#fbfaff);
-  --lts-ink:var(--maito-ink,#121016);
-  --lts-ink-2:var(--maito-ink-2,#6e6880);
-  --lts-line:var(--maito-line,rgba(18,16,22,.08));
-  --lts-haze:var(--maito-haze,#dccbf8);
-  --lts-accent:var(--maito-accent,#8f3df2);
-  --lts-indigo:var(--maito-indigo,#6b4cf6);
-  --lts-orchid:var(--maito-orchid,#b25cf0);
+  --lts-bg:var(--maito-bg, #ffffff);
+  --lts-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --lts-ink:var(--maito-fg, #111111);
+  --lts-ink-2:var(--maito-muted, #6b6b6b);
+  --lts-line:var(--maito-border, rgba(17,17,17,.1));
+  --lts-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --lts-accent:var(--maito-accent, #111111);
+  --lts-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --lts-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --lts-feedback:cubic-bezier(.22,1,.36,1);
   --lts-spring:cubic-bezier(.34,1.56,.64,1);
   /* One curve for the fold: a small counter-move, the pull, a small overshoot. */
@@ -31,7 +31,7 @@
 /* Surface: a wide sheet slides under a fixed left clip, so only transform moves. */
 .maito-low-tide-sidebar-surface{
   position:absolute;left:0;top:0;bottom:0;width:280px;pointer-events:none;
-  filter:drop-shadow(0 0 .5px var(--lts-ink-2)) drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 14px rgba(59,36,102,.14));
+  filter:drop-shadow(0 0 .5px var(--lts-ink-2)) drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 14%, transparent));
 }
 .maito-low-tide-sidebar-clip{position:absolute;inset:0;overflow:hidden;border-radius:16px 0 0 16px}
 .maito-low-tide-sidebar-sheet{
@@ -63,7 +63,7 @@
 }
 .maito-low-tide-sidebar-pill-paint{
   position:absolute;inset:0;
-  background:linear-gradient(90deg,var(--lts-indigo) 0,var(--lts-orchid) 22%,var(--lts-haze) 58%,var(--lts-bg) 100%);
+  background:linear-gradient(90deg,var(--lts-indigo) 0,color-mix(in oklch,var(--lts-orchid) 55%,var(--lts-bg)) 22%,var(--lts-haze) 58%,var(--lts-bg) 100%);
 }
 .maito-low-tide-sidebar-pill-end,.maito-low-tide-sidebar-pill-paint{transition:transform .52s var(--lts-tide) 50ms}
 .maito-low-tide-sidebar[data-low] .maito-low-tide-sidebar-pill-end{transform:translateX(var(--lts-shift));transition-delay:calc(var(--lts-lead) + 50ms)}

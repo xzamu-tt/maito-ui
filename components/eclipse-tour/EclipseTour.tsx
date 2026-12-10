@@ -27,7 +27,7 @@ export type EclipseTourProps = {
   className?: string;
 };
 
-const DEFAULT_STEPS: TourStep[] = [
+export const DEFAULT_STEPS: TourStep[] = [
   { title: "Search" },
   { title: "Your balance" },
   { title: "This week" },

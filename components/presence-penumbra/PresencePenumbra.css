@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-presence-penumbra{
-  --pp-bg:var(--maito-surface,#ffffff);
-  --pp-ink:var(--maito-ink,#121016);
-  --pp-ink-2:var(--maito-ink-2,#6e6880);
-  --pp-line:var(--maito-line,rgba(18,16,22,.08));
-  --pp-haze:var(--maito-haze,#dccbf8);
-  --pp-accent:var(--maito-accent,#8f3df2);
-  --pp-indigo:var(--maito-indigo,#6b4cf6);
-  --pp-orchid:var(--maito-orchid,#b25cf0);
+  --pp-bg:var(--maito-bg, #ffffff);
+  --pp-ink:var(--maito-fg, #111111);
+  --pp-ink-2:var(--maito-muted, #6b6b6b);
+  --pp-line:var(--maito-border, rgba(17,17,17,.1));
+  --pp-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --pp-accent:var(--maito-accent, #111111);
+  --pp-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --pp-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --pp-d:168px;
   position:relative;display:grid;place-items:center;max-width:100%;margin:0 auto;box-sizing:border-box;
   color:var(--pp-ink);font-family:inherit;font-weight:600;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
@@ -29,7 +29,7 @@
 .maito-presence-penumbra-face{
   position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;
   background:var(--pp-bg);border:1px solid var(--pp-line);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-size:calc(var(--pp-d) * .1);line-height:1;
 }
 /* aurora rim: only while the person is active */
@@ -45,7 +45,7 @@
 }
 .maito-presence-penumbra-pp:hover .maito-presence-penumbra-disc{transform:translateY(-1px)}
 .maito-presence-penumbra-pp:active .maito-presence-penumbra-disc{transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1)}
-.maito-presence-penumbra-pp:active .maito-presence-penumbra-face{box-shadow:0 1px 2px rgba(59,36,102,.08),0 4px 10px -6px rgba(59,36,102,.22)}
+.maito-presence-penumbra-pp:active .maito-presence-penumbra-face{box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 4px 10px -6px color-mix(in oklch, #000 22%, transparent)}
 .maito-presence-penumbra-pp:focus{outline:none}
 .maito-presence-penumbra-pp:focus-visible .maito-presence-penumbra-disc{outline:2px solid var(--pp-accent);outline-offset:4px}
 .maito-presence-penumbra-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}

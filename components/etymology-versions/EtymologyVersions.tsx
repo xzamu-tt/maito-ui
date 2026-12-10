@@ -10,7 +10,7 @@ import "../../tokens.css";
 
 const p = "maito-etymology-versions-";
 
-const HISTORIES: Record<string, string[]> = {
+export const DEFAULT_HISTORIES: Record<"document" | "brand", string[]> = {
   document: ["ideas", "client ideas", "proposal v3", "final proposal"],
   brand: ["luma labs", "illumina", "lumina", "lumen"],
 };
@@ -50,10 +50,13 @@ export type EtymologyVersionsProps = {
   /** Raise by one to step to a newer version. */
   newer?: number;
   className?: string;
+  /** Names from oldest to newest; replaces the simulated history. */
+  versions?: string[];
 };
 
-export function EtymologyVersions({ history = "document", older = 0, newer = 0, className }: EtymologyVersionsProps) {
-  const names = HISTORIES[history] ?? HISTORIES.document;
+export function EtymologyVersions({ history = "document", older = 0, newer = 0, className, versions }: EtymologyVersionsProps) {
+  const names = versions?.length ? versions : DEFAULT_HISTORIES[history] ?? DEFAULT_HISTORIES.document;
+  const namesKey = names.join("\u0000");
   const last = names.length - 1;
   const [view, setView] = useState<View>(() => firstView(names));
 
@@ -114,7 +117,7 @@ export function EtymologyVersions({ history = "document", older = 0, newer = 0, 
     m.current.target = 1;
     if (m.current.f === 1) sync(); else run();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [history]);
+  }, [history, namesKey]);
   useEffect(() => () => cancelAnimationFrame(m.current.raf), []);
   const seenOld = useRef(older), seenNew = useRef(newer);
   useEffect(() => { if (older > seenOld.current) go(targetIdx() - 1, true); seenOld.current = older; }, [older]); // eslint-disable-line react-hooks/exhaustive-deps

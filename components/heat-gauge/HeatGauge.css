@@ -2,18 +2,18 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-heat-gauge-gauge{
-  --hg-bg:var(--maito-surface,#ffffff);
-  --hg-ink:var(--maito-ink,#121016);
-  --hg-ink-2:var(--maito-ink-2,#6e6880);
-  --hg-line:var(--maito-line,rgba(18,16,22,.08));
-  --hg-haze:var(--maito-haze,#dccbf8);
-  --hg-accent:var(--maito-accent,#8f3df2);
-  --hg-indigo:var(--maito-indigo,#6b4cf6);
-  --hg-orchid:var(--maito-orchid,#b25cf0);
+  --hg-bg:var(--maito-bg, #ffffff);
+  --hg-ink:var(--maito-fg, #111111);
+  --hg-ink-2:var(--maito-muted, #6b6b6b);
+  --hg-line:var(--maito-border, rgba(17,17,17,.1));
+  --hg-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --hg-accent:var(--maito-accent, #111111);
+  --hg-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --hg-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position:relative;overflow:hidden;box-sizing:border-box;
   width:min(360px,100%);height:240px;border-radius:16px;
   background:var(--hg-bg);color:var(--hg-ink);
-  box-shadow:0 0 0 1px var(--hg-line),0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 0 0 1px var(--hg-line),0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   outline:none;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;
   font-family:inherit;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;
   transition:transform 440ms cubic-bezier(.34,1.56,.64,1);

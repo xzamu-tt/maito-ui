@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-tilted-card-wall-stage{
-  --tcw-bg:var(--maito-surface,#ffffff);
-  --tcw-ink-2:var(--maito-ink-2,#6e6880);
-  --tcw-line:var(--maito-line,rgba(18,16,22,.08));
-  --tcw-haze:var(--maito-haze,#dccbf8);
-  --tcw-accent:var(--maito-accent,#8f3df2);
-  --tcw-indigo:var(--maito-indigo,#6b4cf6);
-  --tcw-orchid:var(--maito-orchid,#b25cf0);
+  --tcw-bg:var(--maito-bg, #ffffff);
+  --tcw-ink-2:var(--maito-muted, #6b6b6b);
+  --tcw-line:var(--maito-border, rgba(17,17,17,.1));
+  --tcw-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --tcw-accent:var(--maito-accent, #111111);
+  --tcw-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --tcw-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --tcw-spring:cubic-bezier(.34,1.56,.64,1);
   --tcw-quick:cubic-bezier(.22,1,.36,1);
   --tcw-rz:-16deg;
@@ -18,7 +18,7 @@
   font-family:inherit;font-weight:500;letter-spacing:-0.01em;
 }
 .maito-tilted-card-wall-plane{
-  box-sizing:border-box;width:clamp(260px,70vw,480px);
+  box-sizing:border-box;width:min(clamp(260px,70vw,480px),calc(100% - 12px)); /* room for the stood-up card's corners */
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
   transform-style:preserve-3d;
   transform:rotateX(52deg) rotateZ(var(--tcw-rz));
@@ -39,7 +39,7 @@
 .maito-tilted-card-wall-card{
   box-sizing:border-box;position:absolute;inset:0;display:block;
   border-radius:16px;border:1px solid var(--tcw-line);background:var(--tcw-bg);
-  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transform-origin:50% 100%;
   transition:transform 460ms var(--tcw-spring);
 }
@@ -52,7 +52,7 @@
 /* deep shadow: fades in as the card leaves the plane */
 .maito-tilted-card-wall-card::after{
   content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;
-  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:opacity 180ms var(--tcw-quick);
 }
 .maito-tilted-card-wall-num{

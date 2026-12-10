@@ -15,6 +15,17 @@ const s = {
   sr: "maito-halftone-breath-loader-sr",
 };
 
+/* A token as a colour the canvas accepts: color-mix() is computed by the browser first. */
+function tokenColor(host: Element, name: string): string {
+  const probe = document.createElement("i");
+  probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
+  probe.style.color = `var(${name})`;
+  host.appendChild(probe);
+  const c = getComputedStyle(probe).color;
+  probe.remove();
+  return c;
+}
+
 export type HalftoneBreathLoaderProps = {
   /** 40px inline, 64px standard, 120px for a loading screen. */
   size?: "inline" | "standard" | "large";
@@ -89,8 +100,8 @@ export const HalftoneBreathLoader = forwardRef<HTMLSpanElement, HalftoneBreathLo
     canvas.width = Math.round(px * dpr);
     canvas.height = Math.round(px * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const css = getComputedStyle(canvas);
-    const token = (name: string) => css.getPropertyValue(name).trim();
+    const host = canvas.parentElement ?? canvas;
+    const token = (name: string) => tokenColor(host, name);
     const haze = token("--hbl-haze");
     const accent = token("--hbl-accent");
     const aurora = ctx.createLinearGradient(-px * 0.2, -px * 0.2, px, px);

@@ -29,16 +29,16 @@ import { BellBloom } from "@/components/maito/bell-bloom/BellBloom";
 | `kind` | Next | `BellBloomKind` | `"info"` | "info", "urgent" | Kind of the next notice. One of: info, urgent. |
 | `send` | Send | `number` | `0` | counter, +1 per press | Send one notice. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `notices` | — | `BellBloomNotice[]` | — | — | Notices in the pile at first, front first. |
+| `titles` | — | `Record<BellBloomKind, string[]>` | — | — | Titles new notices take, per kind, in turn. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

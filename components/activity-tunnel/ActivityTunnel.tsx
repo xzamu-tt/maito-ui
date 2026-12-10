@@ -32,8 +32,8 @@ const HALF = 0.095;
 const EDGE = 0.455;
 const OUT = 0.52;
 const TINT: [keyof Palette, number][] = [["haze", 0.4], ["haze", 1], ["orchid", 0.55], ["orchid", 1], ["accent", 1], ["indigo", 1]];
-type Palette = { haze: string; orchid: string; accent: string; indigo: string; ink: string };
-const PALETTE: Palette = { haze: "#dccbf8", orchid: "#b25cf0", accent: "#8f3df2", indigo: "#6b4cf6", ink: "#121016" };
+type Palette = { bg: string; haze: string; orchid: string; accent: string; indigo: string; ink: string };
+const PALETTE: Palette = { bg: "#ffffff", haze: "#cecece", orchid: "#111111", accent: "#111111", indigo: "#111111", ink: "#111111" };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const START: Now = { day: 20795, hour: 15, min: 20 };
@@ -176,9 +176,18 @@ export function ActivityTunnel({
     if (!ctx) return;
     const S = st.current;
     S.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cs = getComputedStyle(stage);
-    const read = (k: keyof Palette) => cs.getPropertyValue(`--at-${k}`).trim() || PALETTE[k];
-    S.col = { haze: read("haze"), orchid: read("orchid"), accent: read("accent"), indigo: read("indigo"), ink: read("ink") };
+    // The --at-* vars hold color-mix() expressions; a probe resolves them and the canvas normalizes the result, keeping the fallback if it cannot parse it.
+    const probe = document.createElement("span");
+    probe.style.display = "none";
+    stage.appendChild(probe);
+    const read = (k: keyof Palette) => {
+      probe.style.color = `var(--at-${k}, ${PALETTE[k]})`;
+      ctx.fillStyle = PALETTE[k];
+      ctx.fillStyle = getComputedStyle(probe).color;
+      return String(ctx.fillStyle);
+    };
+    S.col = { bg: read("bg"), haze: read("haze"), orchid: read("orchid"), accent: read("accent"), indigo: read("indigo"), ink: read("ink") };
+    probe.remove();
 
     const ringOf = (d: number, t: number) => {
       const u = d - S.z;
@@ -305,13 +314,13 @@ export function ActivityTunnel({
         S.popK = k;
         const hk = hs * k;
         const aurora = ctx.createLinearGradient(x - hk, y - hk, x + hk, y + hk);
-        aurora.addColorStop(0, "#ffffff");
+        aurora.addColorStop(0, S.col.bg);
         aurora.addColorStop(0.3, S.col.haze);
         aurora.addColorStop(0.65, S.col.orchid);
         aurora.addColorStop(1, S.col.indigo);
         ctx.globalAlpha = Math.max(fade, 0.5);
         ctx.fillStyle = aurora;
-        ctx.shadowColor = "rgba(59,36,102,.3)";
+        ctx.shadowColor = "rgba(17,17,17,.3)";
         ctx.shadowBlur = 10;
         ctx.shadowOffsetY = 3;
         ctx.beginPath();

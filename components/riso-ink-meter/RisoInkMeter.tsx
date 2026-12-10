@@ -112,8 +112,9 @@ export function RisoInkMeter({
     const measure = () => {
       const r = root.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
       if (w === s.W && h === s.H) return;
-      const css = getComputedStyle(root), dpr = Math.min(2, window.devicePixelRatio || 1);
-      s.ink = ["--rim-haze", "--rim-orchid", "--rim-indigo"].map((k) => css.getPropertyValue(k).trim());
+      const probe = getComputedStyle(cv), dpr = Math.min(2, window.devicePixelRatio || 1);
+      // resolve var() and color-mix() to a plain color the canvas can parse
+      s.ink = ["--rim-haze", "--rim-orchid", "--rim-indigo"].map((k) => { cv.style.color = `var(${k})`; const v = probe.color; cv.style.color = ""; return v; });
       s.W = w; s.H = h;
       cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       paint();

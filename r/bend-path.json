@@ -19,7 +19,7 @@
       "path": "components/bend-path/BendPath.css",
       "type": "registry:file",
       "target": "@components/maito/bend-path/BendPath.css",
-      "content": ".maito-bend-path {\n  --bp-bg: var(--maito-surface, #ffffff);\n  --bp-line: var(--maito-line, rgba(18, 16, 22, 0.08));\n  --bp-haze: var(--maito-haze, #dccbf8);\n  --bp-accent: var(--maito-accent, #8f3df2);\n  --bp-indigo: var(--maito-indigo, #6b4cf6);\n  --bp-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 640px;\n  border-radius: 16px;\n  outline: none;\n  cursor: grab;\n  touch-action: pan-y;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n\n.maito-bend-path[data-dragging] {\n  cursor: grabbing;\n}\n\n.maito-bend-path:focus-visible {\n  outline: 2px solid var(--bp-accent);\n  outline-offset: 4px;\n}\n\n.maito-bend-path-svg {\n  display: block;\n  width: 100%;\n  overflow: visible;\n  pointer-events: none;\n}\n\n.maito-bend-path-later,\n.maito-bend-path-fill,\n.maito-bend-path-aurora {\n  fill: none;\n  stroke-width: 8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.maito-bend-path-later {\n  stroke: var(--bp-line);\n}\n\n.maito-bend-path-fill {\n  stroke: var(--bp-accent);\n}\n\n.maito-bend-path-aurora {\n  opacity: 0;\n  transition: opacity 0.7s ease-in-out;\n}\n\n.maito-bend-path[data-done] .maito-bend-path-aurora {\n  opacity: 1;\n}\n\n.maito-bend-path-stop-bg {\n  stop-color: var(--bp-bg);\n}\n\n.maito-bend-path-stop-haze {\n  stop-color: var(--bp-haze);\n}\n\n.maito-bend-path-stop-orchid {\n  stop-color: var(--bp-orchid);\n}\n\n.maito-bend-path-stop-indigo {\n  stop-color: var(--bp-indigo);\n}\n\n.maito-bend-path-tipdot {\n  fill: var(--bp-bg);\n  stroke: var(--bp-accent);\n  stroke-width: 3;\n  transform-box: fill-box;\n  transform-origin: center;\n  filter: drop-shadow(0 2px 4px rgba(59, 36, 102, 0.28));\n  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n@media (hover: hover) {\n  .maito-bend-path:hover .maito-bend-path-tipdot {\n    transform: translateY(-1px);\n  }\n}\n\n.maito-bend-path[data-dragging] .maito-bend-path-tipdot {\n  transform: scale(0.9);\n  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, 0.3));\n  transition-duration: 0.16s;\n  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-bend-path-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-bend-path-aurora,\n  .maito-bend-path-tipdot {\n    transition: none;\n  }\n}\n"
+      "content": ".maito-bend-path {\n  --bp-bg: var(--maito-bg, #ffffff);\n  --bp-line: var(--maito-border, rgba(17,17,17,.1));\n  --bp-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --bp-accent: var(--maito-accent, #111111);\n  --bp-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --bp-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position: relative;\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 640px;\n  border-radius: 16px;\n  outline: none;\n  cursor: grab;\n  touch-action: pan-y;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n\n.maito-bend-path[data-dragging] {\n  cursor: grabbing;\n}\n\n.maito-bend-path:focus-visible {\n  outline: 2px solid var(--bp-accent);\n  outline-offset: 4px;\n}\n\n.maito-bend-path-svg {\n  display: block;\n  width: 100%;\n  overflow: visible;\n  pointer-events: none;\n}\n\n.maito-bend-path-later,\n.maito-bend-path-fill,\n.maito-bend-path-aurora {\n  fill: none;\n  stroke-width: 8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.maito-bend-path-later {\n  stroke: var(--bp-line);\n}\n\n.maito-bend-path-fill {\n  stroke: var(--bp-accent);\n}\n\n.maito-bend-path-aurora {\n  opacity: 0;\n  transition: opacity 0.7s ease-in-out;\n}\n\n.maito-bend-path[data-done] .maito-bend-path-aurora {\n  opacity: 1;\n}\n\n.maito-bend-path-stop-bg {\n  stop-color: var(--bp-bg);\n}\n\n.maito-bend-path-stop-haze {\n  stop-color: var(--bp-haze);\n}\n\n.maito-bend-path-stop-orchid {\n  stop-color: var(--bp-orchid);\n}\n\n.maito-bend-path-stop-indigo {\n  stop-color: var(--bp-indigo);\n}\n\n.maito-bend-path-tipdot {\n  fill: var(--bp-bg);\n  stroke: var(--bp-accent);\n  stroke-width: 3;\n  transform-box: fill-box;\n  transform-origin: center;\n  filter: drop-shadow(0 2px 4px color-mix(in oklch, #000 28%, transparent));\n  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n@media (hover: hover) {\n  .maito-bend-path:hover .maito-bend-path-tipdot {\n    transform: translateY(-1px);\n  }\n}\n\n.maito-bend-path[data-dragging] .maito-bend-path-tipdot {\n  transform: scale(0.9);\n  filter: drop-shadow(0 1px 1px color-mix(in oklch, #000 30%, transparent));\n  transition-duration: 0.16s;\n  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.maito-bend-path-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-bend-path-aurora,\n  .maito-bend-path-tipdot {\n    transition: none;\n  }\n}\n"
     }
   ],
   "categories": [
@@ -33,12 +33,12 @@
   "docs": "Live: https://maito.dev/components/bend-path\n\n```tsx\nimport { BendPath } from \"@/components/maito/bend-path/BendPath\";\n\n<BendPath />\n```\n\nProps:\n\n- `step` (`number`): How many of the five steps are finished. From 0 to 5.\n",
   "meta": {
     "url": "https://maito.dev/components/bend-path",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/bend-path.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/bend-path.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "drag",
-    "changes": "Reduced to the folding ribbon alone, restyled light and purple, with a scrubbable drag and a sprung fold.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "BendPath",
       "files": [
@@ -50,11 +50,9 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border"
       ]
     }
   }

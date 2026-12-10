@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-section-rail{
-  --sr-bg:var(--maito-surface,#ffffff);
-  --sr-ink:var(--maito-ink,#121016);
-  --sr-line:var(--maito-line,rgba(18,16,22,.08));
-  --sr-haze:var(--maito-haze,#dccbf8);
-  --sr-accent:var(--maito-accent,#8f3df2);
-  --sr-indigo:var(--maito-indigo,#6b4cf6);
-  --sr-orchid:var(--maito-orchid,#b25cf0);
+  --sr-bg:var(--maito-bg, #ffffff);
+  --sr-ink:var(--maito-fg, #111111);
+  --sr-line:var(--maito-border, rgba(17,17,17,.1));
+  --sr-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --sr-accent:var(--maito-accent, #111111);
+  --sr-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --sr-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --sr-spring:cubic-bezier(.34,1.56,.64,1);
   --sr-snap:cubic-bezier(.22,1,.36,1);
   box-sizing:border-box;
@@ -55,12 +55,12 @@
 .maito-section-rail-thumb{
   position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:999px;
   background:var(--sr-bg);border:1px solid var(--sr-line);
-  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transition:transform 460ms var(--sr-spring);
 }
 .maito-section-rail-thumb::before{
   content:"";position:absolute;inset:-1px;border-radius:inherit;
-  box-shadow:0 10px 28px -10px rgba(59,36,102,.22),0 4px 10px -4px rgba(59,36,102,.22);
+  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent),0 4px 10px -4px color-mix(in oklch, #000 22%, transparent);
   transition:opacity 180ms var(--sr-snap);
 }
 .maito-section-rail-thumb::after{

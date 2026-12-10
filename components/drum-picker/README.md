@@ -29,16 +29,15 @@ import { DrumPicker } from "@/components/maito/drum-picker/DrumPicker";
 | `scale` | Scale | `DrumPickerScale` | `"hour"` | "hour", "day" | Half-hour slots or days. One of: hour, day. |
 | `className` | — | `string` | — | — |  |
 | `onChange` | — | `(option: string) => void` | — | — | Called with the chosen option. |
+| `options` | — | `string[]` | — | — | Option labels to pick from; replaces the scale's generated list. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

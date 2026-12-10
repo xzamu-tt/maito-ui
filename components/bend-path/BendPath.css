@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-bend-path {
-  --bp-bg: var(--maito-surface, #ffffff);
-  --bp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --bp-haze: var(--maito-haze, #dccbf8);
-  --bp-accent: var(--maito-accent, #8f3df2);
-  --bp-indigo: var(--maito-indigo, #6b4cf6);
-  --bp-orchid: var(--maito-orchid, #b25cf0);
+  --bp-bg: var(--maito-bg, #ffffff);
+  --bp-line: var(--maito-border, rgba(17,17,17,.1));
+  --bp-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --bp-accent: var(--maito-accent, #111111);
+  --bp-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --bp-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -85,7 +85,7 @@
   stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
-  filter: drop-shadow(0 2px 4px rgba(59, 36, 102, 0.28));
+  filter: drop-shadow(0 2px 4px color-mix(in oklch, #000 28%, transparent));
   transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -97,7 +97,7 @@
 
 .maito-bend-path[data-dragging] .maito-bend-path-tipdot {
   transform: scale(0.9);
-  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, 0.3));
+  filter: drop-shadow(0 1px 1px color-mix(in oklch, #000 30%, transparent));
   transition-duration: 0.16s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }

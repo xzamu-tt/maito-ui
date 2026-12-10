@@ -29,18 +29,17 @@ import { HoopFilters } from "@/components/maito/hoop-filters/HoopFilters";
 | `catalog` | Catalog | `HoopFiltersCatalog` | `"events"` | "events", "jobs" | Which sample tag set to show. One of: events, jobs. |
 | `clear` | Clear | `number` | `0` | counter, +1 per press | Take every hoop off. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `defaultSelected` | — | `string[]` | — | — | Tags that start hooped. Defaults to the catalog's opening pair. |
 | `onChange` | — | `(tags: string[]) => void` | — | — | Called with the active tags after every change. |
+| `tags` | — | `string[]` | — | — | Your own tags; replaces the sample catalog. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-gang-run-grid{
-  --grg-bg:var(--maito-surface,#ffffff);
-  --grg-ink:var(--maito-ink,#121016);
-  --grg-haze:var(--maito-haze,#dccbf8);
-  --grg-accent:var(--maito-accent,#8f3df2);
-  --grg-indigo:var(--maito-indigo,#6b4cf6);
-  --grg-orchid:var(--maito-orchid,#b25cf0);
+  --grg-bg:var(--maito-bg, #ffffff);
+  --grg-ink:var(--maito-fg, #111111);
+  --grg-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --grg-accent:var(--maito-accent, #111111);
+  --grg-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --grg-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --grg-spring:cubic-bezier(.34,1.56,.64,1);
   --grg-feedback:cubic-bezier(.22,1,.36,1);
   --grg-cell:34px;
@@ -70,7 +70,7 @@
 }
 .maito-gang-run-grid-cell[data-selected] .maito-gang-run-grid-body{
   transform:translateY(-2px) scale(1.24);
-  filter:drop-shadow(0 6px 8px rgba(59,36,102,.28));
+  filter:drop-shadow(0 6px 8px color-mix(in oklch, #000 28%, transparent));
   transition:transform 480ms var(--grg-spring),filter 480ms var(--grg-feedback);
 }
 .maito-gang-run-grid-cell:active .maito-gang-run-grid-body{

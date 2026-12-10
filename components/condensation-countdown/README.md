@@ -1,6 +1,6 @@
 # Condensation Countdown
 
-A countdown tile for React where a violet drop swells as time runs out, then falls onto the rolling digits and turns them to Live.
+A countdown tile for React where an accent drop swells as time runs out, then falls onto the rolling digits and turns them to Live.
 
 [Live demo](https://maito.dev/components/condensation-countdown) · Press interaction
 
@@ -33,13 +33,11 @@ import { CondensationCountdown } from "@/components/maito/condensation-countdown
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

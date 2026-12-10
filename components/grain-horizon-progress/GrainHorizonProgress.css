@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-grain-horizon-progress-root {
-  --ghp-bg: var(--maito-surface, #ffffff);
-  --ghp-ink: var(--maito-ink, #121016);
-  --ghp-ink-2: var(--maito-ink-2, #6e6880);
-  --ghp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --ghp-haze: var(--maito-haze, #dccbf8);
-  --ghp-accent: var(--maito-accent, #8f3df2);
-  --ghp-indigo: var(--maito-indigo, #6b4cf6);
-  --ghp-orchid: var(--maito-orchid, #b25cf0);
+  --ghp-bg: var(--maito-bg, #ffffff);
+  --ghp-ink: var(--maito-fg, #111111);
+  --ghp-ink-2: var(--maito-muted, #6b6b6b);
+  --ghp-line: var(--maito-border, rgba(17,17,17,.1));
+  --ghp-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ghp-accent: var(--maito-accent, #111111);
+  --ghp-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --ghp-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   box-sizing: border-box;
   width: 280px;
@@ -20,7 +20,7 @@
   border: 1px solid var(--ghp-line);
   background: var(--ghp-bg);
   color: var(--ghp-ink);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font: inherit;
   font-weight: 600;
   letter-spacing: -0.01em;

@@ -14,6 +14,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const band = (v: number, lo: number, hi: number) => (v < lo ? lo - (lo - v) * 0.35 : v > hi ? hi + (v - hi) * 0.35 : v);
 
 /* placeholder pictures: [x, head y, head radius] for each person, on a 100 x 100 field */
+export const DEFAULT_LABELS = ["Portrait", "With her son", "With the baby", "The team", "Whole family"];
 const PHOTOS: { label: string; people: [number, number, number][] }[] = [
   { label: "Portrait", people: [[50, 40, 14]] },
   { label: "With her son", people: [[38, 40, 11], [66, 52, 8]] },
@@ -27,9 +28,14 @@ type Phase = "rest" | "wind" | "fetch" | "home";
 
 export interface GildedHeirProps {
   plaque?: string;
+  /** Names of the five pictures, read by screen readers; the cover comes first. */
+  labels?: string[];
 }
 
-export function GildedHeir({ plaque = "Cover" }: GildedHeirProps) {
+export function GildedHeir({ plaque = "Cover", labels = DEFAULT_LABELS }: GildedHeirProps) {
+  const labelsRef = useRef(labels);
+  labelsRef.current = labels;
+  const labelOf = (i: number) => labelsRef.current[i] ?? PHOTOS[i].label;
   const rootRef = useRef<HTMLDivElement>(null);
   const plaqueRef = useRef(plaque);
   plaqueRef.current = plaque;
@@ -67,10 +73,10 @@ export function GildedHeir({ plaque = "Cover" }: GildedHeirProps) {
     });
     function paint() {
       hero.appendChild(phs[order[0]]);
-      hero.setAttribute("aria-label", PHOTOS[order[0]].label);
+      hero.setAttribute("aria-label", labelOf(order[0]));
       slots.forEach((s, k) => {
         s.appendChild(phs[order[k + 1]]);
-        s.setAttribute("aria-label", PHOTOS[order[k + 1]].label);
+        s.setAttribute("aria-label", labelOf(order[k + 1]));
       });
     }
 
@@ -150,7 +156,7 @@ export function GildedHeir({ plaque = "Cover" }: GildedHeirProps) {
         void ringA.offsetWidth;
         ringA.classList.add("maito-gilded-heir-lit");
       }
-      live.textContent = `${PHOTOS[heir].label} is now the ${plaqueRef.current.toLowerCase()}`;
+      live.textContent = `${labelOf(heir)} is now the ${plaqueRef.current.toLowerCase()}`;
     }
 
     function tick(now: number) {

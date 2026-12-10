@@ -19,7 +19,7 @@
       "path": "components/odds-grid/OddsGrid.css",
       "type": "registry:file",
       "target": "@components/maito/odds-grid/OddsGrid.css",
-      "content": ".maito-odds-grid{\n  --og-mist:var(--maito-mist, #fbfaff);\n  --og-line:var(--maito-line, rgba(18,16,22,.08));\n  --og-haze:var(--maito-haze, #dccbf8);\n  --og-accent:var(--maito-accent, #8f3df2);\n  --og-indigo:var(--maito-indigo, #6b4cf6);\n  --og-orchid:var(--maito-orchid, #b25cf0);\n  --og-gap:6px;\n  box-sizing:border-box;\n  position:relative;width:300px;max-width:100%;\n}\n.maito-odds-grid[data-size=\"100\"]{--og-gap:4px}\n\n/* the slider: press commits, release springs back */\n.maito-odds-grid-grid{\n  border-radius:16px;outline:none;cursor:pointer;\n  touch-action:pan-y;user-select:none;-webkit-user-select:none;\n  -webkit-tap-highlight-color:transparent;\n  transition:transform 460ms cubic-bezier(.34,1.56,.64,1);\n}\n.maito-odds-grid-grid[data-press=\"true\"]{\n  transform:scale(.97);\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-odds-grid-grid:focus-visible{outline:2px solid var(--og-accent);outline-offset:8px}\n\n/* the track rubber-bands past the edges and springs home */\n.maito-odds-grid-track{\n  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--og-gap);\n  transition:transform 480ms cubic-bezier(.34,1.56,.64,1);\n}\n\n.maito-odds-grid-cell{\n  box-sizing:border-box;\n  position:relative;display:block;aspect-ratio:1;border-radius:999px;\n  background:var(--og-mist);\n  box-shadow:inset 0 0 0 1px var(--og-line);\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n@media (hover:hover){\n  .maito-odds-grid-cell:hover{transform:translateY(-1px)}\n}\n\n/* a piece fills: small counter-move, spring out, overshoot, rest */\n.maito-odds-grid-fill{\n  position:absolute;inset:0;border-radius:inherit;\n  background:linear-gradient(140deg, #ffffff -35%, var(--og-haze) 6%, var(--og-orchid) 52%, var(--og-indigo) 100%);\n  box-shadow:0 1px 2px rgba(59,36,102,.08), 0 6px 14px -8px rgba(59,36,102,.22);\n  opacity:0;transform:scale(.36);\n  transition:\n    transform 480ms cubic-bezier(.36,-.3,.3,1.56),\n    opacity 180ms cubic-bezier(.22,1,.36,1);\n}\n.maito-odds-grid-cell[data-on=\"true\"] .maito-odds-grid-fill{opacity:1;transform:none}\n\n.maito-odds-grid-sr{\n  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;\n  clip-path:inset(50%);white-space:nowrap;border:0;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-odds-grid-grid,\n  .maito-odds-grid-grid[data-press=\"true\"],\n  .maito-odds-grid-track,\n  .maito-odds-grid-cell,\n  .maito-odds-grid-fill{transition:none}\n  .maito-odds-grid-grid[data-press=\"true\"],\n  .maito-odds-grid-cell:hover{transform:none}\n}\n"
+      "content": ".maito-odds-grid{\n  --og-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));\n  --og-line:var(--maito-border, rgba(17,17,17,.1));\n  --og-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --og-accent:var(--maito-accent, #111111);\n  --og-indigo:var(--maito-accent-2, var(--maito-accent, #111111));\n  --og-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  --og-gap:6px;\n  box-sizing:border-box;\n  position:relative;width:300px;max-width:100%;\n}\n.maito-odds-grid[data-size=\"100\"]{--og-gap:4px}\n\n/* the slider: press commits, release springs back */\n.maito-odds-grid-grid{\n  border-radius:16px;outline:none;cursor:pointer;\n  touch-action:pan-y;user-select:none;-webkit-user-select:none;\n  -webkit-tap-highlight-color:transparent;\n  transition:transform 460ms cubic-bezier(.34,1.56,.64,1);\n}\n.maito-odds-grid-grid[data-press=\"true\"]{\n  transform:scale(.97);\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-odds-grid-grid:focus-visible{outline:2px solid var(--og-accent);outline-offset:8px}\n\n/* the track rubber-bands past the edges and springs home */\n.maito-odds-grid-track{\n  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--og-gap);\n  transition:transform 480ms cubic-bezier(.34,1.56,.64,1);\n}\n\n.maito-odds-grid-cell{\n  box-sizing:border-box;\n  position:relative;display:block;aspect-ratio:1;border-radius:999px;\n  background:var(--og-mist);\n  box-shadow:inset 0 0 0 1px var(--og-line);\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n@media (hover:hover){\n  .maito-odds-grid-cell:hover{transform:translateY(-1px)}\n}\n\n/* a piece fills: small counter-move, spring out, overshoot, rest */\n.maito-odds-grid-fill{\n  position:absolute;inset:0;border-radius:inherit;\n  background:linear-gradient(140deg, var(--maito-bg, #ffffff) -35%, var(--og-haze) 6%, var(--og-orchid) 52%, var(--og-indigo) 100%);\n  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 6px 14px -8px color-mix(in oklch, #000 22%, transparent);\n  opacity:0;transform:scale(.36);\n  transition:\n    transform 480ms cubic-bezier(.36,-.3,.3,1.56),\n    opacity 180ms cubic-bezier(.22,1,.36,1);\n}\n.maito-odds-grid-cell[data-on=\"true\"] .maito-odds-grid-fill{opacity:1;transform:none}\n\n.maito-odds-grid-sr{\n  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;\n  clip-path:inset(50%);white-space:nowrap;border:0;\n}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-odds-grid-grid,\n  .maito-odds-grid-grid[data-press=\"true\"],\n  .maito-odds-grid-track,\n  .maito-odds-grid-cell,\n  .maito-odds-grid-fill{transition:none}\n  .maito-odds-grid-grid[data-press=\"true\"],\n  .maito-odds-grid-cell:hover{transform:none}\n}\n"
     }
   ],
   "categories": [
@@ -32,12 +32,12 @@
   "docs": "Live: https://maito.dev/components/odds-grid\n\n```tsx\nimport { OddsGrid } from \"@/components/maito/odds-grid/OddsGrid\";\n\n<OddsGrid />\n```\n\nProps:\n\n- `size` (`OddsGridSize`): How many pieces the grid shows; the share stays the same. One of: 10, 20, 100.\n- `count` (`number`): Sets how many pieces are filled, up to the grid size. From 0 to 100.\n- `className` (`string`):\n",
   "meta": {
     "url": "https://maito.dev/components/odds-grid",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/odds-grid.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/odds-grid.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "drag",
-    "changes": "Reduced to the grid of pieces alone, now light and violet, set by drag, tap or keyboard with a staggered spring fill.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "OddsGrid",
       "files": [
@@ -51,11 +51,9 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-line",
-        "--maito-mist",
-        "--maito-orchid"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border"
       ]
     }
   }

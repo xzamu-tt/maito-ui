@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-rule-callout{
-  --rc-bg:var(--maito-surface,#ffffff);
-  --rc-mist:var(--maito-mist,#fbfaff);
-  --rc-ink:var(--maito-ink,#121016);
-  --rc-ink-2:var(--maito-ink-2,#6e6880);
-  --rc-line:var(--maito-line,rgba(18,16,22,.08));
-  --rc-haze:var(--maito-haze,#dccbf8);
-  --rc-accent:var(--maito-accent,#8f3df2);
-  --rc-indigo:var(--maito-indigo,#6b4cf6);
-  --rc-orchid:var(--maito-orchid,#b25cf0);
+  --rc-bg:var(--maito-bg, #ffffff);
+  --rc-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --rc-ink:var(--maito-fg, #111111);
+  --rc-ink-2:var(--maito-muted, #6b6b6b);
+  --rc-line:var(--maito-border, rgba(17,17,17,.1));
+  --rc-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --rc-accent:var(--maito-accent, #111111);
+  --rc-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --rc-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --rc-lim:50%;
   --rc-feedback:cubic-bezier(.22,1,.36,1);
   --rc-spring:cubic-bezier(.34,1.56,.64,1);
@@ -58,13 +58,13 @@
 .maito-rule-callout-thumb{
   position:absolute;left:-6px;top:-8px;width:12px;height:64px;box-sizing:border-box;
   border-radius:999px;background:var(--rc-bg);border:1px solid var(--rc-line);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:transform 420ms var(--rc-spring),box-shadow 420ms var(--rc-spring);
 }
 .maito-rule-callout-track:hover .maito-rule-callout-thumb{transform:translateY(-1px)}
 .maito-rule-callout-pressed .maito-rule-callout-track .maito-rule-callout-thumb{
   transform:scale(.97,.9);
-  box-shadow:0 1px 2px rgba(59,36,102,.14),0 3px 8px -4px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 14%, transparent),0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
   transition-duration:160ms;transition-timing-function:var(--rc-feedback);
 }
 /* the catch: the aurora shows once when the rule pulls the value back */

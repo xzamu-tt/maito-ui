@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import "./DrumPicker.css";
 import "../../tokens.css";
 
@@ -15,11 +15,13 @@ export type DrumPickerProps = {
   /** Called with the chosen option. */
   onChange?: (option: string) => void;
   className?: string;
+  /** Option labels to pick from; replaces the scale's generated list. */
+  options?: string[];
 };
 
 type Option = { short: string; long: string };
 const STEP = (34 * Math.PI) / 180;
-const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+export const DEFAULT_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 const OPTIONS: Record<DrumPickerScale, Option[]> = {
   hour: Array.from({ length: 29 }, (_, i) => {
@@ -28,8 +30,8 @@ const OPTIONS: Record<DrumPickerScale, Option[]> = {
     return { short: t, long: t };
   }),
   day: Array.from({ length: 17 }, (_, i) => ({
-    short: `${DAYS[i % 7].slice(0, 3)} ${i + 1}`,
-    long: `${DAYS[i % 7]} ${i + 1}`,
+    short: `${DEFAULT_DAYS[i % 7].slice(0, 3)} ${i + 1}`,
+    long: `${DEFAULT_DAYS[i % 7]} ${i + 1}`,
   })),
 };
 const INITIAL: Record<DrumPickerScale, number> = { hour: 4, day: 3 };
@@ -41,10 +43,17 @@ export function DrumPicker({
   scale = "hour",
   onChange,
   className,
+  options,
 }: DrumPickerProps) {
-  const list = OPTIONS[scale] ?? OPTIONS.hour;
+  const optionsKey = options?.length ? options.join("\u0000") : "";
+  const list = useMemo<Option[]>(
+    () => (options?.length ? options.map((o) => ({ short: o, long: o })) : OPTIONS[scale] ?? OPTIONS.hour),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [scale, optionsKey],
+  );
   const n = list.length;
-  const [value, setValue] = useState(INITIAL[scale] ?? 0);
+  const first = () => Math.min(INITIAL[scale] ?? 0, n - 1);
+  const [value, setValue] = useState(first);
 
   const drum = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLSpanElement | null)[]>([]);
@@ -110,14 +119,14 @@ export function DrumPicker({
 
   /* new scale: reset and spin in once */
   useLayoutEffect(() => {
-    const v = INITIAL[scale] ?? 0;
+    const v = first();
     setValue(v);
     target.current = v;
     pos.current = v + (reducedMotion() ? 0 : 2.5);
     vel.current = 0;
     paint();
     settle();
-  }, [scale]);
+  }, [scale, optionsKey]);
 
   useEffect(() => { settle(); }, [value]);
 

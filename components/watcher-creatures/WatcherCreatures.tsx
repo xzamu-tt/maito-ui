@@ -16,33 +16,33 @@ export type WatcherCreaturesProps = {
   count?: number;
   /** Creature size. */
   size?: WatcherCreaturesSize;
+  /** Alert texts, one per creature, up to four. */
+  alerts?: string[];
   ariaLabel?: string;
   className?: string;
 };
 
+export const DEFAULT_ALERTS = ["Address missing", "Two new messages", "Leo mentioned you", "Payment overdue"];
+
 /* one flat shape and two eyes per creature, drawn in a 40 x 40 box */
-const CREATURES: { id: string; text: string; eyes: number[][]; shape: (cls: string, fill?: string) => ReactNode }[] = [
+const CREATURES: { id: string; eyes: number[][]; shape: (cls: string, fill?: string) => ReactNode }[] = [
   {
     id: "address",
-    text: "Address missing",
     eyes: [[15.5, 19, 4.4], [24.5, 19, 4.4]],
     shape: (cls, fill) => <path className={cls} fill={fill} stroke={fill} strokeWidth="5" strokeLinejoin="round" d="M20 3 L25 14 L37 15 L28 23 L31 35 L20 29 L9 35 L12 23 L3 15 L15 14Z" />,
   },
   {
     id: "inbox",
-    text: "Two new messages",
     eyes: [[14, 16, 6], [26, 16, 6]],
     shape: (cls, fill) => <rect className={cls} fill={fill} x="3" y="4" width="34" height="33" rx="9" />,
   },
   {
     id: "mention",
-    text: "Leo mentioned you",
     eyes: [[13, 16, 5], [23.5, 15, 5]],
     shape: (cls, fill) => <path className={cls} fill={fill} d="M8 10 C14 2 26 6 27 14 C28 20 34 20 36 26 C38 34 28 40 18 37 C6 34 2 18 8 10Z" />,
   },
   {
     id: "pay",
-    text: "Payment overdue",
     eyes: [[15, 19, 4.6], [25, 19, 4.6]],
     shape: (cls, fill) => <path className={cls} fill={fill} d="M10 10 A10 10 0 0 0 10 30 A10 10 0 0 0 20 27 A10 10 0 0 0 30 30 A10 10 0 0 0 30 10 A10 10 0 0 0 20 13 A10 10 0 0 0 10 10Z" />,
   },
@@ -52,7 +52,7 @@ const CREATURES: { id: string; text: string; eyes: number[][]; shape: (cls: stri
 const K = 430, C = 17, CROUCH = 5, HOLD = 110;
 type Cell = { y: number; v: number; held: boolean; ex: number; ey: number };
 
-export function WatcherCreatures({ count = 3, size = "s", ariaLabel = "Alerts", className = "" }: WatcherCreaturesProps) {
+export function WatcherCreatures({ count = 3, size = "s", alerts = DEFAULT_ALERTS, ariaLabel = "Alerts", className = "" }: WatcherCreaturesProps) {
   const n = Math.max(0, Math.min(CREATURES.length, Math.round(count)));
   const uid = useId();
   const [done, setDone] = useState<Record<string, boolean>>({});
@@ -185,7 +185,7 @@ export function WatcherCreatures({ count = 3, size = "s", ariaLabel = "Alerts", 
   return (
     <div className={`${P} ${className}`} data-size={size}>
       <div className={`${P}-nest`} role="group" aria-label={ariaLabel}>
-        {CREATURES.slice(0, n).map((a, i) => (
+        {CREATURES.slice(0, n).map((c, i) => ({ ...c, text: alerts[i] ?? "" })).map((a, i) => (
           <button
             key={a.id}
             type="button"

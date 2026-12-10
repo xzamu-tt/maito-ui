@@ -1,6 +1,6 @@
 # Burst Check
 
-A single check box for React that pulls in on press, springs full with an aurora fill and a wiped check mark, and throws a ring of sparks.
+A single check box for React that pulls in on press, springs full with an accent fill and a wiped check mark, and throws a ring of sparks.
 
 [Live demo](https://maito.dev/components/burst-check) · Press interaction
 
@@ -34,12 +34,10 @@ import { BurstCheck } from "@/components/maito/burst-check/BurstCheck";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

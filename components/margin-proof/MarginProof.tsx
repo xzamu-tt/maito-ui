@@ -14,6 +14,10 @@ const pctOf = (r: number, g: number, s: number) => {
   return `${m < 0 ? "−" : ""}${Math.abs(m)}%`;
 };
 
+export type MarginProofTerms = { revenue: string; goods: string; shipping: string };
+
+export const DEFAULT_TERMS: MarginProofTerms = { revenue: "Revenue", goods: "Goods", shipping: "Shipping" };
+
 export type MarginProofProps = {
   /** Revenue, in thousands. */
   revenue?: number;
@@ -23,6 +27,8 @@ export type MarginProofProps = {
   shipping?: number;
   /** Label above the number. */
   label?: string;
+  /** Names of the three terms in the formula. */
+  terms?: MarginProofTerms;
   /** Show the formula. Pressing the number, `?` and Esc also toggle it. */
   open?: boolean;
   className?: string;
@@ -33,6 +39,7 @@ export function MarginProof({
   goods = 25,
   shipping = 6,
   label = "Margin",
+  terms = DEFAULT_TERMS,
   open = false,
   className,
 }: MarginProofProps) {
@@ -47,7 +54,7 @@ export function MarginProof({
   const cur = useRef<[number, number, number]>([R, G, S]);
   const first = useRef(true);
 
-  const explain = `${label} equals revenue minus goods minus shipping, over revenue: ${fmt(R)} minus ${fmt(G)} minus ${fmt(S)}, over ${fmt(R)}`;
+  const explain = `${label} equals ${terms.revenue.toLowerCase()} minus ${terms.goods.toLowerCase()} minus ${terms.shipping.toLowerCase()}, over ${terms.revenue.toLowerCase()}: ${fmt(R)} minus ${fmt(G)} minus ${fmt(S)}, over ${fmt(R)}`;
 
   const set = (next: boolean) => {
     setIsOpen(next);
@@ -127,14 +134,14 @@ export function MarginProof({
         </span>
         <span className="maito-margin-proof-proof" aria-hidden="true">
           {op(0, "(")}
-          {term(1, r, "Revenue")}
+          {term(1, r, terms.revenue)}
           {op(2, "−")}
-          {term(3, g, "Goods")}
+          {term(3, g, terms.goods)}
           {op(4, "−")}
-          {term(5, s, "Shipping")}
+          {term(5, s, terms.shipping)}
           {op(6, ")")}
           {op(7, "÷")}
-          {term(8, r, "Revenue")}
+          {term(8, r, terms.revenue)}
         </span>
       </button>
       <span id={`${uid}-note`} role="note" className="maito-margin-proof-sr">

@@ -1,6 +1,6 @@
 # Ridgeline Stepper
 
-A step indicator for React drawn as one ridge line: a marker walks the crest to the current peak, which fills with an aurora gradient.
+A step indicator for React drawn as one ridge line: a marker walks the crest to the current peak, which fills with an accent gradient.
 
 [Live demo](https://maito.dev/components/ridgeline-stepper) · Press interaction
 
@@ -34,12 +34,10 @@ import { RidgelineStepper } from "@/components/maito/ridgeline-stepper/Ridgeline
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

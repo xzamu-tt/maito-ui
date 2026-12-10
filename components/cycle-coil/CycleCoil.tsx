@@ -144,10 +144,10 @@ export function CycleCoil({ cycles = 12, value = 8, label = "Cycle", className }
       <svg ref={svgRef} className="maito-cycle-coil-svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         <defs>
           <linearGradient id={gid} x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stopColor="#ffffff" />
-            <stop offset=".14" stopColor="#dccbf8" />
-            <stop offset=".5" stopColor="#b25cf0" />
-            <stop offset="1" stopColor="#6b4cf6" />
+            <stop offset="0" style={{ stopColor: "var(--cc-bg)" }} />
+            <stop offset=".14" style={{ stopColor: "var(--cc-haze)" }} />
+            <stop offset=".5" style={{ stopColor: "var(--cc-orchid)" }} />
+            <stop offset="1" style={{ stopColor: "var(--cc-indigo)" }} />
           </linearGradient>
         </defs>
         {loops.map((d, i) => <path key={i} className="maito-cycle-coil-track" d={d} />)}

@@ -30,13 +30,22 @@ function createLens(root: HTMLElement, seed0: number, R0: number): Engine {
   const nf = new Intl.NumberFormat("en-US");
 
   /* palette: every colour is a mix of the piece tokens */
-  const cs = getComputedStyle(root);
+  /* tokens can be color-mix() or oklch(): the browser computes each one, one painted pixel gives the channels */
+  const px = document.createElement("canvas");
+  px.width = px.height = 1;
+  const pctx = px.getContext("2d", { willReadFrequently: true })!;
   const tok = (name: string): RGB => {
-    ctx.fillStyle = "#000000";
-    ctx.fillStyle = cs.getPropertyValue(`--elc-${name}`).trim();
-    const s = String(ctx.fillStyle);
-    if (s[0] === "#") { const n = parseInt(s.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
-    return (s.match(/[\d.]+/g) ?? ["0", "0", "0"]).slice(0, 3).map(Number);
+    const probe = document.createElement("i");
+    probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
+    probe.style.color = `var(--elc-${name})`;
+    root.appendChild(probe);
+    const computed = getComputedStyle(probe).color;
+    probe.remove();
+    pctx.clearRect(0, 0, 1, 1);
+    pctx.fillStyle = computed;
+    pctx.fillRect(0, 0, 1, 1);
+    const d = pctx.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2]];
   };
   const bg = tok("bg"), ink = tok("ink"), ink2 = tok("ink-2"), haze = tok("haze"), accent = tok("accent"), indigo = tok("indigo"), orchid = tok("orchid");
   const grey = (a: number, b: number, c: number, d: number, e: number): Pal => ({ top: css(mix(bg, ink2, a)), left: css(mix(bg, ink2, b)), right: css(mix(bg, ink2, c)), plate: css(mix(bg, ink2, d)), plateSide: css(mix(bg, ink2, e)) });

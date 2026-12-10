@@ -1,6 +1,6 @@
 # Unboxing Progress
 
-A three-step progress indicator for React: three segments fill in turn, the step number rolls, and the tile lands with an aurora finish.
+A three-step progress indicator for React: three segments fill in turn, the step number rolls, and the tile lands with an accent finish.
 
 [Live demo](https://maito.dev/components/unboxing-progress) · Press interaction
 
@@ -32,18 +32,16 @@ import { UnboxingProgress } from "@/components/maito/unboxing-progress/UnboxingP
 | `fail` | Fail | `number` | `0` | counter, +1 per press | Fails the current run. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
 | `onDone` | — | `() => void` | — | — | Called when the third step ends. |
+| `steps` | — | `UnboxingStep[]` | — | — | The three step names, each as [name, running form]. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

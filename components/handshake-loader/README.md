@@ -31,17 +31,16 @@ import { HandshakeLoader } from "@/components/maito/handshake-loader/HandshakeLo
 | `restart` | Restart | `number` | `0` | counter, +1 per press | Starts a new wait from the first stage. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
 | `onStageChange` | — | `(stage: number) => void` | — | — | Called when a stage dot is pressed. |
+| `stages` | — | `string[]` | — | — | Names of the three stages, in order. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

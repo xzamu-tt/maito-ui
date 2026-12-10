@@ -2,29 +2,29 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-facet-memory-wall{
-  --fmw-bg:var(--maito-surface, #ffffff);
-  --fmw-mist:var(--maito-mist, #fbfaff);
-  --fmw-ink:var(--maito-ink, #121016);
-  --fmw-haze:var(--maito-haze, #dccbf8);
-  --fmw-accent:var(--maito-accent, #8f3df2);
-  --fmw-indigo:var(--maito-indigo, #6b4cf6);
-  --fmw-orchid:var(--maito-orchid, #b25cf0);
+  --fmw-bg:var(--maito-bg, #ffffff);
+  --fmw-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --fmw-ink:var(--maito-fg, #111111);
+  --fmw-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --fmw-accent:var(--maito-accent, #111111);
+  --fmw-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --fmw-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --fmw-feedback:cubic-bezier(.22,1,.36,1);
   --fmw-spring:cubic-bezier(.34,1.56,.64,1);
   --fmw-gap:4px;
   --fmw-j:1.5px;
   position:relative;box-sizing:border-box;
-  display:grid;grid-template-columns:repeat(var(--fmw-cols),var(--fmw-cell));gap:var(--fmw-gap);
-  width:fit-content;max-width:100%;
+  display:grid;grid-template-columns:repeat(var(--fmw-cols),minmax(0,var(--fmw-cell)));gap:var(--fmw-gap);
+  width:calc(var(--fmw-cols) * var(--fmw-cell) + (var(--fmw-cols) - 1) * var(--fmw-gap));max-width:100%;
 }
 .maito-facet-memory-wall[data-size="mini"]{--fmw-gap:3px;--fmw-j:1px}
 
 .maito-facet-memory-wall-cell{
   position:relative;box-sizing:border-box;display:block;
-  width:var(--fmw-cell);height:var(--fmw-cell);padding:0;border:0;
+  width:100%;height:auto;aspect-ratio:1;padding:0;border:0;
   border-radius:calc(var(--fmw-cell) * .2);overflow:hidden;
   background:color-mix(in srgb,var(--fmw-haze) 60%,var(--fmw-bg));
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:transform 440ms var(--fmw-spring);
 }

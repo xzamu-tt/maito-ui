@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-tide-inbox {
-  --ti-bg: var(--maito-surface, #ffffff);
-  --ti-ink: var(--maito-ink, #121016);
-  --ti-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --ti-haze: var(--maito-haze, #dccbf8);
-  --ti-accent: var(--maito-accent, #8f3df2);
-  --ti-indigo: var(--maito-indigo, #6b4cf6);
-  --ti-orchid: var(--maito-orchid, #b25cf0);
+  --ti-bg: var(--maito-bg, #ffffff);
+  --ti-ink: var(--maito-fg, #111111);
+  --ti-line: var(--maito-border, rgba(17,17,17,.1));
+  --ti-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ti-accent: var(--maito-accent, #111111);
+  --ti-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --ti-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ti-spring: cubic-bezier(.34, 1.56, .64, 1);
   --ti-snap: cubic-bezier(.22, 1, .36, 1);
   position: relative;
@@ -111,10 +111,10 @@
   place-items: center;
   border-radius: 999px;
   background: var(--ti-bg);
-  box-shadow: 0 0 0 1px var(--ti-line), 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 0 0 1px var(--ti-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-tide-inbox-core:active .maito-tide-inbox-face {
-  box-shadow: 0 0 0 1px var(--ti-line), 0 1px 2px rgba(59, 36, 102, .1), 0 4px 10px -6px rgba(59, 36, 102, .22);
+  box-shadow: 0 0 0 1px var(--ti-line), 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 4px 10px -6px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-tide-inbox[data-pulse="in-a"] .maito-tide-inbox-face {
   animation: maito-tide-inbox-dip-a 520ms var(--ti-snap) both;

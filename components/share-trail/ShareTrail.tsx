@@ -17,12 +17,17 @@ export type ShareTrailProps = {
   mode?: ShareTrailMode;
   /** How many extra shares have happened after you, 0 to 16. */
   shares?: number;
+  /** The four people you shared with; `more` is how many they shared with in turn. */
+  people?: ShareTrailPeople;
   className?: string;
 };
 
 const SLOTS = 4, MAX_SHARES = 16;
 const YOU_X = 28, MID_Y = 88, CHILD_X = 150, SPOKE = CHILD_X - YOU_X, GAP = 44;
-const PEOPLE = [
+export type ShareTrailPerson = { name: string; initials: string; more: number };
+export type ShareTrailPeople = [ShareTrailPerson, ShareTrailPerson, ShareTrailPerson, ShareTrailPerson];
+
+export const DEFAULT_PEOPLE: ShareTrailPeople = [
   { name: "Sofía Vega", initials: "SV", more: 38 },
   { name: "Diego Ríos", initials: "DR", more: 11 },
   { name: "Paula Núñez", initials: "PN", more: 0 },
@@ -53,7 +58,7 @@ const PeopleIcon = () => (
   </svg>
 );
 
-export function ShareTrail({ mode = "path", shares = 0, className }: ShareTrailProps) {
+export function ShareTrail({ mode = "path", shares = 0, people: PEOPLE = DEFAULT_PEOPLE, className }: ShareTrailProps) {
   const [open, setOpen] = useState(mode === "tree");
   useEffect(() => { setOpen(mode === "tree"); }, [mode]);
 

@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-backtrack-board {
-  --bkb-bg: var(--maito-surface, #ffffff);
-  --bkb-ink: var(--maito-ink, #121016);
-  --bkb-ink-2: var(--maito-ink-2, #6e6880);
-  --bkb-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --bkb-haze: var(--maito-haze, #dccbf8);
-  --bkb-accent: var(--maito-accent, #8f3df2);
-  --bkb-indigo: var(--maito-indigo, #6b4cf6);
-  --bkb-orchid: var(--maito-orchid, #b25cf0);
+  --bkb-bg: var(--maito-bg, #ffffff);
+  --bkb-ink: var(--maito-fg, #111111);
+  --bkb-ink-2: var(--maito-muted, #6b6b6b);
+  --bkb-line: var(--maito-border, rgba(17,17,17,.1));
+  --bkb-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --bkb-accent: var(--maito-accent, #111111);
+  --bkb-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --bkb-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --bkb-count: 10;
   position: relative;
   display: flex;
@@ -29,7 +29,7 @@
   background: var(--bkb-bg);
   border: 1px solid var(--bkb-line);
   border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   outline: none;
   user-select: none;
   -webkit-user-select: none;
@@ -123,7 +123,7 @@
   border: 2px solid var(--bkb-bg);
   border-radius: 999px;
   background: linear-gradient(135deg, var(--bkb-bg) 0%, var(--bkb-haze) 28%, var(--bkb-orchid) 64%, var(--bkb-indigo) 100%);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 22%, transparent);
   transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -132,7 +132,7 @@
   position: absolute;
   inset: -2px;
   border-radius: 999px;
-  box-shadow: 0 8px 16px -6px rgba(59, 36, 102, 0.5);
+  box-shadow: 0 8px 16px -6px color-mix(in oklch, #000 50%, transparent);
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 

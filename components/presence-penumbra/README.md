@@ -1,6 +1,6 @@
 # Presence Penumbra
 
-A presence avatar for React with a dithered halo that springs out in aurora purple when the person becomes active and thins as they go quiet.
+A presence avatar for React with a dithered halo that springs out in the accent gradient when the person becomes active and thins as they go quiet.
 
 [Live demo](https://maito.dev/components/presence-penumbra) · Press interaction
 
@@ -35,13 +35,11 @@ import { PresencePenumbra } from "@/components/maito/presence-penumbra/PresenceP
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

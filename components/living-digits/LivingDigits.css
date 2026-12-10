@@ -2,8 +2,8 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-living-digits-root{
-  --ld-bg:var(--maito-surface,#ffffff);--ld-ink:var(--maito-ink,#121016);--ld-ink-2:var(--maito-ink-2,#6e6880);
-  --ld-haze:var(--maito-haze,#dccbf8);--ld-accent:var(--maito-accent,#8f3df2);--ld-indigo:var(--maito-indigo,#6b4cf6);--ld-orchid:var(--maito-orchid,#b25cf0);
+  --ld-bg:var(--maito-bg, #ffffff);--ld-ink:var(--maito-fg, #111111);--ld-ink-2:var(--maito-muted, #6b6b6b);
+  --ld-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));--ld-accent:var(--maito-accent, #111111);--ld-indigo:var(--maito-accent-2, var(--maito-accent, #111111));--ld-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position:relative;box-sizing:border-box;display:flex;justify-content:center;align-items:flex-start;width:100%;margin:0 auto;
   color:var(--ld-ink);font-family:inherit;font-weight:600;font-size:min(72px,15vw);line-height:1.15;letter-spacing:-0.01em;
   font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;

@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-ball-in-court-root {
-  --bic-bg: var(--maito-surface, #ffffff);
-  --bic-ink: var(--maito-ink, #121016);
-  --bic-line: var(--maito-line, rgba(18,16,22,.08));
-  --bic-haze: var(--maito-haze, #dccbf8);
-  --bic-accent: var(--maito-accent, #8f3df2);
-  --bic-indigo: var(--maito-indigo, #6b4cf6);
-  --bic-orchid: var(--maito-orchid, #b25cf0);
+  --bic-bg: var(--maito-bg, #ffffff);
+  --bic-ink: var(--maito-fg, #111111);
+  --bic-line: var(--maito-border, rgba(17,17,17,.1));
+  --bic-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --bic-accent: var(--maito-accent, #111111);
+  --bic-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --bic-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -31,7 +31,7 @@
   border-radius: 999px;
   background: var(--bic-bg);
   color: var(--bic-ink);
-  box-shadow: 0 1px 2px rgba(59,36,102,.08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   font: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -48,7 +48,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   pointer-events: none;
   transition: opacity 420ms cubic-bezier(.22,1,.36,1);
 }
@@ -80,7 +80,7 @@
   margin-top: -11px;
   border-radius: 999px;
   background: radial-gradient(circle at 32% 26%, var(--bic-bg) 0%, var(--bic-haze) 26%, var(--bic-orchid) 62%, var(--bic-indigo) 100%);
-  box-shadow: 0 1px 2px rgba(59,36,102,.08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transform-origin: 50% 100%;
   pointer-events: none;
   will-change: transform;
@@ -93,7 +93,7 @@
   height: 5px;
   margin-top: 9px;
   border-radius: 999px;
-  background: rgba(59,36,102,.22);
+  background: color-mix(in oklch, var(--maito-fg, #111111) 22%, transparent);
   filter: blur(2px);
   pointer-events: none;
 }

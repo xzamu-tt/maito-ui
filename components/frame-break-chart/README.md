@@ -1,6 +1,6 @@
 # Frame Break Chart
 
-A bar chart for React with a draggable goal line: bars that beat the goal press against the line, punch through it and turn aurora above it.
+A bar chart for React with a draggable goal line: bars that beat the goal press against the line, punch through it and turn to the accent gradient above it.
 
 [Live demo](https://maito.dev/components/frame-break-chart) · Slide interaction
 
@@ -29,17 +29,16 @@ import { FrameBreakChart } from "@/components/maito/frame-break-chart/FrameBreak
 | `goal` | Goal | `number` | `100` | 92–124 | The line the bars must beat. From 92 to 124. |
 | `replay` | Replay | `number` | `0` | counter, +1 per press | Plays the entrance again. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `data` | — | `FrameBreakDatum[]` | — | — | Bars as [label, value] pairs; values share the goal scale (about 0 to 135). |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

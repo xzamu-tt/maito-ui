@@ -1,6 +1,6 @@
 # Single-Stroke Hub
 
-A hub-and-spoke picker for React drawn as one line: pick a node and an aurora stroke runs along its looping petal while its rate rolls in.
+A hub-and-spoke picker for React drawn as one line: pick a node and an accent stroke runs along its looping petal while its rate rolls in.
 
 [Live demo](https://maito.dev/components/single-stroke-hub) · Press interaction
 
@@ -35,12 +35,10 @@ import { SingleStrokeHub } from "@/components/maito/single-stroke-hub/SingleStro
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

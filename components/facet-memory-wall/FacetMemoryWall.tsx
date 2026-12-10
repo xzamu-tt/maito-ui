@@ -66,7 +66,7 @@ const SAMPLE: [string, number][] = [
   ["Keeps notes in Markdown", 2],
   ["Reads changelogs first", 0],
 ];
-const DEFAULT_MEMORIES: Memory[] = SAMPLE.map(([text, strength], i) => ({ id: `m${i}`, text, strength }));
+export const DEFAULT_MEMORIES: Memory[] = SAMPLE.map(([text, strength], i) => ({ id: `m${i}`, text, strength }));
 
 const clamp = (n: number) => Math.max(0, Math.min(4, Math.round(n)));
 const cx = (...c: (string | false)[]) => c.filter(Boolean).join(" ");

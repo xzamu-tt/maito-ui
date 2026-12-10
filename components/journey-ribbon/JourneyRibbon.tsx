@@ -22,10 +22,12 @@ export type JourneyRibbonProps = {
   back?: number;
   /** Each time this number goes up the journey starts over and is drawn again. */
   reset?: number;
+  /** Station names, left to right; three or more. */
+  stations?: string[];
   className?: string;
 };
 
-const STATIONS = ["Draft", "Review", "Approved", "Published"];
+export const DEFAULT_STATIONS = ["Draft", "Review", "Approved", "Published"];
 const MAX_SEGS = 8;
 const DRAW_MS = 460;
 const SPRING = "cubic-bezier(.34, 1.56, .64, 1)";
@@ -82,7 +84,7 @@ function geometry(seg: Seg, cfg: Cfg, xs: number[]) {
   return { d: `M${x0} ${y0}C${x0} ${y0 - kc} ${x1} ${y0 - L - kc} ${x1} ${y0 - L}`, tip: { x: x1, y: y0, a: 90 }, gx1: x0, gx2: x1 };
 }
 
-export function JourneyRibbon({ size = "wide", advance = 0, back = 0, reset = 0, className }: JourneyRibbonProps) {
+export function JourneyRibbon({ size = "wide", advance = 0, back = 0, reset = 0, stations: STATIONS = DEFAULT_STATIONS, className }: JourneyRibbonProps) {
   const cfg = CFG[size === "compact" ? "compact" : "wide"];
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
 

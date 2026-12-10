@@ -1,6 +1,6 @@
 # Mural Brush
 
-A React image hover effect: the pointer leaves a wave trail that repaints the photo in flat violet inks, then dries away.
+A React image hover effect: the pointer leaves a wave trail that repaints the photo in flat accent inks, then dries away.
 
 [Live demo](https://maito.dev/components/mural-brush) · Hover interaction
 
@@ -36,8 +36,9 @@ import { MuralBrush } from "@/components/maito/mural-brush/MuralBrush";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
 
 ---
 

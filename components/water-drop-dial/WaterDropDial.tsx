@@ -12,7 +12,8 @@ const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 const FRAME = 1000 / 60;
 
 type Variant = "focus" | "table";
-const VARIANTS: Record<Variant, { label: string; unit: string; voice: string; values: number[] }> = {
+export type WaterDropScale = { label: string; unit: string; voice: string; values: number[] };
+export const DEFAULT_SCALES: Record<Variant, WaterDropScale> = {
   focus: { label: "Focus minutes", unit: "min", voice: "minutes", values: [5, 10, 15, 20, 25, 30, 45, 60, 90, 120] },
   table: { label: "Guests", unit: "guests", voice: "guests", values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
 };
@@ -22,6 +23,8 @@ export type WaterDropDialProps = {
   variant?: Variant;
   /** Index of the chosen value, starting at 0. */
   index?: number;
+  /** Custom label, unit, spoken unit and values; overrides the variant. */
+  scale?: WaterDropScale;
   onChange?: (value: number) => void;
   className?: string;
 };
@@ -29,10 +32,11 @@ export type WaterDropDialProps = {
 export function WaterDropDial({
   variant = "focus",
   index = 4,
+  scale,
   onChange,
   className,
 }: WaterDropDialProps) {
-  const cfg = VARIANTS[variant] ?? VARIANTS.focus;
+  const cfg = scale ?? DEFAULT_SCALES[variant] ?? DEFAULT_SCALES.focus;
   const n = cfg.values.length;
   const clamp = (i: number) => Math.max(0, Math.min(n - 1, Math.round(i)));
   const [idx, setIdx] = useState(() => clamp(index));

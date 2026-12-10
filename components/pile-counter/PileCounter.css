@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-pile-counter-root{
-  --pc-bg:var(--maito-surface,#ffffff);
-  --pc-ink:var(--maito-ink,#121016);
-  --pc-ink-2:var(--maito-ink-2,#6e6880);
-  --pc-line:var(--maito-line,rgba(18,16,22,.08));
-  --pc-haze:var(--maito-haze,#dccbf8);
-  --pc-accent:var(--maito-accent,#8f3df2);
-  --pc-indigo:var(--maito-indigo,#6b4cf6);
-  --pc-orchid:var(--maito-orchid,#b25cf0);
+  --pc-bg:var(--maito-bg, #ffffff);
+  --pc-ink:var(--maito-fg, #111111);
+  --pc-ink-2:var(--maito-muted, #6b6b6b);
+  --pc-line:var(--maito-border, rgba(17,17,17,.1));
+  --pc-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --pc-accent:var(--maito-accent, #111111);
+  --pc-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --pc-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --pc-x:0px;--pc-d:0ms;
   --pc-spring:cubic-bezier(.34,1.56,.64,1);
   --pc-out:cubic-bezier(.22,1,.36,1);
@@ -21,7 +21,7 @@
 .maito-pile-counter-button{
   box-sizing:border-box;display:flex;align-items:flex-end;gap:24px;max-width:100%;margin:0;padding:20px 24px 20px 20px;
   border:1px solid var(--pc-line);border-radius:16px;background:var(--pc-bg);color:var(--pc-ink);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font:inherit;font-weight:600;letter-spacing:-.01em;text-align:left;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;
   transition:transform .42s var(--pc-spring),filter .18s var(--pc-out);
@@ -50,7 +50,7 @@
 .maito-pile-counter-layer[data-top]::before{opacity:1}
 .maito-pile-counter-layer::after{
   background:linear-gradient(90deg,var(--pc-bg),var(--pc-haze) 22%,var(--pc-orchid) 62%,var(--pc-indigo));
-  box-shadow:0 0 0 1px var(--pc-line),0 4px 12px -2px rgba(59,36,102,.35);
+  box-shadow:0 0 0 1px var(--pc-line),0 4px 12px -2px color-mix(in oklch, #000 35%, transparent);
   transition:opacity .7s ease-in-out;
 }
 .maito-pile-counter-layer[data-goal]::after{opacity:1}

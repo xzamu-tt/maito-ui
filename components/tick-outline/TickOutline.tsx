@@ -17,10 +17,14 @@ export type TickOutlineProps = {
   mode?: TickOutlineMode;
   /** Current section, from 1 to the number of sections. */
   section?: number;
+  /** Outline entries; level 1 to 3 sets the indent. */
+  sections?: OutlineSection[];
   className?: string;
 };
 
-const SECTIONS: { title: string; level: number }[] = [
+export type OutlineSection = { title: string; level: number };
+
+export const DEFAULT_SECTIONS: OutlineSection[] = [
   { title: "Introduction", level: 1 },
   { title: "Installation", level: 1 },
   { title: "Requirements", level: 2 },
@@ -30,10 +34,11 @@ const SECTIONS: { title: string; level: number }[] = [
   { title: "API reference", level: 1 },
   { title: "Common errors", level: 2 },
 ];
-const LAST = SECTIONS.length - 1;
-const clamp = (n: number) => Math.max(0, Math.min(LAST, Math.round(n) || 0));
 
-export function TickOutline({ mode = "position", section = 1, className }: TickOutlineProps) {
+export function TickOutline({ mode = "position", section = 1, sections = DEFAULT_SECTIONS, className }: TickOutlineProps) {
+  const SECTIONS = sections;
+  const LAST = SECTIONS.length - 1;
+  const clamp = (n: number) => Math.max(0, Math.min(LAST, Math.round(n) || 0));
   const [active, setActive] = useState(() => clamp(section - 1));
   const [focus, setFocus] = useState(() => clamp(section - 1));
   const [open, setOpen] = useState(false);

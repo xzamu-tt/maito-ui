@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-ghost-frame-loader{
-  --gfl-ink:var(--maito-ink, #121016);
-  --gfl-ink-2:var(--maito-ink-2, #6e6880);
-  --gfl-line:var(--maito-line, rgba(18,16,22,.08));
-  --gfl-haze:var(--maito-haze, #dccbf8);
-  --gfl-accent:var(--maito-accent, #8f3df2);
-  --gfl-indigo:var(--maito-indigo, #6b4cf6);
-  --gfl-orchid:var(--maito-orchid, #b25cf0);
+  --gfl-ink:var(--maito-fg, #111111);
+  --gfl-ink-2:var(--maito-muted, #6b6b6b);
+  --gfl-line:var(--maito-border, rgba(17,17,17,.1));
+  --gfl-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --gfl-accent:var(--maito-accent, #111111);
+  --gfl-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --gfl-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --gfl-spring:cubic-bezier(.34,1.56,.64,1);
   position:relative;box-sizing:border-box;
   display:inline-flex;align-items:center;gap:10px;vertical-align:middle;
@@ -39,9 +39,9 @@
   animation:maito-ghost-frame-loader-land 480ms var(--gfl-spring) both;
 }
 @keyframes maito-ghost-frame-loader-land{
-  0%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(59,36,102,0))}
+  0%{transform:scale(1);filter:drop-shadow(0 0 0 color-mix(in oklch, #000 0%, transparent))}
   22%{transform:scale(.92)}
-  100%{transform:scale(1);filter:drop-shadow(0 6px 10px rgba(59,36,102,.22))}
+  100%{transform:scale(1);filter:drop-shadow(0 6px 10px color-mix(in oklch, #000 22%, transparent))}
 }
 
 .maito-ghost-frame-loader-sr{
@@ -52,6 +52,6 @@
 @media (prefers-reduced-motion:reduce){
   .maito-ghost-frame-loader-aurora,.maito-ghost-frame-loader-pct{transition:none}
   .maito-ghost-frame-loader[data-done] .maito-ghost-frame-loader-frame{
-    animation:none;filter:drop-shadow(0 6px 10px rgba(59,36,102,.22));
+    animation:none;filter:drop-shadow(0 6px 10px color-mix(in oklch, #000 22%, transparent));
   }
 }

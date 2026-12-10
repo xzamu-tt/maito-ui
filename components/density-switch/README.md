@@ -1,6 +1,6 @@
 # Density Switch
 
-A three-position density switch for React whose aurora thumb leans back, springs to the chosen icon and settles.
+A three-position density switch for React whose accent thumb leans back, springs to the chosen icon and settles.
 
 [Live demo](https://maito.dev/components/density-switch) · Press interaction
 
@@ -29,17 +29,16 @@ import { DensitySwitch } from "@/components/maito/density-switch/DensitySwitch";
 | `density` | Density | `Density` | `"comfortable"` | "comfortable", "default", "compact" | Which of the three densities is selected. One of: comfortable, default, compact. |
 | `ariaLabel` | — | `string` | `"List density"` | — |  |
 | `className` | — | `string` | — | — |  |
+| `labels` | — | `[string, string, string]` | — | — | Names of the three options, in order: comfortable, default, compact. |
 | `onDensityChange` | — | `(density: Density) => void` | — | — | Called when the pointer or the keyboard changes the density. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -9,7 +9,7 @@ import "../../tokens.css";
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
-const TITLE = "Bring the keys";
+export const DEFAULT_TITLE = "Bring the keys";
 const DIGITS = "0123456789".split("");
 
 /* rolling digits: one strip of 0–9 per place, keyed from the right so places persist */
@@ -34,10 +34,14 @@ function Digits({ value }: { value: number }) {
 export function QuestCard({
   reward = 20,
   reset = 0,
+  title = DEFAULT_TITLE,
 }: {
   reward?: number;
   reset?: number;
+  /** The quest's title. */
+  title?: string;
 }) {
+  const TITLE = title;
   const value = Math.max(0, Math.min(990, Math.round(reward)));
   const [claimed, setClaimed] = useState(false);
   const [count, setCount] = useState(0);

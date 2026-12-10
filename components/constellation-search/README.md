@@ -28,17 +28,16 @@ import { ConstellationSearch } from "@/components/maito/constellation-search/Con
 |---|---|---|---|---|---|
 | `query` | Query | `string` | `""` | up to 24 characters | Starting search text. Up to 24 characters. |
 | `placeholder` | Placeholder | `string` | `"Search an idea…"` | up to 32 characters | Text in the empty field. Up to 32 characters. |
+| `groups` | — | `ConstellationGroup[]` | — | — | Groups of documents: name, center in the field (0 to 1) and titles. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

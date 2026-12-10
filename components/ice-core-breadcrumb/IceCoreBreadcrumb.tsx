@@ -13,15 +13,17 @@ export interface IceCoreBreadcrumbProps {
   up?: number;
   /** Increment to go down one level. */
   down?: number;
+  /** Levels of the path, from the top level to the deepest. */
+  trail?: string[];
   className?: string;
 }
 
 const P = "maito-ice-core-breadcrumb";
-const TRAIL = ["Home", "Projects", "2026", "Design", "Icons"];
-const LAST = TRAIL.length - 1;
+export const DEFAULT_TRAIL = ["Home", "Projects", "2026", "Design", "Icons"];
 
-export function IceCoreBreadcrumb({ up = 0, down = 0, className }: IceCoreBreadcrumbProps) {
-  const [depth, setDepth] = useState(3);
+export function IceCoreBreadcrumb({ up = 0, down = 0, trail = DEFAULT_TRAIL, className }: IceCoreBreadcrumbProps) {
+  const LAST = trail.length - 1;
+  const [depth, setDepth] = useState(() => Math.max(0, Math.min(3, LAST)));
   const crumbs = useRef<(HTMLButtonElement | null)[]>([]);
   const prevUp = useRef(up), prevDown = useRef(down);
 
@@ -38,10 +40,10 @@ export function IceCoreBreadcrumb({ up = 0, down = 0, className }: IceCoreBreadc
     <div className={[P, className].filter(Boolean).join(" ")}>
       <nav className={`${P}-nav`} aria-label="Path">
         <ol className={`${P}-list`}>
-          {TRAIL.map((name, i) => {
+          {trail.map((name, i) => {
             const state = i === depth ? "current" : i < depth ? "past" : "ahead";
             return (
-              <li key={name} className={`${P}-step ${P}-${state}`} style={{ ["--icb-d"]: `${Math.abs(i - depth) * 35}ms` } as CSSProperties}>
+              <li key={i} className={`${P}-step ${P}-${state}`} style={{ ["--icb-d"]: `${Math.abs(i - depth) * 35}ms` } as CSSProperties}>
                 {i > 0 && (
                   <svg className={`${P}-sep`} viewBox="0 0 10 10" aria-hidden="true">
                     <path d="M3.5 2 6.5 5 3.5 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -63,7 +65,7 @@ export function IceCoreBreadcrumb({ up = 0, down = 0, className }: IceCoreBreadc
           })}
         </ol>
       </nav>
-      <div className={`${P}-sr`} aria-live="polite">{`${TRAIL[depth]}, level ${depth + 1}`}</div>
+      <div className={`${P}-sr`} aria-live="polite">{`${trail[depth]}, level ${depth + 1}`}</div>
     </div>
   );
 }

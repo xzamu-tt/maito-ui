@@ -11,7 +11,7 @@
       "path": "components/maito-tokens.css",
       "type": "registry:file",
       "target": "@components/maito/maito-tokens.css",
-      "content": "/* Maito design tokens. Generated, do not edit. */\n:root {\n  --maito-ink: #111111;\n  --maito-surface: #ffffff;\n  --maito-track: #e6e6e6;\n  --maito-mist: #fbfaff;\n  --maito-ink-2: #6e6880;\n  --maito-line: #1210161a;\n  --maito-haze: #dccbf8;\n  --maito-accent: #8f3df2;\n  --maito-indigo: #6b4cf6;\n  --maito-orchid: #b25cf0;\n}\n\n[data-theme=\"dark\"],\n.dark {\n  --maito-ink: #f5f5f5;\n  --maito-surface: #ffffff;\n  --maito-track: #3a3a3a;\n  --maito-mist: #1a1724;\n  --maito-ink-2: #a7a1b8;\n  --maito-line: #ffffff1a;\n  --maito-haze: #3b2466;\n  --maito-accent: #a66bff;\n  --maito-indigo: #8f7bff;\n  --maito-orchid: #c88af5;\n}\n"
+      "content": "/* Maito design tokens. Generated, do not edit. */\n:root {\n  --maito-bg: #ffffff;\n  --maito-fg: #111111;\n  --maito-muted: #6b6b6b;\n  --maito-border: #1111111a;\n  --maito-accent: #111111;\n}\n\n[data-theme=\"dark\"],\n.dark {\n  --maito-bg: #0a0a0a;\n  --maito-fg: #f5f5f5;\n  --maito-muted: #a3a3a3;\n  --maito-border: #ffffff1a;\n  --maito-accent: #f5f5f5;\n}\n"
     }
   ],
   "meta": {

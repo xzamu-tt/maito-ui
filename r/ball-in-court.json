@@ -19,7 +19,7 @@
       "path": "components/ball-in-court/BallInCourt.css",
       "type": "registry:file",
       "target": "@components/maito/ball-in-court/BallInCourt.css",
-      "content": ".maito-ball-in-court-root {\n  --bic-bg: var(--maito-surface, #ffffff);\n  --bic-ink: var(--maito-ink, #121016);\n  --bic-line: var(--maito-line, rgba(18,16,22,.08));\n  --bic-haze: var(--maito-haze, #dccbf8);\n  --bic-accent: var(--maito-accent, #8f3df2);\n  --bic-indigo: var(--maito-indigo, #6b4cf6);\n  --bic-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 280px;\n}\n\n.maito-ball-in-court-pill {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  box-sizing: border-box;\n  width: 100%;\n  height: 56px;\n  margin: 0;\n  padding: 0 50px;\n  border: 1px solid var(--bic-line);\n  border-radius: 999px;\n  background: var(--bic-bg);\n  color: var(--bic-ink);\n  box-shadow: 0 1px 2px rgba(59,36,102,.08);\n  font: inherit;\n  font-size: 15px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  cursor: pointer;\n  touch-action: manipulation;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  transition: transform 420ms cubic-bezier(.34,1.56,.64,1);\n}\n.maito-ball-in-court-pill::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 10px 28px -10px rgba(59,36,102,.22);\n  pointer-events: none;\n  transition: opacity 420ms cubic-bezier(.22,1,.36,1);\n}\n@media (hover: hover) {\n  .maito-ball-in-court-pill:hover { transform: translateY(-1px); }\n}\n.maito-ball-in-court-pill:active { transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22,1,.36,1); }\n.maito-ball-in-court-pill:active::before { opacity: .35; transition-duration: 140ms; }\n.maito-ball-in-court-pill:focus { outline: none; }\n.maito-ball-in-court-pill:focus-visible { outline: 2px solid var(--bic-accent); outline-offset: 3px; }\n\n.maito-ball-in-court-name {\n  position: relative;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  opacity: .42;\n  transition: opacity 200ms cubic-bezier(.22,1,.36,1);\n}\n.maito-ball-in-court-name.maito-ball-in-court-on { opacity: 1; }\n\n.maito-ball-in-court-ball {\n  position: absolute;\n  left: 17px;\n  top: 50%;\n  width: 22px;\n  height: 22px;\n  margin-top: -11px;\n  border-radius: 999px;\n  background: radial-gradient(circle at 32% 26%, var(--bic-bg) 0%, var(--bic-haze) 26%, var(--bic-orchid) 62%, var(--bic-indigo) 100%);\n  box-shadow: 0 1px 2px rgba(59,36,102,.08);\n  transform-origin: 50% 100%;\n  pointer-events: none;\n  will-change: transform;\n}\n.maito-ball-in-court-shade {\n  position: absolute;\n  left: 19px;\n  top: 50%;\n  width: 18px;\n  height: 5px;\n  margin-top: 9px;\n  border-radius: 999px;\n  background: rgba(59,36,102,.22);\n  filter: blur(2px);\n  pointer-events: none;\n}\n\n.maito-ball-in-court-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-ball-in-court-pill, .maito-ball-in-court-pill::before, .maito-ball-in-court-name { transition: none; }\n}\n"
+      "content": ".maito-ball-in-court-root {\n  --bic-bg: var(--maito-bg, #ffffff);\n  --bic-ink: var(--maito-fg, #111111);\n  --bic-line: var(--maito-border, rgba(17,17,17,.1));\n  --bic-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --bic-accent: var(--maito-accent, #111111);\n  --bic-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --bic-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 280px;\n}\n\n.maito-ball-in-court-pill {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  box-sizing: border-box;\n  width: 100%;\n  height: 56px;\n  margin: 0;\n  padding: 0 50px;\n  border: 1px solid var(--bic-line);\n  border-radius: 999px;\n  background: var(--bic-bg);\n  color: var(--bic-ink);\n  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);\n  font: inherit;\n  font-size: 15px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  cursor: pointer;\n  touch-action: manipulation;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  transition: transform 420ms cubic-bezier(.34,1.56,.64,1);\n}\n.maito-ball-in-court-pill::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);\n  pointer-events: none;\n  transition: opacity 420ms cubic-bezier(.22,1,.36,1);\n}\n@media (hover: hover) {\n  .maito-ball-in-court-pill:hover { transform: translateY(-1px); }\n}\n.maito-ball-in-court-pill:active { transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22,1,.36,1); }\n.maito-ball-in-court-pill:active::before { opacity: .35; transition-duration: 140ms; }\n.maito-ball-in-court-pill:focus { outline: none; }\n.maito-ball-in-court-pill:focus-visible { outline: 2px solid var(--bic-accent); outline-offset: 3px; }\n\n.maito-ball-in-court-name {\n  position: relative;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  opacity: .42;\n  transition: opacity 200ms cubic-bezier(.22,1,.36,1);\n}\n.maito-ball-in-court-name.maito-ball-in-court-on { opacity: 1; }\n\n.maito-ball-in-court-ball {\n  position: absolute;\n  left: 17px;\n  top: 50%;\n  width: 22px;\n  height: 22px;\n  margin-top: -11px;\n  border-radius: 999px;\n  background: radial-gradient(circle at 32% 26%, var(--bic-bg) 0%, var(--bic-haze) 26%, var(--bic-orchid) 62%, var(--bic-indigo) 100%);\n  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);\n  transform-origin: 50% 100%;\n  pointer-events: none;\n  will-change: transform;\n}\n.maito-ball-in-court-shade {\n  position: absolute;\n  left: 19px;\n  top: 50%;\n  width: 18px;\n  height: 5px;\n  margin-top: 9px;\n  border-radius: 999px;\n  background: color-mix(in oklch, var(--maito-fg, #111111) 22%, transparent);\n  filter: blur(2px);\n  pointer-events: none;\n}\n\n.maito-ball-in-court-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-ball-in-court-pill, .maito-ball-in-court-pill::before, .maito-ball-in-court-name { transition: none; }\n}\n"
     }
   ],
   "categories": [
@@ -30,12 +30,12 @@
   "docs": "Live: https://maito.dev/components/ball-in-court\n\n```tsx\nimport { BallInCourt } from \"@/components/maito/ball-in-court/BallInCourt\";\n\n<BallInCourt />\n```\n\nProps:\n\n- `hit` (`number`): Passes the ball to the other side. A counter. Each increase runs the action once.\n- `you` (`string`): Name of the first side. Up to 12 characters.\n- `them` (`string`): Name of the second side. Up to 12 characters.\n",
   "meta": {
     "url": "https://maito.dev/components/ball-in-court",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/ball-in-court.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/ball-in-court.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "press",
-    "changes": "Reduced to a single pill where the ball leaps to the side whose turn it is, in the light purple base style.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "BallInCourt",
       "files": [
@@ -49,12 +49,10 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg"
       ]
     }
   }

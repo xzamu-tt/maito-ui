@@ -1,6 +1,6 @@
 # Heat Gauge
 
-A value gauge for React: a field of dots warms from pale violet to indigo around a quiet center that holds the number.
+A value gauge for React: a field of dots warms from a soft accent tint to the full accent around a quiet center that holds the number.
 
 [Live demo](https://maito.dev/components/heat-gauge) · Drag interaction
 
@@ -33,13 +33,11 @@ import { HeatGauge } from "@/components/maito/heat-gauge/HeatGauge";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -93,9 +93,13 @@ function bound(raw: Pt): Pt {
 export type StickerUndoSheetProps = {
   /** percent of the diagonal the sticker must be peeled to undo */
   threshold?: number;
+  /** Name of the deleted item shown on the sheet. */
+  item?: string;
 };
 
-export function StickerUndoSheet({ threshold = 45 }: StickerUndoSheetProps) {
+export const DEFAULT_ITEM = "old.zip";
+
+export function StickerUndoSheet({ threshold = 45, item = DEFAULT_ITEM }: StickerUndoSheetProps) {
   const [peeled, setPeeled] = useState(false);
   const [armed, setArmed] = useState(false);
   const [live, setLive] = useState("");
@@ -189,7 +193,7 @@ export function StickerUndoSheet({ threshold = 45 }: StickerUndoSheetProps) {
     arm(false);
     peeledRef.current = true;
     setPeeled(true);
-    setLive("Undid delete old.zip");
+    setLive(`Undid delete ${item}`);
     const el = paper.current;
     if (!el || reduced()) {
       sim.current.p = { ...REST };
@@ -220,7 +224,7 @@ export function StickerUndoSheet({ threshold = 45 }: StickerUndoSheetProps) {
   const stick = () => {
     peeledRef.current = false;
     setPeeled(false);
-    setLive("Redid delete old.zip");
+    setLive(`Redid delete ${item}`);
     const el = paper.current;
     const m = sim.current;
     if (!el || reduced()) {
@@ -328,7 +332,7 @@ export function StickerUndoSheet({ threshold = 45 }: StickerUndoSheetProps) {
         className={s.sticker}
         data-state={peeled ? "peeled" : "stuck"}
         data-armed={armed ? "true" : "false"}
-        aria-label={peeled ? "Redo delete old.zip" : "Undo delete old.zip"}
+        aria-label={peeled ? `Redo delete ${item}` : `Undo delete ${item}`}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -354,7 +358,7 @@ export function StickerUndoSheet({ threshold = 45 }: StickerUndoSheetProps) {
             </span>
             <span className={s.words}>
               <span className={s.verb}>Deleted</span>
-              <span className={s.obj}>old.zip</span>
+              <span className={s.obj}>{item}</span>
             </span>
           </span>
           <span ref={back} className={s.back} style={BACK_STYLE} />

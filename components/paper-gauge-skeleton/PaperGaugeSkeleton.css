@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-paper-gauge-skeleton {
-  --pgs-bg: var(--maito-surface, #ffffff);
-  --pgs-ink: var(--maito-ink, #121016);
-  --pgs-ink-2: var(--maito-ink-2, #6e6880);
-  --pgs-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --pgs-haze: var(--maito-haze, #dccbf8);
-  --pgs-accent: var(--maito-accent, #8f3df2);
-  --pgs-indigo: var(--maito-indigo, #6b4cf6);
-  --pgs-orchid: var(--maito-orchid, #b25cf0);
+  --pgs-bg: var(--maito-bg, #ffffff);
+  --pgs-ink: var(--maito-fg, #111111);
+  --pgs-ink-2: var(--maito-muted, #6b6b6b);
+  --pgs-line: var(--maito-border, rgba(17,17,17,.1));
+  --pgs-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --pgs-accent: var(--maito-accent, #111111);
+  --pgs-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --pgs-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --pgs-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --pgs-quick: cubic-bezier(0.22, 1, 0.36, 1);
   --pgs-i: 0;
@@ -36,7 +36,7 @@
   appearance: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 420ms var(--pgs-spring), box-shadow 180ms var(--pgs-quick);
 }
 
@@ -46,7 +46,7 @@
 
 .maito-paper-gauge-skeleton:active {
   transform: scale(0.97);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.1), 0 4px 10px -6px rgba(59, 36, 102, 0.24);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 4px 10px -6px color-mix(in oklch, #000 24%, transparent);
   transition: transform 140ms var(--pgs-quick), box-shadow 140ms var(--pgs-quick);
 }
 

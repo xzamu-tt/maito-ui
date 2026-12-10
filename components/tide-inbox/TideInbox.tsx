@@ -12,18 +12,20 @@ export type TideInboxProps = {
   arrive?: number;
   /** Counter: each change reads one item, the outer ring folds in. */
   read?: number;
+  /** Unread items at the start, 0 to 8. */
+  unread?: number;
 };
 
 const P = "maito-tide-inbox";
 const MAX = 8;
-const START = 5;
+export const DEFAULT_UNREAD = 5;
 const RINGS = [0, 1, 2, 3, 4, 5, 6, 7];
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 type Pulse = { kind: "in" | "out"; n: number };
 
-export function TideInbox({ arrive = 0, read = 0 }: TideInboxProps) {
-  const [count, setCount] = useState(START);
+export function TideInbox({ arrive = 0, read = 0, unread = DEFAULT_UNREAD }: TideInboxProps) {
+  const [count, setCount] = useState(() => Math.max(0, Math.min(MAX, Math.round(unread))));
   const [pulse, setPulse] = useState<Pulse | null>(null);
   const live = useRef(count);
 

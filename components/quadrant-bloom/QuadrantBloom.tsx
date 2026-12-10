@@ -16,7 +16,8 @@ type Free = { id: number; x: number; y: number; held: boolean };
 const C = 200, R = 112, S = 186, RINGS = 5, GAP = 4;
 const EDGE = 15, T_MIN = 0.24, T_MAX = 0.94, MIN_D = 24;
 const SIGN: [number, number][] = [[1, -1], [-1, -1], [-1, 1], [1, 1]]; /* top right, top left, bottom left, bottom right */
-const QUAD = ["Do now", "Schedule", "Drop", "Delegate"];
+/** Quadrant names: top right, top left, bottom left, bottom right. */
+export const DEFAULT_QUADRANTS = ["Do now", "Schedule", "Drop", "Delegate"];
 const NEXT: Record<string, Record<number, number>> = {
   ArrowRight: { 1: 0, 2: 3 }, ArrowLeft: { 0: 1, 3: 2 },
   ArrowUp: { 2: 1, 3: 0 }, ArrowDown: { 0: 3, 1: 2 },
@@ -24,15 +25,18 @@ const NEXT: Record<string, Record<number, number>> = {
 const OPACITY = [0.35, 0.45, 0.6, 0.8, 1];
 const LO = 14, HI = 386, BAND = 12;
 
+/** A task dot: q is its quadrant (0 to 3), th its angle in radians inside the petal, t its distance from 0 to 1. */
+export type QuadrantTask = { name: string; q: number; th: number; t: number };
+
 /* simulated tasks: the first `count` are shown */
-const ALL: Item[] = ([
+export const DEFAULT_TASKS: QuadrantTask[] = ([
   ["Quarterly report", 0, 0.85, 0.78], ["Payment bug", 0, 0.45, 0.9], ["Call the client", 0, 1.1, 0.5],
   ["2027 plan", 1, 0.7, 0.85], ["Learn a new tool", 1, 1.0, 0.45], ["Review metrics", 1, 0.5, 0.62], ["Interview candidates", 1, 1.15, 0.82],
   ["Open meeting", 2, 0.8, 0.55], ["Newsletters", 2, 0.5, 0.8], ["Tidy the desk", 2, 1.05, 0.4],
   ["Answer email", 3, 0.7, 0.7], ["Book the trip", 3, 1.1, 0.6], ["Power bill", 3, 0.4, 0.45],
   ["Security audit", 0, 0.65, 0.6], ["Blog idea", 1, 0.9, 0.42], ["Old subscriptions", 2, 1.1, 0.75],
   ["Ask for a quote", 3, 0.9, 0.9], ["Update packages", 1, 0.4, 0.35], ["Press note", 0, 1.2, 0.35],
-] as [string, number, number, number][]).map(([name, q, th, t], i) => ({ id: i + 1, name, q, th, t }));
+] as [string, number, number, number][]).map(([name, q, th, t]) => ({ name, q, th, t }));
 
 /* past the edge the dot follows with resistance */
 const band = (v: number) => v < LO ? LO - (LO - v) * BAND / (LO - v + BAND) : v > HI ? HI + (v - HI) * BAND / (v - HI + BAND) : v;
@@ -78,10 +82,18 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 export function QuadrantBloom({
   shape = "petals",
   count = 13,
+  tasks = DEFAULT_TASKS,
+  quadrants = DEFAULT_QUADRANTS,
 }: {
   shape?: QuadrantBloomShape;
   count?: number;
+  /** The task dots. */
+  tasks?: QuadrantTask[];
+  /** The four quadrant names: top right, top left, bottom left, bottom right. */
+  quadrants?: string[];
 }) {
+  const QUAD = quadrants;
+  const ALL: Item[] = useMemo(() => tasks.map((t, i) => ({ id: i + 1, ...t })), [tasks]);
   const uid = "maito-qb" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const form: QuadrantBloomShape = shape === "squares" ? "squares" : "petals";
   const n = clamp(Math.round(count), 0, ALL.length);
@@ -95,7 +107,7 @@ export function QuadrantBloom({
   const raf = useRef(0);
   const pulse = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const items = useMemo(() => ALL.slice(0, n).map(i => ({ ...i, ...moves[i.id] })), [n, moves]);
+  const items = useMemo(() => ALL.slice(0, n).map(i => ({ ...i, ...moves[i.id] })), [ALL, n, moves]);
   const pos = useMemo(() => layout(items, form), [items, form]);
   const posRef = useRef(pos);
   posRef.current = pos;

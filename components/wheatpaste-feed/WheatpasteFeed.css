@@ -2,11 +2,11 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-wheatpaste-feed-root{
-  --wpf-bg:var(--maito-surface, #ffffff); --wpf-mist:var(--maito-mist, #fbfaff);
-  --wpf-ink:var(--maito-ink, #121016); --wpf-ink-2:var(--maito-ink-2, #6e6880);
-  --wpf-line:var(--maito-line, rgba(18,16,22,.08)); --wpf-haze:var(--maito-haze, #dccbf8);
-  --wpf-accent:var(--maito-accent, #8f3df2); --wpf-indigo:var(--maito-indigo, #6b4cf6);
-  --wpf-orchid:var(--maito-orchid, #b25cf0);
+  --wpf-bg:var(--maito-bg, #ffffff); --wpf-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --wpf-ink:var(--maito-fg, #111111); --wpf-ink-2:var(--maito-muted, #6b6b6b);
+  --wpf-line:var(--maito-border, rgba(17,17,17,.1)); --wpf-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --wpf-accent:var(--maito-accent, #111111); --wpf-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --wpf-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position:relative;width:100%;min-height:260px;display:grid;place-items:center;
   padding:16px;box-sizing:border-box;overflow:hidden;
   font-family:inherit;color:var(--wpf-ink);letter-spacing:-0.01em;
@@ -16,14 +16,14 @@
 
 .maito-wheatpaste-feed-card{
   position:absolute;inset:0;z-index:2;border-radius:16px;outline:none;touch-action:none;
-  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 14px rgba(59,36,102,.14));
+  filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 14%, transparent));
   transition:transform 460ms cubic-bezier(.34,1.56,.64,1),filter 300ms ease-in-out;
 }
 .maito-wheatpaste-feed-card:focus-visible{outline:2px solid var(--wpf-accent);outline-offset:4px}
 /* the next card waits underneath, a little smaller, and springs up when it becomes the top one */
 .maito-wheatpaste-feed-under{
   z-index:1;transform:scale(.96);pointer-events:none;
-  filter:drop-shadow(0 1px 2px rgba(59,36,102,0)) drop-shadow(0 10px 14px rgba(59,36,102,0));
+  filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 0%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 0%, transparent));
 }
 .maito-wheatpaste-feed-fly{
   z-index:3;opacity:0;pointer-events:none;
@@ -44,7 +44,7 @@
 /* the folded-back corner: paper at rest, aurora while it is held */
 .maito-wheatpaste-feed-lift{
   position:absolute;inset:0;opacity:0;pointer-events:none;
-  filter:drop-shadow(0 2px 5px rgba(59,36,102,.22));
+  filter:drop-shadow(0 2px 5px color-mix(in oklch, #000 22%, transparent));
 }
 .maito-wheatpaste-feed-lift-on{opacity:1}
 .maito-wheatpaste-feed-flap{

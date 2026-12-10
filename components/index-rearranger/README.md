@@ -29,17 +29,15 @@ import { IndexRearranger } from "@/components/maito/index-rearranger/IndexRearra
 | `size` | Grid | `"3x3" \| "4x4"` | `"3x3"` | "3x3", "4x4" | Grid of 3 × 3 or 4 × 4 slots. One of: 3x3, 4x4. |
 | `shuffle` | Shuffle | `number` | `0` | counter, +1 per press | Shuffles the blocks into a random order. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `tasks` | — | `string[]` | — | — | Block labels in starting order; 9 for 3 × 3, 16 for 4 × 4. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

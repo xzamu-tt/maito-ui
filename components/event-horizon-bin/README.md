@@ -31,13 +31,15 @@ import { EventHorizonBin } from "@/components/maito/event-horizon-bin/EventHoriz
 | `archived` | Count | `number` | `128` | 0–999 | Count shown in the well before anything is dropped. From 0 to 999. |
 | `restore` | Restore | `number` | `0` | counter, +1 per press | Bring every archived item back. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `labels` | — | `string[]` | — | — | Names of the items to archive; `items` shows the first ones. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

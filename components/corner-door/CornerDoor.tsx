@@ -10,12 +10,10 @@ import "../../tokens.css";
 type Phase = "enter" | "in" | "leave";
 type Person = { id: number; name: string; phase: Phase; fresh: boolean };
 
-const NAMES = ["Mara", "Otis", "Juno", "Kai", "Lena", "Remy", "Sol", "Vera", "Nico", "Ada", "Hugo", "Iris"];
-const START: Person[] = [
-  { id: 2, name: "Juno", phase: "in", fresh: false },
-  { id: 1, name: "Otis", phase: "in", fresh: false },
-  { id: 0, name: "Mara", phase: "in", fresh: false },
-];
+export const DEFAULT_NAMES = ["Mara", "Otis", "Juno", "Kai", "Lena", "Remy", "Sol", "Vera", "Nico", "Ada", "Hugo", "Iris"];
+/* the first three names start inside, newest first */
+const startOf = (names: string[]): Person[] =>
+  names.slice(0, 3).map((name, id) => ({ id, name, phase: "in" as Phase, fresh: false })).reverse();
 const MAX = 5;
 const SIZE = 40;
 const STEP = 30;
@@ -27,15 +25,17 @@ export type CornerDoorProps = {
   join?: number;
   /** Increase to let the newest person out. */
   leave?: number;
+  /** Names given to people in join order; the first three start inside. */
+  names?: string[];
   className?: string;
 };
 
-export function CornerDoor({ join = 0, leave = 0, className }: CornerDoorProps) {
+export function CornerDoor({ join = 0, leave = 0, names = DEFAULT_NAMES, className }: CornerDoorProps) {
   // Newest first: index 0 stands next to the door.
-  const [people, setPeople] = useState<Person[]>(START);
+  const [people, setPeople] = useState<Person[]>(() => startOf(names));
   const [said, setSaid] = useState("");
   const [knock, setKnock] = useState(0);
-  const nextId = useRef(START.length);
+  const nextId = useRef(Math.min(3, names.length));
   const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
   const frames = useRef<Set<number>>(new Set());
   const door = useRef<HTMLButtonElement>(null);
@@ -51,7 +51,7 @@ export function CornerDoor({ join = 0, leave = 0, className }: CornerDoorProps) 
 
   const add = useCallback(() => {
     const id = nextId.current++;
-    const name = NAMES[id % NAMES.length];
+    const name = names[id % names.length] ?? "";
     setPeople((list) => [{ id, name, phase: "enter", fresh: true }, ...list]);
     setKnock((k) => k + 1);
     setSaid(`${name} joined`);
@@ -65,7 +65,7 @@ export function CornerDoor({ join = 0, leave = 0, className }: CornerDoorProps) 
       frames.current.add(b);
     });
     frames.current.add(a);
-  }, []);
+  }, [names]);
 
   const remove = useCallback((id: number, name: string) => {
     setPeople((list) => list.map((p) => (p.id === id ? { ...p, phase: "leave" } : p)));

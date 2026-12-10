@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-odds-grid{
-  --og-mist:var(--maito-mist, #fbfaff);
-  --og-line:var(--maito-line, rgba(18,16,22,.08));
-  --og-haze:var(--maito-haze, #dccbf8);
-  --og-accent:var(--maito-accent, #8f3df2);
-  --og-indigo:var(--maito-indigo, #6b4cf6);
-  --og-orchid:var(--maito-orchid, #b25cf0);
+  --og-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --og-line:var(--maito-border, rgba(17,17,17,.1));
+  --og-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --og-accent:var(--maito-accent, #111111);
+  --og-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --og-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --og-gap:6px;
   box-sizing:border-box;
   position:relative;width:300px;max-width:100%;
@@ -47,8 +47,8 @@
 /* a piece fills: small counter-move, spring out, overshoot, rest */
 .maito-odds-grid-fill{
   position:absolute;inset:0;border-radius:inherit;
-  background:linear-gradient(140deg, #ffffff -35%, var(--og-haze) 6%, var(--og-orchid) 52%, var(--og-indigo) 100%);
-  box-shadow:0 1px 2px rgba(59,36,102,.08), 0 6px 14px -8px rgba(59,36,102,.22);
+  background:linear-gradient(140deg, var(--maito-bg, #ffffff) -35%, var(--og-haze) 6%, var(--og-orchid) 52%, var(--og-indigo) 100%);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 6px 14px -8px color-mix(in oklch, #000 22%, transparent);
   opacity:0;transform:scale(.36);
   transition:
     transform 480ms cubic-bezier(.36,-.3,.3,1.56),

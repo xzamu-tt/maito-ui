@@ -20,7 +20,7 @@ export interface DiscardWellProps {
   className?: string;
 }
 
-const DEFAULT_FILES: WellFile[] = [
+export const DEFAULT_FILES: WellFile[] = [
   { name: "Proposal_v3.pdf", size: "2.4 MB" },
   { name: "Q4-budget.xlsx", size: "860 KB" },
   { name: "offsite.jpg", size: "3.1 MB" },

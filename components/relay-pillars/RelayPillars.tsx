@@ -9,7 +9,10 @@ import "../../tokens.css";
 
 const P = "maito-relay-pillars-";
 
-const AGENTS = ["Scout", "Writer", "Editor"];
+/** The three agents, left to right. */
+export type RelayPillarsAgents = [string, string, string];
+export const DEFAULT_AGENTS: RelayPillarsAgents = ["Scout", "Writer", "Editor"];
+const AGENTS = DEFAULT_AGENTS;
 const HEIGHTS = [104, 128, 112];
 const TALLEST = 128;
 const PITCH = 92; /* pillar width 72 + gap 20, matches the css */
@@ -33,9 +36,11 @@ export interface RelayPillarsProps {
   holder?: number;
   /** Each change sends the task back to the previous agent. */
   sendBack?: number;
+  /** Names of the three agents, left to right. */
+  agents?: RelayPillarsAgents;
 }
 
-export function RelayPillars({ holder: holderProp = 1, sendBack = 0 }: RelayPillarsProps) {
+export function RelayPillars({ holder: holderProp = 1, sendBack = 0, agents = DEFAULT_AGENTS }: RelayPillarsProps) {
   const [start] = useState(() => clampIdx(holderProp));
   const [holder, setHolder] = useState(start);
   const [focusIdx, setFocusIdx] = useState(start);
@@ -91,7 +96,7 @@ export function RelayPillars({ holder: holderProp = 1, sendBack = 0 }: RelayPill
     s.prev = back ? null : from;
     s.target = to;
     setHolder(to);
-    setLog(back ? `${AGENTS[from]} sent the task back to ${AGENTS[to]}` : `${AGENTS[from]} passed the task to ${AGENTS[to]}`);
+    setLog(back ? `${agents[from]} sent the task back to ${agents[to]}` : `${agents[from]} passed the task to ${agents[to]}`);
     if (typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches) {
       cancelAnimationFrame(s.raf);
       Object.assign(s, { x: to * PITCH, v: 0, dips: [0, 0, 0], dv: [0, 0, 0], raf: 0 });
@@ -128,7 +133,7 @@ export function RelayPillars({ holder: holderProp = 1, sendBack = 0 }: RelayPill
   return (
     <div className={P + "relay"}>
       <div ref={rowRef} className={P + "pillars"} role="group" aria-label="Agents" onKeyDown={onKey}>
-        {AGENTS.map((name, i) => (
+        {agents.slice(0, AGENTS.length).map((name, i) => (
           <button
             key={name}
             type="button"

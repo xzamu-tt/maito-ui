@@ -1,6 +1,6 @@
 # Crayon Fill Loader
 
-A loading placeholder for React that fills a white sheet with crayon rows as progress grows and washes into an aurora gradient at one hundred percent.
+A loading placeholder for React that fills a white sheet with crayon rows as progress grows and washes into an accent gradient at one hundred percent.
 
 [Live demo](https://maito.dev/components/crayon-fill-loader) · Press interaction
 
@@ -34,12 +34,10 @@ import { CrayonFillLoader } from "@/components/maito/crayon-fill-loader/CrayonFi
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

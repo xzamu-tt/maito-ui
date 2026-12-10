@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-star-rating-root{
-  --sr-mist:var(--maito-mist,#fbfaff);
-  --sr-ink:var(--maito-ink,#121016);
-  --sr-line:var(--maito-line,rgba(18,16,22,.08));
-  --sr-haze:var(--maito-haze,#dccbf8);
-  --sr-accent:var(--maito-accent,#8f3df2);
-  --sr-indigo:var(--maito-indigo,#6b4cf6);
-  --sr-orchid:var(--maito-orchid,#b25cf0);
+  --sr-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --sr-ink:var(--maito-fg, #111111);
+  --sr-line:var(--maito-border, rgba(17,17,17,.1));
+  --sr-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --sr-accent:var(--maito-accent, #111111);
+  --sr-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --sr-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --sr-size:56px;--sr-delay:0ms;
   --sr-spring:cubic-bezier(.34,1.56,.64,1);
   --sr-feedback:cubic-bezier(.22,1,.36,1);
@@ -25,10 +25,10 @@
 .maito-star-rating-star:hover{transform:translateY(-1.5px)}
 .maito-star-rating-hop{display:block;transform-origin:50% 90%}
 .maito-star-rating-glyph{display:block;width:var(--sr-size);height:var(--sr-size);overflow:visible;
-  filter:drop-shadow(0 1px 1px rgba(59,36,102,0));
+  filter:drop-shadow(0 1px 1px color-mix(in oklch, #000 0%, transparent));
   transition:transform 440ms var(--sr-spring),filter 440ms var(--sr-feedback)}
-.maito-star-rating-on .maito-star-rating-glyph{filter:drop-shadow(0 5px 6px rgba(59,36,102,.22));transition-delay:var(--sr-delay)}
-.maito-star-rating-star:active .maito-star-rating-glyph{transform:scale(.94);filter:drop-shadow(0 1px 1px rgba(59,36,102,.18));
+.maito-star-rating-on .maito-star-rating-glyph{filter:drop-shadow(0 5px 6px color-mix(in oklch, #000 22%, transparent));transition-delay:var(--sr-delay)}
+.maito-star-rating-star:active .maito-star-rating-glyph{transform:scale(.94);filter:drop-shadow(0 1px 1px color-mix(in oklch, #000 18%, transparent));
   transition:transform 140ms var(--sr-feedback),filter 140ms var(--sr-feedback);transition-delay:0ms}
 
 .maito-star-rating-empty{fill:var(--sr-mist);stroke:var(--sr-line);stroke-width:2.5;stroke-linejoin:round}
@@ -41,7 +41,7 @@
   transition:opacity 160ms var(--sr-feedback),transform 200ms var(--sr-feedback);transition-delay:var(--sr-delay)}
 .maito-star-rating-on .maito-star-rating-fill{opacity:1;transform:scale(1);
   transition:opacity 140ms var(--sr-feedback),transform 460ms var(--sr-spring);transition-delay:var(--sr-delay)}
-.maito-star-rating-stop-a{stop-color:#fff}
+.maito-star-rating-stop-a{stop-color:var(--maito-bg, #ffffff)}
 .maito-star-rating-stop-b{stop-color:var(--sr-haze)}
 .maito-star-rating-stop-c{stop-color:var(--sr-orchid)}
 .maito-star-rating-stop-d{stop-color:var(--sr-indigo)}

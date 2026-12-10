@@ -2,17 +2,17 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-projection-cursor{
-  --pc-bg:var(--maito-surface,#ffffff);
-  --pc-ink:var(--maito-ink,#121016);
-  --pc-ink-2:var(--maito-ink-2,#6e6880);
-  --pc-line:var(--maito-line,rgba(18,16,22,.08));
-  --pc-haze:var(--maito-haze,#dccbf8);
-  --pc-accent:var(--maito-accent,#8f3df2);
-  --pc-indigo:var(--maito-indigo,#6b4cf6);
-  --pc-orchid:var(--maito-orchid,#b25cf0);
+  --pc-bg:var(--maito-bg, #ffffff);
+  --pc-ink:var(--maito-fg, #111111);
+  --pc-ink-2:var(--maito-muted, #6b6b6b);
+  --pc-line:var(--maito-border, rgba(17,17,17,.1));
+  --pc-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --pc-accent:var(--maito-accent, #111111);
+  --pc-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --pc-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --pc-spring:cubic-bezier(.34,1.56,.64,1);
   --pc-snap:cubic-bezier(.22,1,.36,1);
-  --pc-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  --pc-shadow:0 1px 2px color-mix(in oklch, var(--maito-fg, #111111) 8%, transparent),0 10px 28px -10px color-mix(in oklch, var(--maito-fg, #111111) 22%, transparent);
   --pc-ring:20px;
   --pc-fs:12px;
   --pc-dx:0px;

@@ -14,6 +14,10 @@ export type HoopFiltersCatalog = "events" | "jobs";
 export type HoopFiltersProps = {
   /** Which sample tag set to show. */
   catalog?: HoopFiltersCatalog;
+  /** Your own tags; replaces the sample catalog. */
+  tags?: string[];
+  /** Tags that start hooped. Defaults to the catalog's opening pair. */
+  defaultSelected?: string[];
   /** Change this number to take every hoop off. */
   clear?: number;
   /** Called with the active tags after every change. */
@@ -21,11 +25,11 @@ export type HoopFiltersProps = {
   className?: string;
 };
 
-const CATALOGS: Record<HoopFiltersCatalog, string[]> = {
+export const CATALOGS: Record<HoopFiltersCatalog, string[]> = {
   events: ["Free", "Today", "Nearby", "Outdoor", "Live music", "Family", "Late night", "Food", "Art", "Workshop", "Weekend", "Accessible", "Jazz", "Dance"],
   jobs: ["Remote", "Senior", "Full-time", "Design", "Frontend", "Visa", "Equity", "4-day week", "Part-time", "Junior", "Backend", "On-site"],
 };
-const OPENING: Record<HoopFiltersCatalog, string[]> = { events: ["Today", "Live music"], jobs: ["Remote", "Design"] };
+export const OPENING: Record<HoopFiltersCatalog, string[]> = { events: ["Today", "Live music"], jobs: ["Remote", "Design"] };
 
 /* one hanging hoop: offset and swing angle, each on its own spring */
 type Body = { x: number; y: number; vx: number; vy: number; a: number; va: number; free: boolean; held: boolean };
@@ -37,12 +41,15 @@ const LIMIT = 84; /* past this the drag rubber-bands */
 
 export function HoopFilters({
   catalog = "events",
+  tags: tagsProp,
+  defaultSelected,
   clear = 0,
   onChange,
   className,
 }: HoopFiltersProps) {
-  const tags = CATALOGS[catalog];
-  const [sel, setSel] = useState<string[]>(OPENING[catalog]);
+  const tags = tagsProp ?? CATALOGS[catalog];
+  const opening = defaultSelected ?? OPENING[catalog].filter((t) => tags.includes(t));
+  const [sel, setSel] = useState<string[]>(opening);
   const [say, setSay] = useState("");
   const selRef = useRef(sel);
   const hangs = useRef(new Map<string, HTMLSpanElement>());
@@ -141,8 +148,8 @@ export function HoopFilters({
     if (shownCat.current === catalog) return;
     shownCat.current = catalog;
     bodies.current.clear();
-    selRef.current = OPENING[catalog];
-    setSel(OPENING[catalog]);
+    selRef.current = opening;
+    setSel(opening);
   }, [catalog]);
 
   const firstClear = useRef(true);

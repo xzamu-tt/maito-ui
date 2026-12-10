@@ -50,7 +50,7 @@ export interface PeekOverProfileProps {
   className?: string;
 }
 
-const DEFAULT_GROUPS: Record<string, PeekGroupData> = {
+export const DEFAULT_GROUPS: Record<string, PeekGroupData> = {
   likes: {
     label: "Liked by",
     people: [

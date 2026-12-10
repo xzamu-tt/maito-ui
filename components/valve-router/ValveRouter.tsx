@@ -8,7 +8,7 @@ import type { KeyboardEvent } from "react";
 import "./ValveRouter.css";
 import "../../tokens.css";
 
-const VALVES = ["Pending", "This month", "Over $500"];
+export const DEFAULT_VALVES = ["Pending", "This month", "Over $500"];
 
 function rand(seed: number) {
   let t = (seed * 2654435761) >>> 0;
@@ -59,9 +59,11 @@ export interface ValveRouterProps {
   pending?: boolean;
   month?: boolean;
   big?: boolean;
+  /** Names of the three filters, in order. */
+  valves?: string[];
 }
 
-export function ValveRouter({ size = "full", results = 42, pending = true, month = true, big = false }: ValveRouterProps) {
+export function ValveRouter({ size = "full", results = 42, pending = true, month = true, big = false, valves: VALVES = DEFAULT_VALVES }: ValveRouterProps) {
   const [open, setOpen] = useState<boolean[]>([pending, month, big]);
   const [live, setLive] = useState("");
   const refs = useRef<(HTMLButtonElement | null)[]>([]);

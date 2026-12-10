@@ -12,13 +12,15 @@ export interface ChalkWitnessProps {
   depth?: number;
   /** Diameter of the rubbing lens in pixels. */
   eraser?: number;
+  /** Versions of the line, oldest first; the last one is shown. */
+  history?: string[];
   className?: string;
 }
 
 type Cell = { x: number; y: number; w: number; n: number };
 type Point = { x: number; y: number };
 
-const HISTORY = [
+export const DEFAULT_HISTORY = [
   "Ship the beta to ten teams next month.",
   "Ship the beta to twenty teams next month.",
   "Ship the beta to twenty teams on May 3.",
@@ -27,7 +29,6 @@ const HISTORY = [
   "Open the beta to every team on May 10, free for 60 days.",
   "Open the beta to every team on May 10. Free for 60 days, then $8 per seat.",
 ];
-const LAST = HISTORY.length - 1;
 const STEP = 150; // rubbed pixels per level
 const HOLD = 450; // rest before the patches heal
 const HEAL = 1200; // longest stagger + fade
@@ -51,7 +52,9 @@ const Hole = memo(function Hole({ x, y, r, level, text, width, delay }: { x: num
   );
 });
 
-export function ChalkWitness({ depth = 4, eraser = 56, className }: ChalkWitnessProps) {
+export function ChalkWitness({ depth = 4, eraser = 56, history = DEFAULT_HISTORY, className }: ChalkWitnessProps) {
+  const HISTORY = history;
+  const LAST = HISTORY.length - 1;
   const [pressed, setPressed] = useState(false);
   const [lens, setLens] = useState(false);
   const [healing, setHealing] = useState(false);

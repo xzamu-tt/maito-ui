@@ -13,19 +13,23 @@ export interface WeekStripProps {
   day?: number;
   /** Called when a click, a key or a drag selects a different day. */
   onDayChange?: (day: number) => void;
+  /** Full day names, Monday first; read by screen readers. */
+  dayNames?: string[];
+  /** One-letter day labels shown in the strip, Monday first. */
+  dayLetters?: string[];
   className?: string;
 }
 
 const P = "maito-week-strip-";
-const NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const LETTER = ["M", "T", "W", "T", "F", "S", "S"];
+export const DEFAULT_DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+export const DEFAULT_DAY_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 const STIFF = 320, DAMP = 28;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const toIndex = (day: number) => clamp(Math.round(day) || 1, 1, 7) - 1;
 /* 1:1 inside the week, soft resistance past Monday and Sunday */
 const band = (raw: number) => (raw < 0 ? -(0.5 * -raw) / (1 - raw) : raw > 6 ? 6 + (0.5 * (raw - 6)) / (raw - 5) : raw);
 
-export function WeekStrip({ day = 3, onDayChange, className }: WeekStripProps) {
+export function WeekStrip({ day = 3, onDayChange, dayNames: NAMES = DEFAULT_DAY_NAMES, dayLetters: LETTER = DEFAULT_DAY_LETTERS, className }: WeekStripProps) {
   const [first] = useState(() => toIndex(day)); // styles painted by the server; never rewritten by React
   const [open, setOpen] = useState(first);
   const [week, setWeek] = useState<{ nums: number[]; today: number } | null>(null);

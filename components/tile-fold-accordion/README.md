@@ -1,6 +1,6 @@
 # Tile Fold Accordion
 
-An accordion for React where opening a section unfolds a strip of purple tiles beside its answer, and closing folds them back up.
+An accordion for React where opening a section unfolds a strip of accent tiles beside its answer, and closing folds them back up.
 
 [Live demo](https://maito.dev/components/tile-fold-accordion) · Press interaction
 
@@ -37,13 +37,11 @@ import { TileFoldAccordion } from "@/components/maito/tile-fold-accordion/TileFo
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

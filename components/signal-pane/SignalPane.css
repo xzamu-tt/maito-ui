@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-signal-pane {
-  --sp-bg: var(--maito-surface, #ffffff);
-  --sp-ink: var(--maito-ink, #121016);
-  --sp-ink-2: var(--maito-ink-2, #6e6880);
-  --sp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --sp-haze: var(--maito-haze, #dccbf8);
-  --sp-accent: var(--maito-accent, #8f3df2);
-  --sp-indigo: var(--maito-indigo, #6b4cf6);
-  --sp-orchid: var(--maito-orchid, #b25cf0);
+  --sp-bg: var(--maito-bg, #ffffff);
+  --sp-ink: var(--maito-fg, #111111);
+  --sp-ink-2: var(--maito-muted, #6b6b6b);
+  --sp-line: var(--maito-border, rgba(17,17,17,.1));
+  --sp-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --sp-accent: var(--maito-accent, #111111);
+  --sp-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --sp-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   box-sizing: border-box;
   display: flex;
@@ -87,7 +87,7 @@
 
 .maito-signal-pane-hot {
   background: radial-gradient(circle at 30% 24%, var(--sp-bg) 0%, var(--sp-haze) 24%, var(--sp-orchid) 58%, var(--sp-indigo) 100%);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22), 0 0 0 4px var(--sp-line);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent), 0 0 0 4px var(--sp-line);
 }
 
 .maito-signal-pane-tip {
@@ -100,7 +100,7 @@
   border: 1px solid var(--sp-line);
   border-radius: 999px;
   background: var(--sp-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;

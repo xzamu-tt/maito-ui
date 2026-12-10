@@ -13,19 +13,21 @@ const P = "maito-huddle-presence-";
 export interface HuddlePresenceProps {
   /** People in the huddle, 1 to 8. */
   people?: number;
+  /** Names of the people, in order; the first `people` are shown. */
+  names?: string[];
   className?: string;
 }
 
-const NAMES = ["Lucy", "Mark", "Anna", "Dean", "Sophie", "Ivan", "Vera", "Tom"];
+export const DEFAULT_NAMES = ["Lucy", "Mark", "Anna", "Dean", "Sophie", "Ivan", "Vera", "Tom"];
 const SZ = 44, STEP = 30, FAN = 52, SQUEEZE = 0.8;
 const STIFF = 320, DAMP = 22;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const count = (n: number) => clamp(Math.round(n) || 1, 1, NAMES.length);
+const count = (n: number, max: number) => clamp(Math.round(n) || 1, 1, Math.max(1, max));
 const restX = (i: number, n: number) => (i - (n - 1) / 2) * STEP;
 
-export function HuddlePresence({ people = 6, className }: HuddlePresenceProps) {
-  const n = count(people);
+export function HuddlePresence({ people = 6, names: NAMES = DEFAULT_NAMES, className }: HuddlePresenceProps) {
+  const n = count(people, NAMES.length);
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
   const [rove, setRove] = useState(0);

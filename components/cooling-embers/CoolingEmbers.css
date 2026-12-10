@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-cooling-embers-root {
-  --mce-bg: var(--maito-surface, #ffffff);
-  --mce-ink: var(--maito-ink, #121016);
-  --mce-ink-2: var(--maito-ink-2, #6e6880);
-  --mce-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --mce-haze: var(--maito-haze, #dccbf8);
-  --mce-accent: var(--maito-accent, #8f3df2);
-  --mce-indigo: var(--maito-indigo, #6b4cf6);
-  --mce-orchid: var(--maito-orchid, #b25cf0);
+  --mce-bg: var(--maito-bg, #ffffff);
+  --mce-ink: var(--maito-fg, #111111);
+  --mce-ink-2: var(--maito-muted, #6b6b6b);
+  --mce-line: var(--maito-border, rgba(17,17,17,.1));
+  --mce-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --mce-accent: var(--maito-accent, #111111);
+  --mce-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --mce-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   width: min(100%, 320px);
   margin: 0 auto;
@@ -41,14 +41,14 @@
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 460ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-cooling-embers-row:hover { transform: translateY(-1px); }
 .maito-cooling-embers-row:focus-visible { outline: 2px solid var(--mce-accent); outline-offset: 3px; }
 .maito-cooling-embers-row.maito-cooling-embers-holding {
   transform: scale(.97);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .1), 0 3px 8px -4px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
   transition-duration: 160ms;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }

@@ -46,7 +46,7 @@ export type HeatRingPhoneFieldProps = {
   style?: CSSProperties;
 };
 
-const COUNTRIES: PhoneCountry[] = [
+export const COUNTRIES: PhoneCountry[] = [
   { iso: "MX", name: "Mexico", code: "52", groups: [2, 4, 4] },
   { iso: "US", name: "United States", code: "1", groups: [3, 3, 4] },
   { iso: "ES", name: "Spain", code: "34", groups: [3, 3, 3] },

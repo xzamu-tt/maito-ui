@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-groove-scrubber-root{
-  --gs-bg:var(--maito-surface, #ffffff);
-  --gs-ink:var(--maito-ink, #121016);
-  --gs-ink-2:var(--maito-ink-2, #6e6880);
-  --gs-line:var(--maito-line, rgba(18,16,22,.08));
-  --gs-haze:var(--maito-haze, #dccbf8);
-  --gs-accent:var(--maito-accent, #8f3df2);
-  --gs-indigo:var(--maito-indigo, #6b4cf6);
-  --gs-orchid:var(--maito-orchid, #b25cf0);
+  --gs-bg:var(--maito-bg, #ffffff);
+  --gs-ink:var(--maito-fg, #111111);
+  --gs-ink-2:var(--maito-muted, #6b6b6b);
+  --gs-line:var(--maito-border, rgba(17,17,17,.1));
+  --gs-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --gs-accent:var(--maito-accent, #111111);
+  --gs-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --gs-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position:relative;width:100%;max-width:320px;margin:0 auto;
   font-family:inherit;
   user-select:none;-webkit-user-select:none;
@@ -17,13 +17,13 @@
 .maito-groove-scrubber-dial{
   position:relative;display:block;border-radius:999px;outline:none;cursor:grab;touch-action:none;
   background:var(--gs-bg);border:1px solid var(--gs-line);
-  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transition:transform 460ms cubic-bezier(.34,1.56,.64,1);
 }
 /* the soft far shadow lives on its own layer so a press can tighten it with opacity */
 .maito-groove-scrubber-dial::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:opacity 460ms ease-in-out;
 }
 .maito-groove-scrubber-dial:focus-visible{outline:2px solid var(--gs-accent);outline-offset:3px}
@@ -41,7 +41,7 @@
 .maito-groove-scrubber-played{fill:none;stroke-width:5;stroke-linecap:round}
 .maito-groove-scrubber-thumb{
   fill:var(--gs-bg);stroke:var(--gs-accent);stroke-width:3;
-  filter:drop-shadow(0 2px 4px rgba(59,36,102,.28));
+  filter:drop-shadow(0 2px 4px color-mix(in oklch, #000 28%, transparent));
   transition:transform 460ms cubic-bezier(.34,1.56,.64,1);
 }
 .maito-groove-scrubber-dragging .maito-groove-scrubber-thumb{transform:scale(1.3);transition:transform 160ms cubic-bezier(.22,1,.36,1)}

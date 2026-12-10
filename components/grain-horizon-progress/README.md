@@ -1,6 +1,6 @@
 # Horizon Progress
 
-A progress card for React where a purple horizon springs down the card and the label and percentage turn white where it covers them.
+A progress card for React where an accent horizon springs down the card and the label and percentage turn white where it covers them.
 
 [Live demo](https://maito.dev/components/grain-horizon-progress) · Hover interaction
 
@@ -33,13 +33,11 @@ import { GrainHorizonProgress } from "@/components/maito/grain-horizon-progress/
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

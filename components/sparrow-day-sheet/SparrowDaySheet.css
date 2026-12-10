@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-sparrow-day-sheet{
-  --sds-bg:var(--maito-surface,#ffffff);
-  --sds-ink:var(--maito-ink,#121016);
-  --sds-ink-2:var(--maito-ink-2,#6e6880);
-  --sds-line:var(--maito-line,rgba(18,16,22,.08));
-  --sds-haze:var(--maito-haze,#dccbf8);
-  --sds-accent:var(--maito-accent,#8f3df2);
-  --sds-indigo:var(--maito-indigo,#6b4cf6);
-  --sds-orchid:var(--maito-orchid,#b25cf0);
+  --sds-bg:var(--maito-bg, #ffffff);
+  --sds-ink:var(--maito-fg, #111111);
+  --sds-ink-2:var(--maito-muted, #6b6b6b);
+  --sds-line:var(--maito-border, rgba(17,17,17,.1));
+  --sds-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --sds-accent:var(--maito-accent, #111111);
+  --sds-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --sds-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --sds-spring:cubic-bezier(.34,1.56,.64,1);
   --sds-out:cubic-bezier(.22,1,.36,1);
   --sds-w:min(220px,62vw);
@@ -21,7 +21,7 @@
 .maito-sparrow-day-sheet-sheet{
   position:absolute;inset:0;box-sizing:border-box;overflow:hidden;
   background:var(--sds-bg);border:1px solid var(--sds-line);border-radius:16px;
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
   outline:none;transform-origin:50% 0;
   transition:transform .42s var(--sds-spring),box-shadow .18s var(--sds-out);
@@ -29,7 +29,7 @@
 .maito-sparrow-day-sheet-sheet:hover{transform:translateY(-1px)}
 .maito-sparrow-day-sheet-sheet:active{
   transform:scale(.97);transition-duration:.14s,.14s;transition-timing-function:var(--sds-out);
-  box-shadow:0 1px 2px rgba(59,36,102,.1),0 4px 10px -6px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 10%, transparent),0 4px 10px -6px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-sparrow-day-sheet-sheet:focus-visible{outline:2px solid var(--sds-accent);outline-offset:4px}
 

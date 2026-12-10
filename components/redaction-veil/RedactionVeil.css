@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-redaction-veil-root{
-  --rv-bg:var(--maito-surface,#ffffff);
-  --rv-ink:var(--maito-ink,#121016);
-  --rv-line:var(--maito-line,rgba(18,16,22,.08));
-  --rv-haze:var(--maito-haze,#dccbf8);
-  --rv-accent:var(--maito-accent,#8f3df2);
-  --rv-indigo:var(--maito-indigo,#6b4cf6);
-  --rv-orchid:var(--maito-orchid,#b25cf0);
+  --rv-bg:var(--maito-bg, #ffffff);
+  --rv-ink:var(--maito-fg, #111111);
+  --rv-line:var(--maito-border, rgba(17,17,17,.1));
+  --rv-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --rv-accent:var(--maito-accent, #111111);
+  --rv-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --rv-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --rv-spring:cubic-bezier(.34,1.56,.64,1);
   --rv-snap:cubic-bezier(.22,1,.36,1);
   position:relative;box-sizing:border-box;width:min(340px,100%);
@@ -20,14 +20,14 @@
 .maito-redaction-veil-field{
   position:relative;display:block;box-sizing:border-box;width:100%;margin:0;padding:15px 22px;
   font:inherit;color:var(--rv-ink);text-align:left;background:var(--rv-bg);
-  border:1px solid var(--rv-line);border-radius:999px;box-shadow:0 1px 2px rgba(59,36,102,.08);
+  border:1px solid var(--rv-line);border-radius:999px;box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
   transition:transform 440ms var(--rv-spring)
 }
 .maito-redaction-veil-root[data-variant="balance"] .maito-redaction-veil-field{padding:22px 24px;border-radius:16px}
 .maito-redaction-veil-field::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);transition:opacity 160ms var(--rv-snap)
+  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);transition:opacity 160ms var(--rv-snap)
 }
 .maito-redaction-veil-field:hover{transform:translateY(-1px)}
 .maito-redaction-veil-field:active{transform:scale(.97);transition:transform 140ms var(--rv-snap)}

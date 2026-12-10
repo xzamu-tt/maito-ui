@@ -1,6 +1,6 @@
 # Spotlight Bars
 
-A daily bar chart slider for React where the chosen bar lifts into an aurora gradient and a value pill springs over to it.
+A daily bar chart slider for React where the chosen bar lifts into an accent gradient and a value pill springs over to it.
 
 [Live demo](https://maito.dev/components/spotlight-bars) · Slide interaction
 
@@ -27,16 +27,17 @@ import { SpotlightBars } from "@/components/maito/spotlight-bars/SpotlightBars";
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
 | `range` | Range | `SpotlightBarsRange` | `"week"` | "week", "month" | Number of days shown. One of: week, month. |
+| `todayLabel` | — | `string` | `"Today"` | — | Name for the last day. |
+| `values` | — | `number[]` | — | — | 30 daily totals, oldest first; the last one is today (a Thursday). |
+| `weekdays` | — | `string[]` | — | — | Weekday names, Monday first. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

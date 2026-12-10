@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-hotspot-pin-root {
-  --hp-bg: var(--maito-surface, #ffffff);
-  --hp-ink: var(--maito-ink, #121016);
-  --hp-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --hp-haze: var(--maito-haze, #dccbf8);
-  --hp-accent: var(--maito-accent, #8f3df2);
-  --hp-indigo: var(--maito-indigo, #6b4cf6);
-  --hp-orchid: var(--maito-orchid, #b25cf0);
+  --hp-bg: var(--maito-bg, #ffffff);
+  --hp-ink: var(--maito-fg, #111111);
+  --hp-line: var(--maito-border, rgba(17,17,17,.1));
+  --hp-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --hp-accent: var(--maito-accent, #111111);
+  --hp-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --hp-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --hp-spring: cubic-bezier(.34, 1.56, .64, 1);
   --hp-feedback: cubic-bezier(.22, 1, .36, 1);
   position: relative;
@@ -47,7 +47,7 @@
   height: 24px;
   border-radius: 999px;
   background: var(--hp-bg);
-  box-shadow: 0 0 0 1px var(--hp-line), 0 1px 2px rgba(59, 36, 102, .08);
+  box-shadow: 0 0 0 1px var(--hp-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   /* closing: quick and plain */
   transition: transform 180ms var(--hp-feedback);
 }
@@ -56,7 +56,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22), 0 6px 14px -6px rgba(59, 36, 102, .28);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent), 0 6px 14px -6px color-mix(in oklch, #000 28%, transparent);
   transition: opacity 160ms var(--hp-feedback);
 }
 .maito-hotspot-pin-pin:active .maito-hotspot-pin-dot::before { opacity: .35; }
@@ -126,7 +126,7 @@
   border-radius: 999px;
   border: 1px solid var(--hp-line);
   background: var(--hp-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   color: var(--hp-ink);
   font-size: 13px;
   line-height: 1;

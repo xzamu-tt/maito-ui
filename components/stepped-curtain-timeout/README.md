@@ -1,6 +1,6 @@
 # Stepped Curtain Timeout
 
-A countdown pill for React where stepped violet bands close in from both sides each second; a press springs them back open and restarts the time.
+A countdown pill for React where stepped accent bands close in from both sides each second; a press springs them back open and restarts the time.
 
 [Live demo](https://maito.dev/components/stepped-curtain-timeout) · Press interaction
 
@@ -35,12 +35,10 @@ import { SteppedCurtainTimeout } from "@/components/maito/stepped-curtain-timeou
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

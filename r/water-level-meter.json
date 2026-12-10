@@ -3,7 +3,7 @@
   "name": "water-level-meter",
   "type": "registry:component",
   "title": "Water Level Meter",
-  "description": "A vertical level slider for React: a card that fills with a purple liquid whose wavy surface springs to the percent you drag to.",
+  "description": "A vertical level slider for React: a card that fills with an accent liquid whose wavy surface springs to the percent you drag to.",
   "author": "Maito <https://maito.dev>",
   "registryDependencies": [
     "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
@@ -19,7 +19,7 @@
       "path": "components/water-level-meter/WaterLevelMeter.css",
       "type": "registry:file",
       "target": "@components/maito/water-level-meter/WaterLevelMeter.css",
-      "content": ".maito-water-level-meter {\n  --wlm-bg: var(--maito-surface, #ffffff);\n  --wlm-ink: var(--maito-ink, #121016);\n  --wlm-ink-2: var(--maito-ink-2, #6e6880);\n  --wlm-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --wlm-haze: var(--maito-haze, #dccbf8);\n  --wlm-accent: var(--maito-accent, #8f3df2);\n  --wlm-indigo: var(--maito-indigo, #6b4cf6);\n  --wlm-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  box-sizing: border-box;\n  width: min(340px, 100%);\n  height: 320px;\n  overflow: hidden;\n  border: 1px solid var(--wlm-line);\n  border-radius: 16px;\n  background: var(--wlm-bg);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);\n  color: var(--wlm-ink);\n  font: inherit;\n  letter-spacing: -0.01em;\n  cursor: ns-resize;\n  touch-action: none;\n  outline: none;\n  -webkit-user-select: none;\n  user-select: none;\n  /* release springs back */\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 420ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-water-level-meter-short {\n  height: 180px;\n}\n\n@media (hover: hover) {\n  .maito-water-level-meter:hover {\n    transform: translateY(-1px);\n    transition-duration: 160ms;\n    transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n  }\n}\n\n.maito-water-level-meter.maito-water-level-meter-press {\n  transform: scale(.985);\n  box-shadow: 0 1px 2px rgba(59, 36, 102, .10), 0 4px 10px -6px rgba(59, 36, 102, .22);\n  transition-duration: 160ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-water-level-meter:focus-visible {\n  outline: 2px solid var(--wlm-accent);\n  outline-offset: 3px;\n}\n\n.maito-water-level-meter-svg {\n  position: absolute;\n  inset: 0;\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.maito-water-level-meter-stop-a { stop-color: var(--wlm-indigo); }\n.maito-water-level-meter-stop-b { stop-color: var(--wlm-orchid); }\n.maito-water-level-meter-stop-c { stop-color: var(--wlm-haze); }\n.maito-water-level-meter-stop-d { stop-color: var(--wlm-bg); }\n\n.maito-water-level-meter-title {\n  font-size: 14px;\n  font-weight: 500;\n}\n\n.maito-water-level-meter-figure {\n  font-size: 32px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.maito-water-level-meter-unit {\n  font-size: 16px;\n  font-weight: 500;\n}\n\n.maito-water-level-meter-above .maito-water-level-meter-figure {\n  fill: var(--wlm-ink);\n}\n\n.maito-water-level-meter-above .maito-water-level-meter-title,\n.maito-water-level-meter-above .maito-water-level-meter-unit {\n  fill: var(--wlm-ink-2);\n}\n\n.maito-water-level-meter-below {\n  fill: var(--wlm-bg);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-water-level-meter,\n  .maito-water-level-meter:hover,\n  .maito-water-level-meter.maito-water-level-meter-press {\n    transform: none;\n    transition: none;\n  }\n}\n"
+      "content": ".maito-water-level-meter {\n  --wlm-bg: var(--maito-bg, #ffffff);\n  --wlm-ink: var(--maito-fg, #111111);\n  --wlm-ink-2: var(--maito-muted, #6b6b6b);\n  --wlm-line: var(--maito-border, rgba(17,17,17,.1));\n  --wlm-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --wlm-accent: var(--maito-accent, #111111);\n  --wlm-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --wlm-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position: relative;\n  box-sizing: border-box;\n  width: min(340px, 100%);\n  height: 320px;\n  overflow: hidden;\n  border: 1px solid var(--wlm-line);\n  border-radius: 16px;\n  background: var(--wlm-bg);\n  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);\n  color: var(--wlm-ink);\n  font: inherit;\n  letter-spacing: -0.01em;\n  cursor: ns-resize;\n  touch-action: none;\n  outline: none;\n  -webkit-user-select: none;\n  user-select: none;\n  /* release springs back */\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 420ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-water-level-meter-short {\n  height: 180px;\n}\n\n@media (hover: hover) {\n  .maito-water-level-meter:hover {\n    transform: translateY(-1px);\n    transition-duration: 160ms;\n    transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n  }\n}\n\n.maito-water-level-meter.maito-water-level-meter-press {\n  transform: scale(.985);\n  box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 4px 10px -6px color-mix(in oklch, #000 22%, transparent);\n  transition-duration: 160ms;\n  transition-timing-function: cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-water-level-meter:focus-visible {\n  outline: 2px solid var(--wlm-accent);\n  outline-offset: 3px;\n}\n\n.maito-water-level-meter-svg {\n  position: absolute;\n  inset: 0;\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n/* softened toward the bg so a neutral accent does not read as a black blot */\n.maito-water-level-meter-stop-a { stop-color: color-mix(in oklch, var(--wlm-indigo) 55%, var(--wlm-bg)); }\n.maito-water-level-meter-stop-b { stop-color: color-mix(in oklch, var(--wlm-orchid) 55%, var(--wlm-bg)); }\n.maito-water-level-meter-stop-c { stop-color: var(--wlm-haze); }\n.maito-water-level-meter-stop-d { stop-color: var(--wlm-bg); }\n\n.maito-water-level-meter-title {\n  font-size: 14px;\n  font-weight: 500;\n}\n\n.maito-water-level-meter-figure {\n  font-size: 32px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.maito-water-level-meter-unit {\n  font-size: 16px;\n  font-weight: 500;\n}\n\n.maito-water-level-meter-above .maito-water-level-meter-figure {\n  fill: var(--wlm-ink);\n}\n\n.maito-water-level-meter-above .maito-water-level-meter-title,\n.maito-water-level-meter-above .maito-water-level-meter-unit {\n  fill: var(--wlm-ink-2);\n}\n\n.maito-water-level-meter-below {\n  fill: var(--wlm-bg);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-water-level-meter,\n  .maito-water-level-meter:hover,\n  .maito-water-level-meter.maito-water-level-meter-press {\n    transform: none;\n    transition: none;\n  }\n}\n"
     }
   ],
   "categories": [
@@ -32,12 +32,12 @@
   "docs": "Live: https://maito.dev/components/water-level-meter\n\n```tsx\nimport { WaterLevelMeter } from \"@/components/maito/water-level-meter/WaterLevelMeter\";\n\n<WaterLevelMeter />\n```\n\nProps:\n\n- `value` (`number`): Percent filled. From 0 to 100.\n- `size` (`WaterLevelMeterSize`): Tall card or a short one. One of: tall, short.\n- `label` (`string`): Text above the percent. Up to 16 characters.\n",
   "meta": {
     "url": "https://maito.dev/components/water-level-meter",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/water-level-meter.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/water-level-meter.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "slide",
-    "changes": "Reduced to the liquid level slider alone, restyled light and purple, with a spring and slosh on every level change.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "WaterLevelMeter",
       "files": [
@@ -51,13 +51,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

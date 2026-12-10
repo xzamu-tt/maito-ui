@@ -1,6 +1,6 @@
 # Fan-Out Picker
 
-A multi-select for React where each selected tile draws an aurora line from one shared origin and lands with a spring.
+A multi-select for React where each selected tile draws an accent line from one shared origin and lands with a spring.
 
 [Live demo](https://maito.dev/components/fan-out-picker) · Press interaction
 
@@ -30,17 +30,16 @@ import { FanOutPicker } from "@/components/maito/fan-out-picker/FanOutPicker";
 | `selected` | Selected | `number` | `3` | 0–6 | How many destinations are selected. From 0 to 6. |
 | `reset` | Reset | `number` | `0` | counter, +1 per press | Restores the selection. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `items` | — | `FanOutItem[]` | — | — | Destinations to show in place of the set; the first ones start selected. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

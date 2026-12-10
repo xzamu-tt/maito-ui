@@ -29,17 +29,16 @@ import { PeekerAlerts } from "@/components/maito/peeker-alerts/PeekerAlerts";
 | `size` | Size | `"compact" \| "full"` | `"full"` | "full", "compact" | Full or compact tabs. One of: full, compact. |
 | `count` | Alerts | `number` | `5` | 0–7 | Unread alerts when it starts. From 0 to 7. |
 | `add` | New alert | `number` | `0` | counter, +1 per press | A new alert springs up over the ledge. A counter. Each increase runs the action once. |
+| `alerts` | — | `PeekerAlert[]` | — | — | Alerts to show; they repeat in order when count or add asks for more. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-legible-halo {
-  --lh-bg: var(--maito-surface, #ffffff);
-  --lh-ink: var(--maito-ink, #121016);
-  --lh-ink-2: var(--maito-ink-2, #6e6880);
-  --lh-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --lh-haze: var(--maito-haze, #dccbf8);
-  --lh-accent: var(--maito-accent, #8f3df2);
-  --lh-indigo: var(--maito-indigo, #6b4cf6);
-  --lh-orchid: var(--maito-orchid, #b25cf0);
+  --lh-bg: var(--maito-bg, #ffffff);
+  --lh-ink: var(--maito-fg, #111111);
+  --lh-ink-2: var(--maito-muted, #6b6b6b);
+  --lh-line: var(--maito-border, rgba(17,17,17,.1));
+  --lh-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --lh-accent: var(--maito-accent, #111111);
+  --lh-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --lh-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --lh-alpha: 0;
   --lh-blur: 26px;
   position: relative;
@@ -26,7 +26,7 @@
   border-radius: 16px;
   border: 1px solid var(--lh-line);
   background: var(--lh-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -38,7 +38,7 @@
 .maito-legible-halo-stage:hover { transform: translateY(-1px); }
 .maito-legible-halo-stage.maito-legible-halo-held {
   transform: scale(.97);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 3px 10px -6px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 3px 10px -6px color-mix(in oklch, #000 22%, transparent);
   transition: transform 160ms cubic-bezier(.22, 1, .36, 1), box-shadow 160ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-legible-halo-stage:focus-visible { outline: 2px solid var(--lh-accent); outline-offset: 3px; }
@@ -104,7 +104,7 @@
   border-radius: 999px;
   border: 1px solid var(--lh-line);
   background: var(--lh-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;

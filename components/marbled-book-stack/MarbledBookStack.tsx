@@ -21,7 +21,7 @@ export type MarbledBookStackProps = {
 };
 
 /* simulated data */
-const BOOKS: StackBook[] = [
+export const DEFAULT_BOOKS: StackBook[] = [
   { title: "Slow Craft", pages: 412 },
   { title: "Route Letters", pages: 236 },
   { title: "The Art of Upkeep", pages: 520 },
@@ -37,7 +37,7 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 export function MarbledBookStack({
   count = 5,
   lifted: liftedProp = 4,
-  books = BOOKS,
+  books = DEFAULT_BOOKS,
   onLift,
   className,
 }: MarbledBookStackProps) {

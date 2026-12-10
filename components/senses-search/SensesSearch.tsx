@@ -244,13 +244,15 @@ class Lemma {
 type Res = { count: number; confidence: number; top: string | null };
 type SensesEngine = { type: (w: string) => void; clear: () => void; setSize: (s: string) => void; setPlaceholder: (w: string) => void; destroy: () => void };
 
-const INDEX = [
+/** The searchable entries. */
+export const DEFAULT_ITEMS = [
   "Quarterly report", "Report template", "Research notes", "Music licensing", "Client proposal", "Pricing sheet", "Clients 2026",
   "Ana Reyes", "Marco Ruiz", "Priya Natarajan", "Musa Okafor", "Renata Paz",
   "Review meeting", "Report due", "Pricing call",
   "Reply to Ana", "Rename file", "Request access", "Print",
 ];
-const SAMPLES = ["report", "ana", "music", "pricing", "res"];
+/** Queries typed in turn when `sample` is raised. */
+export const DEFAULT_SAMPLES = ["report", "ana", "music", "pricing", "res"];
 
 type Score = { v: number; exact: boolean; word: number };
 function score(q: string, t: string): Score | null {
@@ -260,8 +262,8 @@ function score(q: string, t: string): Score | null {
   if (s.split(/\s+/).includes(q)) return { v: 1, exact: true, word };
   return { v: i === 0 || s[i - 1] === " " ? 1 : 0.7, exact: false, word };
 }
-function search(q: string): Res {
-  const hits = INDEX.map((t) => ({ t, s: score(q, t) })).filter((h): h is { t: string; s: Score } => !!h.s)
+function search(q: string, index: string[]): Res {
+  const hits = index.map((t) => ({ t, s: score(q, t) })).filter((h): h is { t: string; s: Score } => !!h.s)
     .sort((a, b) => (b.s.exact ? 1 : 0) - (a.s.exact ? 1 : 0) || b.s.v - a.s.v).slice(0, 6);
   const exact = hits.some((h) => h.s.exact);
   const cover = hits.length ? Math.max(...hits.map((h) => h.s.v * Math.min(1, q.length / h.s.word))) : 0;
@@ -270,15 +272,23 @@ function search(q: string): Res {
 }
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
-function createSenses(root: HTMLElement, size0: string, ph0: string): SensesEngine {
+function createSenses(root: HTMLElement, size0: string, ph0: string, items: () => string[]): SensesEngine {
   const q = <T extends Element>(r: string) => root.querySelector(`[data-r="${r}"]`) as T;
   const cv = q<HTMLCanvasElement>("lemma"), input = q<HTMLInputElement>("q"), live = q<HTMLElement>("live");
-  const store = { q: "", res: search(""), size: size0, ph: ph0 };
+  const store = { q: "", res: search("", items()), size: size0, ph: ph0 };
   let lemma: Lemma | null = null, last = performance.now(), raf = 0, typing = 0, dead = false;
   /* aurora sweep (0 = ink, 1 = aurora) and the commit spring on the word's scale */
   let sweep = 0, scale = 1, vel = 0;
   const css = getComputedStyle(root);
-  const tok = (n: string, fb: string) => css.getPropertyValue(`--ss-${n}`).trim() || fb;
+  /* resolve var() and color-mix() to a plain color the canvas can parse, cached per raw value */
+  const resolved = new Map<string, string>();
+  const tok = (n: string, fb: string) => {
+    const raw = css.getPropertyValue(`--ss-${n}`).trim();
+    if (!raw) return fb;
+    let v = resolved.get(raw);
+    if (v === undefined) { cv.style.color = `var(--ss-${n})`; v = getComputedStyle(cv).color || fb; cv.style.color = ""; resolved.set(raw, v); }
+    return v;
+  };
 
   function targetPx() {
     const W = root.clientWidth - 48;
@@ -307,7 +317,7 @@ function createSenses(root: HTMLElement, size0: string, ph0: string): SensesEngi
   }
   function setQuery(raw: string) {
     const qq = raw.toLowerCase().replace(/\s+/g, " ").replace(/^\s/, "");
-    store.q = qq; store.res = search(qq.trim());
+    store.q = qq; store.res = search(qq.trim(), items());
     if (input.value !== qq) input.value = qq;
     renderLemma();
     const { count } = store.res;
@@ -355,19 +365,19 @@ function createSenses(root: HTMLElement, size0: string, ph0: string): SensesEngi
       if (sweep !== goal) busy = true;
     }
     ctx.globalCompositeOperation = "source-in";
-    ctx.fillStyle = tok("ink", "#121016");
+    ctx.fillStyle = tok("ink", "#111111");
     ctx.fillRect(0, 0, cv.width, cv.height);
     if (sweep > 0) {
       const W = Math.max(1, lemma.width * d), e = easeInOut(sweep) * (W + lemma.px * 0.1 * d);
       const g = ctx.createLinearGradient(0, 0, W, 0);
-      g.addColorStop(0, tok("orchid", "#b25cf0")); g.addColorStop(0.5, tok("accent", "#8f3df2")); g.addColorStop(1, tok("indigo", "#6b4cf6"));
+      g.addColorStop(0, tok("orchid", "#111111")); g.addColorStop(0.5, tok("accent", "#111111")); g.addColorStop(1, tok("indigo", "#111111"));
       ctx.globalCompositeOperation = "source-atop";
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, e, cv.height);
       if (sweep < 1) {
         const b = lemma.px * 0.16 * d;
         ctx.globalAlpha = 1 - sweep;
-        ctx.fillStyle = tok("haze", "#dccbf8");
+        ctx.fillStyle = tok("haze", "#dadada");
         ctx.fillRect(e - b, 0, b, cv.height);
         ctx.globalAlpha = 1;
       }
@@ -423,24 +433,30 @@ export type SensesSearchProps = {
   sample?: number;
   /** Raise by one to clear the query. */
   clear?: number;
+  /** The searchable entries. */
+  items?: string[];
+  /** Queries typed in turn when `sample` is raised. */
+  samples?: string[];
   className?: string;
 };
 
-export function SensesSearch({ size = "large", placeholder = "search", sample = 0, clear = 0, className }: SensesSearchProps) {
+export function SensesSearch({ size = "large", placeholder = "search", sample = 0, clear = 0, items = DEFAULT_ITEMS, samples = DEFAULT_SAMPLES, className }: SensesSearchProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const api = useRef<SensesEngine | null>(null);
   const liveId = useId();
   const init = useRef({ size, placeholder });
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
-    api.current = createSenses(el, init.current.size, init.current.placeholder.toLowerCase());
+    api.current = createSenses(el, init.current.size, init.current.placeholder.toLowerCase(), () => itemsRef.current);
     return () => { api.current?.destroy(); api.current = null; };
   }, []);
   useEffect(() => { init.current.size = size; api.current?.setSize(size); }, [size]);
   useEffect(() => { init.current.placeholder = placeholder; api.current?.setPlaceholder(placeholder.toLowerCase()); }, [placeholder]);
   const seenS = useRef(sample), seenC = useRef(clear);
-  useEffect(() => { if (sample > seenS.current) api.current?.type(SAMPLES[(sample - 1) % SAMPLES.length]); seenS.current = sample; }, [sample]);
+  useEffect(() => { if (sample > seenS.current) api.current?.type(samples[(sample - 1) % samples.length]); seenS.current = sample; }, [sample]);
   useEffect(() => { if (clear > seenC.current) api.current?.clear(); seenC.current = clear; }, [clear]);
 
   return (

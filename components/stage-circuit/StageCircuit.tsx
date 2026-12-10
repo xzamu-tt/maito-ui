@@ -10,7 +10,7 @@ import "../../tokens.css";
 const P = "maito-stage-circuit-";
 
 /* simulated data */
-const FLOWS = {
+export const FLOWS = {
   deploy: { title: "Deploy", stages: ["Code", "Tests", "Build", "Review", "Live"] },
   order: { title: "Order", stages: ["Paid", "Shipped", "Delivered"] },
 } as const;
@@ -22,10 +22,15 @@ export interface StageCircuitProps {
   stage?: number;
   /** Each change completes the active stage. */
   advance?: number;
+  /** Stage names; when given they replace the example flow. */
+  stages?: string[];
+  /** Pipeline name read by assistive tech; defaults to the example flow title. */
+  title?: string;
 }
 
-export function StageCircuit({ flow = "deploy", stage = 2, advance = 0 }: StageCircuitProps) {
-  const stages: readonly string[] = FLOWS[flow].stages;
+export function StageCircuit({ flow = "deploy", stage = 2, advance = 0, stages: stagesProp, title: titleProp }: StageCircuitProps) {
+  const stages: readonly string[] = stagesProp ?? FLOWS[flow].stages;
+  const title = titleProp ?? FLOWS[flow].title;
   const max = stages.length;
   const clamp = (v: number, m: number) => Math.max(0, Math.min(m, Math.round(v)));
   const [value, setValue] = useState(clamp(stage, max));
@@ -36,8 +41,8 @@ export function StageCircuit({ flow = "deploy", stage = 2, advance = 0 }: StageC
   const seen = useRef({ flow, stage, advance });
   useEffect(() => {
     const s = seen.current;
-    if (s.flow !== flow || s.stage !== stage) setValue(clamp(stage, FLOWS[flow].stages.length));
-    else if (s.advance !== advance) setValue((v) => clamp(v + 1, FLOWS[flow].stages.length));
+    if (s.flow !== flow || s.stage !== stage) setValue(clamp(stage, max));
+    else if (s.advance !== advance) setValue((v) => clamp(v + 1, max));
     seen.current = { flow, stage, advance };
   }, [flow, stage, advance]);
 
@@ -57,7 +62,7 @@ export function StageCircuit({ flow = "deploy", stage = 2, advance = 0 }: StageC
         className={P + "net"}
         role="slider"
         tabIndex={0}
-        aria-label={FLOWS[flow].title + " stage"}
+        aria-label={title + " stage"}
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={shown}

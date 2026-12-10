@@ -1,6 +1,6 @@
 # Hatch Loader
 
-A three-step progress loader for React that fills one plate with three crossing hatching passes and turns them aurora when the task is done.
+A three-step progress loader for React that fills one plate with three crossing hatching passes and turns them to the accent gradient when the task is done.
 
 [Live demo](https://maito.dev/components/hatch-loader) · Press interaction
 
@@ -36,12 +36,10 @@ import { HatchLoader } from "@/components/maito/hatch-loader/HatchLoader";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

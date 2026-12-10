@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-signal-text-root{
-  --st-bg:var(--maito-surface,#ffffff);
-  --st-ink:var(--maito-ink,#121016);
-  --st-ink-2:var(--maito-ink-2,#6e6880);
-  --st-line:var(--maito-line,rgba(18,16,22,.08));
-  --st-haze:var(--maito-haze,#dccbf8);
-  --st-accent:var(--maito-accent,#8f3df2);
-  --st-indigo:var(--maito-indigo,#6b4cf6);
-  --st-orchid:var(--maito-orchid,#b25cf0);
+  --st-bg:var(--maito-bg, #ffffff);
+  --st-ink:var(--maito-fg, #111111);
+  --st-ink-2:var(--maito-muted, #6b6b6b);
+  --st-line:var(--maito-border, rgba(17,17,17,.1));
+  --st-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --st-accent:var(--maito-accent, #111111);
+  --st-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --st-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --st-spring:cubic-bezier(.34,1.56,.64,1);
   --st-snap:cubic-bezier(.22,1,.36,1);
   box-sizing:border-box;
@@ -39,7 +39,7 @@
   container-type:inline-size;
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:transform .42s var(--st-spring),box-shadow .2s var(--st-snap);
 }
 @media (hover:hover){
@@ -47,11 +47,11 @@
 }
 .maito-signal-text-surface:active{
   transform:scale(.985);
-  box-shadow:0 1px 2px rgba(59,36,102,.1),0 3px 10px -6px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 10%, transparent),0 3px 10px -6px color-mix(in oklch, #000 22%, transparent);
   transition:transform .14s var(--st-snap),box-shadow .14s var(--st-snap);
 }
 .maito-signal-text-surface:focus-visible{
-  box-shadow:0 0 0 2px var(--st-bg),0 0 0 4px var(--st-accent),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 0 0 2px var(--st-bg),0 0 0 4px var(--st-accent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 
 .maito-signal-text-stage{display:block;position:relative;width:100%;height:100%;overflow:hidden}

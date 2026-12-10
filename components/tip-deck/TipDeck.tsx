@@ -10,7 +10,7 @@ import "../../tokens.css";
 const P = "maito-tip-deck-";
 
 /* simulated tips */
-const POOL = [
+export const DEFAULT_TIPS = [
   "Never share your login code.",
   "Press ⌘K to search anything.",
   "Sign in with your fingerprint.",
@@ -28,8 +28,8 @@ type Leaving = { tip: Tip; kind: "fling" | "throw" | "gone"; dir: number; i: num
 type Drag = { id: number; pid: number; x: number; dx: number; w: number };
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
-const make = (seq: number): Tip => ({ id: seq + 1, text: POOL[seq % POOL.length] });
-const fill = (n: number) => Array.from({ length: n }, (_, i) => make(i));
+const make = (seq: number, pool: string[]): Tip => ({ id: seq + 1, text: pool[seq % pool.length] ?? "" });
+const fill = (n: number, pool: string[]) => Array.from({ length: n }, (_, i) => make(i, pool));
 
 export type TipDeckProps = {
   /** Tips in the deck on first render. */
@@ -38,12 +38,14 @@ export type TipDeckProps = {
   add?: number;
   /** Raise by one to remove the last tip. */
   remove?: number;
+  /** Tip texts, dealt in order and reused when the deck grows. */
+  tips?: string[];
 };
 
-export function TipDeck({ count = 5, add = 0, remove = 0 }: TipDeckProps) {
+export function TipDeck({ count = 5, add = 0, remove = 0, tips = DEFAULT_TIPS }: TipDeckProps) {
   const start = Math.max(0, Math.min(MAX, Math.round(count)));
   const seq = useRef(start);
-  const [queue, setQueue] = useState<Tip[]>(() => fill(start));
+  const [queue, setQueue] = useState<Tip[]>(() => fill(start, tips));
   const [leaving, setLeaving] = useState<Leaving[]>([]);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [status, setStatus] = useState("");
@@ -62,7 +64,7 @@ export function TipDeck({ count = 5, add = 0, remove = 0 }: TipDeckProps) {
     seq.current = start;
     setFirst(0);
     setLeaving([]);
-    setQueue(fill(start));
+    setQueue(fill(start, tips));
   }, [start]);
 
   const retire = (l: Leaving) => {
@@ -78,7 +80,7 @@ export function TipDeck({ count = 5, add = 0, remove = 0 }: TipDeckProps) {
   useEffect(() => {
     if (add === a0.current) return;
     a0.current = add;
-    setQueue(q => (q.length >= MAX ? q : [...q, make(seq.current++)]));
+    setQueue(q => (q.length >= MAX ? q : [...q, make(seq.current++, tips)]));
   }, [add]);
 
   const r0 = useRef(remove);

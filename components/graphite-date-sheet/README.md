@@ -1,6 +1,6 @@
 # Graphite Date Sheet
 
-A month date picker for React whose aurora asterisk marker winds back, springs to the chosen day and spins as it lands.
+A month date picker for React whose accent asterisk marker winds back, springs to the chosen day and spins as it lands.
 
 [Live demo](https://maito.dev/components/graphite-date-sheet) · Press interaction
 
@@ -34,13 +34,11 @@ import { GraphiteDateSheet } from "@/components/maito/graphite-date-sheet/Graphi
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

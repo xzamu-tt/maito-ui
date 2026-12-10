@@ -1,6 +1,6 @@
 # Pace Streaks
 
-A rate meter for React where speed streaks trail a dot: more and longer streaks for a faster pace, aurora once the pace is on target.
+A rate meter for React where speed streaks trail a dot: more and longer streaks for a faster pace, accent gradient once the pace is on target.
 
 [Live demo](https://maito.dev/components/pace-streaks) · Press interaction
 
@@ -36,13 +36,11 @@ import { PaceStreaks } from "@/components/maito/pace-streaks/PaceStreaks";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

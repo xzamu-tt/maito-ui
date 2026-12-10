@@ -54,7 +54,7 @@ export type CardTossToastsHandle = {
 
 type Item = CardToast & { id: string; tone: CardToastTone; out?: { dir: number; ms: number } };
 
-const DEMO_TOASTS: CardToast[] = [
+export const DEMO_TOASTS: CardToast[] = [
   { tone: "error", title: "Couldn't save", detail: "Connection lost · changes kept" },
   { tone: "info", title: "New message", detail: "Ana in #design · just now" },
   { tone: "success", title: "Upload finished", detail: "brief-v3.pdf · 2.4 MB" },

@@ -40,7 +40,7 @@ export type WireframeLanesProps = {
   style?: CSSProperties;
 };
 
-const DEFAULT_LANES: Lane[] = [{ id: "a1" }, { id: "a2" }, { id: "a3" }];
+export const DEFAULT_LANES: Lane[] = [{ id: "a1" }, { id: "a2" }, { id: "a3" }];
 
 const MAIN_Y = 32;
 const STIFFNESS = 220;

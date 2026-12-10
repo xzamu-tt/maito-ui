@@ -7,7 +7,9 @@ import { useCallback, useEffect, useId, useLayoutEffect, useReducer, useRef, use
 import "./GhostToasts.css";
 import "../../tokens.css";
 
-type Kind = "neutral" | "success" | "error";
+export type GhostToastKind = "neutral" | "success" | "error";
+type Kind = GhostToastKind;
+export type GhostToastItem = { title: string; kind: GhostToastKind };
 type Exit = "fade" | "swipe";
 type Toast = { id: string; title: string; kind: Kind; duration: number; born: boolean; leaving: Exit | null };
 type Slot = { y: number; s: number; o: number; z: number; i: number; back?: boolean };
@@ -23,16 +25,18 @@ const SAY: Record<Kind, string> = { neutral: "", success: "Done: ", error: "Erro
 const GLYPH: Record<Kind, string> = { neutral: "M12 12h.01", success: "M7 12.5l3.4 3.4L17 9", error: "M12 7v6M12 16.8h.01" };
 
 /* simulated toasts: each push plays the next one */
-const SCRIPT: { title: string; kind: Kind }[] = [
+export const DEFAULT_QUEUE: GhostToastItem[] = [
   { title: "Report uploaded", kind: "success" },
   { title: "Payment declined", kind: "error" },
   { title: "Changes saved", kind: "success" },
   { title: "New mention", kind: "neutral" },
 ];
-const START: Toast[] = [
-  { id: "s0", title: "New meeting", kind: "neutral", duration: Infinity, born: false, leaving: null },
-  { id: "s1", title: "Payment received", kind: "success", duration: Infinity, born: false, leaving: null },
+export const DEFAULT_TOASTS: GhostToastItem[] = [
+  { title: "New meeting", kind: "neutral" },
+  { title: "Payment received", kind: "success" },
 ];
+const toStart = (list: GhostToastItem[]): Toast[] =>
+  list.map((t, i) => ({ id: `s${i}`, title: t.title, kind: t.kind, duration: Infinity, born: false, leaving: null }));
 
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -153,15 +157,21 @@ export function GhostToasts({
   seconds = 5,
   max = 4,
   label = "Notifications",
+  toasts: initialToasts = DEFAULT_TOASTS,
+  queue: SCRIPT = DEFAULT_QUEUE,
 }: {
   push?: number;
   seconds?: number;
   max?: number;
   label?: string;
+  /** Toasts already on the stack at start. */
+  toasts?: GhostToastItem[];
+  /** Toasts played in turn on each push. */
+  queue?: GhostToastItem[];
 }) {
   const uid = useId();
   const cap = Math.max(1, Math.round(max));
-  const [toasts, dispatch] = useReducer(reducer, START);
+  const [toasts, dispatch] = useReducer(reducer, initialToasts, toStart);
   const [hover, setHover] = useState(false);
   const [focused, setFocused] = useState(false);
   const [cursor, setCursor] = useState<string | null>(null);

@@ -1,6 +1,6 @@
 # Stacked Bars
 
-A stacked bar chart for React whose picked bar dips, springs up and fills with an aurora gradient while a value pill glides to it.
+A stacked bar chart for React whose picked bar dips, springs up and fills with an accent gradient while a value pill glides to it.
 
 [Live demo](https://maito.dev/components/basket-chart) · Hover interaction
 
@@ -36,13 +36,11 @@ import { BasketChart } from "@/components/maito/basket-chart/BasketChart";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

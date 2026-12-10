@@ -33,7 +33,7 @@ export interface RelevanceIrisProps {
   className?: string;
 }
 
-const COMMANDS: IrisCommand[] = [
+export const COMMANDS: IrisCommand[] = [
   { id: "new", name: "New file", keys: "create add", weight: 9 },
   { id: "open", name: "Open file", keys: "browse", weight: 8 },
   { id: "save", name: "Save", keys: "write store", weight: 10 },

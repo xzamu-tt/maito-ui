@@ -29,17 +29,17 @@ import { TenureRings } from "@/components/maito/tenure-rings/TenureRings";
 | `mode` | Contour | `"exact" \| "natural"` | `"natural"` | "natural", "exact" | Wavy like wood, or exact circles. One of: natural, exact. |
 | `years` | Years | `number` | `6` | 1–18 | One ring per year. From 1 to 18. |
 | `progress` | Progress | `number` | `60` | 0–100 | How far the current year has run, in percent. From 0 to 100. |
+| `startYear` | — | `number` | — | — | Year of the first ring. |
+| `values` | — | `number[]` | — | — | Activity per year, oldest first; one ring each. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

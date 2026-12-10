@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-crayon-correction-root{
-  --crc-bg:var(--maito-surface,#ffffff);
-  --crc-ink:var(--maito-ink,#121016);
-  --crc-line:var(--maito-line,rgba(18,16,22,.08));
-  --crc-haze:var(--maito-haze,#dccbf8);
-  --crc-accent:var(--maito-accent,#8f3df2);
-  --crc-indigo:var(--maito-indigo,#6b4cf6);
-  --crc-orchid:var(--maito-orchid,#b25cf0);
+  --crc-bg:var(--maito-bg, #ffffff);
+  --crc-ink:var(--maito-fg, #111111);
+  --crc-line:var(--maito-border, rgba(17,17,17,.1));
+  --crc-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --crc-accent:var(--maito-accent, #111111);
+  --crc-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --crc-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --crc-spring:cubic-bezier(.34,1.56,.64,1);
   --crc-feedback:cubic-bezier(.22,1,.36,1);
   position:relative;display:inline-block;max-width:100%;
@@ -21,13 +21,13 @@
   position:relative;display:block;max-width:100%;margin:0;padding:.36em .5em;
   font:inherit;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:inherit;
   background:var(--crc-bg);border:1px solid var(--crc-line);border-radius:16px;
-  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
   transition:transform 440ms var(--crc-spring);
 }
 .maito-crayon-correction-button::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:opacity 160ms var(--crc-feedback);
 }
 .maito-crayon-correction-button:active{transform:scale(.97);transition:transform 140ms var(--crc-feedback)}

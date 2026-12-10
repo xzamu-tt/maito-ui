@@ -28,7 +28,7 @@ import { PressProofImage } from "@/components/maito/press-proof-image/PressProof
 |---|---|---|---|---|---|
 | `size` | Size | `"card" \| "cover" \| "thumb"` | `"card"` | "thumb", "card", "cover" | Thumb, card or full-width cover. One of: thumb, card, cover. |
 | `inks` | Inks | `number` | `3` | 2–4 | Color passes before the photo. From 2 to 4. |
-| `alt` | — | `string` | `"Violet spheres on white"` | — |  |
+| `alt` | — | `string` | `"Blue, orange and yellow spheres on white"` | — |  |
 | `className` | — | `string` | — | — |  |
 | `onError` | — | `() => void` | — | — |  |
 | `onLoad` | — | `() => void` | — | — |  |
@@ -40,12 +40,10 @@ import { PressProofImage } from "@/components/maito/press-proof-image/PressProof
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

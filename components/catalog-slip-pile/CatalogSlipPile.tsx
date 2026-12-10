@@ -15,7 +15,7 @@ export type CatalogSlipPileProps = {
   className?: string;
 };
 
-const DEFAULT_TAGS = ["Design", "Typography", "Paper", "2026", "Print", "Grid", "Archive", "Editorial", "Books", "Identity"];
+export const DEFAULT_TAGS = ["Design", "Typography", "Paper", "2026", "Print", "Grid", "Archive", "Editorial", "Books", "Identity"];
 const PERIOD = 96;
 const COLUMN = 66;
 const TILT = -7.7;

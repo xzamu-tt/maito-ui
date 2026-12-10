@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-discard-trail-root {
-  --dt-bg: var(--maito-surface, #ffffff);
-  --dt-mist: var(--maito-mist, #fbfaff);
-  --dt-ink: var(--maito-ink, #121016);
-  --dt-ink-2: var(--maito-ink-2, #6e6880);
-  --dt-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --dt-haze: var(--maito-haze, #dccbf8);
-  --dt-accent: var(--maito-accent, #8f3df2);
-  --dt-indigo: var(--maito-indigo, #6b4cf6);
-  --dt-orchid: var(--maito-orchid, #b25cf0);
+  --dt-bg: var(--maito-bg, #ffffff);
+  --dt-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --dt-ink: var(--maito-fg, #111111);
+  --dt-ink-2: var(--maito-muted, #6b6b6b);
+  --dt-line: var(--maito-border, rgba(17,17,17,.1));
+  --dt-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --dt-accent: var(--maito-accent, #111111);
+  --dt-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --dt-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --dt-o: 1;
   position: relative;
   display: grid;
@@ -51,7 +51,7 @@
   border: 1px solid var(--dt-line);
   border-radius: 16px;
   background: var(--dt-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-size: 14px;
   transform-origin: 0 0;
 }
@@ -145,7 +145,7 @@
   padding: 0 13px 0 10px;
   border-radius: 999px;
   background: var(--dt-bg);
-  box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 2px rgba(59, 36, 102, .08);
+  box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   color: var(--dt-ink-2);
   font-size: 13px;
   opacity: var(--dt-o);
@@ -156,12 +156,12 @@
 .maito-discard-trail-pill:hover {
   opacity: 1;
   transform: translateY(-1px);
-  box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 2px rgba(59, 36, 102, .08), 0 8px 18px -10px rgba(59, 36, 102, .3);
+  box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 8px 18px -10px color-mix(in oklch, #000 30%, transparent);
 }
 .maito-discard-trail-pill:active {
   opacity: 1;
   transform: scale(.97);
-  box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 1px rgba(59, 36, 102, .06);
+  box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 1px color-mix(in oklch, #000 6%, transparent);
 }
 
 .maito-discard-trail-sr {

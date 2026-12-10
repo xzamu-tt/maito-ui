@@ -28,19 +28,17 @@ import { SnapFitKanban } from "@/components/maito/snap-fit-kanban/SnapFitKanban"
 |---|---|---|---|---|---|
 | `density` | Density | `SnapFitKanbanDensity` | `"comfort"` | "comfort", "compact" | Roomy cards with the owner, or slim title-only cards. One of: comfort, compact. |
 | `reset` | Reset order | `number` | `0` | counter, +1 per press | Puts every card back in its starting slot. A counter. Each increase runs the action once. |
+| `cards` | — | `KanbanCard[]` | — | — | Cards in their starting order. |
 | `className` | — | `string` | — | — |  |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

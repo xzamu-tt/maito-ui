@@ -31,7 +31,7 @@ export type FollowAlongTextProps = {
   className?: string;
 };
 
-const SCRIPT =
+export const DEFAULT_SCRIPT =
   "Motion tells a story. When something slides into place, you understand where it came from and where it is going. When it just appears, your head has to guess.";
 
 type Word = { index: number; phrase: number; text: string; start: number };
@@ -70,10 +70,10 @@ export function FollowAlongText({
   playing = true,
   prev = 0,
   next = 0,
-  script = SCRIPT,
+  script = DEFAULT_SCRIPT,
   className,
 }: FollowAlongTextProps) {
-  const model = useMemo(() => buildModel(script.trim() ? script : SCRIPT), [script]);
+  const model = useMemo(() => buildModel(script.trim() ? script : DEFAULT_SCRIPT), [script]);
   const root = useRef<HTMLDivElement>(null);
   const engine = useRef<Engine | null>(null);
   const first = useRef(playing);

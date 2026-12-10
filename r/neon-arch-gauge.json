@@ -3,7 +3,7 @@
   "name": "neon-arch-gauge",
   "type": "registry:component",
   "title": "Arch Gauge",
-  "description": "An arch-shaped percent slider for React: an aurora line climbs the arch to the value on a spring and the number rolls with it.",
+  "description": "An arch-shaped percent slider for React: an accent line climbs the arch to the value on a spring and the number rolls with it.",
   "author": "Maito <https://maito.dev>",
   "registryDependencies": [
     "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
@@ -19,7 +19,7 @@
       "path": "components/neon-arch-gauge/NeonArchGauge.css",
       "type": "registry:file",
       "target": "@components/maito/neon-arch-gauge/NeonArchGauge.css",
-      "content": ".maito-neon-arch-gauge {\n  --nag-bg: var(--maito-surface, #ffffff);\n  --nag-ink: var(--maito-ink, #121016);\n  --nag-ink-2: var(--maito-ink-2, #6e6880);\n  --nag-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --nag-haze: var(--maito-haze, #dccbf8);\n  --nag-accent: var(--maito-accent, #8f3df2);\n  --nag-indigo: var(--maito-indigo, #6b4cf6);\n  --nag-orchid: var(--maito-orchid, #b25cf0);\n  position: relative;\n  width: min(220px, 100%);\n  aspect-ratio: 300 / 372;\n  margin: 0 auto;\n  color: var(--nag-ink);\n  font-family: inherit;\n  letter-spacing: -0.01em;\n}\n\n.maito-neon-arch-gauge-sensor {\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n  border-radius: 16px;\n  outline: none;\n  cursor: grab;\n  touch-action: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-neon-arch-gauge-held .maito-neon-arch-gauge-sensor { cursor: grabbing; }\n\n.maito-neon-arch-gauge-art {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n  pointer-events: none;\n}\n.maito-neon-arch-gauge-track,\n.maito-neon-arch-gauge-fill {\n  fill: none;\n  stroke-width: 8;\n  stroke-linecap: round;\n}\n.maito-neon-arch-gauge-track { stroke: var(--nag-line); }\n.maito-neon-arch-gauge-s1 { stop-color: var(--nag-haze); }\n.maito-neon-arch-gauge-s2 { stop-color: var(--nag-orchid); }\n.maito-neon-arch-gauge-s3 { stop-color: var(--nag-indigo); }\n\n.maito-neon-arch-gauge-knob {\n  fill: var(--nag-bg);\n  stroke: var(--nag-line);\n  stroke-width: 1;\n  transform-box: fill-box;\n  transform-origin: center;\n  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .08)) drop-shadow(0 6px 8px rgba(59, 36, 102, .22));\n  /* release springs back */\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), filter 420ms cubic-bezier(.22, 1, .36, 1);\n}\n@media (hover: hover) {\n  .maito-neon-arch-gauge-sensor:hover + .maito-neon-arch-gauge-art .maito-neon-arch-gauge-knob { transform: translateY(-1px); }\n}\n.maito-neon-arch-gauge-held .maito-neon-arch-gauge-sensor + .maito-neon-arch-gauge-art .maito-neon-arch-gauge-knob {\n  transform: scale(.9);\n  filter: drop-shadow(0 1px 1px rgba(59, 36, 102, .08)) drop-shadow(0 2px 3px rgba(59, 36, 102, .22));\n  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), filter 160ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-neon-arch-gauge-ring {\n  fill: none;\n  stroke: var(--nag-accent);\n  stroke-width: 2;\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-neon-arch-gauge-sensor:focus-visible + .maito-neon-arch-gauge-art .maito-neon-arch-gauge-ring { opacity: 1; }\n\n.maito-neon-arch-gauge-hollow {\n  position: absolute;\n  left: 18%;\n  right: 18%;\n  top: 34%;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 2px;\n  pointer-events: none;\n  text-align: center;\n}\n.maito-neon-arch-gauge-title {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--nag-ink-2);\n}\n.maito-neon-arch-gauge-number {\n  font-size: 46px;\n  font-weight: 600;\n  line-height: 1.05;\n  letter-spacing: -0.03em;\n  font-variant-numeric: tabular-nums;\n}\n.maito-neon-arch-gauge-number small {\n  margin-left: 2px;\n  font-size: 18px;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--nag-ink-2);\n}\n\n.maito-neon-arch-gauge-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-neon-arch-gauge-knob,\n  .maito-neon-arch-gauge-held .maito-neon-arch-gauge-sensor + .maito-neon-arch-gauge-art .maito-neon-arch-gauge-knob,\n  .maito-neon-arch-gauge-ring { transition: none; }\n}\n"
+      "content": ".maito-neon-arch-gauge {\n  --nag-bg: var(--maito-bg, #ffffff);\n  --nag-ink: var(--maito-fg, #111111);\n  --nag-ink-2: var(--maito-muted, #6b6b6b);\n  --nag-line: var(--maito-border, rgba(17,17,17,.1));\n  --nag-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --nag-accent: var(--maito-accent, #111111);\n  --nag-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --nag-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position: relative;\n  width: min(220px, 100%);\n  aspect-ratio: 300 / 372;\n  margin: 0 auto;\n  color: var(--nag-ink);\n  font-family: inherit;\n  letter-spacing: -0.01em;\n}\n\n.maito-neon-arch-gauge-sensor {\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n  border-radius: 16px;\n  outline: none;\n  cursor: grab;\n  touch-action: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-neon-arch-gauge-held .maito-neon-arch-gauge-sensor { cursor: grabbing; }\n\n.maito-neon-arch-gauge-art {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n  pointer-events: none;\n}\n.maito-neon-arch-gauge-track,\n.maito-neon-arch-gauge-fill {\n  fill: none;\n  stroke-width: 8;\n  stroke-linecap: round;\n}\n.maito-neon-arch-gauge-track { stroke: var(--nag-line); }\n.maito-neon-arch-gauge-s1 { stop-color: var(--nag-haze); }\n.maito-neon-arch-gauge-s2 { stop-color: var(--nag-orchid); }\n.maito-neon-arch-gauge-s3 { stop-color: var(--nag-indigo); }\n\n.maito-neon-arch-gauge-knob {\n  fill: var(--nag-bg);\n  stroke: var(--nag-line);\n  stroke-width: 1;\n  transform-box: fill-box;\n  transform-origin: center;\n  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 6px 8px color-mix(in oklch, #000 22%, transparent));\n  /* release springs back */\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), filter 420ms cubic-bezier(.22, 1, .36, 1);\n}\n@media (hover: hover) {\n  .maito-neon-arch-gauge-sensor:hover + .maito-neon-arch-gauge-art .maito-neon-arch-gauge-knob { transform: translateY(-1px); }\n}\n.maito-neon-arch-gauge-held .maito-neon-arch-gauge-sensor + .maito-neon-arch-gauge-art .maito-neon-arch-gauge-knob {\n  transform: scale(.9);\n  filter: drop-shadow(0 1px 1px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 2px 3px color-mix(in oklch, #000 22%, transparent));\n  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), filter 160ms cubic-bezier(.22, 1, .36, 1);\n}\n\n.maito-neon-arch-gauge-ring {\n  fill: none;\n  stroke: var(--nag-accent);\n  stroke-width: 2;\n  opacity: 0;\n  transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);\n}\n.maito-neon-arch-gauge-sensor:focus-visible + .maito-neon-arch-gauge-art .maito-neon-arch-gauge-ring { opacity: 1; }\n\n.maito-neon-arch-gauge-hollow {\n  position: absolute;\n  left: 18%;\n  right: 18%;\n  top: 34%;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 2px;\n  pointer-events: none;\n  text-align: center;\n}\n.maito-neon-arch-gauge-title {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--nag-ink-2);\n}\n.maito-neon-arch-gauge-number {\n  font-size: 46px;\n  font-weight: 600;\n  line-height: 1.05;\n  letter-spacing: -0.03em;\n  font-variant-numeric: tabular-nums;\n}\n.maito-neon-arch-gauge-number small {\n  margin-left: 2px;\n  font-size: 18px;\n  font-weight: 500;\n  letter-spacing: -0.01em;\n  color: var(--nag-ink-2);\n}\n\n.maito-neon-arch-gauge-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-neon-arch-gauge-knob,\n  .maito-neon-arch-gauge-held .maito-neon-arch-gauge-sensor + .maito-neon-arch-gauge-art .maito-neon-arch-gauge-knob,\n  .maito-neon-arch-gauge-ring { transition: none; }\n}\n"
     }
   ],
   "categories": [
@@ -32,12 +32,12 @@
   "docs": "Live: https://maito.dev/components/neon-arch-gauge\n\n```tsx\nimport { NeonArchGauge } from \"@/components/maito/neon-arch-gauge/NeonArchGauge\";\n\n<NeonArchGauge />\n```\n\nProps:\n\n- `value` (`number`): Percent used. From 0 to 100.\n- `label` (`string`): Text inside the arch. Up to 16 characters.\n",
   "meta": {
     "url": "https://maito.dev/components/neon-arch-gauge",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/neon-arch-gauge.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/neon-arch-gauge.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "drag",
-    "changes": "Reduced to the arch slider alone, restyled light and purple, with a spring that winds up, climbs and settles.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "NeonArchGauge",
       "files": [
@@ -50,13 +50,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

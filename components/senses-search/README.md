@@ -1,6 +1,6 @@
 # Senses Search
 
-A search field for React where the query is one big word that fills with ink as the match gets surer and turns aurora when it is exact.
+A search field for React where the query is one big word that fills with ink as the match gets surer and takes the accent gradient when it is exact.
 
 [Live demo](https://maito.dev/components/senses-search) · Press interaction
 
@@ -31,16 +31,16 @@ import { SensesSearch } from "@/components/maito/senses-search/SensesSearch";
 | `clear` | Clear | `number` | `0` | counter, +1 per press | Clears the query. A counter. Each increase runs the action once. |
 | `placeholder` | Placeholder | `string` | `"search"` | up to 12 characters | Word shown faintly while the field is empty. Up to 12 characters. |
 | `className` | — | `string` | — | — |  |
+| `items` | — | `string[]` | — | — | The searchable entries. |
+| `samples` | — | `string[]` | — | — | Queries typed in turn when `sample` is raised. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -7,10 +7,13 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import "./AmberBudget.css";
 import "../../tokens.css";
 
-export type AmberBudgetProps = Record<string, never>;
+export type AmberBudgetProps = {
+  /** Row titles, top to bottom. */
+  items?: string[];
+};
 
 const P = "maito-amber-budget";
-const ITEMS = ["Review contract", "Ship onboarding copy", "Reply about rates", "Book venue", "Fix login timeout"];
+export const DEFAULT_ITEMS = ["Review contract", "Ship onboarding copy", "Reply about rates", "Book venue", "Fix login timeout"];
 const ROW = 44;
 const STIFF = 230;
 const DAMP = 20;
@@ -24,7 +27,7 @@ type Body = { pos: number; vel: number; target: number; wind: number; windUntil:
 const START: State = { lights: [{ row: 0, at: 1 }, { row: 3, at: 2 }], seq: 2, say: "" };
 const START_Y = START.lights.map((l) => (l.row ?? 0) * ROW);
 
-function toggle(s: State, i: number): State {
+function toggle(s: State, i: number, ITEMS: string[]): State {
   const seq = s.seq + 1;
   const lights = s.lights.map((l) => ({ ...l }));
   const own = lights.findIndex((l) => l.row === i);
@@ -42,7 +45,7 @@ function toggle(s: State, i: number): State {
   return { lights, seq, say };
 }
 
-export function AmberBudget(_props: AmberBudgetProps = {}) {
+export function AmberBudget({ items: ITEMS = DEFAULT_ITEMS }: AmberBudgetProps = {}) {
   const labelId = useId();
   const [state, setState] = useState(START);
   const [focus, setFocus] = useState(0);
@@ -165,7 +168,7 @@ export function AmberBudget(_props: AmberBudgetProps = {}) {
               tabIndex={i === focus ? 0 : -1}
               className={`${P}-row${lit ? ` ${P}-row-lit` : ""}`}
               onFocus={() => setFocus(i)}
-              onClick={() => setState((s) => toggle(s, i))}
+              onClick={() => setState((s) => toggle(s, i, ITEMS))}
             >
               <span className={`${P}-knot`} aria-hidden="true" />
               <span className={`${P}-label`}>{title}</span>

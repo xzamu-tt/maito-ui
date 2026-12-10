@@ -18,6 +18,10 @@ export type ProjectionCursorSize = "ring" | "compact";
 
 export type ProjectionCursorProps = {
   name?: string;
+  /** Label on the target button. */
+  label?: string;
+  /** Label the button shows once pressed. */
+  doneLabel?: string;
   size?: ProjectionCursorSize;
   paused?: boolean;
   className?: string;
@@ -32,7 +36,7 @@ const NEXT: Partial<Record<Phase, [Phase, number]>> = {
   click: ["done", CLICK_MS],
 };
 
-export function ProjectionCursor({ name = "Agent", size = "ring", paused = false, className }: ProjectionCursorProps) {
+export function ProjectionCursor({ name = "Agent", label = "Send", doneLabel = "Sent", size = "ring", paused = false, className }: ProjectionCursorProps) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [said, setSaid] = useState("");
@@ -44,7 +48,7 @@ export function ProjectionCursor({ name = "Agent", size = "ring", paused = false
     if (!next) return;
     const id = setTimeout(() => {
       setPhase(next[0]);
-      if (next[0] === "done") setSaid(`${name} pressed Send`);
+      if (next[0] === "done") setSaid(`${name} pressed ${label}`);
     }, next[1]);
     return () => clearTimeout(id);
   }, [phase, name]);
@@ -79,7 +83,7 @@ export function ProjectionCursor({ name = "Agent", size = "ring", paused = false
     });
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setPhase(still ? "done" : "wind");
-    setSaid(still ? `${name} pressed Send` : `${name} will press Send`);
+    setSaid(still ? `${name} pressed ${label}` : `${name} will press ${label}`);
   };
 
   const onKeyDown = (e: ReactKeyboardEvent) => {
@@ -115,10 +119,10 @@ export function ProjectionCursor({ name = "Agent", size = "ring", paused = false
         <span className={`${p}-pill`}>
           <span className={`${p}-aurora`} aria-hidden="true" />
           <span className={`${p}-label`} data-on={phase !== "done" || undefined} aria-hidden={phase === "done" || undefined}>
-            Send
+            {label}
           </span>
           <span className={`${p}-label`} data-sent="" data-on={phase === "done" || undefined} aria-hidden={phase !== "done" || undefined}>
-            Sent
+            {doneLabel}
           </span>
         </span>
       </span>

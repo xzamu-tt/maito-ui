@@ -66,7 +66,7 @@ export function VoidLens({
     s: 0.92, vs: 0, st: 1,                    /* lens scale spring */
     roll: 0, vroll: 0,                        /* row offset spring */
     dragging: false, raf: 0, last: 0, reduce: false, laid: false,
-    center: 1607, sel, lens, ink: "#121016", accent: "#8f3df2",
+    center: 1607, sel, lens, ink: "#111111", accent: "#111111",
   });
   const e0 = eng.current;
   e0.sel = sel; e0.lens = lens;

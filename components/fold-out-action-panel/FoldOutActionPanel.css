@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-fold-out-action-panel{
-  --foap-bg:var(--maito-surface, #ffffff);
-  --foap-ink:var(--maito-ink, #121016);
-  --foap-ink-2:var(--maito-ink-2, #6e6880);
-  --foap-line:var(--maito-line, rgba(18,16,22,.08));
-  --foap-haze:var(--maito-haze, #dccbf8);
-  --foap-accent:var(--maito-accent, #8f3df2);
-  --foap-indigo:var(--maito-indigo, #6b4cf6);
-  --foap-orchid:var(--maito-orchid, #b25cf0);
+  --foap-bg:var(--maito-bg, #ffffff);
+  --foap-ink:var(--maito-fg, #111111);
+  --foap-ink-2:var(--maito-muted, #6b6b6b);
+  --foap-line:var(--maito-border, rgba(17,17,17,.1));
+  --foap-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --foap-accent:var(--maito-accent, #111111);
+  --foap-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --foap-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --foap-spring:cubic-bezier(.34,1.56,.64,1);
   --foap-snap:cubic-bezier(.22,1,.36,1);
   --foap-row:40px;
@@ -24,13 +24,13 @@
   display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 18px;margin:0;box-sizing:border-box;
   border:1px solid var(--foap-line);border-radius:999px;background:var(--foap-bg);color:inherit;
   font:inherit;font-weight:600;letter-spacing:inherit;cursor:pointer;
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   -webkit-tap-highlight-color:transparent;
   transition:transform .44s var(--foap-spring);
 }
 .maito-fold-out-action-panel-trigger:hover{transform:translateY(-1px)}
 .maito-fold-out-action-panel-trigger:active{
-  transform:scale(.97);box-shadow:0 1px 2px rgba(59,36,102,.12);
+  transform:scale(.97);box-shadow:0 1px 2px color-mix(in oklch, #000 12%, transparent);
   transition:transform .14s var(--foap-snap);
 }
 .maito-fold-out-action-panel-trigger:focus-visible{outline:2px solid var(--foap-accent);outline-offset:3px}
@@ -44,7 +44,7 @@
 .maito-fold-out-action-panel-panel{
   position:absolute;z-index:10;top:calc(100% + 8px);left:50%;width:220px;margin-left:-110px;padding:6px;box-sizing:border-box;
   border:1px solid var(--foap-line);border-radius:16px;background:var(--foap-bg);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transform-origin:50% 0;transform:perspective(700px) rotateX(-32deg) scale(.94);
   opacity:0;visibility:hidden;
   transition:transform .2s var(--foap-snap) .1s,opacity .14s linear .12s,visibility 0s linear .3s;

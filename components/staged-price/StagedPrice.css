@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-staged-price{
-  --sp-bg:var(--maito-surface,#ffffff);
-  --sp-ink:var(--maito-ink,#121016);
-  --sp-ink-2:var(--maito-ink-2,#6e6880);
-  --sp-line:var(--maito-line,rgba(18,16,22,.08));
-  --sp-haze:var(--maito-haze,#dccbf8);
-  --sp-accent:var(--maito-accent,#8f3df2);
-  --sp-indigo:var(--maito-indigo,#6b4cf6);
-  --sp-orchid:var(--maito-orchid,#b25cf0);
+  --sp-bg:var(--maito-bg, #ffffff);
+  --sp-ink:var(--maito-fg, #111111);
+  --sp-ink-2:var(--maito-muted, #6b6b6b);
+  --sp-line:var(--maito-border, rgba(17,17,17,.1));
+  --sp-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --sp-accent:var(--maito-accent, #111111);
+  --sp-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --sp-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --sp-d:0ms;
   position:relative;display:inline-flex;max-width:100%;
 }
@@ -19,7 +19,7 @@
   max-width:100%;margin:0;padding:16px 28px;
   border:1px solid var(--sp-line);border-radius:999px;
   background:var(--sp-bg);color:var(--sp-ink);
-  box-shadow:0 1px 2px rgba(59,36,102,.08);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   font:inherit;font-weight:600;letter-spacing:-.01em;
   cursor:pointer;outline:none;touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
@@ -28,7 +28,7 @@
 /* The wide shadow lives on its own layer so a press can tighten it with opacity alone. */
 .maito-staged-price-pill::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:opacity 160ms cubic-bezier(.22,1,.36,1);
 }
 .maito-staged-price-pill:focus-visible{outline:2px solid var(--sp-accent);outline-offset:3px}
@@ -62,7 +62,7 @@
 /* Aurora, only while a digit is landing. */
 .maito-staged-price-glow{
   position:absolute;inset:6% 0;border-radius:8px;opacity:0;
-  background:linear-gradient(180deg,#ffffff,var(--sp-haze) 34%,var(--sp-orchid) 72%,var(--sp-indigo));
+  background:linear-gradient(180deg,var(--sp-bg),var(--sp-haze) 34%,var(--sp-orchid) 72%,var(--sp-indigo));
   animation:maito-staged-price-glow 820ms ease-in-out var(--sp-d) both;
 }
 @keyframes maito-staged-price-glow{

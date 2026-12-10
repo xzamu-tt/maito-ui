@@ -27,19 +27,17 @@ import { PileCounter } from "@/components/maito/pile-counter/PileCounter";
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
 | `count` | Layers | `number` | `17` | 0–24 | How many layers are in the pile. From 0 to 24. |
-| `goal` | Goal | `number` | `20` | 5–24 | Layer that turns aurora when reached. From 5 to 24. |
+| `goal` | Goal | `number` | `20` | 5–24 | Layer that takes the accent gradient when reached. From 5 to 24. |
 | `className` | — | `string` | — | — |  |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

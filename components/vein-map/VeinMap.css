@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-vein-map-root {
-  --vm-bg: var(--maito-surface, #ffffff);
-  --vm-ink-2: var(--maito-ink-2, #6e6880);
-  --vm-haze: var(--maito-haze, #dccbf8);
-  --vm-accent: var(--maito-accent, #8f3df2);
-  --vm-indigo: var(--maito-indigo, #6b4cf6);
-  --vm-orchid: var(--maito-orchid, #b25cf0);
+  --vm-bg: var(--maito-bg, #ffffff);
+  --vm-ink-2: var(--maito-muted, #6b6b6b);
+  --vm-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --vm-accent: var(--maito-accent, #111111);
+  --vm-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --vm-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --vm-lag: 0ms;
   position: relative;
   width: 100%;
@@ -36,11 +36,11 @@
 /* hover whispers, press commits, release springs back */
 .maito-vein-map-lift, .maito-vein-map-pop, .maito-vein-map-ring, .maito-vein-map-ready, .maito-vein-map-core, .maito-vein-map-burst { transform-origin: 0 0; }
 .maito-vein-map-lift { transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), filter 380ms cubic-bezier(.22, 1, .36, 1); }
-.maito-vein-map-avail .maito-vein-map-lift { filter: drop-shadow(0 3px 5px rgba(59, 36, 102, .22)); }
+.maito-vein-map-avail .maito-vein-map-lift { filter: drop-shadow(0 3px 5px color-mix(in oklch, #000 22%, transparent)); }
 .maito-vein-map-avail:hover .maito-vein-map-lift { transform: translateY(-1.5px); }
 .maito-vein-map-avail:active .maito-vein-map-lift {
   transform: scale(.94);
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .22));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 22%, transparent));
   transition-duration: 140ms;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }

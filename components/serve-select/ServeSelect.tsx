@@ -7,7 +7,10 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import "./ServeSelect.css";
 import "../../tokens.css";
 
-const SETS: Record<"plan" | "size", { title: string; items: string[] }> = {
+/** One option set: the group title and its options. */
+export type ServeSelectSet = { title: string; items: string[] };
+
+export const DEFAULT_SETS: Record<"plan" | "size", ServeSelectSet> = {
   plan: { title: "Plan", items: ["Monthly", "Yearly", "Team"] },
   size: { title: "Size", items: ["S", "M", "L", "XL"] },
 };
@@ -22,10 +25,12 @@ export interface ServeSelectProps {
   selected?: number;
   /** Increment to serve the ball to the next option. */
   next?: number;
+  /** The option sets behind `set`. */
+  sets?: Record<"plan" | "size", ServeSelectSet>;
 }
 
-export function ServeSelect({ set = "plan", selected = 1, next = 0 }: ServeSelectProps) {
-  const data = SETS[set] ?? SETS.plan;
+export function ServeSelect({ set = "plan", selected = 1, next = 0, sets = DEFAULT_SETS }: ServeSelectProps) {
+  const data = sets[set] ?? sets.plan ?? DEFAULT_SETS.plan;
   const items = data.items;
   const wrap = (i: number) => ((Math.round(i) % items.length) + items.length) % items.length;
   const [sel, setSel] = useState(wrap(selected));

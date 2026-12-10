@@ -17,22 +17,32 @@ export type BellBloomProps = {
   kind?: BellBloomKind;
   /** Change this number to send one notice. */
   send?: number;
+  /** Notices in the pile at first, front first. */
+  notices?: BellBloomNotice[];
+  /** Titles new notices take, per kind, in turn. */
+  titles?: Record<BellBloomKind, string[]>;
   className?: string;
 };
 
 type Note = { id: number; kind: BellBloomKind; title: string; phase: "in" | "shown" | "out" };
 
-const TITLES: Record<BellBloomKind, string[]> = {
+export type BellBloomNotice = { kind: BellBloomKind; title: string };
+
+export const DEFAULT_TITLES: Record<BellBloomKind, string[]> = {
   info: ["Invoice paid", "Ana joined", "Deploy queued", "Review requested", "Backup done", "New follower"],
   urgent: ["Disk at 92%", "Login blocked", "API down", "Card expiring", "Deploy failed"],
 };
-const OPENING: Note[] = [
-  { id: 3, kind: "urgent", title: "Payment failed", phase: "shown" },
-  { id: 2, kind: "info", title: "New comment", phase: "shown" },
-  { id: 1, kind: "info", title: "Build passed", phase: "shown" },
+export const DEFAULT_NOTICES: BellBloomNotice[] = [
+  { kind: "urgent", title: "Payment failed" },
+  { kind: "info", title: "New comment" },
+  { kind: "info", title: "Build passed" },
 ];
+const opening = (list: BellBloomNotice[]): Note[] => list.map((n, i) => ({ ...n, id: list.length - i, phase: "shown" }));
 
-export function BellBloom({ kind = "info", send = 0, className }: BellBloomProps) {
+export function BellBloom({ kind = "info", send = 0, notices = DEFAULT_NOTICES, titles = DEFAULT_TITLES, className }: BellBloomProps) {
+  const [OPENING] = useState(() => opening(notices));
+  const titlesRef = useRef(titles);
+  titlesRef.current = titles;
   const [notes, setNotes] = useState<Note[]>(OPENING);
   const [expanded, setExpanded] = useState(false);
   const [focusI, setFocusI] = useState(0);
@@ -52,7 +62,7 @@ export function BellBloom({ kind = "info", send = 0, className }: BellBloomProps
   const setPhase = (id: number, phase: Note["phase"]) => commit(notesRef.current.map(x => (x.id === id ? { ...x, phase } : x)));
 
   const sendOne = (k: BellBloomKind) => {
-    const id = ++seq.current, pool = TITLES[k];
+    const id = ++seq.current, pool = titlesRef.current[k];
     const n: Note = { id, kind: k, title: pool[id % pool.length], phase: "shown" };
     setSay(`New: ${n.title}`);
     setFocusI(0);

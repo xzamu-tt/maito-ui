@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-clone-trail-undo-root {
-  --ctu-bg: var(--maito-surface, #ffffff);
-  --ctu-mist: var(--maito-mist, #fbfaff);
-  --ctu-ink-2: var(--maito-ink-2, #6e6880);
-  --ctu-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --ctu-haze: var(--maito-haze, #dccbf8);
-  --ctu-accent: var(--maito-accent, #8f3df2);
-  --ctu-indigo: var(--maito-indigo, #6b4cf6);
-  --ctu-orchid: var(--maito-orchid, #b25cf0);
+  --ctu-bg: var(--maito-bg, #ffffff);
+  --ctu-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --ctu-ink-2: var(--maito-muted, #6b6b6b);
+  --ctu-line: var(--maito-border, rgba(17,17,17,.1));
+  --ctu-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ctu-accent: var(--maito-accent, #111111);
+  --ctu-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --ctu-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   box-sizing: border-box;
   width: min(348px, 100%);
@@ -17,7 +17,7 @@
   background: var(--ctu-bg);
   border: 1px solid var(--ctu-line);
   border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-clone-trail-undo-track {
   position: relative;
@@ -90,14 +90,14 @@
   stroke: var(--ctu-bg);
   stroke-width: 0.8;
   transform-origin: 50% 85%;
-  filter: drop-shadow(0 4px 5px rgba(59, 36, 102, 0.3));
+  filter: drop-shadow(0 4px 5px color-mix(in oklch, #000 30%, transparent));
   transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), filter 160ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-clone-trail-undo-head:hover .maito-clone-trail-undo-now { transform: translateY(-1.5px); }
 .maito-clone-trail-undo-drag .maito-clone-trail-undo-now,
 .maito-clone-trail-undo-head:active .maito-clone-trail-undo-now {
   transform: scale(.97);
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.34));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 34%, transparent));
   transition-duration: 140ms, 140ms;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }

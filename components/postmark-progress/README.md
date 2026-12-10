@@ -1,6 +1,6 @@
 # Postmark Progress
 
-A strip of date tiles for React where pressing a day stamps a purple postmark over it.
+A strip of date tiles for React where pressing a day stamps an accent postmark over it.
 
 [Live demo](https://maito.dev/components/postmark-progress) · Press interaction
 
@@ -29,17 +29,16 @@ import { PostmarkProgress } from "@/components/maito/postmark-progress/PostmarkP
 | `trip` | Trip | `PostmarkTrip` | `"greece"` | "greece", "japan", "paris" | Which set of dates the strip shows. One of: greece, japan, paris. |
 | `done` | Stamped | `number` | `1` | 0–5 | How many days are already stamped. From 0 to 5. |
 | `className` | — | `string` | `""` | — |  |
+| `trips` | — | `Record<PostmarkTrip, PostmarkDates>` | — | — | The date set behind each trip: month label, first day and number of days. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-dot-rail-progress {
-  --drp-bg: var(--maito-surface, #ffffff);
-  --drp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --drp-haze: var(--maito-haze, #dccbf8);
-  --drp-accent: var(--maito-accent, #8f3df2);
-  --drp-indigo: var(--maito-indigo, #6b4cf6);
-  --drp-orchid: var(--maito-orchid, #b25cf0);
+  --drp-bg: var(--maito-bg, #ffffff);
+  --drp-line: var(--maito-border, rgba(17,17,17,.1));
+  --drp-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --drp-accent: var(--maito-accent, #111111);
+  --drp-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --drp-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --drp-n: 6;
   --drp-f: 0;
   --drp-t: 260ms;
@@ -79,7 +79,7 @@
   border-radius: 999px;
   border: 1px solid var(--drp-line);
   background: var(--drp-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1) var(--drp-d);
 }
 
@@ -114,8 +114,8 @@
     var(--drp-indigo) 100%
   );
   box-shadow:
-    0 1px 2px rgba(59, 36, 102, 0.08),
-    0 6px 14px -6px rgba(59, 36, 102, 0.45);
+    0 1px 2px color-mix(in oklch, #000 8%, transparent),
+    0 6px 14px -6px color-mix(in oklch, #000 45%, transparent);
 }
 
 .maito-dot-rail-progress-done .maito-dot-rail-progress-core,

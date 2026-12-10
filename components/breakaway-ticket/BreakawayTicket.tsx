@@ -11,6 +11,8 @@ import "../../tokens.css";
 export type BreakawayTicketProps = {
   title?: string;
   seat?: string;
+  /** Small label above the seat. */
+  seatLabel?: string;
   /** Number of perforation joints, 6 to 12. */
   joints?: number;
   defaultTorn?: boolean;
@@ -32,6 +34,7 @@ const rubber = (x: number) => (x < 0 ? x * 0.3 : x > TRAVEL ? TRAVEL + (x - TRAV
 export function BreakawayTicket({
   title = "Oaxaca",
   seat = "14C",
+  seatLabel = "Seat",
   joints = 9,
   defaultTorn = false,
   onTornChange,
@@ -192,7 +195,7 @@ export function BreakawayTicket({
       >
         <span className="maito-breakaway-ticket-face">
           <span className="maito-breakaway-ticket-aurora" aria-hidden="true" />
-          <span className="maito-breakaway-ticket-label">Seat</span>
+          <span className="maito-breakaway-ticket-label">{seatLabel}</span>
           <span className="maito-breakaway-ticket-seat">{seat}</span>
         </span>
       </button>

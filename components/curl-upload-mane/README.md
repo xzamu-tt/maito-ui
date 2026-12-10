@@ -1,6 +1,6 @@
 # Curl Upload
 
-An upload button for React with a curl that rolls up as the file uploads and turns to an aurora gradient when it lands.
+An upload button for React with a curl that rolls up as the file uploads and turns to an accent gradient when it lands.
 
 [Live demo](https://maito.dev/components/curl-upload-mane) · Press interaction
 
@@ -33,13 +33,11 @@ import { CurlUploadMane } from "@/components/maito/curl-upload-mane/CurlUploadMa
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

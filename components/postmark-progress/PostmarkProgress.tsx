@@ -16,26 +16,29 @@ export type PostmarkProgressProps = {
   trip?: PostmarkTrip;
   /** How many days are already stamped. */
   done?: number;
+  /** The date set behind each trip: month label, first day and number of days. */
+  trips?: Record<PostmarkTrip, PostmarkDates>;
   className?: string;
 };
 
 /* fixed dates, so server and browser render the same */
-const TRIPS: Record<PostmarkTrip, { mon: string; day: number; days: number }> = {
+export type PostmarkDates = { mon: string; day: number; days: number };
+
+export const DEFAULT_TRIPS: Record<PostmarkTrip, PostmarkDates> = {
   greece: { mon: "Jun", day: 12, days: 5 },
   japan: { mon: "Jul", day: 3, days: 4 },
   paris: { mon: "Jul", day: 24, days: 3 },
 };
 
 type Row = { on: boolean; hit: number; delay: number };
-const fresh = (trip: PostmarkTrip, done: number): Row[] => {
-  const t = TRIPS[trip] ?? TRIPS.greece;
+const fresh = (t: PostmarkDates, done: number): Row[] => {
   return Array.from({ length: t.days }, (_, i) => ({ on: i < Math.round(done), hit: 0, delay: 0 }));
 };
 
-export function PostmarkProgress({ trip = "greece", done = 1, className = "" }: PostmarkProgressProps) {
+export function PostmarkProgress({ trip = "greece", done = 1, trips = DEFAULT_TRIPS, className = "" }: PostmarkProgressProps) {
   const uid = "pm" + useId().replace(/[^a-zA-Z0-9]/g, "");
-  const t = TRIPS[trip] ?? TRIPS.greece;
-  const [rows, setRows] = useState<Row[]>(() => fresh(trip, done));
+  const t = trips[trip] ?? trips.greece ?? DEFAULT_TRIPS.greece;
+  const [rows, setRows] = useState<Row[]>(() => fresh(t, done));
   const [seen, setSeen] = useState({ trip, done });
   const [focusIdx, setFocusIdx] = useState(0);
   const [live, setLive] = useState("");
@@ -44,7 +47,7 @@ export function PostmarkProgress({ trip = "greece", done = 1, className = "" }: 
   /* props drive the strip: a new trip starts clean, a new count stamps in order */
   if (seen.trip !== trip) {
     setSeen({ trip, done });
-    setRows(fresh(trip, done));
+    setRows(fresh(t, done));
     setFocusIdx(0);
   } else if (seen.done !== done) {
     setSeen({ trip, done });

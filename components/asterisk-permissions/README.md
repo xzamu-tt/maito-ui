@@ -30,6 +30,7 @@ import { AsteriskPermissions } from "@/components/maito/asterisk-permissions/Ast
 | `defaultLevel` | — | `AccessLevel` | `1` | — |  |
 | `key` | — | `Key` | — | — |  |
 | `label` | — | `string` | `"Access"` | — | What the level applies to; used as the accessible name. |
+| `levels` | — | `string[]` | — | — | Names of the four levels, from no access to admin. |
 | `onChange` | — | `(level: AccessLevel) => void` | — | — |  |
 | `ref` | — | `RefObject<AsteriskPermissionsHandle \| null> \|...` | — | — | Allows getting a ref to the component instance. Once the component unmounts, React will set `ref.current` to `null` (or call the ref with `null` if you passed a callback ref). |
 | `style` | — | `CSSProperties` | — | — |  |
@@ -37,13 +38,10 @@ import { AsteriskPermissions } from "@/components/maito/asterisk-permissions/Ast
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

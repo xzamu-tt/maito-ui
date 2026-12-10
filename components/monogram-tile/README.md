@@ -1,6 +1,6 @@
 # Monogram Tile
 
-A monogram tile for React whose letter fills with purple liquid, one springy step per press.
+A monogram tile for React whose letter fills with accent liquid, one springy step per press.
 
 [Live demo](https://maito.dev/components/monogram-tile) · Press interaction
 
@@ -32,10 +32,10 @@ import { MonogramTile } from "@/components/maito/monogram-tile/MonogramTile";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -1,6 +1,6 @@
 # Watcher Creatures
 
-Alerts for React drawn as small ink creatures in a white pill; their eyes follow the pointer, and pressing one makes it hop and fall asleep in an aurora fill.
+Alerts for React drawn as small ink creatures in a white pill; their eyes follow the pointer, and pressing one makes it hop and fall asleep in an accent fill.
 
 [Live demo](https://maito.dev/components/watcher-creatures) · Press interaction
 
@@ -28,18 +28,17 @@ import { WatcherCreatures } from "@/components/maito/watcher-creatures/WatcherCr
 |---|---|---|---|---|---|
 | `count` | Alerts | `number` | `3` | 0–4 | How many alerts are open. From 0 to 4. |
 | `size` | Size | `WatcherCreaturesSize` | `"s"` | "s", "l" | Creature size. One of: s, l. |
+| `alerts` | — | `string[]` | — | — | Alert texts, one per creature, up to four. |
 | `ariaLabel` | — | `string` | `"Alerts"` | — |  |
 | `className` | — | `string` | `""` | — |  |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

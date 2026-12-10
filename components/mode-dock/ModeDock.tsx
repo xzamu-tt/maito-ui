@@ -13,10 +13,14 @@ export type ModeDockProps = {
   ariaLabel?: string;
   /** Called with the mode id when the active mode changes. */
   onModeChange?: (mode: string) => void;
+  /** The modes in the dock. Ids read, listen and watch get a built-in icon; pass `icon` for others. */
+  modes?: ModeDockMode[];
   className?: string;
 };
 
-const MODES = [
+export type ModeDockMode = { id: string; label: string; icon?: ReactNode };
+
+export const DEFAULT_MODES: ModeDockMode[] = [
   { id: "read", label: "Read" },
   { id: "listen", label: "Listen" },
   { id: "watch", label: "Watch" },
@@ -28,24 +32,25 @@ const ICON: Record<string, ReactNode> = {
   watch: <><rect x="2" y="5" width="20" height="14" rx="3" /><path d="M10 9l5 3-5 3z" /></>,
 };
 
-const indexAt = (n: number) => Math.max(0, Math.min(MODES.length - 1, Math.round(n) - 1));
+const indexAt = (n: number, len: number) => Math.max(0, Math.min(len - 1, Math.round(n) - 1));
 
 export function ModeDock({
   active = 1,
   ariaLabel = "Content format",
   onModeChange,
+  modes: MODES = DEFAULT_MODES,
   className,
 }: ModeDockProps) {
-  const [at, setAt] = useState(() => indexAt(active));
+  const [at, setAt] = useState(() => indexAt(active, MODES.length));
   const [notice, setNotice] = useState("");
   const items = useRef<(HTMLButtonElement | null)[]>([]);
   const cb = useRef(onModeChange);
   cb.current = onModeChange;
   const mounted = useRef(false);
 
-  useEffect(() => { if (mounted.current) setAt(indexAt(active)); }, [active]);
+  useEffect(() => { if (mounted.current) setAt(indexAt(active, MODES.length)); }, [active, MODES.length]);
   useEffect(() => {
-    if (mounted.current) { setNotice(MODES[at].label); cb.current?.(MODES[at].id); }
+    if (mounted.current && MODES[at]) { setNotice(MODES[at].label); cb.current?.(MODES[at].id); }
   }, [at]);
   useEffect(() => { mounted.current = true; }, []);
 
@@ -79,7 +84,7 @@ export function ModeDock({
             </span>
             <span className="maito-mode-dock-knob" />
             <span className="maito-mode-dock-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICON[m.id]}</svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{m.icon ?? ICON[m.id]}</svg>
             </span>
             <span className="maito-mode-dock-label" aria-hidden="true">{m.label}</span>
           </button>

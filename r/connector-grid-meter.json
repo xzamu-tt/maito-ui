@@ -19,7 +19,7 @@
       "path": "components/connector-grid-meter/ConnectorGridMeter.css",
       "type": "registry:file",
       "target": "@components/maito/connector-grid-meter/ConnectorGridMeter.css",
-      "content": ".maito-connector-grid-meter {\n  --cgm-bg: var(--maito-surface, #ffffff);\n  --cgm-mist: var(--maito-mist, #fbfaff);\n  --cgm-line: var(--maito-line, rgba(18, 16, 22, .08));\n  --cgm-haze: var(--maito-haze, #dccbf8);\n  --cgm-accent: var(--maito-accent, #8f3df2);\n  --cgm-indigo: var(--maito-indigo, #6b4cf6);\n  --cgm-orchid: var(--maito-orchid, #b25cf0);\n  --cgm-wait: 0ms;\n  position: relative;\n  box-sizing: border-box;\n  width: min(100%, 420px);\n  margin: 0 auto;\n  padding: 12px;\n}\n\n.maito-connector-grid-meter-grid {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n  border-radius: 16px;\n  outline: none;\n  cursor: pointer;\n  touch-action: pan-y;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-connector-grid-meter-grid:focus-visible {\n  outline: 2px solid var(--cgm-accent);\n  outline-offset: 6px;\n}\n\n.maito-connector-grid-meter-hit { fill: transparent; }\n\n/* hover whispers, press commits, release springs back */\n.maito-connector-grid-meter-piece {\n  transform-origin: 50px 50px;\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);\n}\n@media (hover: hover) {\n  .maito-connector-grid-meter-hit:hover + .maito-connector-grid-meter-piece { transform: translateY(-1.5px); }\n}\n.maito-connector-grid-meter-hit:active + .maito-connector-grid-meter-piece {\n  transform: scale(.97);\n  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);\n}\n\n/* signature: a free plus winds back, turns into a lit cross, overshoots and rests */\n.maito-connector-grid-meter-turn {\n  pointer-events: none;\n  transform-origin: 50px 50px;\n  transform: rotate(0deg) scale(.86);\n  transition: transform 520ms cubic-bezier(.5, -.4, .3, 1.45) var(--cgm-wait);\n}\n.maito-connector-grid-meter-turn[data-on=\"1\"] { transform: rotate(135deg) scale(1); }\n\n.maito-connector-grid-meter-off {\n  fill: var(--cgm-mist);\n  stroke: var(--cgm-haze);\n  stroke-width: 1.5;\n  stroke-linejoin: round;\n}\n.maito-connector-grid-meter-on {\n  opacity: 0;\n  filter: drop-shadow(0 1px 1.5px rgba(59, 36, 102, .08)) drop-shadow(0 7px 7px rgba(59, 36, 102, .22));\n  transition: opacity 200ms cubic-bezier(.22, 1, .36, 1) var(--cgm-wait);\n}\n.maito-connector-grid-meter-turn[data-on=\"1\"] .maito-connector-grid-meter-on { opacity: 1; }\n\n.maito-connector-grid-meter-core {\n  fill: var(--cgm-bg);\n  stroke: var(--cgm-line);\n  stroke-width: 1.5;\n}\n\n.maito-connector-grid-meter-stop-1 { stop-color: var(--cgm-bg); }\n.maito-connector-grid-meter-stop-2 { stop-color: var(--cgm-haze); }\n.maito-connector-grid-meter-stop-3 { stop-color: var(--cgm-orchid); }\n.maito-connector-grid-meter-stop-4 { stop-color: var(--cgm-indigo); }\n\n.maito-connector-grid-meter-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-connector-grid-meter-piece,\n  .maito-connector-grid-meter-turn,\n  .maito-connector-grid-meter-on { transition: none; }\n}\n"
+      "content": ".maito-connector-grid-meter {\n  --cgm-bg: var(--maito-bg, #ffffff);\n  --cgm-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));\n  --cgm-line: var(--maito-border, rgba(17,17,17,.1));\n  --cgm-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --cgm-accent: var(--maito-accent, #111111);\n  --cgm-indigo: var(--maito-accent-2, var(--maito-accent, #111111));\n  --cgm-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  --cgm-wait: 0ms;\n  position: relative;\n  box-sizing: border-box;\n  width: min(100%, 420px);\n  margin: 0 auto;\n  padding: 12px;\n}\n\n.maito-connector-grid-meter-grid {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n  border-radius: 16px;\n  outline: none;\n  cursor: pointer;\n  touch-action: pan-y;\n  user-select: none;\n  -webkit-user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.maito-connector-grid-meter-grid:focus-visible {\n  outline: 2px solid var(--cgm-accent);\n  outline-offset: 6px;\n}\n\n.maito-connector-grid-meter-hit { fill: transparent; }\n\n/* hover whispers, press commits, release springs back */\n.maito-connector-grid-meter-piece {\n  transform-origin: 50px 50px;\n  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);\n}\n@media (hover: hover) {\n  .maito-connector-grid-meter-hit:hover + .maito-connector-grid-meter-piece { transform: translateY(-1.5px); }\n}\n.maito-connector-grid-meter-hit:active + .maito-connector-grid-meter-piece {\n  transform: scale(.97);\n  transition: transform 140ms cubic-bezier(.22, 1, .36, 1);\n}\n\n/* signature: a free plus winds back, turns into a lit cross, overshoots and rests */\n.maito-connector-grid-meter-turn {\n  pointer-events: none;\n  transform-origin: 50px 50px;\n  transform: rotate(0deg) scale(.86);\n  transition: transform 520ms cubic-bezier(.5, -.4, .3, 1.45) var(--cgm-wait);\n}\n.maito-connector-grid-meter-turn[data-on=\"1\"] { transform: rotate(135deg) scale(1); }\n\n.maito-connector-grid-meter-off {\n  fill: var(--cgm-mist);\n  stroke: var(--cgm-haze);\n  stroke-width: 1.5;\n  stroke-linejoin: round;\n}\n.maito-connector-grid-meter-on {\n  opacity: 0;\n  filter: drop-shadow(0 1px 1.5px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 7px 7px color-mix(in oklch, #000 22%, transparent));\n  transition: opacity 200ms cubic-bezier(.22, 1, .36, 1) var(--cgm-wait);\n}\n.maito-connector-grid-meter-turn[data-on=\"1\"] .maito-connector-grid-meter-on { opacity: 1; }\n\n.maito-connector-grid-meter-core {\n  fill: var(--cgm-bg);\n  stroke: var(--cgm-line);\n  stroke-width: 1.5;\n}\n\n.maito-connector-grid-meter-stop-1 { stop-color: var(--cgm-bg); }\n.maito-connector-grid-meter-stop-2 { stop-color: var(--cgm-haze); }\n.maito-connector-grid-meter-stop-3 { stop-color: var(--cgm-orchid); }\n.maito-connector-grid-meter-stop-4 { stop-color: var(--cgm-indigo); }\n\n.maito-connector-grid-meter-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .maito-connector-grid-meter-piece,\n  .maito-connector-grid-meter-turn,\n  .maito-connector-grid-meter-on { transition: none; }\n}\n"
     }
   ],
   "categories": [
@@ -33,12 +33,12 @@
   "docs": "Live: https://maito.dev/components/connector-grid-meter\n\n```tsx\nimport { ConnectorGridMeter } from \"@/components/maito/connector-grid-meter/ConnectorGridMeter\";\n\n<ConnectorGridMeter />\n```\n\nProps:\n\n- `value` (`number`): Pieces switched on. From 0 to 24.\n- `capacity` (`number`): Total pieces: 12 or 24. From 12 to 24.\n- `ariaLabel` (`string`):\n- `onChange` (`(value: number) => void`):\n",
   "meta": {
     "url": "https://maito.dev/components/connector-grid-meter",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/connector-grid-meter.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/connector-grid-meter.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "slide",
-    "changes": "Reduced to the connector grid alone, in the light purple base style, with a wind-back turn as pieces switch.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "ConnectorGridMeter",
       "files": [
@@ -53,12 +53,9 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-line",
-        "--maito-mist",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border"
       ]
     }
   }

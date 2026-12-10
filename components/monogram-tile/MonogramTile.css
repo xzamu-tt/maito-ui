@@ -2,11 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-monogram-tile-root{
-  --mt-bg:var(--maito-surface,#ffffff);
-  --mt-ink:var(--maito-ink,#121016);
-  --mt-line:var(--maito-line,rgba(18,16,22,.08));
-  --mt-haze:var(--maito-haze,#dccbf8);
-  --mt-accent:var(--maito-accent,#8f3df2);
+  --mt-bg:var(--maito-bg, #ffffff);
+  --mt-ink:var(--maito-fg, #111111);
+  --mt-line:var(--maito-border, rgba(17,17,17,.1));
+  --mt-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --mt-accent:var(--maito-accent, #111111);
+  --mt-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --mt-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --mt-s:72px;
   position:relative;display:inline-flex;
   font-family:inherit;color:var(--mt-ink);
@@ -18,14 +20,14 @@
   margin:0;padding:0;border:1px solid var(--mt-line);border-radius:16px;
   background:var(--mt-bg);color:inherit;font:inherit;cursor:pointer;outline:none;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:transform 420ms cubic-bezier(.34,1.56,.64,1),box-shadow 420ms cubic-bezier(.22,1,.36,1);
 }
 .maito-monogram-tile-mt:hover{transform:translateY(-1px)}
 .maito-monogram-tile-mt:focus-visible{box-shadow:0 0 0 2px var(--mt-bg),0 0 0 4px var(--mt-accent)}
 .maito-monogram-tile-mt.maito-monogram-tile-pressed,.maito-monogram-tile-mt:active{
   transform:scale(.97);
-  box-shadow:0 1px 2px rgba(59,36,102,.12),0 3px 8px -4px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 12%, transparent),0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
   transition-duration:140ms;transition-timing-function:cubic-bezier(.22,1,.36,1);
 }
 .maito-monogram-tile-mt.maito-monogram-tile-pressed:focus-visible{box-shadow:0 0 0 2px var(--mt-bg),0 0 0 4px var(--mt-accent)}

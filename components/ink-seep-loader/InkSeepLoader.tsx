@@ -28,7 +28,7 @@ export type InkSeepLoaderProps = {
 
 type Phase = "open" | "brace" | "merged";
 
-const DEFAULT_STEPS = ["Reading", "Sorting", "Matching", "Drafting", "Checking"];
+export const DEFAULT_STEPS = ["Reading", "Sorting", "Matching", "Drafting", "Checking"];
 const ALL = (v: boolean) => Array<boolean>(9).fill(v);
 
 /* ink spreads from a seed drop to its neighbours; runs only inside an effect */

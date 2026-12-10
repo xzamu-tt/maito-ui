@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-connector-grid-meter {
-  --cgm-bg: var(--maito-surface, #ffffff);
-  --cgm-mist: var(--maito-mist, #fbfaff);
-  --cgm-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --cgm-haze: var(--maito-haze, #dccbf8);
-  --cgm-accent: var(--maito-accent, #8f3df2);
-  --cgm-indigo: var(--maito-indigo, #6b4cf6);
-  --cgm-orchid: var(--maito-orchid, #b25cf0);
+  --cgm-bg: var(--maito-bg, #ffffff);
+  --cgm-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --cgm-line: var(--maito-border, rgba(17,17,17,.1));
+  --cgm-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --cgm-accent: var(--maito-accent, #111111);
+  --cgm-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --cgm-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --cgm-wait: 0ms;
   position: relative;
   box-sizing: border-box;
@@ -67,7 +67,7 @@
 }
 .maito-connector-grid-meter-on {
   opacity: 0;
-  filter: drop-shadow(0 1px 1.5px rgba(59, 36, 102, .08)) drop-shadow(0 7px 7px rgba(59, 36, 102, .22));
+  filter: drop-shadow(0 1px 1.5px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 7px 7px color-mix(in oklch, #000 22%, transparent));
   transition: opacity 200ms cubic-bezier(.22, 1, .36, 1) var(--cgm-wait);
 }
 .maito-connector-grid-meter-turn[data-on="1"] .maito-connector-grid-meter-on { opacity: 1; }

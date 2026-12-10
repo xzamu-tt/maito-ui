@@ -19,18 +19,20 @@ export type StickerReactionsProps = {
   add?: number;
   /** Number that removes one reaction from someone else each time it increases. */
   remove?: number;
+  /** Reactions from other people at the start. */
+  initialCount?: number;
   className?: string;
 };
 
 const HEART = "M16 27C6 20 4 14.5 4 10.8 4 7.2 6.7 5 9.6 5c2.6 0 5 1.6 6.4 4 1.4-2.4 3.8-4 6.4-4C25.3 5 28 7.2 28 10.8 28 14.5 26 20 16 27z";
-const SEED = 12;
+export const DEFAULT_COUNT = 12;
 const LIFT_MS = 130;
 const layersOf = (count: number) => (count >= 10 ? 3 : count >= 2 ? 2 : 1);
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function StickerReactions({ size = "large", add = 0, remove = 0, className }: StickerReactionsProps) {
+export function StickerReactions({ size = "large", add = 0, remove = 0, initialCount = DEFAULT_COUNT, className }: StickerReactionsProps) {
   const uid = "sr" + useId().replace(/[^A-Za-z0-9_-]/g, "");
-  const [others, setOthers] = useState(SEED);
+  const [others, setOthers] = useState(Math.max(0, Math.round(initialCount)));
   const [mine, setMine] = useState(false);
   const [lift, setLift] = useState(false);
   const [live, setLive] = useState("");

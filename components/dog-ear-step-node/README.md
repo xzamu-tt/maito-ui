@@ -28,18 +28,17 @@ import { DogEarStepNode } from "@/components/maito/dog-ear-step-node/DogEarStepN
 |---|---|---|---|---|---|
 | `size` | Size | `StepNodeSize` | `"full"` | "full", "compact" | Full card with a kind line, or a compact card with only the title. One of: full, compact. |
 | `className` | — | `string` | — | — |  |
+| `kind` | — | `string` | — | — | The kind line shown above the title on the full card. |
+| `title` | — | `string` | — | — | The step name. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

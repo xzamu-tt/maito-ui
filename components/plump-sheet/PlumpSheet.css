@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-plump-sheet{
-  --ps-bg:var(--maito-surface,#ffffff);
-  --ps-ink:var(--maito-ink,#121016);
-  --ps-ink-2:var(--maito-ink-2,#6e6880);
-  --ps-line:var(--maito-line,rgba(18,16,22,.08));
-  --ps-haze:var(--maito-haze,#dccbf8);
-  --ps-accent:var(--maito-accent,#8f3df2);
-  --ps-indigo:var(--maito-indigo,#6b4cf6);
-  --ps-orchid:var(--maito-orchid,#b25cf0);
-  position:relative;width:100%;min-width:min(358px,100vw);max-width:640px;height:520px;overflow:hidden;pointer-events:none;
+  --ps-bg:var(--maito-bg, #ffffff);
+  --ps-ink:var(--maito-fg, #111111);
+  --ps-ink-2:var(--maito-muted, #6b6b6b);
+  --ps-line:var(--maito-border, rgba(17,17,17,.1));
+  --ps-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ps-accent:var(--maito-accent, #111111);
+  --ps-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --ps-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
+  position:relative;width:100%;min-width:min(358px,100%);max-width:640px;height:520px;overflow:hidden;pointer-events:none;
   color:var(--ps-ink);
   font-family:inherit;font-weight:500;font-size:15px;line-height:1.4;letter-spacing:-0.01em;
   font-variant-numeric:tabular-nums;
@@ -20,7 +20,7 @@
   box-sizing:border-box;display:flex;flex-direction:column;pointer-events:auto;
   border:1px solid var(--ps-line);border-bottom:0;border-radius:16px 16px 0 0;
   background:var(--ps-bg);
-  box-shadow:0 -1px 2px rgba(59,36,102,.08),0 -10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 -1px 2px color-mix(in oklch, #000 8%, transparent),0 -10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   will-change:transform;
 }
 .maito-plump-sheet-head{

@@ -4,37 +4,737 @@ Every version below stays installable at its own URL, `https://maito.dev/r/v/<ve
 
 ## 2026-12-09
 
+- activity-thread 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- activity-thread 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- activity-tunnel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- activity-tunnel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- amber-budget 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- amber-budget 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- annotated-line-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- annotated-line-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- annotated-setup-ring 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- annotated-setup-ring 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- answering-wall 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- answering-wall 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- arch-odometer 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- arch-odometer 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- archimedes-estimate 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- archimedes-estimate 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - archimedes-estimate 2.0.0 (added): Reduced to the two-polygon estimate meter in the light purple base style, with the corner-cut motion, a rolling number and an aurora fill when the range closes.
+- arrival-headlight 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- arrival-headlight 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- asterisk-permissions 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- asterisk-permissions 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- attention-ember 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- attention-ember 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- attentive-drop 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- attentive-drop 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- audiobook-player 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- audiobook-player 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- backtrack-board 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- backtrack-board 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- balance-carousel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- balance-carousel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ball-in-court 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ball-in-court 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- baseline-line 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- baseline-line 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- basket-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- basket-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- basket-replies 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- basket-replies 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- bell-bloom 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- bell-bloom 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- bend-path 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- bend-path 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- billow-headline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- billow-headline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- blink-copy-field 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- blink-copy-field 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- blob-mixer 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- blob-mixer 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- breakaway-ticket 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- breakaway-ticket 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- breathing-folder 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- breathing-folder 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- brim-shade 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- brim-shade 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- brow-verdict 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- brow-verdict 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- burst-check 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- burst-check 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- calm-bubble 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- calm-bubble 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- canopy-focus-text 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- canopy-focus-text 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- capacity-pillars 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- capacity-pillars 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- card-fan 2.2.1 (patch): Decorative edge stays inside a 320px container.
+- card-fan 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- card-fan 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- card-toss-toasts 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- card-toss-toasts 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- catalog-slip-pile 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- catalog-slip-pile 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- chalk-lasso 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- chalk-lasso 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- chalk-roll-call 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- chalk-roll-call 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- chalk-witness 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- chalk-witness 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- chip-bunch 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- chip-bunch 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- chrysalis-beacon 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- chrysalis-beacon 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- circuit-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- circuit-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- clean-record-badge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- clean-record-badge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- clearing-glass 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- clearing-glass 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- clearing-search 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- clearing-search 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- clock-dial-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- clock-dial-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- clone-trail-undo 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- clone-trail-undo 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cloud-search 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- cloud-search 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cloud-veil-stack 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- cloud-veil-stack 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- coin-flip-toggle 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- coin-flip-toggle 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- collision-converter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- collision-converter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- color-loupe 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- color-loupe 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- coloring-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- coloring-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - coloring-progress 2.0.0 (added): Reduced to one segmented progress row in the light purple base style, with a pull-back-and-land fill and an aurora finish.
+- condensation-countdown 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- condensation-countdown 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- condense-form 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- condense-form 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- confidence-halo 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- confidence-halo 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- connector-grid-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- connector-grid-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- constellation-search 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- constellation-search 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cooling-embers 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- cooling-embers 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- corner-door 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- corner-door 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cradle-dropzone 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- cradle-dropzone 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- crayon-correction 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- crayon-correction 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - crayon-correction 2.0.0 (added): Reduced to one pressable figure: the old value is struck in aurora and the corrected value springs in.
+- crayon-fill-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- crayon-fill-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - crayon-fill-loader 2.0.0 (added): Reduced to a single white sheet that fills with crayon rows as it loads, restyled to the light purple base with an aurora finish.
+- credit-tag 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- credit-tag 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- crescent-quota-moon 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- crescent-quota-moon 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- curl-scale 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- curl-scale 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- curl-upload-mane 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- curl-upload-mane 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cutout-diff 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- cutout-diff 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cutout-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- cutout-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cycle-coil 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- cycle-coil 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- darkroom-skeleton 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- darkroom-skeleton 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - darkroom-skeleton 2.0.0 (added): Reduced to one white skeleton card that develops into focus, with the op-art fields, grain, aging, corners and progress rule removed.
+- day-budget-ribbon 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- day-budget-ribbon 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- deadline-runway 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- deadline-runway 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- density-switch 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- density-switch 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- depth-field-list 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- depth-field-list 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - depth-field-list 2.0.0 (added): Reduced to the draggable depth rows in the light purple base style, with a spring landing and an aurora edge on the held row.
+- depth-skyline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- depth-skyline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- diagonal-compare 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- diagonal-compare 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- die-cut-sticker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- die-cut-sticker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dig-history 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- dig-history 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - dig-history 2.0.0 (added): Reduced to a single version list with a drag knob, restyled in the light purple base style with a spring restore.
+- discard-trail 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- discard-trail 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- discard-well 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- discard-well 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dive-line-tree 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- dive-line-tree 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dog-ear-step-node 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- dog-ear-step-node 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dog-ear-version-peel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- dog-ear-version-peel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dot-rail-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- dot-rail-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- draft-sky 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- draft-sky 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- drift-countdown 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- drift-countdown 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- drip-queue 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- drip-queue 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- droplet-tab-bar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- droplet-tab-bar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- drum-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- drum-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dye-roll-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- dye-roll-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- echo-history 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- echo-history 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- eclipse-tour 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- eclipse-tour 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- effector-lens-calendar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- effector-lens-calendar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- endpaper-balance 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- endpaper-balance 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- escape-desk 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- escape-desk 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- etymology-versions 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- etymology-versions 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- evaporating-trial 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- evaporating-trial 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - evaporating-trial 2.0.0 (added): Reduced to the evaporating word alone, restyled in the light purple base style, with a hold-to-condense spring.
+- event-horizon-bin 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- event-horizon-bin 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- exhale-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- exhale-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- fabric-roll-slider 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- fabric-roll-slider 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- facet-heatmap 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- facet-heatmap 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- facet-memory-wall 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- facet-memory-wall 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- fan-out-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- fan-out-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- fingering-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- fingering-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- flash-freeze-dropzone 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- flash-freeze-dropzone 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- flashcard-deck 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- flashcard-deck 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- floor-glow 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- floor-glow 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- focus-pull-filter 2.2.1 (patch): Decorative edge stays inside a 320px container.
+- focus-pull-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- focus-pull-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - focus-pull-filter 2.0.0 (added): Reduced to a search field over chips that pull into focus, in the light base style.
+- fold-out-action-panel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- fold-out-action-panel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- folio-prompt 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- folio-prompt 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- follow-along-text 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- follow-along-text 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- frame-break-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- frame-break-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- game-track-format-bar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- game-track-format-bar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- gang-run-grid 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- gang-run-grid 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- gaze-citations 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- gaze-citations 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- gel-window-lens 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- gel-window-lens 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ghost-add-row 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ghost-add-row 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ghost-frame-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ghost-frame-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ghost-toasts 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ghost-toasts 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- gilded-heir 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- gilded-heir 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- glass-word-field 2.2.1 (patch): Decorative edge stays inside a 320px container.
+- glass-word-field 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- glass-word-field 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - glass-word-field 2.0.0 (added): Reduced to the typed word alone on a light field, with an aurora fill for strength and a wave at full strength.
+- grain-horizon-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- grain-horizon-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- graph-paper-planner 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- graph-paper-planner 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - graph-paper-planner 2.0.0 (added): Reduced to one stretchable block on a cell grid with a spring snap, in the light purple base style.
+- graphite-date-sheet 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- graphite-date-sheet 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- groove-scrubber 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- groove-scrubber 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- gulp-pipeline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- gulp-pipeline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- halftone-breath-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- halftone-breath-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- halftone-ledger 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- halftone-ledger 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- handle-gauge-calendar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- handle-gauge-calendar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- handshake-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- handshake-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- hanging-weight-grid 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- hanging-weight-grid 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - hanging-weight-grid 2.0.0 (added): Reduced to one hanging weight on an elastic thread that works as a slider and swings to rest when released.
+- hatch-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- hatch-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- heat-gauge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- heat-gauge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- heat-ring-phone-field 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- heat-ring-phone-field 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- heat-share-pill 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- heat-share-pill 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- homeward-globe 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- homeward-globe 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- hoop-filters 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- hoop-filters 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- hotspot-pin 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- hotspot-pin 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- huddle-presence 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- huddle-presence 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- hug-carousel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- hug-carousel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- hug-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- hug-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ice-core-breadcrumb 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ice-core-breadcrumb 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- in-flight-undo 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- in-flight-undo 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - in-flight-undo 2.0.0 (added): Reduced to a single send pill whose ball flies the undo window and can be caught mid-air, restyled to the light purple base.
+- index-rearranger 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- index-rearranger 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ink-promise-empty-state 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ink-promise-empty-state 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ink-seal-confirm 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ink-seal-confirm 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ink-seep-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ink-seep-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ink-weight-calendar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ink-weight-calendar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- iso-heatmap 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- iso-heatmap 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- iso-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- iso-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- jargon-tip 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- jargon-tip 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- jelly-lens 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- jelly-lens 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- journey-ribbon 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- journey-ribbon 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- keycap-legend 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- keycap-legend 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- kickoff-checklist 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- kickoff-checklist 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- landmark-goal 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- landmark-goal 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lava-queue 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- lava-queue 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- legible-halo 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- legible-halo 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- length-whisker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- length-whisker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lens-plan-ribbon 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- lens-plan-ribbon 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lenticular-compare 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- lenticular-compare 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lettered-level-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- lettered-level-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- light-drift-inbox 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- light-drift-inbox 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - light-drift-inbox 2.0.0 (added): Reduced to a single notification stack on the light base style: new cards land on top with a spring and the top card is thrown off by drag, click or keys.
+- light-frame-lens 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- light-frame-lens 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - light-frame-lens 2.0.0 (added): Reduced to the draggable focus frame alone, restyled light with a spring release.
+- light-pillar-qr 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- light-pillar-qr 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- light-trail-signature 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- light-trail-signature 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lightbar-dialog 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- lightbar-dialog 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- liquid-metric-mosaic 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- liquid-metric-mosaic 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- listen-tile 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- listen-tile 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lit-swap-card 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- lit-swap-card 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- living-digits 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- living-digits 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- load-bearing-tide 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- load-bearing-tide 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - load-bearing-tide 2.0.0 (added): Reduced to a single vertical tide slider with a spring release, a surface that ripples with speed and a rolling value.
+- loop-track-dial 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- loop-track-dial 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- loose-plate-trial 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- loose-plate-trial 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- low-tide-sidebar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- low-tide-sidebar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lucky-pick 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- lucky-pick 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- marbled-book-stack 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- marbled-book-stack 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- margin-proof 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- margin-proof 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- mascot-stage 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- mascot-stage 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- melt-merge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- melt-merge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- mirrorball-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- mirrorball-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- misregister 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- misregister 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- mode-dock 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- mode-dock 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- moire-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- moire-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- momentum-number 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- momentum-number 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - momentum-number 2.0.0 (added): Reduced to the number alone in the shared light purple style, with digits that roll and a spring hop on each new reading.
+- money-figure 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- money-figure 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- monogram-tile 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- monogram-tile 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- mural-brush 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- mural-brush 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- nap-guard 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- nap-guard 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- napkin-map 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- napkin-map 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- neon-arch-gauge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- neon-arch-gauge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- neon-turn-sign 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- neon-turn-sign 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- nigiri-tray 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- nigiri-tray 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- odds-grid 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- odds-grid 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- omakase-branch-tree 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- omakase-branch-tree 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- onion-trail 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- onion-trail 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- open-chest-kpi 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- open-chest-kpi 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- orbit-brackets 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- orbit-brackets 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pace-slider 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- pace-slider 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pace-streaks 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- pace-streaks 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- paper-gauge-skeleton 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- paper-gauge-skeleton 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- paper-overlap-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- paper-overlap-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peach-splitter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- peach-splitter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peak-callout-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- peak-callout-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peek-over-profile 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- peek-over-profile 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peek-period-switcher 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- peek-period-switcher 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peeker-alerts 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- peeker-alerts 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peeking-drafts 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- peeking-drafts 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - peeking-drafts 2.0.0 (added): Reduced to one white card with peeking edges that you pull over to restore, in the light purple base style.
+- peel-forward-stepper 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- peel-forward-stepper 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - peel-forward-stepper 2.0.0 (added): Reduced to a single sticker stepper in the shared light purple style, with a spring-driven peel, fly and land motion.
+- peel-stack 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- peel-stack 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peel-sticker-card 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- peel-sticker-card 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pending-puddle 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- pending-puddle 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- perched-permission 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- perched-permission 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pile-counter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- pile-counter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pixel-tide-caption 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- pixel-tide-caption 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pixel-upload-queue 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- pixel-upload-queue 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pleat-history 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- pleat-history 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- plump-sheet 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- plump-sheet 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- plush-segmented-control 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- plush-segmented-control 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ponder-button 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ponder-button 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- postmark-progress 2.2.1 (patch): Decorative edge stays inside a 320px container.
+- postmark-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- postmark-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- presence-bowl 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- presence-bowl 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- presence-penumbra 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- presence-penumbra 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- press-proof-image 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- press-proof-image 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- print-stack 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- print-stack 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- prism-lens 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- prism-lens 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- projection-cursor 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- projection-cursor 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- quadrant-bloom 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- quadrant-bloom 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- quest-card 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- quest-card 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- quota-mouth 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- quota-mouth 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- rail-loop 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- rail-loop 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- range-capsule 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- range-capsule 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- redaction-veil 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- redaction-veil 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - redaction-veil 2.0.1 (patch): Reduced to a single veiled pill: the eye and copy buttons, timer bar and red card are gone, and the pill itself now reveals on press.
+- refraction-beam 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- refraction-beam 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- relay-grid-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- relay-grid-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - relay-grid-loader 2.0.0 (major): Reduced to the wired node grid alone, restyled light and purple, with a pulse that now travels both ways and rests when it arrives.
+- relay-hairlines 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- relay-hairlines 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- relay-pillars 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- relay-pillars 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- relay-river 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- relay-river 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- relevance-iris 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- relevance-iris 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- rewind-roll-toast 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- rewind-roll-toast 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ribbon-typed-headline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ribbon-typed-headline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ridgeline-stepper 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ridgeline-stepper 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - ridgeline-stepper 2.0.0 (added): Reduced to the ridge itself: a light step indicator where a marker springs along the crest to the current peak.
+- ripeness-dial 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- ripeness-dial 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- riso-crop-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- riso-crop-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- riso-ink-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- riso-ink-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- rotating-triptych-stepper 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- rotating-triptych-stepper 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- rotation-ring 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- rotation-ring 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- route-choice 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- route-choice 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- rule-callout 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- rule-callout 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- satin-wrap-button 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- satin-wrap-button 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- scissor-cutout-tour 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- scissor-cutout-tour 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- scratch-history 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- scratch-history 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- scribble-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- scribble-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - scribble-meter 2.0.0 (added): Reduced to the single rub-to-fill shape with a rolling value, in the light purple base style with a spring landing.
+- scribble-select 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- scribble-select 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- scribble-todo 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- scribble-todo 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- section-rail 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- section-rail 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- senses-search 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- senses-search 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- serve-select 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- serve-select 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- setup-checklist 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- setup-checklist 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- shadowbox-card 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- shadowbox-card 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- share-splitter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- share-splitter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- share-trail 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- share-trail 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- shore-inbox 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- shore-inbox 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- signal-pane 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- signal-pane 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - signal-pane 2.0.0 (added): Reduced to a single row of status lights with a spring that brings trouble to the front, in the light purple style.
+- signal-tab-carousel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- signal-tab-carousel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- signal-text 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- signal-text 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- silk-loom-uploader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- silk-loom-uploader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - silk-loom-uploader 2.0.0 (added): Reduced to the woven cloth of file threads in the light purple base style, with a beat-and-aurora finish.
+- silk-merge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- silk-merge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- single-stroke-hub 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- single-stroke-hub 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- slat-reveal 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- slat-reveal 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- snap-fit-kanban 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- snap-fit-kanban 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- sparkle-fan-menu 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- sparkle-fan-menu 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- sparrow-day-sheet 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- sparrow-day-sheet 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- specimen-app-frame 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- specimen-app-frame 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- spotlight-bars 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- spotlight-bars 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- spotlight-handoff 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- spotlight-handoff 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stage-circuit 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- stage-circuit 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- staged-price 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- staged-price 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stair-stack-notifications 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- stair-stack-notifications 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stale-ghost-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- stale-ghost-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stamp-streak 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- stamp-streak 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- star-rating 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- star-rating 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- star-wave-path 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- star-wave-path 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- status-face 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- status-face 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stepped-curtain-timeout 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- stepped-curtain-timeout 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - stepped-curtain-timeout 2.0.0 (added): Reduced to one countdown pill with stepped violet bands, in the light purple base style.
+- sticker-reactions 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- sticker-reactions 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- sticker-undo-sheet 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- sticker-undo-sheet 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - sticker-undo-sheet 2.0.0 (added): Reduced to a single sticker that peels off to undo and slaps back to redo, in the light purple base style.
+- stilt-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- stilt-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stride-stepper 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- stride-stepper 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- sunray-availability 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- sunray-availability 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- suspended-quota 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- suspended-quota 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- sustained-note 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- sustained-note 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- syllable-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- syllable-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- task-tray 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- task-tray 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tenure-rings 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tenure-rings 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tether-select 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tether-select 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- thermal-map 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- thermal-map 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- thermal-print 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- thermal-print 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - thermal-print 2.0.0 (added): Reduced to a single press-and-hold fingerprint pad in the light purple base style.
+- thought-hand 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- thought-hand 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- thread-connect 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- thread-connect 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tick-outline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tick-outline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tide-gauge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tide-gauge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tide-inbox 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tide-inbox 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tile-avatar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tile-avatar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tile-fold-accordion 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tile-fold-accordion 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tilted-card-wall 2.2.1 (patch): Decorative edge stays inside a 320px container.
+- tilted-card-wall 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tilted-card-wall 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- time-scrub-headline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- time-scrub-headline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tip-deck 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tip-deck 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- title-bar-field 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- title-bar-field 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tower-stepper 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tower-stepper 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - tower-stepper 2.0.0 (added): Reduced to the tower alone: a stack of tapering pill floors in the light purple base style, with a new landing motion for each built floor.
+- track-switch-visibility 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- track-switch-visibility 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tractor-beam-select 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tractor-beam-select 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- trail-number 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- trail-number 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- train-track-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- train-track-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tube-rewind 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tube-rewind 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tunnel-render 2.2.1 (patch): Decorative edge stays inside a 320px container.
+- tunnel-render 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- tunnel-render 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- unboxing-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- unboxing-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- unplugged-fragment 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- unplugged-fragment 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- unraveling-stripes-countdown 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- unraveling-stripes-countdown 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- valve-router 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- valve-router 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- variant-tile-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- variant-tile-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- vein-map 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- vein-map 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- viewfinder-select 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- viewfinder-select 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - viewfinder-select 2.0.0 (added): Reduced to the viewfinder grid alone: light purple style, the film strip, total and product art are gone, and release now fires a corner-pinch shutter.
+- vine-form 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- vine-form 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- vine-thread 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- vine-thread 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- vogue-frame-tour 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- vogue-frame-tour 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - vogue-frame-tour 2.0.0 (added): Reduced to the travelling bracket frame on a plain toolbar, in the light purple base style.
+- voice-iris 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- voice-iris 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- voice-ring-recorder 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- voice-ring-recorder 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- void-lens 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- void-lens 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- voxel-seek 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- voxel-seek 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wake-track 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- wake-track 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- warm-up-frame 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- warm-up-frame 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- warp-breadcrumb 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- warp-breadcrumb 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- warp-metric 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- warp-metric 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- watcher-creatures 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- watcher-creatures 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- watchful-login 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- watchful-login 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- water-drop-dial 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- water-drop-dial 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- water-level-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- water-level-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wedge-slider 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- wedge-slider 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- week-strip 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- week-strip 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wheatpaste-feed 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- wheatpaste-feed 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wind-up-ring 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- wind-up-ring 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wingspan-comparator 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- wingspan-comparator 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wireframe-lanes 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- wireframe-lanes 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- word-search-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- word-search-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wrench-ring 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- wrench-ring 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- zero-g-slide 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
+- zero-g-slide 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 
 ## 2026-12-08
 

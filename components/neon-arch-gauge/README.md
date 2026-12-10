@@ -1,6 +1,6 @@
 # Arch Gauge
 
-An arch-shaped percent slider for React: an aurora line climbs the arch to the value on a spring and the number rolls with it.
+An arch-shaped percent slider for React: an accent line climbs the arch to the value on a spring and the number rolls with it.
 
 [Live demo](https://maito.dev/components/neon-arch-gauge) · Drag interaction
 
@@ -32,13 +32,11 @@ import { NeonArchGauge } from "@/components/maito/neon-arch-gauge/NeonArchGauge"
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

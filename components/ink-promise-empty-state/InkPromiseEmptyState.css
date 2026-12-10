@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-ink-promise-empty-state-root{
-  --ipes-bg:var(--maito-surface,#ffffff);
-  --ipes-ink:var(--maito-ink,#121016);
-  --ipes-ink-2:var(--maito-ink-2,#6e6880);
-  --ipes-line:var(--maito-line,rgba(18,16,22,.08));
-  --ipes-haze:var(--maito-haze,#dccbf8);
-  --ipes-accent:var(--maito-accent,#8f3df2);
-  --ipes-indigo:var(--maito-indigo,#6b4cf6);
-  --ipes-orchid:var(--maito-orchid,#b25cf0);
+  --ipes-bg:var(--maito-bg, #ffffff);
+  --ipes-ink:var(--maito-fg, #111111);
+  --ipes-ink-2:var(--maito-muted, #6b6b6b);
+  --ipes-line:var(--maito-border, rgba(17,17,17,.1));
+  --ipes-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ipes-accent:var(--maito-accent, #111111);
+  --ipes-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --ipes-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ipes-aurora:linear-gradient(120deg,var(--ipes-bg),var(--ipes-haze) 28%,var(--ipes-orchid) 62%,var(--ipes-indigo));
   --ipes-spring:cubic-bezier(.34,1.56,.64,1);
   --ipes-soft:cubic-bezier(.22,1,.36,1);
@@ -42,11 +42,11 @@
 .maito-ink-promise-empty-state-dash{border:1.5px dashed var(--ipes-haze);background:var(--ipes-bg);transition:opacity .3s var(--ipes-soft)}
 .maito-ink-promise-empty-state-solid{
   border:1px solid var(--ipes-line);background:var(--ipes-bg);opacity:0;
-  box-shadow:0 1px 2px rgba(59,36,102,.08);transition:opacity .3s var(--ipes-soft);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);transition:opacity .3s var(--ipes-soft);
 }
 .maito-ink-promise-empty-state-solid::before{
   content:"";position:absolute;inset:0;border-radius:inherit;
-  box-shadow:0 10px 28px -10px rgba(59,36,102,.22);transition:opacity .14s var(--ipes-soft);
+  box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);transition:opacity .14s var(--ipes-soft);
 }
 .maito-ink-promise-empty-state-slot:active .maito-ink-promise-empty-state-solid::before{opacity:.35}
 .maito-ink-promise-empty-state-glow{inset:-1px;background:var(--ipes-aurora);filter:blur(7px);opacity:0;transition:opacity .3s var(--ipes-soft)}

@@ -10,20 +10,26 @@ import "../../tokens.css";
 export interface JellyLensProps {
   /** Magnification inside the lens. */
   zoom?: number;
+  /** The amount under the lens. */
+  value?: string;
+  /** What the lens reveals over the amount. */
+  altValue?: string;
   className?: string;
 }
 
 const P = "maito-jelly-lens";
 const R = 48; // lens radius, px
 const REST = 0.82; // lens scale when nobody holds it
-const BASE = "$1,280.00";
-const ALT = "€1,176.40";
+export const DEFAULT_VALUE = "$1,280.00";
+export const DEFAULT_ALT_VALUE = "€1,176.40";
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 /** Past a limit the lens follows the pointer at a third of the distance. */
 const band = (v: number, a: number, b: number) => (v < a ? a - (a - v) * 0.35 : v > b ? b + (v - b) * 0.35 : v);
 
-export function JellyLens({ zoom = 1.15, className }: JellyLensProps) {
+export function JellyLens({ zoom = 1.15, value: BASE = DEFAULT_VALUE, altValue: ALT = DEFAULT_ALT_VALUE, className }: JellyLensProps) {
+  const altRef = useRef(ALT);
+  altRef.current = ALT;
   const rootRef = useRef<HTMLDivElement>(null);
   const lensRef = useRef<HTMLDivElement>(null);
   const jellyRef = useRef<HTMLDivElement>(null);
@@ -66,7 +72,7 @@ export function JellyLens({ zoom = 1.15, className }: JellyLensProps) {
       if (!v || !live) return;
       const rb = root.getBoundingClientRect(), vb = v.getBoundingClientRect();
       const over = m.x > vb.left - rb.left && m.x < vb.right - rb.left && m.y > vb.top - rb.top - R / 2 && m.y < vb.bottom - rb.top + R / 2;
-      const say = over ? ALT : "";
+      const say = over ? altRef.current : "";
       if (say !== m.said) { m.said = say; live.textContent = say; }
     };
 

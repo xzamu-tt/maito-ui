@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-task-tray-root {
-  --tt-bg: var(--maito-surface, #ffffff);
-  --tt-ink: var(--maito-ink, #121016);
-  --tt-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --tt-haze: var(--maito-haze, #dccbf8);
-  --tt-accent: var(--maito-accent, #8f3df2);
-  --tt-indigo: var(--maito-indigo, #6b4cf6);
-  --tt-orchid: var(--maito-orchid, #b25cf0);
+  --tt-bg: var(--maito-bg, #ffffff);
+  --tt-ink: var(--maito-fg, #111111);
+  --tt-line: var(--maito-border, rgba(17,17,17,.1));
+  --tt-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --tt-accent: var(--maito-accent, #111111);
+  --tt-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --tt-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --tt-size: 44px;
   position: relative;
   display: flex;
@@ -37,7 +37,7 @@
   border: 1px solid var(--tt-line);
   border-radius: 999px;
   background: var(--tt-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 
 .maito-task-tray-ring {

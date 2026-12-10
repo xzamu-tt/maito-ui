@@ -1,6 +1,6 @@
 # Margin Proof
 
-A margin number for React that proves itself: press it and the formula behind it arrives term by term under an aurora rule.
+A margin number for React that proves itself: press it and the formula behind it arrives term by term under an accent rule.
 
 [Live demo](https://maito.dev/components/margin-proof) · Press interaction
 
@@ -32,17 +32,16 @@ import { MarginProof } from "@/components/maito/margin-proof/MarginProof";
 | `open` | Proof | `boolean` | `false` | true / false | Show the formula under the number. True or false. |
 | `label` | Label | `string` | `"Margin"` | up to 18 characters | Label above the number. Up to 18 characters. |
 | `className` | — | `string` | — | — |  |
+| `terms` | — | `MarginProofTerms` | — | — | Names of the three terms in the formula. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

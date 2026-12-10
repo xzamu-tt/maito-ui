@@ -16,18 +16,21 @@ export type SnapFitKanbanDensity = "comfort" | "compact";
 export interface SnapFitKanbanProps {
   /** Card height: roomy cards with the owner, or slim title-only cards. */
   density?: SnapFitKanbanDensity;
+  /** Cards in their starting order. */
+  cards?: KanbanCard[];
   /** Action counter: each increase puts the cards back in their starting order. */
   reset?: number;
   className?: string;
 }
 
-const CARDS: Record<string, { title: string; who: string }> = {
-  a: { title: "Review contract", who: "Ana" },
-  b: { title: "Draft roadmap", who: "Leo" },
-  c: { title: "Fix login timeout", who: "Mia" },
-  d: { title: "Write release notes", who: "Sam" },
-};
-const INITIAL = ["a", "b", "c", "d"];
+export type KanbanCard = { id: string; title: string; who: string };
+
+export const DEFAULT_CARDS: KanbanCard[] = [
+  { id: "a", title: "Review contract", who: "Ana" },
+  { id: "b", title: "Draft roadmap", who: "Leo" },
+  { id: "c", title: "Fix login timeout", who: "Mia" },
+  { id: "d", title: "Write release notes", who: "Sam" },
+];
 
 const STIFF = 420, DAMP = 32, VMAX = 2400, RUBBER = 56, KEY_SHIFT = 10;
 const pitchOf = (d: SnapFitKanbanDensity) => (d === "compact" ? 54 : 76);
@@ -42,7 +45,9 @@ interface Body { x: number; y: number; vx: number; vy: number; tx: number; ty: n
 interface Drag { id: string; from: number; to: number; key: boolean }
 interface Press { id: string; pid: number; sx: number; sy: number; bx: number; by: number; lt: number }
 
-export function SnapFitKanban({ density = "comfort", reset = 0, className }: SnapFitKanbanProps) {
+export function SnapFitKanban({ density = "comfort", reset = 0, cards = DEFAULT_CARDS, className }: SnapFitKanbanProps) {
+  const CARDS: Record<string, KanbanCard> = Object.fromEntries(cards.map((card) => [card.id, card]));
+  const INITIAL = cards.map((card) => card.id);
   const [order, setOrder] = useState(INITIAL);
   const P = pitchOf(density), H = heightOf(density);
   const listRef = useRef<HTMLOListElement>(null);

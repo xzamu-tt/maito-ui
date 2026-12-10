@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-track-switch-visibility {
-  --tsv-bg: var(--maito-surface, #ffffff);
-  --tsv-ink: var(--maito-ink, #121016);
-  --tsv-ink-2: var(--maito-ink-2, #6e6880);
-  --tsv-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --tsv-haze: var(--maito-haze, #dccbf8);
-  --tsv-accent: var(--maito-accent, #8f3df2);
-  --tsv-indigo: var(--maito-indigo, #6b4cf6);
-  --tsv-orchid: var(--maito-orchid, #b25cf0);
+  --tsv-bg: var(--maito-bg, #ffffff);
+  --tsv-ink: var(--maito-fg, #111111);
+  --tsv-ink-2: var(--maito-muted, #6b6b6b);
+  --tsv-line: var(--maito-border, rgba(17,17,17,.1));
+  --tsv-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --tsv-accent: var(--maito-accent, #111111);
+  --tsv-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --tsv-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --tsv-d: 0ms;
   position: relative;
   box-sizing: border-box;
@@ -18,7 +18,7 @@
   border: 1px solid var(--tsv-line);
   border-radius: 16px;
   background: var(--tsv-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   color: var(--tsv-ink);
   font: inherit;
   font-weight: 500;
@@ -153,7 +153,7 @@
   position: absolute;
   inset: -2px;
   border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22), 0 4px 10px -2px rgba(59, 36, 102, 0.28);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent), 0 4px 10px -2px color-mix(in oklch, #000 28%, transparent);
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -162,7 +162,7 @@
   position: absolute;
   inset: -2px;
   border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.3);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 30%, transparent);
   opacity: 0;
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }

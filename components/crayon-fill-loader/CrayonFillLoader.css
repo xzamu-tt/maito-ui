@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-crayon-fill-loader {
-  --cfl-bg: var(--maito-surface, #ffffff);
-  --cfl-ink: var(--maito-ink, #121016);
-  --cfl-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --cfl-haze: var(--maito-haze, #dccbf8);
-  --cfl-accent: var(--maito-accent, #8f3df2);
-  --cfl-indigo: var(--maito-indigo, #6b4cf6);
-  --cfl-orchid: var(--maito-orchid, #b25cf0);
+  --cfl-bg: var(--maito-bg, #ffffff);
+  --cfl-ink: var(--maito-fg, #111111);
+  --cfl-line: var(--maito-border, rgba(17,17,17,.1));
+  --cfl-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --cfl-accent: var(--maito-accent, #111111);
+  --cfl-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --cfl-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --cfl-spring: cubic-bezier(.34, 1.56, .64, 1);
   --cfl-feedback: cubic-bezier(.22, 1, .36, 1);
 
@@ -35,7 +35,7 @@
   border-radius: 16px;
   background: var(--cfl-bg);
   border: 1px solid var(--cfl-line);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   outline: none;
   cursor: pointer;
   touch-action: manipulation;
@@ -106,7 +106,7 @@
   border-radius: 999px;
   background: var(--cfl-bg);
   border: 1px solid var(--cfl-line);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 6px 14px -6px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 6px 14px -6px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-crayon-fill-loader[data-state="done"] .maito-crayon-fill-loader-value {
   animation: maito-crayon-fill-loader-pop 480ms var(--cfl-spring) 180ms both;

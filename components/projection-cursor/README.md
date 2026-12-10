@@ -30,17 +30,17 @@ import { ProjectionCursor } from "@/components/maito/projection-cursor/Projectio
 | `name` | Name | `string` | `"Agent"` | up to 16 characters | Name on the plate. Up to 16 characters. |
 | `paused` | Paused | `boolean` | `false` | true / false | Stop the agent and lock the ring. True or false. |
 | `className` | — | `string` | — | — |  |
+| `doneLabel` | — | `string` | `"Sent"` | — | Label the button shows once pressed. |
+| `label` | — | `string` | `"Send"` | — | Label on the target button. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

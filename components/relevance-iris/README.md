@@ -1,6 +1,6 @@
 # Relevance Iris
 
-A command search for React where results orbit a pupil by relevance, and a clear best match falls in and lights an aurora ring.
+A command search for React where results orbit a pupil by relevance, and a clear best match falls in and lights an accent ring.
 
 [Live demo](https://maito.dev/components/relevance-iris) · Press interaction
 
@@ -38,14 +38,11 @@ import { RelevanceIris } from "@/components/maito/relevance-iris/RelevanceIris";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

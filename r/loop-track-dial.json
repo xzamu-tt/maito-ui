@@ -19,7 +19,7 @@
       "path": "components/loop-track-dial/LoopTrackDial.css",
       "type": "registry:file",
       "target": "@components/maito/loop-track-dial/LoopTrackDial.css",
-      "content": ".maito-loop-track-dial{\n  --ltd-bg:var(--maito-surface,#ffffff);\n  --ltd-ink:var(--maito-ink,#121016);\n  --ltd-ink-2:var(--maito-ink-2,#6e6880);\n  --ltd-line:var(--maito-line,rgba(18,16,22,.08));\n  --ltd-haze:var(--maito-haze,#dccbf8);\n  --ltd-accent:var(--maito-accent,#8f3df2);\n  --ltd-indigo:var(--maito-indigo,#6b4cf6);\n  --ltd-orchid:var(--maito-orchid,#b25cf0);\n  box-sizing:border-box;\n  position:relative;\n  width:100%;max-width:240px;\n  color:var(--ltd-ink);\n  font-family:inherit;\n  -webkit-font-smoothing:antialiased;\n}\n\n.maito-loop-track-dial-stage{\n  position:relative;\n  border-radius:16px;outline:none;\n  -webkit-tap-highlight-color:transparent;\n}\n.maito-loop-track-dial-stage:focus-visible{outline:2px solid var(--ltd-accent);outline-offset:4px}\n.maito-loop-track-dial-svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}\n\n.maito-loop-track-dial-track,.maito-loop-track-dial-fill{fill:none;stroke-width:10;stroke-linecap:round;cursor:pointer}\n.maito-loop-track-dial-track{stroke:var(--ltd-line)}\n.maito-loop-track-dial-stop-a{stop-color:var(--ltd-haze)}\n.maito-loop-track-dial-stop-b{stop-color:var(--ltd-orchid)}\n.maito-loop-track-dial-stop-c{stop-color:var(--ltd-indigo)}\n\n.maito-loop-track-dial-thumb{\n  cursor:grab;\n  transform-box:fill-box;transform-origin:center;\n  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 6px 10px rgba(59,36,102,.22));\n  transition:transform 420ms cubic-bezier(.34,1.56,.64,1),filter 420ms cubic-bezier(.22,1,.36,1);\n}\n.maito-loop-track-dial-knob{fill:var(--ltd-bg);stroke:var(--ltd-line);stroke-width:1}\n.maito-loop-track-dial-dot{\n  fill:var(--ltd-accent);\n  transform-box:fill-box;transform-origin:center;\n  transition:transform 420ms cubic-bezier(.34,1.56,.64,1);\n}\n@media (hover:hover){\n  .maito-loop-track-dial-thumb:hover{transform:scale(1.06)}\n}\n.maito-loop-track-dial-stage[data-held=\"true\"] .maito-loop-track-dial-thumb{\n  cursor:grabbing;\n  transform:scale(.92);\n  filter:drop-shadow(0 1px 1px rgba(59,36,102,.1)) drop-shadow(0 2px 4px rgba(59,36,102,.2));\n  transition-duration:140ms;transition-timing-function:cubic-bezier(.22,1,.36,1);\n}\n.maito-loop-track-dial-stage[data-held=\"true\"] .maito-loop-track-dial-dot{\n  transform:scale(1.5);\n  transition-duration:140ms;transition-timing-function:cubic-bezier(.22,1,.36,1);\n}\n\n.maito-loop-track-dial-read{\n  position:absolute;inset:0;\n  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;\n  pointer-events:none;\n}\n.maito-loop-track-dial-num{display:flex;align-items:baseline;gap:3px;font-size:44px;font-weight:600;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}\n.maito-loop-track-dial-unit{font-size:16px;font-weight:500;color:var(--ltd-ink-2)}\n.maito-loop-track-dial-label{font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--ltd-ink-2)}\n\n.maito-loop-track-dial-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n\n@media (prefers-reduced-motion: reduce){\n  .maito-loop-track-dial-thumb,.maito-loop-track-dial-dot{transition:none}\n}\n"
+      "content": ".maito-loop-track-dial{\n  --ltd-bg:var(--maito-bg, #ffffff);\n  --ltd-ink:var(--maito-fg, #111111);\n  --ltd-ink-2:var(--maito-muted, #6b6b6b);\n  --ltd-line:var(--maito-border, rgba(17,17,17,.1));\n  --ltd-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --ltd-accent:var(--maito-accent, #111111);\n  --ltd-indigo:var(--maito-accent-2, var(--maito-accent, #111111));\n  --ltd-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  box-sizing:border-box;\n  position:relative;\n  width:100%;max-width:240px;\n  color:var(--ltd-ink);\n  font-family:inherit;\n  -webkit-font-smoothing:antialiased;\n}\n\n.maito-loop-track-dial-stage{\n  position:relative;\n  border-radius:16px;outline:none;\n  -webkit-tap-highlight-color:transparent;\n}\n.maito-loop-track-dial-stage:focus-visible{outline:2px solid var(--ltd-accent);outline-offset:4px}\n.maito-loop-track-dial-svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}\n\n.maito-loop-track-dial-track,.maito-loop-track-dial-fill{fill:none;stroke-width:10;stroke-linecap:round;cursor:pointer}\n.maito-loop-track-dial-track{stroke:var(--ltd-line)}\n.maito-loop-track-dial-stop-a{stop-color:var(--ltd-haze)}\n.maito-loop-track-dial-stop-b{stop-color:var(--ltd-orchid)}\n.maito-loop-track-dial-stop-c{stop-color:var(--ltd-indigo)}\n\n.maito-loop-track-dial-thumb{\n  cursor:grab;\n  transform-box:fill-box;transform-origin:center;\n  filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 6px 10px color-mix(in oklch, #000 22%, transparent));\n  transition:transform 420ms cubic-bezier(.34,1.56,.64,1),filter 420ms cubic-bezier(.22,1,.36,1);\n}\n.maito-loop-track-dial-knob{fill:var(--ltd-bg);stroke:var(--ltd-line);stroke-width:1}\n.maito-loop-track-dial-dot{\n  fill:var(--ltd-accent);\n  transform-box:fill-box;transform-origin:center;\n  transition:transform 420ms cubic-bezier(.34,1.56,.64,1);\n}\n@media (hover:hover){\n  .maito-loop-track-dial-thumb:hover{transform:scale(1.06)}\n}\n.maito-loop-track-dial-stage[data-held=\"true\"] .maito-loop-track-dial-thumb{\n  cursor:grabbing;\n  transform:scale(.92);\n  filter:drop-shadow(0 1px 1px color-mix(in oklch, #000 10%, transparent)) drop-shadow(0 2px 4px color-mix(in oklch, #000 20%, transparent));\n  transition-duration:140ms;transition-timing-function:cubic-bezier(.22,1,.36,1);\n}\n.maito-loop-track-dial-stage[data-held=\"true\"] .maito-loop-track-dial-dot{\n  transform:scale(1.5);\n  transition-duration:140ms;transition-timing-function:cubic-bezier(.22,1,.36,1);\n}\n\n.maito-loop-track-dial-read{\n  position:absolute;inset:0;\n  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;\n  pointer-events:none;\n}\n.maito-loop-track-dial-num{display:flex;align-items:baseline;gap:3px;font-size:44px;font-weight:600;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}\n.maito-loop-track-dial-unit{font-size:16px;font-weight:500;color:var(--ltd-ink-2)}\n.maito-loop-track-dial-label{font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--ltd-ink-2)}\n\n.maito-loop-track-dial-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n\n@media (prefers-reduced-motion: reduce){\n  .maito-loop-track-dial-thumb,.maito-loop-track-dial-dot{transition:none}\n}\n"
     }
   ],
   "categories": [
@@ -34,12 +34,12 @@
   "docs": "Live: https://maito.dev/components/loop-track-dial\n\n```tsx\nimport { LoopTrackDial } from \"@/components/maito/loop-track-dial/LoopTrackDial\";\n\n<LoopTrackDial />\n```\n\nProps:\n\n- `step` (`number`): Size of one step of the value. From 1 to 10.\n- `defaultValue` (`number`):\n- `label` (`string`):\n- `max` (`number`):\n- `min` (`number`):\n- `onChange` (`(value: number) => void`):\n- `unit` (`string`):\n- `value` (`number`):\n",
   "meta": {
     "url": "https://maito.dev/components/loop-track-dial",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/loop-track-dial.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/loop-track-dial.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "drag",
-    "changes": "Reduced to a single arc slider in the light purple base style, with a spring-driven thumb.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "LoopTrackDial",
       "files": [
@@ -58,13 +58,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-handle-gauge-calendar-root {
-  --hgc-bg: var(--maito-surface, #ffffff);
-  --hgc-ink: var(--maito-ink, #121016);
-  --hgc-ink-2: var(--maito-ink-2, #6e6880);
-  --hgc-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --hgc-haze: var(--maito-haze, #dccbf8);
-  --hgc-accent: var(--maito-accent, #8f3df2);
-  --hgc-indigo: var(--maito-indigo, #6b4cf6);
-  --hgc-orchid: var(--maito-orchid, #b25cf0);
+  --hgc-bg: var(--maito-bg, #ffffff);
+  --hgc-ink: var(--maito-fg, #111111);
+  --hgc-ink-2: var(--maito-muted, #6b6b6b);
+  --hgc-line: var(--maito-border, rgba(17,17,17,.1));
+  --hgc-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --hgc-accent: var(--maito-accent, #111111);
+  --hgc-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --hgc-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --hgc-cw: 14px;
   --hgc-ch: 10px;
   --hgc-open: 6px;
@@ -83,7 +83,7 @@
   height: var(--hgc-ch);
   border-radius: 999px;
   background: var(--hgc-bg);
-  box-shadow: inset 0 0 0 1px var(--hgc-line), 0 1px 2px rgba(59, 36, 102, 0.08);
+  box-shadow: inset 0 0 0 1px var(--hgc-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transform: translateY(calc(var(--hgc-pull) * var(--hgc-open)));
   transition: transform 460ms var(--hgc-spring);
 }
@@ -94,7 +94,7 @@
   inset: 0;
   border-radius: inherit;
   background: linear-gradient(150deg, var(--hgc-bg), var(--hgc-haze) 28%, var(--hgc-orchid) 62%, var(--hgc-indigo));
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   opacity: 0;
   transition: opacity 180ms var(--hgc-snap);
 }

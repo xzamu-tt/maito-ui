@@ -1,6 +1,6 @@
 # Sticker Reactions
 
-A reaction pill for React with a heart sticker that peels up on press, slaps down tilted in an aurora fill and rolls its count.
+A reaction pill for React with a heart sticker that peels up on press, slaps down tilted in an accent fill and rolls its count.
 
 [Live demo](https://maito.dev/components/sticker-reactions) · Press interaction
 
@@ -30,16 +30,15 @@ import { StickerReactions } from "@/components/maito/sticker-reactions/StickerRe
 | `add` | Add reaction | `number` | `0` | counter, +1 per press | Adds one reaction from someone else. A counter. Each increase runs the action once. |
 | `remove` | Remove reaction | `number` | `0` | counter, +1 per press | Removes one reaction from someone else. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `initialCount` | — | `number` | — | — | Reactions from other people at the start. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

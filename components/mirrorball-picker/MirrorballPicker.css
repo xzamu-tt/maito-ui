@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-mirrorball-picker {
-  --mbp-bg: var(--maito-surface, #ffffff);
-  --mbp-ink: var(--maito-ink, #121016);
-  --mbp-ink-2: var(--maito-ink-2, #6e6880);
-  --mbp-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --mbp-haze: var(--maito-haze, #dccbf8);
-  --mbp-accent: var(--maito-accent, #8f3df2);
-  --mbp-indigo: var(--maito-indigo, #6b4cf6);
-  --mbp-orchid: var(--maito-orchid, #b25cf0);
+  --mbp-bg: var(--maito-bg, #ffffff);
+  --mbp-ink: var(--maito-fg, #111111);
+  --mbp-ink-2: var(--maito-muted, #6b6b6b);
+  --mbp-line: var(--maito-border, rgba(17,17,17,.1));
+  --mbp-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --mbp-accent: var(--maito-accent, #111111);
+  --mbp-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --mbp-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --mbp-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --mbp-quick: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -50,7 +50,7 @@
   border: 1px solid var(--mbp-line);
   border-radius: 999px;
   background: var(--mbp-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   font-size: 14px;
   line-height: 20px;
 }
@@ -79,7 +79,7 @@
   position: absolute;
   inset: -3px;
   border-radius: 999px;
-  background: linear-gradient(115deg, #ffffff 0%, var(--mbp-haze) 28%, var(--mbp-orchid) 66%, var(--mbp-indigo) 100%);
+  background: linear-gradient(115deg, var(--maito-bg, #ffffff) 0%, var(--mbp-haze) 28%, var(--mbp-orchid) 66%, var(--mbp-indigo) 100%);
   opacity: 0;
   pointer-events: none;
 }
@@ -195,7 +195,7 @@
   border: 1px solid var(--mbp-line);
   border-radius: 999px;
   background: var(--mbp-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 420ms var(--mbp-spring);
 }
 
@@ -206,7 +206,7 @@
 .maito-mirrorball-picker-pull.maito-mirrorball-picker-is-held .maito-mirrorball-picker-knob,
 .maito-mirrorball-picker-pull:active .maito-mirrorball-picker-knob {
   transform: scale(0.97);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.12), 0 4px 10px -6px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 12%, transparent), 0 4px 10px -6px color-mix(in oklch, #000 22%, transparent);
   transition: transform 140ms var(--mbp-quick);
 }
 

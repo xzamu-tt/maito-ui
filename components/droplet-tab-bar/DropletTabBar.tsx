@@ -33,7 +33,7 @@ const Icon = ({ d }: { d: string }) => (
   </svg>
 );
 
-const DEFAULT_TABS: DropletTab[] = [
+export const DEFAULT_TABS: DropletTab[] = [
   { id: "home", label: "Home", icon: <Icon d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" /> },
   { id: "search", label: "Search", icon: <Icon d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.9-3.9" /> },
   { id: "saved", label: "Saved", icon: <Icon d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" /> },

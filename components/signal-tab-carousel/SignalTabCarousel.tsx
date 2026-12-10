@@ -28,7 +28,7 @@ export type SignalTabCarouselProps = {
   className?: string;
 };
 
-const DEFAULT_ITEMS: SignalTabItem[] = [
+export const DEFAULT_ITEMS: SignalTabItem[] = [
   { id: "r1", title: "Canopy Loft" },
   { id: "r2", title: "Fern Cabin", signal: { label: "3 left" } },
   { id: "r3", title: "Creek Room" },

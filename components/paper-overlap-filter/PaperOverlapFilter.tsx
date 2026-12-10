@@ -17,10 +17,12 @@ export type PaperOverlapFilterProps = {
   /** Show the count on each overlap. */
   showCounts?: boolean;
   ariaLabel?: string;
+  /** Names of the three filters, in order. */
+  names?: string[];
   className?: string;
 };
 
-const NAMES = ["VIP", "Recent", "Nearby"];
+export const DEFAULT_NAMES = ["VIP", "Recent", "Nearby"];
 const PAIRS: [number, number][] = [[0, 1], [0, 2], [1, 2]];
 const RADII = [52, 64, 76];
 const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
@@ -59,7 +61,7 @@ const band = (v: number, b: number) => {
 
 type Engine = { sync: (n: number, lv: number, show: boolean, counts: Counts) => void; destroy: () => void };
 
-function mount(root: HTMLDivElement): Engine {
+function mount(root: HTMLDivElement, names: { current: string[] }): Engine {
   const all = <T extends Element>(s: string) => Array.from(root.querySelectorAll<T>(`.${P}-${s}`));
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const d = [0, 1, 2].map(() => ({ x: 0, y: 0, vx: 0, vy: 0, tx: null as number | null, ty: 0, c: 26 }));
@@ -100,7 +102,7 @@ function mount(root: HTMLDivElement): Engine {
         met[k] = on;
         roll(pills[k]?.firstElementChild, on ? counts.pair[k] : 0);
         if (on) {
-          say(`${NAMES[a]} and ${NAMES[b]}: ${fmt(counts.pair[k])} match`);
+          say(`${names.current[a]} and ${names.current[b]}: ${fmt(counts.pair[k])} match`);
           const other = drag === a ? b : drag === b ? a : -1;
           const face = other >= 0 ? (discs[other]?.firstElementChild as HTMLElement | null) : null;
           if (face && !reduce()) {
@@ -302,8 +304,11 @@ export function PaperOverlapFilter({
   level = 2,
   showCounts = true,
   ariaLabel = "Overlap filter",
+  names: NAMES = DEFAULT_NAMES,
   className = "",
 }: PaperOverlapFilterProps) {
+  const namesRef = useRef(NAMES);
+  namesRef.current = NAMES;
   const n = filters === "2" ? 2 : 3;
   const lv = Math.min(2, Math.max(0, Math.round(Number(level) || 2) - 1));
   const counts = useMemo(() => tally(lv), [lv]);
@@ -323,7 +328,7 @@ export function PaperOverlapFilter({
   });
 
   useEffect(() => {
-    const e = (engine.current = mount(root.current!));
+    const e = (engine.current = mount(root.current!, namesRef));
     return () => { e.destroy(); engine.current = null; };
   }, []);
   useEffect(() => {

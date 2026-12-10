@@ -18,11 +18,17 @@ export type MisregisterProps = {
   base?: MisregisterBase;
   /** Start with the two passes pulled apart. */
   separated?: boolean;
+  /** Label above the number. */
+  label?: string;
+  /** The current value. */
+  value?: number;
+  /** The earlier value for each base. */
+  earlier?: Record<MisregisterBase, number>;
   className?: string;
 };
 
-const NOW = 1410;
-const BEFORE: Record<MisregisterBase, number> = { month: 1240, year: 1120 };
+export const DEFAULT_VALUE = 1410;
+export const DEFAULT_EARLIER: Record<MisregisterBase, number> = { month: 1240, year: 1120 };
 
 const fmt = (v: number) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -34,7 +40,14 @@ const beforeStyle = (x: number) => ({ transform: `translate3d(${(-x * SEP).toFix
 const nowStyle = (x: number) => ({ transform: `translate3d(${(Math.max(0, -x) * SEP).toFixed(2)}px,0,0)` });
 const barStyle = (x: number) => ({ transform: `scaleX(${Math.max(0, x).toFixed(4)})`, opacity: clamp(x * 3, 0, 1).toFixed(3) });
 
-export function Misregister({ base = "month", separated = false, className }: MisregisterProps) {
+export function Misregister({
+  base = "month",
+  separated = false,
+  label = "Attendees",
+  value: NOW = DEFAULT_VALUE,
+  earlier: BEFORE = DEFAULT_EARLIER,
+  className,
+}: MisregisterProps) {
   const init = useRef(separated ? 1 : 0).current;
   const [open, setOpen] = useState(separated);
   const [dragging, setDragging] = useState(false);
@@ -162,7 +175,7 @@ export function Misregister({ base = "month", separated = false, className }: Mi
         onPointerCancel={onUp}
         onKeyDown={onKey}
       >
-        <span className={`${p}-label`}>Attendees</span>
+        <span className={`${p}-label`}>{label}</span>
         <span className={`${p}-value`} aria-hidden="true">
           <span ref={barEl} className={`${p}-bar`} style={barStyle(init)} />
           <span ref={beforeEl} className={`${p}-before`} style={beforeStyle(init)}>{fmt(shown)}</span>

@@ -1,6 +1,6 @@
 # Keycap Legend
 
-A keyboard shortcut shown as white keycaps for React: the caps sink when you hold the real keys and an aurora glides through them when the shortcut fires.
+A keyboard shortcut shown as white keycaps for React: the caps sink when you hold the real keys and the accent glides through them when the shortcut fires.
 
 [Live demo](https://maito.dev/components/keycap-legend) · Press interaction
 
@@ -36,13 +36,10 @@ import { KeycapLegend } from "@/components/maito/keycap-legend/KeycapLegend";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

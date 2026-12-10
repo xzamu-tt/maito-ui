@@ -2,16 +2,16 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-cutout-diff {
-  --cd-bg: var(--maito-surface, #ffffff);
-  --cd-mist: var(--maito-mist, #fbfaff);
-  --cd-ink: var(--maito-ink, #121016);
-  --cd-ink-2: var(--maito-ink-2, #6e6880);
-  --cd-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --cd-haze: var(--maito-haze, #dccbf8);
-  --cd-accent: var(--maito-accent, #8f3df2);
-  --cd-indigo: var(--maito-indigo, #6b4cf6);
-  --cd-orchid: var(--maito-orchid, #b25cf0);
-  --cd-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  --cd-bg: var(--maito-bg, #ffffff);
+  --cd-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --cd-ink: var(--maito-fg, #111111);
+  --cd-ink-2: var(--maito-muted, #6b6b6b);
+  --cd-line: var(--maito-border, rgba(17,17,17,.1));
+  --cd-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --cd-accent: var(--maito-accent, #111111);
+  --cd-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --cd-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
+  --cd-shadow: 0 1px 2px color-mix(in oklch, var(--maito-fg, #111111) 8%, transparent), 0 10px 28px -10px color-mix(in oklch, var(--maito-fg, #111111) 22%, transparent);
   --cd-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --cd-snap: cubic-bezier(0.22, 1, 0.36, 1);
   box-sizing: border-box;
@@ -77,7 +77,7 @@
 
 .maito-cutout-diff-slip::before {
   inset: -2px;
-  background: linear-gradient(115deg, #ffffff, var(--cd-haze) 30%, var(--cd-orchid) 68%, var(--cd-indigo));
+  background: linear-gradient(115deg, var(--maito-bg, #ffffff), var(--cd-haze) 30%, var(--cd-orchid) 68%, var(--cd-indigo));
   opacity: 0;
   transition: opacity 200ms var(--cd-snap);
 }
@@ -173,7 +173,7 @@
 
 .maito-cutout-diff-btn:active {
   transform: scale(0.97);
-  box-shadow: 0 0 0 1px var(--cd-line), 0 1px 2px rgba(59, 36, 102, 0.12);
+  box-shadow: 0 0 0 1px var(--cd-line), 0 1px 2px color-mix(in oklch, #000 12%, transparent);
   transition: transform 140ms var(--cd-snap);
 }
 

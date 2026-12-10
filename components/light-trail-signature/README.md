@@ -1,6 +1,6 @@
 # Light Trail Signature
 
-A signature pad for React where each stroke arrives as a purple trail of light that settles into ink, and undo flies the last stroke into its button.
+A signature pad for React where each stroke arrives as an accent trail of light that settles into ink, and undo flies the last stroke into its button.
 
 [Live demo](https://maito.dev/components/light-trail-signature) · Drag interaction
 
@@ -35,13 +35,11 @@ import { LightTrailSignature } from "@/components/maito/light-trail-signature/Li
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

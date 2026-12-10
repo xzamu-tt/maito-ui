@@ -1,6 +1,6 @@
 # Liquid Metric Mosaic
 
-A React KPI grid where four white tiles are windows onto one aurora pool that springs behind the metric you pick.
+A React KPI grid where four white tiles are windows onto one accent pool that springs behind the metric you pick.
 
 [Live demo](https://maito.dev/components/liquid-metric-mosaic) · Press interaction
 
@@ -34,13 +34,11 @@ import { LiquidMetricMosaic } from "@/components/maito/liquid-metric-mosaic/Liqu
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

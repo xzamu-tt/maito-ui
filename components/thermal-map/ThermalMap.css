@@ -2,17 +2,17 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-thermal-map-root{
-  --tm-bg:var(--maito-surface,#ffffff);
-  --tm-ink:var(--maito-ink,#121016);
-  --tm-ink-2:var(--maito-ink-2,#6e6880);
-  --tm-line:var(--maito-line,rgba(18,16,22,.08));
-  --tm-haze:var(--maito-haze,#dccbf8);
-  --tm-accent:var(--maito-accent,#8f3df2);
-  --tm-indigo:var(--maito-indigo,#6b4cf6);
-  --tm-orchid:var(--maito-orchid,#b25cf0);
+  --tm-bg:var(--maito-bg, #ffffff);
+  --tm-ink:var(--maito-fg, #111111);
+  --tm-ink-2:var(--maito-muted, #6b6b6b);
+  --tm-line:var(--maito-border, rgba(17,17,17,.1));
+  --tm-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --tm-accent:var(--maito-accent, #111111);
+  --tm-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --tm-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;
   border-radius:16px;border:1px solid var(--tm-line);background:var(--tm-bg);color:var(--tm-ink);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-family:inherit;font-weight:500;letter-spacing:-.01em;
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
 }
@@ -24,7 +24,7 @@
 .maito-thermal-map-pill{
   display:flex;align-items:baseline;gap:6px;white-space:nowrap;box-sizing:border-box;
   padding:5px 11px;border-radius:999px;border:1px solid var(--tm-line);background:var(--tm-bg);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-size:13px;line-height:18px;
   opacity:0;transform:translateY(4px) scale(.9);transform-origin:50% 100%;
   transition:opacity 140ms cubic-bezier(.22,1,.36,1),transform 160ms cubic-bezier(.22,1,.36,1);

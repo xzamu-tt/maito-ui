@@ -2,8 +2,8 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-tether-select-root{
-  --ts-bg:var(--maito-surface,#ffffff);--ts-ink:var(--maito-ink,#121016);--ts-line:var(--maito-line,rgba(18,16,22,.08));
-  --ts-haze:var(--maito-haze,#dccbf8);--ts-accent:var(--maito-accent,#8f3df2);--ts-indigo:var(--maito-indigo,#6b4cf6);--ts-orchid:var(--maito-orchid,#b25cf0);
+  --ts-bg:var(--maito-bg, #ffffff);--ts-ink:var(--maito-fg, #111111);--ts-line:var(--maito-border, rgba(17,17,17,.1));
+  --ts-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));--ts-accent:var(--maito-accent, #111111);--ts-indigo:var(--maito-accent-2, var(--maito-accent, #111111));--ts-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ts-spring:cubic-bezier(.34,1.56,.64,1);--ts-feedback:cubic-bezier(.22,1,.36,1);
   box-sizing:border-box;position:relative;width:100%;max-width:440px;aspect-ratio:4/3;margin:0 auto;
   color:var(--ts-ink);font:inherit;font-weight:600;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;
@@ -12,9 +12,9 @@
 .maito-tether-select-thread{position:absolute;left:0;top:-.75px;width:1px;height:1.5px;background:var(--ts-accent);transform-origin:0 50%;opacity:0;pointer-events:none;will-change:transform}
 
 .maito-tether-select-tile{position:absolute;z-index:1;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;outline:0}
-.maito-tether-select-face{position:absolute;inset:0;box-sizing:border-box;background:var(--ts-bg);border:1px solid var(--ts-line);box-shadow:0 1px 2px rgba(59,36,102,.08);transition:transform 160ms var(--ts-feedback)}
+.maito-tether-select-face{position:absolute;inset:0;box-sizing:border-box;background:var(--ts-bg);border:1px solid var(--ts-line);box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);transition:transform 160ms var(--ts-feedback)}
 .maito-tether-select-face::before,.maito-tether-select-face::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none}
-.maito-tether-select-face::before{box-shadow:0 10px 28px -10px rgba(59,36,102,.22);transition:opacity 160ms var(--ts-feedback)}
+.maito-tether-select-face::before{box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);transition:opacity 160ms var(--ts-feedback)}
 .maito-tether-select-face::after{box-sizing:border-box;background:var(--ts-haze);border:1.5px solid var(--ts-accent);opacity:0;transform:scale(.9);transition:opacity 160ms var(--ts-feedback),transform 160ms var(--ts-feedback)}
 .maito-tether-select-on .maito-tether-select-face::after{opacity:1;transform:scale(1);transition:opacity 160ms var(--ts-feedback),transform 420ms var(--ts-spring)}
 .maito-tether-select-tile:hover .maito-tether-select-face{transform:translateY(-1px)}
@@ -25,7 +25,7 @@
 .maito-tether-select-knot{position:absolute;z-index:2;left:-22px;top:-22px;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:none;font:inherit;color:inherit;cursor:grab;touch-action:none;outline:0;opacity:0;will-change:transform}
 .maito-tether-select-knot:disabled{pointer-events:none}
 .maito-tether-select-knot:active{cursor:grabbing}
-.maito-tether-select-disc{position:absolute;inset:0;border-radius:999px;background:linear-gradient(135deg,var(--ts-bg),var(--ts-haze) 26%,var(--ts-orchid) 62%,var(--ts-indigo));box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);transition:transform 160ms var(--ts-feedback)}
+.maito-tether-select-disc{position:absolute;inset:0;border-radius:999px;background:linear-gradient(135deg,var(--ts-bg),var(--ts-haze) 26%,var(--ts-orchid) 62%,var(--ts-indigo));box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);transition:transform 160ms var(--ts-feedback)}
 .maito-tether-select-knot:hover .maito-tether-select-disc{transform:translateY(-1px)}
 .maito-tether-select-knot:active .maito-tether-select-disc{transform:none}
 .maito-tether-select-knot:focus-visible .maito-tether-select-disc{outline:2px solid var(--ts-accent);outline-offset:3px}

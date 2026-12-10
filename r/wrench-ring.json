@@ -3,7 +3,7 @@
   "name": "wrench-ring",
   "type": "registry:component",
   "title": "Step Ring",
-  "description": "A segmented progress ring for React where each step springs into an aurora fill and the percentage in the middle rolls to the new value.",
+  "description": "A segmented progress ring for React where each step springs into an accent fill and the percentage in the middle rolls to the new value.",
   "author": "Maito <https://maito.dev>",
   "registryDependencies": [
     "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
@@ -19,7 +19,7 @@
       "path": "components/wrench-ring/WrenchRing.css",
       "type": "registry:file",
       "target": "@components/maito/wrench-ring/WrenchRing.css",
-      "content": ".maito-wrench-ring-root{\n  --wr-ink:var(--maito-ink,#121016);\n  --wr-ink-2:var(--maito-ink-2,#6e6880);\n  --wr-haze:var(--maito-haze,#dccbf8);\n  --wr-accent:var(--maito-accent,#8f3df2);\n  --wr-indigo:var(--maito-indigo,#6b4cf6);\n  --wr-orchid:var(--maito-orchid,#b25cf0);\n  --wr-spring:cubic-bezier(.34,1.56,.64,1);\n  --wr-feedback:cubic-bezier(.22,1,.36,1);\n  width:260px;max-width:100%;flex:none;container-type:inline-size;\n  font-family:inherit;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;\n  -webkit-font-smoothing:antialiased;color:var(--wr-ink);\n}\n\n.maito-wrench-ring-ring{\n  position:relative;aspect-ratio:1;border-radius:50%;outline:none;cursor:pointer;\n  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;\n}\n.maito-wrench-ring-ring:focus-visible{outline:2px solid var(--wr-accent);outline-offset:2px}\n.maito-wrench-ring-ring svg{\n  display:block;width:100%;height:100%;overflow:visible;\n  filter:drop-shadow(0 6px 10px rgba(59,36,102,0));\n  transition:filter .8s ease-in-out;\n}\n/* confirmed: the full ring settles onto a soft violet glow */\n.maito-wrench-ring-done svg{filter:drop-shadow(0 6px 10px rgba(59,36,102,.28))}\n\n/* segment: hover whispers outward, press dips toward the center, release springs back */\n.maito-wrench-ring-seg{\n  transform-box:view-box;transform-origin:130px 130px;\n  transition:transform .46s var(--wr-spring);\n}\n.maito-wrench-ring-seg:hover{transform:scale(1.015)}\n.maito-wrench-ring-seg:active{transform:scale(.97);transition:transform .14s var(--wr-feedback)}\n\n.maito-wrench-ring-empty{fill:var(--wr-ink);stroke:var(--wr-ink);stroke-width:5;stroke-linejoin:round;opacity:.08}\n.maito-wrench-ring-full{\n  stroke-width:5;stroke-linejoin:round;\n  opacity:0;transform:scale(.88);transform-box:view-box;transform-origin:130px 130px;\n  transition:opacity .16s var(--wr-feedback),transform .46s var(--wr-spring);\n  transition-delay:calc(var(--wr-k,0) * 40ms);\n}\n.maito-wrench-ring-on .maito-wrench-ring-full{opacity:1;transform:none}\n.maito-wrench-ring-hit{fill:transparent}\n\n.maito-wrench-ring-pct{\n  position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;\n  padding-top:39cqw;pointer-events:none;\n  font-size:20cqw;line-height:1;letter-spacing:-.03em;\n  transition:color .8s ease-in-out;\n}\n.maito-wrench-ring-pct small{font-size:6cqw;font-weight:500;letter-spacing:-.01em;margin:1.6cqw 0 0 .8cqw;color:var(--wr-ink-2)}\n.maito-wrench-ring-done .maito-wrench-ring-pct{color:var(--wr-accent)}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-wrench-ring-ring svg,.maito-wrench-ring-seg,.maito-wrench-ring-seg:active,\n  .maito-wrench-ring-full,.maito-wrench-ring-pct{transition:none}\n  .maito-wrench-ring-seg:hover,.maito-wrench-ring-seg:active{transform:none}\n}\n"
+      "content": ".maito-wrench-ring-root{\n  --wr-ink:var(--maito-fg, #111111);\n  --wr-ink-2:var(--maito-muted, #6b6b6b);\n  --wr-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --wr-accent:var(--maito-accent, #111111);\n  --wr-indigo:var(--maito-accent-2, var(--maito-accent, #111111));\n  --wr-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  --wr-spring:cubic-bezier(.34,1.56,.64,1);\n  --wr-feedback:cubic-bezier(.22,1,.36,1);\n  width:260px;max-width:100%;flex:none;container-type:inline-size;\n  font-family:inherit;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;\n  -webkit-font-smoothing:antialiased;color:var(--wr-ink);\n}\n\n.maito-wrench-ring-ring{\n  position:relative;aspect-ratio:1;border-radius:50%;outline:none;cursor:pointer;\n  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;\n}\n.maito-wrench-ring-ring:focus-visible{outline:2px solid var(--wr-accent);outline-offset:2px}\n.maito-wrench-ring-ring svg{\n  display:block;width:100%;height:100%;overflow:visible;\n  filter:drop-shadow(0 6px 10px color-mix(in oklch, #000 0%, transparent));\n  transition:filter .8s ease-in-out;\n}\n/* confirmed: the full ring settles onto a soft violet glow */\n.maito-wrench-ring-done svg{filter:drop-shadow(0 6px 10px color-mix(in oklch, #000 28%, transparent))}\n\n/* segment: hover whispers outward, press dips toward the center, release springs back */\n.maito-wrench-ring-seg{\n  transform-box:view-box;transform-origin:130px 130px;\n  transition:transform .46s var(--wr-spring);\n}\n.maito-wrench-ring-seg:hover{transform:scale(1.015)}\n.maito-wrench-ring-seg:active{transform:scale(.97);transition:transform .14s var(--wr-feedback)}\n\n.maito-wrench-ring-empty{fill:var(--wr-ink);stroke:var(--wr-ink);stroke-width:5;stroke-linejoin:round;opacity:.08}\n.maito-wrench-ring-full{\n  stroke-width:5;stroke-linejoin:round;\n  opacity:0;transform:scale(.88);transform-box:view-box;transform-origin:130px 130px;\n  transition:opacity .16s var(--wr-feedback),transform .46s var(--wr-spring);\n  transition-delay:calc(var(--wr-k,0) * 40ms);\n}\n.maito-wrench-ring-on .maito-wrench-ring-full{opacity:1;transform:none}\n.maito-wrench-ring-hit{fill:transparent}\n\n.maito-wrench-ring-pct{\n  position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;\n  padding-top:39cqw;pointer-events:none;\n  font-size:20cqw;line-height:1;letter-spacing:-.03em;\n  transition:color .8s ease-in-out;\n}\n.maito-wrench-ring-pct small{font-size:6cqw;font-weight:500;letter-spacing:-.01em;margin:1.6cqw 0 0 .8cqw;color:var(--wr-ink-2)}\n.maito-wrench-ring-done .maito-wrench-ring-pct{color:var(--wr-accent)}\n\n@media (prefers-reduced-motion:reduce){\n  .maito-wrench-ring-ring svg,.maito-wrench-ring-seg,.maito-wrench-ring-seg:active,\n  .maito-wrench-ring-full,.maito-wrench-ring-pct{transition:none}\n  .maito-wrench-ring-seg:hover,.maito-wrench-ring-seg:active{transform:none}\n}\n"
     }
   ],
   "categories": [
@@ -32,12 +32,12 @@
   "docs": "Live: https://maito.dev/components/wrench-ring\n\n```tsx\nimport { WrenchRing } from \"@/components/maito/wrench-ring/WrenchRing\";\n\n<WrenchRing />\n```\n\nProps:\n\n- `total` (`number`): How many segments the ring has. From 2 to 12.\n- `value` (`number`): How many steps are finished. From 0 to 12.\n- `ariaLabel` (`string`):\n- `onChange` (`(value: number) => void`): Called when a click or key press changes the finished steps.\n",
   "meta": {
     "url": "https://maito.dev/components/wrench-ring",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/wrench-ring.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/wrench-ring.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "press",
-    "changes": "Reduced to the segmented step ring alone, restyled in the light purple base with a spring fill and a rolling percentage.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "WrenchRing",
       "files": [
@@ -52,11 +52,10 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-orchid"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

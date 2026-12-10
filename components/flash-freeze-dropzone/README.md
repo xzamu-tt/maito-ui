@@ -1,6 +1,6 @@
 # Flash Freeze Dropzone
 
-A file upload tile for React where a liquid blob firms into a rounded square as the upload advances and flash-freezes into an aurora tile when it finishes.
+A file upload tile for React where a liquid blob firms into a rounded square as the upload advances and flash-freezes into an accent tile when it finishes.
 
 [Live demo](https://maito.dev/components/flash-freeze-dropzone) · Press interaction
 
@@ -28,17 +28,16 @@ import { FlashFreezeDropzone } from "@/components/maito/flash-freeze-dropzone/Fl
 |---|---|---|---|---|---|
 | `add` | Add file | `number` | `0` | counter, +1 per press | Uploads a sample file. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `files` | — | `string[]` | — | — | File names used by the sample uploads. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

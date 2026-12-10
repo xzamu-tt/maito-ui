@@ -14,10 +14,12 @@ export type ClearingSearchProps = {
   placeholder?: string;
   /** Called with the option that was chosen. */
   onSelect?: (label: string) => void;
+  /** Option chips around the field. */
+  labels?: string[];
   className?: string;
 };
 
-const LABELS = ["Cobbler", "Jam", "Sorbet", "Smoothie", "Tart", "Galette", "Iced tea"];
+export const DEFAULT_LABELS = ["Cobbler", "Jam", "Sorbet", "Smoothie", "Tart", "Galette", "Iced tea"];
 const P = "maito-clearing-search-";
 
 type Axis = "x" | "y" | "s" | "o";
@@ -32,7 +34,7 @@ function engine(frame: HTMLDivElement, input: HTMLInputElement, lb: HTMLUListEle
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const zero = () => ({ x: 0, y: 0, s: 1, o: 0 });
   const chips: Chip[] = Array.from(frame.querySelectorAll<HTMLElement>("." + P + "chip")).map((el, i) => ({
-    i, label: LABELS[i], el, matched: false, startAt: 0, p: zero(), v: { x: 0, y: 0, s: 0, o: 0 }, t: zero(),
+    i, label: el.textContent ?? "", el, matched: false, startAt: 0, p: zero(), v: { x: 0, y: 0, s: 0, o: 0 }, t: zero(),
   }));
   let query = "", active = -1, W = 0, H = 0, ready = false, raf = 0, lastCount = -1;
   const results = () => chips.filter((c) => c.matched);
@@ -191,7 +193,7 @@ function engine(frame: HTMLDivElement, input: HTMLInputElement, lb: HTMLUListEle
   };
 }
 
-export function ClearingSearch({ query = "", placeholder = "Find a recipe", onSelect, className = "" }: ClearingSearchProps) {
+export function ClearingSearch({ query = "", placeholder = "Find a recipe", onSelect, labels = DEFAULT_LABELS, className = "" }: ClearingSearchProps) {
   const ids = useId().replace(/:/g, "") + "-";
   const frame = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -212,7 +214,7 @@ export function ClearingSearch({ query = "", placeholder = "Find a recipe", onSe
       a.destroy();
       api.current = null;
     };
-  }, [ids]);
+  }, [ids, labels.join("\n")]);
 
   useEffect(() => {
     api.current?.setQuery(query);
@@ -220,7 +222,7 @@ export function ClearingSearch({ query = "", placeholder = "Find a recipe", onSe
 
   return (
     <div ref={frame} className={`maito-clearing-search ${className}`}>
-      {LABELS.map((label) => (
+      {labels.map((label) => (
         <div key={label} className={P + "chip"} aria-hidden="true" style={{ opacity: 0 }}>
           <span className={P + "face"}>{label}</span>
         </div>

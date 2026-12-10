@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-follow-along-text-root{
-  --fat-bg:var(--maito-surface,#ffffff);
-  --fat-ink:var(--maito-ink,#121016);
-  --fat-haze:var(--maito-haze,#dccbf8);
-  --fat-accent:var(--maito-accent,#8f3df2);
-  --fat-indigo:var(--maito-indigo,#6b4cf6);
-  --fat-orchid:var(--maito-orchid,#b25cf0);
+  --fat-bg:var(--maito-bg, #ffffff);
+  --fat-ink:var(--maito-fg, #111111);
+  --fat-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --fat-accent:var(--maito-accent, #111111);
+  --fat-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --fat-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --fat-spring:cubic-bezier(.34,1.56,.64,1);
   --fat-feedback:cubic-bezier(.22,1,.36,1);
   box-sizing:border-box;position:relative;width:100%;max-width:520px;margin:0 auto;

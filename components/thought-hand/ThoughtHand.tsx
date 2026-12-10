@@ -39,7 +39,7 @@ export type ThoughtHandProps = {
   style?: CSSProperties;
 };
 
-const DEMO_STEPS: ThoughtStep[] = [
+export const DEMO_STEPS: ThoughtStep[] = [
   { id: "s1", text: "Read the trip dates" },
   { id: "s2", text: "Search direct flights" },
   { id: "s3", text: "Compare 14 fares" },

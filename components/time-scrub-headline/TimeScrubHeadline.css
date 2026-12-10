@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-time-scrub-headline-root {
-  --tsh-bg: var(--maito-surface, #ffffff);
-  --tsh-ink: var(--maito-ink, #121016);
-  --tsh-ink-2: var(--maito-ink-2, #6e6880);
-  --tsh-haze: var(--maito-haze, #dccbf8);
-  --tsh-accent: var(--maito-accent, #8f3df2);
-  --tsh-indigo: var(--maito-indigo, #6b4cf6);
-  --tsh-orchid: var(--maito-orchid, #b25cf0);
+  --tsh-bg: var(--maito-bg, #ffffff);
+  --tsh-ink: var(--maito-fg, #111111);
+  --tsh-ink-2: var(--maito-muted, #6b6b6b);
+  --tsh-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --tsh-accent: var(--maito-accent, #111111);
+  --tsh-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --tsh-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --tsh-step: 22px;
   position: relative;
   display: inline-flex;
@@ -103,12 +103,12 @@
   border: 1px solid var(--tsh-bg);
   border-radius: 999px;
   background: linear-gradient(100deg, var(--tsh-bg) -10%, var(--tsh-haze) 18%, var(--tsh-orchid) 58%, var(--tsh-indigo) 100%);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 460ms ease-in-out;
 }
 .maito-time-scrub-headline-dragging .maito-time-scrub-headline-pill {
   transform: scale(1.22, .8);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .14), 0 3px 8px -4px rgba(59, 36, 102, .28);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 14%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 28%, transparent);
   transition: transform 160ms cubic-bezier(.22, 1, .36, 1), box-shadow 160ms cubic-bezier(.22, 1, .36, 1);
 }
 

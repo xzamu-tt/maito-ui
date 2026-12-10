@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-dog-ear-step-node-root {
-  --des-bg: var(--maito-surface, #ffffff);
-  --des-mist: var(--maito-mist, #fbfaff);
-  --des-ink: var(--maito-ink, #121016);
-  --des-ink-2: var(--maito-ink-2, #6e6880);
-  --des-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --des-haze: var(--maito-haze, #dccbf8);
-  --des-accent: var(--maito-accent, #8f3df2);
-  --des-indigo: var(--maito-indigo, #6b4cf6);
-  --des-orchid: var(--maito-orchid, #b25cf0);
+  --des-bg: var(--maito-bg, #ffffff);
+  --des-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --des-ink: var(--maito-fg, #111111);
+  --des-ink-2: var(--maito-muted, #6b6b6b);
+  --des-line: var(--maito-border, rgba(17,17,17,.1));
+  --des-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --des-accent: var(--maito-accent, #111111);
+  --des-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --des-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   display: grid;
   place-items: center;
@@ -34,7 +34,7 @@
   border: 1px solid var(--des-line);
   border-radius: 16px;
   background: var(--des-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 
 .maito-dog-ear-step-node-compact {
@@ -103,7 +103,7 @@
   stroke: var(--des-line);
   stroke-width: 1px;
   stroke-linejoin: round;
-  filter: drop-shadow(-1px 2px 3px rgba(59, 36, 102, 0.22));
+  filter: drop-shadow(-1px 2px 3px color-mix(in oklch, #000 22%, transparent));
 }
 
 .maito-dog-ear-step-node-aurora {

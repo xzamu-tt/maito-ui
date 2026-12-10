@@ -29,17 +29,16 @@ import { ModeDock } from "@/components/maito/mode-dock/ModeDock";
 | `active` | Mode | `number` | `1` | 1–3 | Active mode: 1 reads, 2 listens, 3 watches. From 1 to 3. |
 | `ariaLabel` | — | `string` | `"Content format"` | — |  |
 | `className` | — | `string` | — | — |  |
+| `modes` | — | `ModeDockMode[]` | — | — | The modes in the dock. Ids read, listen and watch get a built-in icon; pass `icon` for others. |
 | `onModeChange` | — | `(mode: string) => void` | — | — | Called with the mode id when the active mode changes. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

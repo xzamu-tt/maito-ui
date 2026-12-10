@@ -23,7 +23,7 @@ export type SingleStrokeHubProps = {
   onSelect?: (id: string | null) => void;
 };
 
-const LINKS: HubLink[] = [
+export const LINKS: HubLink[] = [
   { id: "auth", label: "Auth", rate: 2400 },
   { id: "bookings", label: "Bookings", rate: 1200 },
   { id: "search", label: "Search", rate: 640 },
@@ -32,7 +32,7 @@ const LINKS: HubLink[] = [
   { id: "analytics", label: "Analytics", rate: 260 },
   { id: "ledger", label: "Ledger", rate: 1800 },
 ];
-const TIERS = [50, 200, 600, 1500];
+export const TIERS = [50, 200, 600, 1500];
 const BOX = { square: [400, 400], wide: [480, 360] } as const;
 const CORE = 26;
 const OMEGA = 7.5; // critically damped spring, settles in about 700 ms

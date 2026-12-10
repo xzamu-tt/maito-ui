@@ -1,6 +1,6 @@
 # Thread Connect
 
-A grid of round toggle buttons for React where one aurora thread grows through every tool you connect.
+A grid of round toggle buttons for React where one accent thread grows through every tool you connect.
 
 [Live demo](https://maito.dev/components/thread-connect) · Press interaction
 
@@ -38,13 +38,11 @@ import { ThreadConnect } from "@/components/maito/thread-connect/ThreadConnect";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

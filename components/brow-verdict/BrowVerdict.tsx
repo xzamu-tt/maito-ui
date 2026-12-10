@@ -12,6 +12,8 @@ export type BrowVerdictProps = {
   value?: number;
   /** Accessible name of the slider. */
   label?: string;
+  /** Names of the four moods, low to high, read as the slider value text. */
+  moods?: string[];
   /** Called with the new rating when the user changes it. */
   onChange?: (value: number) => void;
 };
@@ -25,6 +27,7 @@ const r3 = (n: number) => Math.round(n * 1000) / 1000;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 const MOODS = [{ at: 0, c: 12, label: "Nope" }, { at: 25, c: 37, label: "Not sure" }, { at: 50, c: 62, label: "Good" }, { at: 75, c: 90, label: "Love it" }];
+export const DEFAULT_MOODS = MOODS.map((m) => m.label);
 const moodIndex = (v: number) => MOODS.reduce((n, m, i) => (v >= m.at ? i : n), 0);
 
 /* The face at one instant. d: shown score 0..100, b: brow position 0..1 (may overshoot), g: trailing position 0..1. */
@@ -63,7 +66,9 @@ function reels(d: number) {
 type Spring = { x: number; v: number; t: number; k: number; c: number; e: number };
 const spring = (x: number, k: number, c: number, e: number): Spring => ({ x, v: 0, t: x, k, c, e });
 
-export function BrowVerdict({ value = 62, label = "Rate this answer", onChange }: BrowVerdictProps) {
+export function BrowVerdict({ value = 62, label = "Rate this answer", moods = DEFAULT_MOODS, onChange }: BrowVerdictProps) {
+  const names = useRef(moods);
+  names.current = moods;
   const root = useRef<HTMLDivElement>(null);
   const setter = useRef<((v: number) => void) | null>(null);
   const change = useRef(onChange);
@@ -127,7 +132,7 @@ export function BrowVerdict({ value = 62, label = "Rate this answer", onChange }
       target = next;
       shown.t = brow.t = trail.t = next / 100;
       face.setAttribute("aria-valuenow", String(next));
-      face.setAttribute("aria-valuetext", MOODS[moodIndex(next)].label);
+      face.setAttribute("aria-valuetext", names.current[moodIndex(next)] ?? MOODS[moodIndex(next)].label);
       if (moved && tell) change.current?.(next);
       wake();
     };
@@ -213,7 +218,7 @@ export function BrowVerdict({ value = 62, label = "Rate this answer", onChange }
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={init}
-          aria-valuetext={MOODS[moodIndex(init)].label}
+          aria-valuetext={moods[moodIndex(init)] ?? MOODS[moodIndex(init)].label}
         >
           <span className={`${P}-aura`} />
           <span className={`${P}-disc`} />

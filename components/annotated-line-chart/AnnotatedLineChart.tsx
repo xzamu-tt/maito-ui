@@ -16,7 +16,7 @@ function series(n: number, seed: number) {
   const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   return Array.from({ length: n }, (_, i) => 820 + 260 * Math.sin(i / 2.3) + 180 * rnd() + i * 6);
 }
-const DATA = { week: series(7, 11), month: series(30, 29) };
+export const DEFAULT_DATA: Record<AnnotatedLineChartRange, number[]> = { week: series(7, 11), month: series(30, 29) };
 
 const PAD = { t: 56, b: 28, x: 22 };
 const fmt = (n: number) => new Intl.NumberFormat("en-US").format(Math.round(n));
@@ -53,11 +53,14 @@ function build(vals: number[], W: number, H: number) {
 export function AnnotatedLineChart({
   range = "week",
   label = "Visits",
+  data = DEFAULT_DATA,
 }: {
   range?: AnnotatedLineChartRange;
   label?: string;
+  /** Daily values per range, oldest first; the last one is today. */
+  data?: Record<AnnotatedLineChartRange, number[]>;
 }) {
-  const vals = DATA[range === "month" ? "month" : "week"];
+  const vals = data[range === "month" ? "month" : "week"];
   const n = vals.length;
   const [size, setSize] = useState({ W: 0, H: 0 });
   const [cursor, setCursor] = useState<number | null>(null);

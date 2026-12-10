@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-canopy-focus-text{
-  --cft-bg:var(--maito-surface, #ffffff);
-  --cft-ink:var(--maito-ink, #121016);
-  --cft-haze:var(--maito-haze, #dccbf8);
-  --cft-accent:var(--maito-accent, #8f3df2);
-  --cft-indigo:var(--maito-indigo, #6b4cf6);
-  --cft-orchid:var(--maito-orchid, #b25cf0);
+  --cft-bg:var(--maito-bg, #ffffff);
+  --cft-ink:var(--maito-fg, #111111);
+  --cft-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --cft-accent:var(--maito-accent, #111111);
+  --cft-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --cft-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --cft-spring:cubic-bezier(.34,1.56,.64,1);
   --cft-feedback:cubic-bezier(.22,1,.36,1);
   --cft-blur:10px;

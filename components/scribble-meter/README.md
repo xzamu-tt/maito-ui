@@ -1,6 +1,6 @@
 # Scribble Meter
 
-A 0 to 10 rating input for React where you rub over an outlined shape and each stretch of rubbing lays down one more layer of purple hatching.
+A 0 to 10 rating input for React where you rub over an outlined shape and each stretch of rubbing lays down one more layer of accent hatching.
 
 [Live demo](https://maito.dev/components/scribble-meter) · Drag interaction
 
@@ -33,12 +33,10 @@ import { ScribbleMeter } from "@/components/maito/scribble-meter/ScribbleMeter";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -19,7 +19,7 @@
       "path": "components/plump-sheet/PlumpSheet.css",
       "type": "registry:file",
       "target": "@components/maito/plump-sheet/PlumpSheet.css",
-      "content": ".maito-plump-sheet{\n  --ps-bg:var(--maito-surface,#ffffff);\n  --ps-ink:var(--maito-ink,#121016);\n  --ps-ink-2:var(--maito-ink-2,#6e6880);\n  --ps-line:var(--maito-line,rgba(18,16,22,.08));\n  --ps-haze:var(--maito-haze,#dccbf8);\n  --ps-accent:var(--maito-accent,#8f3df2);\n  --ps-indigo:var(--maito-indigo,#6b4cf6);\n  --ps-orchid:var(--maito-orchid,#b25cf0);\n  position:relative;width:100%;min-width:min(358px,100vw);max-width:640px;height:520px;overflow:hidden;pointer-events:none;\n  color:var(--ps-ink);\n  font-family:inherit;font-weight:500;font-size:15px;line-height:1.4;letter-spacing:-0.01em;\n  font-variant-numeric:tabular-nums;\n}\n.maito-plump-sheet-sheet{\n  position:absolute;top:0;left:0;right:0;margin:0 auto;max-width:640px;height:92%;\n  box-sizing:border-box;display:flex;flex-direction:column;pointer-events:auto;\n  border:1px solid var(--ps-line);border-bottom:0;border-radius:16px 16px 0 0;\n  background:var(--ps-bg);\n  box-shadow:0 -1px 2px rgba(59,36,102,.08),0 -10px 28px -10px rgba(59,36,102,.22);\n  will-change:transform;\n}\n.maito-plump-sheet-head{\n  flex:none;height:44px;display:grid;place-items:center;\n  touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;\n}\n.maito-plump-sheet-head[data-held]{cursor:grabbing}\n.maito-plump-sheet-grip{\n  width:96px;height:28px;display:grid;place-items:center;border-radius:999px;outline:none;\n}\n.maito-plump-sheet-grip:focus-visible{box-shadow:0 0 0 2px var(--ps-bg),0 0 0 4px var(--ps-accent)}\n.maito-plump-sheet-handle{\n  position:relative;display:block;width:40px;height:5px;border-radius:999px;overflow:hidden;\n  background:var(--ps-ink-2);opacity:.38;\n  transition:transform .44s cubic-bezier(.34,1.56,.64,1),opacity .18s cubic-bezier(.22,1,.36,1);\n}\n.maito-plump-sheet-aurora{\n  position:absolute;inset:0;opacity:0;\n  background:linear-gradient(90deg,var(--ps-bg),var(--ps-haze) 22%,var(--ps-orchid) 62%,var(--ps-indigo));\n  transition:opacity .18s cubic-bezier(.22,1,.36,1);\n}\n.maito-plump-sheet-head:hover .maito-plump-sheet-handle{transform:translateY(-1px);opacity:.6}\n.maito-plump-sheet-head[data-held] .maito-plump-sheet-handle{\n  transform:scale(.8,1.2);opacity:1;\n  transition:transform .14s cubic-bezier(.22,1,.36,1),opacity .14s cubic-bezier(.22,1,.36,1);\n}\n.maito-plump-sheet-head[data-held] .maito-plump-sheet-aurora,\n.maito-plump-sheet-grip:focus-visible .maito-plump-sheet-aurora{opacity:1}\n.maito-plump-sheet-grip:focus-visible .maito-plump-sheet-handle{opacity:1}\n.maito-plump-sheet-body{flex:1;min-height:0;overflow:auto;padding:0 20px 20px;overscroll-behavior:contain}\n@media (prefers-reduced-motion: reduce){\n  .maito-plump-sheet-handle,.maito-plump-sheet-aurora{transition:none}\n  .maito-plump-sheet-head:hover .maito-plump-sheet-handle,\n  .maito-plump-sheet-head[data-held] .maito-plump-sheet-handle{transform:none}\n}\n"
+      "content": ".maito-plump-sheet{\n  --ps-bg:var(--maito-bg, #ffffff);\n  --ps-ink:var(--maito-fg, #111111);\n  --ps-ink-2:var(--maito-muted, #6b6b6b);\n  --ps-line:var(--maito-border, rgba(17,17,17,.1));\n  --ps-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --ps-accent:var(--maito-accent, #111111);\n  --ps-indigo:var(--maito-accent-2, var(--maito-accent, #111111));\n  --ps-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position:relative;width:100%;min-width:min(358px,100%);max-width:640px;height:520px;overflow:hidden;pointer-events:none;\n  color:var(--ps-ink);\n  font-family:inherit;font-weight:500;font-size:15px;line-height:1.4;letter-spacing:-0.01em;\n  font-variant-numeric:tabular-nums;\n}\n.maito-plump-sheet-sheet{\n  position:absolute;top:0;left:0;right:0;margin:0 auto;max-width:640px;height:92%;\n  box-sizing:border-box;display:flex;flex-direction:column;pointer-events:auto;\n  border:1px solid var(--ps-line);border-bottom:0;border-radius:16px 16px 0 0;\n  background:var(--ps-bg);\n  box-shadow:0 -1px 2px color-mix(in oklch, #000 8%, transparent),0 -10px 28px -10px color-mix(in oklch, #000 22%, transparent);\n  will-change:transform;\n}\n.maito-plump-sheet-head{\n  flex:none;height:44px;display:grid;place-items:center;\n  touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;\n}\n.maito-plump-sheet-head[data-held]{cursor:grabbing}\n.maito-plump-sheet-grip{\n  width:96px;height:28px;display:grid;place-items:center;border-radius:999px;outline:none;\n}\n.maito-plump-sheet-grip:focus-visible{box-shadow:0 0 0 2px var(--ps-bg),0 0 0 4px var(--ps-accent)}\n.maito-plump-sheet-handle{\n  position:relative;display:block;width:40px;height:5px;border-radius:999px;overflow:hidden;\n  background:var(--ps-ink-2);opacity:.38;\n  transition:transform .44s cubic-bezier(.34,1.56,.64,1),opacity .18s cubic-bezier(.22,1,.36,1);\n}\n.maito-plump-sheet-aurora{\n  position:absolute;inset:0;opacity:0;\n  background:linear-gradient(90deg,var(--ps-bg),var(--ps-haze) 22%,var(--ps-orchid) 62%,var(--ps-indigo));\n  transition:opacity .18s cubic-bezier(.22,1,.36,1);\n}\n.maito-plump-sheet-head:hover .maito-plump-sheet-handle{transform:translateY(-1px);opacity:.6}\n.maito-plump-sheet-head[data-held] .maito-plump-sheet-handle{\n  transform:scale(.8,1.2);opacity:1;\n  transition:transform .14s cubic-bezier(.22,1,.36,1),opacity .14s cubic-bezier(.22,1,.36,1);\n}\n.maito-plump-sheet-head[data-held] .maito-plump-sheet-aurora,\n.maito-plump-sheet-grip:focus-visible .maito-plump-sheet-aurora{opacity:1}\n.maito-plump-sheet-grip:focus-visible .maito-plump-sheet-handle{opacity:1}\n.maito-plump-sheet-body{flex:1;min-height:0;overflow:auto;padding:0 20px 20px;overscroll-behavior:contain}\n@media (prefers-reduced-motion: reduce){\n  .maito-plump-sheet-handle,.maito-plump-sheet-aurora{transition:none}\n  .maito-plump-sheet-head:hover .maito-plump-sheet-handle,\n  .maito-plump-sheet-head[data-held] .maito-plump-sheet-handle{transform:none}\n}\n"
     }
   ],
   "categories": [
@@ -34,12 +34,12 @@
   "docs": "Live: https://maito.dev/components/plump-sheet\n\n```tsx\nimport { PlumpSheet } from \"@/components/maito/plump-sheet/PlumpSheet\";\n\n<PlumpSheet />\n```\n\nProps:\n\n- `snap` (`PlumpSheetSnap`): Where the sheet rests. One of: closed, peek, half, full.\n- `children` (`string | number | bigint | boolean | ReactEle...`):\n- `className` (`string`):\n- `defaultSnap` (`PlumpSheetSnap`):\n- `key` (`Key`):\n- `onSnapChange` (`(snap: PlumpSheetSnap) => void`):\n- `peekHeight` (`number`): Height of the peek point, in px.\n- `ref` (`RefObject<HTMLDivElement | null> | ((instance...`): Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).\n- `style` (`CSSProperties`):\n",
   "meta": {
     "url": "https://maito.dev/components/plump-sheet",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/plump-sheet.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/plump-sheet.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "drag",
-    "changes": "Reduced to the bare sheet and its handle in the light purple base style, with a wind-up before each move.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "PlumpSheet",
       "files": [
@@ -59,13 +59,11 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-line",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-border",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

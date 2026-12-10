@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-journey-ribbon-root {
-  --jr-bg: var(--maito-surface, #ffffff);
-  --jr-ink: var(--maito-ink, #121016);
-  --jr-ink-2: var(--maito-ink-2, #6e6880);
-  --jr-haze: var(--maito-haze, #dccbf8);
-  --jr-accent: var(--maito-accent, #8f3df2);
-  --jr-indigo: var(--maito-indigo, #6b4cf6);
-  --jr-orchid: var(--maito-orchid, #b25cf0);
+  --jr-bg: var(--maito-bg, #ffffff);
+  --jr-ink: var(--maito-fg, #111111);
+  --jr-ink-2: var(--maito-muted, #6b6b6b);
+  --jr-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --jr-accent: var(--maito-accent, #111111);
+  --jr-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --jr-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   width: 100%;
   max-width: 560px;
@@ -80,7 +80,7 @@
   transform-origin: 50% 50%;
 }
 .maito-journey-ribbon-dot {
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, .14));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 14%, transparent));
   transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), filter 180ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-journey-ribbon-base {
@@ -141,7 +141,7 @@
 }
 .maito-journey-ribbon-st:active .maito-journey-ribbon-dot {
   transform: scale(.86);
-  filter: drop-shadow(0 0 1px rgba(59, 36, 102, .2));
+  filter: drop-shadow(0 0 1px color-mix(in oklch, #000 20%, transparent));
   transition-duration: 120ms;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }

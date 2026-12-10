@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-landmark-goal {
-  --lg-bg: var(--maito-surface, #ffffff);
-  --lg-ink: var(--maito-ink, #121016);
-  --lg-ink-2: var(--maito-ink-2, #6e6880);
-  --lg-line: var(--maito-line, rgba(18,16,22,.08));
-  --lg-haze: var(--maito-haze, #dccbf8);
-  --lg-accent: var(--maito-accent, #8f3df2);
-  --lg-indigo: var(--maito-indigo, #6b4cf6);
-  --lg-orchid: var(--maito-orchid, #b25cf0);
+  --lg-bg: var(--maito-bg, #ffffff);
+  --lg-ink: var(--maito-fg, #111111);
+  --lg-ink-2: var(--maito-muted, #6b6b6b);
+  --lg-line: var(--maito-border, rgba(17,17,17,.1));
+  --lg-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --lg-accent: var(--maito-accent, #111111);
+  --lg-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --lg-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --lg-fog-o: 1;
   --lg-sharp-o: 0;
   --lg-blur: 7px;
@@ -27,7 +27,7 @@
   border: 1px solid var(--lg-line);
   border-radius: 16px;
   background: var(--lg-bg);
-  box-shadow: 0 1px 2px rgba(59,36,102,.08), 0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   color: var(--lg-ink);
   font-family: inherit;
   font-weight: 500;

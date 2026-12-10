@@ -2,15 +2,15 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-pixel-upload-queue {
-  --puq-bg: var(--maito-surface, #ffffff);
-  --puq-mist: var(--maito-mist, #fbfaff);
-  --puq-ink: var(--maito-ink, #121016);
-  --puq-ink-2: var(--maito-ink-2, #6e6880);
-  --puq-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --puq-haze: var(--maito-haze, #dccbf8);
-  --puq-accent: var(--maito-accent, #8f3df2);
-  --puq-indigo: var(--maito-indigo, #6b4cf6);
-  --puq-orchid: var(--maito-orchid, #b25cf0);
+  --puq-bg: var(--maito-bg, #ffffff);
+  --puq-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --puq-ink: var(--maito-fg, #111111);
+  --puq-ink-2: var(--maito-muted, #6b6b6b);
+  --puq-line: var(--maito-border, rgba(17,17,17,.1));
+  --puq-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --puq-accent: var(--maito-accent, #111111);
+  --puq-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --puq-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --puq-n: 24;
   position: relative;
   box-sizing: border-box;
@@ -19,7 +19,7 @@
   border: 1px solid var(--puq-line);
   border-radius: 16px;
   background: var(--puq-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   color: var(--puq-ink);
   font: inherit;
   font-weight: 500;

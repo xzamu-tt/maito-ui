@@ -66,8 +66,16 @@ export function VoiceRingRecorder({ mode = "tap", limit = 30, onSend }: VoiceRin
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = cv.height = SIZE * dpr;
     const css = getComputedStyle(root);
-    const col = (n: string, f: string) => css.getPropertyValue(`--vrr-${n}`).trim() || f;
-    const accent = col("accent", "#8f3df2"), haze = col("haze", "#dccbf8"), orchid = col("orchid", "#b25cf0"), indigo = col("indigo", "#6b4cf6");
+    /* a canvas takes no color-mix() in some engines: paint the token on one pixel and read it back */
+    const px = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const col = (n: string, f: string) => {
+      const v = css.getPropertyValue(`--vrr-${n}`).trim() || f;
+      if (!px) return f;
+      px.clearRect(0, 0, 1, 1); px.fillStyle = f; px.fillStyle = v; px.fillRect(0, 0, 1, 1);
+      const d = px.getImageData(0, 0, 1, 1).data;
+      return `rgba(${d[0]},${d[1]},${d[2]},${(d[3] / 255).toFixed(3)})`;
+    };
+    const accent = col("accent", "#111111"), haze = col("haze", "#cecece"), orchid = col("orchid", "#111111"), indigo = col("indigo", "#111111");
     let aurora: CanvasGradient | string = orchid;
     if (typeof ctx.createConicGradient === "function") {
       const g = ctx.createConicGradient(-Math.PI / 2, SIZE / 2, SIZE / 2);

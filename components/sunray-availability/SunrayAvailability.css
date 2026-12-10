@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-sunray-availability {
-  --sa-bg: var(--maito-surface, #ffffff);
-  --sa-ink: var(--maito-ink, #121016);
-  --sa-ink-2: var(--maito-ink-2, #6e6880);
-  --sa-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --sa-haze: var(--maito-haze, #dccbf8);
-  --sa-accent: var(--maito-accent, #8f3df2);
-  --sa-indigo: var(--maito-indigo, #6b4cf6);
-  --sa-orchid: var(--maito-orchid, #b25cf0);
+  --sa-bg: var(--maito-bg, #ffffff);
+  --sa-ink: var(--maito-fg, #111111);
+  --sa-ink-2: var(--maito-muted, #6b6b6b);
+  --sa-line: var(--maito-border, rgba(17,17,17,.1));
+  --sa-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --sa-accent: var(--maito-accent, #111111);
+  --sa-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --sa-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -90,7 +90,7 @@
   fill: var(--sa-bg);
   stroke: var(--sa-line);
   stroke-width: 1;
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.08)) drop-shadow(0 8px 12px rgba(59, 36, 102, 0.14));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 8px 12px color-mix(in oklch, #000 14%, transparent));
 }
 
 .maito-sunray-availability-roll {

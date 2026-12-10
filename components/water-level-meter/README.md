@@ -1,6 +1,6 @@
 # Water Level Meter
 
-A vertical level slider for React: a card that fills with a purple liquid whose wavy surface springs to the percent you drag to.
+A vertical level slider for React: a card that fills with an accent liquid whose wavy surface springs to the percent you drag to.
 
 [Live demo](https://maito.dev/components/water-level-meter) · Slide interaction
 
@@ -33,13 +33,11 @@ import { WaterLevelMeter } from "@/components/maito/water-level-meter/WaterLevel
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

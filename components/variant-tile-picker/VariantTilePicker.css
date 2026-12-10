@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-variant-tile-picker-root {
-  --vtp-bg: var(--maito-surface, #ffffff);
-  --vtp-ink: var(--maito-ink, #121016);
-  --vtp-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --vtp-haze: var(--maito-haze, #dccbf8);
-  --vtp-accent: var(--maito-accent, #8f3df2);
-  --vtp-indigo: var(--maito-indigo, #6b4cf6);
-  --vtp-orchid: var(--maito-orchid, #b25cf0);
+  --vtp-bg: var(--maito-bg, #ffffff);
+  --vtp-ink: var(--maito-fg, #111111);
+  --vtp-line: var(--maito-border, rgba(17,17,17,.1));
+  --vtp-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --vtp-accent: var(--maito-accent, #111111);
+  --vtp-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --vtp-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --vtp-size: 84px;
   --vtp-gap: 14px;
   --vtp-radius: 16px;
@@ -74,7 +74,7 @@
   border: 1px solid var(--vtp-line);
   border-radius: var(--vtp-radius);
   background: var(--vtp-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
@@ -88,7 +88,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   pointer-events: none;
   transition: opacity 180ms var(--vtp-feedback);
 }

@@ -32,7 +32,7 @@ export type DiveLineTreeProps = {
   className?: string;
 };
 
-const SAMPLE: DiveAgent[] = [
+export const SAMPLE: DiveAgent[] = [
   {
     id: "sales", label: "Find Q3 sales", steps: 4, done: 2, state: "running",
     children: [

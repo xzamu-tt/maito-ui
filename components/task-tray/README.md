@@ -30,16 +30,15 @@ import { TaskTray } from "@/components/maito/task-tray/TaskTray";
 | `count` | Tasks | `number` | `5` | 0–6 | How many rings the tray holds. From 0 to 6. |
 | `restart` | Restart | `number` | `0` | counter, +1 per press | Puts every task back to its starting progress. A counter. Each increase runs the action once. |
 | `className` | — | `string` | — | — |  |
+| `names` | — | `string[]` | — | — | Task names, one per ring in order; the icons stay. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -1,6 +1,6 @@
 # Pleat History
 
-A version dial for React: a ring of pleats you twist to pick a saved version, with the chosen pleat lit in an aurora gradient.
+A version dial for React: a ring of pleats you twist to pick a saved version, with the chosen pleat lit in an accent gradient.
 
 [Live demo](https://maito.dev/components/pleat-history) · Drag interaction
 
@@ -31,14 +31,11 @@ import { PleatHistory } from "@/components/maito/pleat-history/PleatHistory";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-tide-gauge-stage {
-  --tg-bg: var(--maito-surface, #ffffff);
-  --tg-ink: var(--maito-ink, #121016);
-  --tg-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --tg-haze: var(--maito-haze, #dccbf8);
-  --tg-accent: var(--maito-accent, #8f3df2);
-  --tg-indigo: var(--maito-indigo, #6b4cf6);
-  --tg-orchid: var(--maito-orchid, #b25cf0);
+  --tg-bg: var(--maito-bg, #ffffff);
+  --tg-ink: var(--maito-fg, #111111);
+  --tg-line: var(--maito-border, rgba(17,17,17,.1));
+  --tg-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --tg-accent: var(--maito-accent, #111111);
+  --tg-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --tg-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --tg-spring: cubic-bezier(.34, 1.56, .64, 1);
   --tg-feedback: cubic-bezier(.22, 1, .36, 1);
   box-sizing: border-box;
@@ -41,7 +41,7 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transition: transform 440ms var(--tg-spring);
 }
 .maito-tide-gauge-tank::before {
@@ -50,7 +50,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: opacity 180ms var(--tg-feedback);
 }
 .maito-tide-gauge-tank::after {
@@ -114,7 +114,7 @@
   border-radius: 999px;
   border: 1px solid var(--tg-line);
   background: var(--tg-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 6px 14px -6px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 6px 14px -6px color-mix(in oklch, #000 22%, transparent);
   pointer-events: none;
   will-change: transform;
 }

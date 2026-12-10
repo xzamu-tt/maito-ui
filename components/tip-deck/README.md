@@ -29,17 +29,16 @@ import { TipDeck } from "@/components/maito/tip-deck/TipDeck";
 | `count` | Tips | `number` | `5` | 0–9 | Tips in the deck on first render. From 0 to 9. |
 | `add` | Add | `number` | `0` | counter, +1 per press | Adds a tip at the back. A counter. Each increase runs the action once. |
 | `remove` | Remove | `number` | `0` | counter, +1 per press | Removes the last tip. A counter. Each increase runs the action once. |
+| `tips` | — | `string[]` | — | — | Tip texts, dealt in order and reused when the deck grows. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -30,19 +30,22 @@ export type PlushSegmentedControlProps = {
   ariaLabel?: string;
   /** Called with the picked option ids whenever the selection or the mode changes. */
   onChange?: (picked: string[], mode: SelectionMode) => void;
+  /** The segments, in order. */
+  options?: PlushSegmentOption[];
   className?: string;
 };
 
-const OPTIONS = [
+export type PlushSegmentOption = { id: string; label: string };
+
+export const DEFAULT_OPTIONS: PlushSegmentOption[] = [
   { id: "food", label: "Food" },
   { id: "fun", label: "Fun" },
   { id: "home", label: "Home" },
   { id: "travel", label: "Travel" },
 ];
-const IDS = OPTIONS.map((o) => o.id);
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fromCount = (mode: SelectionMode, n: number) => {
+const fromCount = (IDS: string[], mode: SelectionMode, n: number) => {
   const k = clamp(Math.round(n) || 1, 1, IDS.length);
   return mode === "one" ? [IDS[k - 1]] : IDS.slice(0, k);
 };
@@ -52,11 +55,13 @@ export function PlushSegmentedControl({
   selected = 1,
   ariaLabel = "Category",
   onChange,
+  options: OPTIONS = DEFAULT_OPTIONS,
   className,
 }: PlushSegmentedControlProps) {
+  const IDS = OPTIONS.map((o) => o.id);
   const [mode, setModeState] = useState<SelectionMode>(modeProp);
-  const [picked, setPicked] = useState<string[]>(() => fromCount(modeProp, selected));
-  const [focus, setFocus] = useState<string>(() => fromCount(modeProp, selected).slice(-1)[0]);
+  const [picked, setPicked] = useState<string[]>(() => fromCount(IDS, modeProp, selected));
+  const [focus, setFocus] = useState<string>(() => fromCount(IDS, modeProp, selected).slice(-1)[0]);
   const [notice, setNotice] = useState("");
 
   const segs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -83,7 +88,7 @@ export function PlushSegmentedControl({
   }, [modeProp]);
   useEffect(() => {
     if (first.current) return;
-    const next = fromCount(modeProp, selected);
+    const next = fromCount(IDS, modeProp, selected);
     setModeState(modeProp);
     setPicked(next);
     setFocus(next[next.length - 1]);

@@ -15,12 +15,14 @@ export type BreathingFolderProps = {
   breathe?: boolean;
   /** Raise this number to drop one more photo into the folder. */
   add?: number;
+  /** Name shown on the folder. */
+  label?: string;
   className?: string;
 };
 
 type Phase = "rest" | "open" | "gulp";
 
-export function BreathingFolder({ breathe = true, add = 0, className = "" }: BreathingFolderProps) {
+export function BreathingFolder({ breathe = true, add = 0, label = "Photos", className = "" }: BreathingFolderProps) {
   const [count, setCount] = useState(12);
   const [phase, setPhase] = useState<Phase>("rest");
   const [sheets, setSheets] = useState<number[]>([]);
@@ -82,7 +84,7 @@ export function BreathingFolder({ breathe = true, add = 0, className = "" }: Bre
           <span className={`${P}-front`} />
         </span>
         <span className={`${P}-meta`} aria-hidden="true">
-          <span className={`${P}-name`}>Photos</span>
+          <span className={`${P}-name`}>{label}</span>
           <span className={`${P}-count`}>
             {digits.map((d, i) => (
               <span key={digits.length - i} className={`${P}-digit`}>

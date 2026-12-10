@@ -31,11 +31,13 @@ export interface LuckyPickProps {
   pick?: number;
   /** Called with the names that were picked. */
   onPick?: (names: string[]) => void;
+  /** Names on the tokens; the first `tokens` are shown. */
+  names?: string[];
   className?: string;
 }
 
-const NAMES = ["Ada", "Ben", "Cleo", "Dan", "Eve", "Finn", "Gus", "Hana", "Ivy", "Jack", "Kai", "Liv", "Max", "Nora", "Otto", "Pia", "Quinn", "Rex", "Sam", "Tess", "Uma", "Vic", "Wes", "Xena"];
-const MIN = 3, MAX = NAMES.length, MANY = 3;
+export const DEFAULT_NAMES = ["Ada", "Ben", "Cleo", "Dan", "Eve", "Finn", "Gus", "Hana", "Ivy", "Jack", "Kai", "Liv", "Max", "Nora", "Otto", "Pia", "Quinn", "Rex", "Sam", "Tess", "Uma", "Vic", "Wes", "Xena"];
+const MIN = 3, MANY = 3;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -79,8 +81,9 @@ function plan(candidates: number[], winners: number[]): Ev[] {
   return ev;
 }
 
-export function LuckyPick({ mode = "one", tokens = 12, pick = 0, onPick, className }: LuckyPickProps) {
-  const n = clamp(Math.round(tokens), MIN, MAX);
+export function LuckyPick({ mode = "one", tokens = 12, pick = 0, onPick, names: NAMES = DEFAULT_NAMES, className }: LuckyPickProps) {
+  const MAX = NAMES.length;
+  const n = clamp(Math.round(tokens), Math.min(MIN, MAX), MAX);
   const [winners, setWinners] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
   const [cursor, setCursor] = useState<number | null>(null);

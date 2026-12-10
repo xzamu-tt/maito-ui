@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-water-level-meter {
-  --wlm-bg: var(--maito-surface, #ffffff);
-  --wlm-ink: var(--maito-ink, #121016);
-  --wlm-ink-2: var(--maito-ink-2, #6e6880);
-  --wlm-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --wlm-haze: var(--maito-haze, #dccbf8);
-  --wlm-accent: var(--maito-accent, #8f3df2);
-  --wlm-indigo: var(--maito-indigo, #6b4cf6);
-  --wlm-orchid: var(--maito-orchid, #b25cf0);
+  --wlm-bg: var(--maito-bg, #ffffff);
+  --wlm-ink: var(--maito-fg, #111111);
+  --wlm-ink-2: var(--maito-muted, #6b6b6b);
+  --wlm-line: var(--maito-border, rgba(17,17,17,.1));
+  --wlm-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --wlm-accent: var(--maito-accent, #111111);
+  --wlm-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --wlm-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   box-sizing: border-box;
   width: min(340px, 100%);
@@ -18,7 +18,7 @@
   border: 1px solid var(--wlm-line);
   border-radius: 16px;
   background: var(--wlm-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   color: var(--wlm-ink);
   font: inherit;
   letter-spacing: -0.01em;
@@ -45,7 +45,7 @@
 
 .maito-water-level-meter.maito-water-level-meter-press {
   transform: scale(.985);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .10), 0 4px 10px -6px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 4px 10px -6px color-mix(in oklch, #000 22%, transparent);
   transition-duration: 160ms;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }
@@ -63,8 +63,9 @@
   height: 100%;
 }
 
-.maito-water-level-meter-stop-a { stop-color: var(--wlm-indigo); }
-.maito-water-level-meter-stop-b { stop-color: var(--wlm-orchid); }
+/* softened toward the bg so a neutral accent does not read as a black blot */
+.maito-water-level-meter-stop-a { stop-color: color-mix(in oklch, var(--wlm-indigo) 55%, var(--wlm-bg)); }
+.maito-water-level-meter-stop-b { stop-color: color-mix(in oklch, var(--wlm-orchid) 55%, var(--wlm-bg)); }
 .maito-water-level-meter-stop-c { stop-color: var(--wlm-haze); }
 .maito-water-level-meter-stop-d { stop-color: var(--wlm-bg); }
 

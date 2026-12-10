@@ -36,9 +36,9 @@ function sampleOrders(count: number) {
   }));
 }
 
-const ITEMS: Record<string, string>[] = sampleOrders(1240);
+export const DEFAULT_ITEMS: Record<string, string>[] = sampleOrders(1240);
 
-const START: Condition[] = [
+export const DEFAULT_CONDITIONS: Condition[] = [
   { id: "c1", field: "status", values: ["Paid"] },
   { id: "c2", field: "channel", values: ["App"] },
   { id: "c3", field: "country", values: ["Peru"] },
@@ -47,7 +47,7 @@ const START: Condition[] = [
 const countOf = (conditions: Condition[], items: Record<string, string>[]) =>
   items.filter((it) => conditions.every((k) => k.off || k.values.includes(String(it[k.field])))).length;
 
-export function CircuitFilter({ items = ITEMS, value, defaultValue = START, onChange, size = "default", label = "Filter" }: CircuitFilterProps) {
+export function CircuitFilter({ items = DEFAULT_ITEMS, value, defaultValue = DEFAULT_CONDITIONS, onChange, size = "default", label = "Filter" }: CircuitFilterProps) {
   const [own, setOwn] = useState<Condition[]>(defaultValue);
   const conditions = value ?? own;
   const count = countOf(conditions, items);

@@ -1,6 +1,6 @@
 # Card Fan
 
-A plan picker for React that fans out pricing cards; the chosen card lifts, straightens and gets an aurora ring.
+A plan picker for React that fans out pricing cards; the chosen card lifts, straightens and gets an accent ring.
 
 [Live demo](https://maito.dev/components/card-fan) · Press interaction
 
@@ -37,13 +37,11 @@ import { CardFan } from "@/components/maito/card-fan/CardFan";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

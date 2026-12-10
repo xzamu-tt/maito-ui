@@ -9,12 +9,15 @@ import "../../tokens.css";
 
 const P = "maito-moire-filter-";
 
-const FILTERS = [
+export type MoirePattern = "rings" | "dots" | "stripes" | "bars";
+export type MoireFilterItem = { label: string; pattern: MoirePattern };
+
+export const DEFAULT_FILTERS: MoireFilterItem[] = [
   { label: "Caps", pattern: "rings" },
   { label: "Under $600", pattern: "dots" },
   { label: "Size M", pattern: "stripes" },
   { label: "New", pattern: "bars" },
-] as const;
+];
 
 export type MoireStart = "none" | "caps" | "caps-under" | "all";
 export type MoireDensity = "fine" | "medium" | "bold";
@@ -22,18 +25,20 @@ export type MoireDensity = "fine" | "medium" | "bold";
 const START: Record<MoireStart, number[]> = { none: [], caps: [0], "caps-under": [0, 1], all: [0, 1, 2, 3] };
 const PITCH: Record<MoireDensity, number> = { fine: 4, medium: 6, bold: 8 };
 
-const startOf = (s: MoireStart) => FILTERS.map((_, i) => (START[s] ?? []).includes(i));
+const startOf = (s: MoireStart, FILTERS: MoireFilterItem[]) => FILTERS.map((_, i) => (START[s] ?? []).includes(i));
 
 export interface MoireFilterProps {
   /** Which filters start switched on. */
   active?: MoireStart;
   /** Pitch of the moire pattern inside an active pill. */
   density?: MoireDensity;
+  /** The filter pills, each with its label and weave pattern. */
+  filters?: MoireFilterItem[];
 }
 
-export function MoireFilter({ active = "caps-under", density = "medium" }: MoireFilterProps) {
-  const [state, setState] = useState(() => ({ from: active, on: startOf(active) }));
-  if (state.from !== active) setState({ from: active, on: startOf(active) });
+export function MoireFilter({ active = "caps-under", density = "medium", filters: FILTERS = DEFAULT_FILTERS }: MoireFilterProps) {
+  const [state, setState] = useState(() => ({ from: active, on: startOf(active, FILTERS) }));
+  if (state.from !== active) setState({ from: active, on: startOf(active, FILTERS) });
   const on = state.on;
 
   /* The starting filters sweep in once after mount, one after another. */

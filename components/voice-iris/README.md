@@ -1,6 +1,6 @@
 # Voice Iris
 
-A voice button for React drawn as an iris of 32 white pleats that takes an aurora tint, ripples while listening, closes while thinking and opens with a bounce.
+A voice button for React drawn as an iris of 32 white pleats that takes an accent tint, ripples while listening, closes while thinking and opens with a bounce.
 
 [Live demo](https://maito.dev/components/voice-iris) · Press interaction
 
@@ -33,13 +33,10 @@ import { VoiceIris } from "@/components/maito/voice-iris/VoiceIris";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

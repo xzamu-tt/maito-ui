@@ -12,13 +12,29 @@ type Upload = { id: number; name: string; mb: number; done: number; error: boole
 const SEG = 24;
 
 /* simulated files, small enough that the opening run ends in under 3 s */
-const START: Upload[] = [
-  { id: 1, name: "beach_1998.jpg", mb: 1.2, done: 0, error: false, fail: 0 },
-  { id: 2, name: "mixtape_side_a.mp3", mb: 1.8, done: 0, error: false, fail: 0 },
-  { id: 3, name: "tickets.pdf", mb: 0.6, done: 0, error: false, fail: 0 },
-  { id: 4, name: "sunset.mov", mb: 1.6, done: 0, error: false, fail: 0.62 },
+export type PixelUploadFile = {
+  name: string;
+  /** Size in MB. */
+  mb: number;
+  /** Fraction (0 to 1) at which the simulated upload fails; 0 never fails. */
+  fail?: number;
+};
+
+export const DEFAULT_FILES: PixelUploadFile[] = [
+  { name: "beach_1998.jpg", mb: 1.2 },
+  { name: "mixtape_side_a.mp3", mb: 1.8 },
+  { name: "tickets.pdf", mb: 0.6 },
+  { name: "sunset.mov", mb: 1.6, fail: 0.62 },
 ];
-const EXTRA: [string, number][] = [["float.png", 1.6], ["wave_radio.wav", 4.2], ["bar_menu.pdf", 0.9], ["dive.mov", 7.4]];
+export const DEFAULT_EXTRA_FILES: PixelUploadFile[] = [
+  { name: "float.png", mb: 1.6 },
+  { name: "wave_radio.wav", mb: 4.2 },
+  { name: "bar_menu.pdf", mb: 0.9 },
+  { name: "dive.mov", mb: 7.4 },
+];
+
+const toUploads = (list: PixelUploadFile[]): Upload[] =>
+  list.map((f, i) => ({ id: i + 1, name: f.name, mb: f.mb, done: 0, error: false, fail: f.fail ?? 0 }));
 
 const activeOf = (files: Upload[]) => files.find(a => !a.error && a.done < a.mb);
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
@@ -26,14 +42,20 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 export function PixelUploadQueue({
   add = 0,
   speed = 1.8,
+  files: initialFiles = DEFAULT_FILES,
+  extraFiles: EXTRA = DEFAULT_EXTRA_FILES,
 }: {
   add?: number;
   speed?: number;
+  /** Files in the queue at the start. */
+  files?: PixelUploadFile[];
+  /** Files queued, in turn, each time `add` changes. */
+  extraFiles?: PixelUploadFile[];
 }) {
-  const [files, setFiles] = useState<Upload[]>(START);
+  const [files, setFiles] = useState<Upload[]>(() => toUploads(initialFiles));
   const [fresh, setFresh] = useState(-1);
   const added = useRef(add);
-  const nextId = useRef(5);
+  const nextId = useRef(initialFiles.length + 1);
   const speedRef = useRef(speed);
   speedRef.current = speed;
 
@@ -66,7 +88,7 @@ export function PixelUploadQueue({
     if (add === added.current) return;
     added.current = add;
     const id = nextId.current++;
-    const [name, mb] = EXTRA[id % EXTRA.length];
+    const { name, mb } = EXTRA[id % EXTRA.length];
     setFiles(l => [...l, { id, name, mb, done: 0, error: false, fail: 0 }]);
     setFresh(id);
   }, [add]);

@@ -28,17 +28,16 @@ import { BrowVerdict } from "@/components/maito/brow-verdict/BrowVerdict";
 |---|---|---|---|---|---|
 | `value` | Rating | `number` | `62` | 0–100 | Score from 0 to 100. From 0 to 100. |
 | `label` | Label | `string` | `"Rate this answer"` | up to 40 characters | Accessible name of the slider. Up to 40 characters. |
+| `moods` | — | `string[]` | — | — | Names of the four moods, low to high, read as the slider value text. |
 | `onChange` | — | `(value: number) => void` | — | — | Called with the new rating when the user changes it. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

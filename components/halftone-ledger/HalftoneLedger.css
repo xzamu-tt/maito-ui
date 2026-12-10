@@ -2,16 +2,16 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-halftone-ledger-root{
-  --hl-bg:var(--maito-surface,#ffffff);
-  --hl-ink:var(--maito-ink,#121016);
-  --hl-line:var(--maito-line,rgba(18,16,22,.08));
-  --hl-haze:var(--maito-haze,#dccbf8);
-  --hl-accent:var(--maito-accent,#8f3df2);
-  --hl-indigo:var(--maito-indigo,#6b4cf6);
-  --hl-orchid:var(--maito-orchid,#b25cf0);
+  --hl-bg:var(--maito-bg, #ffffff);
+  --hl-ink:var(--maito-fg, #111111);
+  --hl-line:var(--maito-border, rgba(17,17,17,.1));
+  --hl-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --hl-accent:var(--maito-accent, #111111);
+  --hl-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --hl-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position:relative;display:block;width:100%;max-width:360px;height:56px;margin:0 auto;box-sizing:border-box;
   overflow:hidden;isolation:isolate;border-radius:999px;border:1px solid var(--hl-line);background:var(--hl-bg);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   color:var(--hl-ink);font-family:inherit;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em;
   font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
   cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;
@@ -20,7 +20,7 @@
 .maito-halftone-ledger-root:hover{transform:translateY(-1px)}
 .maito-halftone-ledger-root.maito-halftone-ledger-pressed{
   transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 4px 10px -6px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 4px 10px -6px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-halftone-ledger-root:focus-visible{outline:2px solid var(--hl-accent);outline-offset:3px}
 

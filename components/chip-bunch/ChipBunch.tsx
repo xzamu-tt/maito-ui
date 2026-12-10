@@ -14,14 +14,18 @@ export type ChipBunchProps = {
   layout?: ChipBunchLayout;
   /** Number of chips in the bunch, from 0 to 5. */
   count?: number;
+  /** Name on the pill. */
+  name?: string;
+  /** Chip labels, up to 5. */
+  labels?: string[];
   className?: string;
 };
 
 /* Sizes in px. */
 const STEM_H = 36, PITCH = 34, TOP_OPEN = 10, TOP_FAN = 6, FAN_STEP = 6, FAN_MAX = 4;
 const ROT = [0, -3, 3, -4.5, 0];
-const LABELS = ["Aster", "Birch", "Cobalt", "Delta", "Ember"];
-const MAX = LABELS.length;
+export const DEFAULT_LABELS = ["Aster", "Birch", "Cobalt", "Delta", "Ember"];
+const MAX = 5;
 const WIND_MS = 110;
 
 type Phase = "open" | "bunch" | "wind-open" | "wind-close";
@@ -62,9 +66,10 @@ function pose(phase: Phase, i: number, n: number): CSSProperties {
   } as CSSProperties;
 }
 
-export function ChipBunch({ layout = "open", count = 4, className }: ChipBunchProps) {
+export function ChipBunch({ layout = "open", count = 4, name = "Brand", labels = DEFAULT_LABELS, className }: ChipBunchProps) {
+  const LABELS = labels.slice(0, MAX);
   const listId = "maito-chip-bunch-" + useId().replace(/[^a-zA-Z0-9]/g, "");
-  const n = clamp(count);
+  const n = Math.min(clamp(count), LABELS.length);
   const [phase, setPhase] = useState<Phase>(layout === "bunch" ? "bunch" : "open");
   const [say, setSay] = useState("");
   const timer = useRef(0);
@@ -106,10 +111,10 @@ export function ChipBunch({ layout = "open", count = 4, className }: ChipBunchPr
         className="maito-chip-bunch-stem"
         aria-expanded={wantOpen}
         aria-controls={listId}
-        aria-label={`Brand, ${n} filters`}
+        aria-label={`${name}, ${n} filters`}
         onClick={() => go(!wantOpen)}
       >
-        <span className="maito-chip-bunch-name">Brand</span>
+        <span className="maito-chip-bunch-name">{name}</span>
         <span className="maito-chip-bunch-count" aria-hidden="true">
           <span className="maito-chip-bunch-roll" style={{ "--cb-n": n } as CSSProperties}>
             {Array.from({ length: MAX + 1 }, (_, i) => <span key={i}>{i}</span>)}

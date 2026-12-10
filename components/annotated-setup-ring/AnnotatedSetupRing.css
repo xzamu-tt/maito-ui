@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-annotated-setup-ring {
-  --asr-bg: var(--maito-surface, #ffffff);
-  --asr-ink: var(--maito-ink, #121016);
-  --asr-ink-2: var(--maito-ink-2, #6e6880);
-  --asr-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --asr-haze: var(--maito-haze, #dccbf8);
-  --asr-accent: var(--maito-accent, #8f3df2);
-  --asr-indigo: var(--maito-indigo, #6b4cf6);
-  --asr-orchid: var(--maito-orchid, #b25cf0);
+  --asr-bg: var(--maito-bg, #ffffff);
+  --asr-ink: var(--maito-fg, #111111);
+  --asr-ink-2: var(--maito-muted, #6b6b6b);
+  --asr-line: var(--maito-border, rgba(17,17,17,.1));
+  --asr-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --asr-accent: var(--maito-accent, #111111);
+  --asr-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --asr-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   width: 220px;
   max-width: 100%;

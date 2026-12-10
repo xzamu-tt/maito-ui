@@ -1,6 +1,6 @@
 # Depth Skyline
 
-A time-series bar chart for React where older periods recede in perspective and the bar in front lights up in an aurora gradient.
+A time-series bar chart for React where older periods recede in perspective and the bar in front lights up in an accent gradient.
 
 [Live demo](https://maito.dev/components/depth-skyline) · Drag interaction
 
@@ -35,13 +35,11 @@ import { DepthSkyline } from "@/components/maito/depth-skyline/DepthSkyline";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

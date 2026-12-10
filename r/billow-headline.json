@@ -3,7 +3,7 @@
   "name": "billow-headline",
   "type": "registry:component",
   "title": "Billow Headline",
-  "description": "A hero headline for React where a short word is cut out of a near-black wedge; a click swaps in the next word on a spring with an aurora flash.",
+  "description": "A hero headline for React where a short word is cut out of a near-black wedge; a click swaps in the next word on a spring with an accent flash.",
   "author": "Maito <https://maito.dev>",
   "registryDependencies": [
     "https://raw.githubusercontent.com/xzamu-tt/maito-ui/main/r/maito-tokens.json"
@@ -19,7 +19,7 @@
       "path": "components/billow-headline/BillowHeadline.css",
       "type": "registry:file",
       "target": "@components/maito/billow-headline/BillowHeadline.css",
-      "content": ".maito-billow-headline{\n  --bh-bg:var(--maito-surface, #ffffff);\n  --bh-ink:var(--maito-ink, #121016);\n  --bh-haze:var(--maito-haze, #dccbf8);\n  --bh-accent:var(--maito-accent, #8f3df2);\n  --bh-indigo:var(--maito-indigo, #6b4cf6);\n  --bh-orchid:var(--maito-orchid, #b25cf0);\n  --bh-spring:cubic-bezier(.34,1.56,.64,1);\n  --bh-feedback:cubic-bezier(.22,1,.36,1);\n  position:relative;width:100%;max-width:340px;\n  font-family:inherit;color:var(--bh-ink);\n}\n.maito-billow-headline-button{\n  display:block;width:100%;padding:0;margin:0;border:0;background:none;\n  cursor:pointer;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;\n}\n.maito-billow-headline-svg{display:block;width:100%;height:auto;overflow:visible}\n\n/* press commits, release springs back */\n.maito-billow-headline-wedge{\n  transform-box:fill-box;transform-origin:50% 60%;\n  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 10px 14px rgba(59,36,102,.22));\n  transition:transform .44s var(--bh-spring), filter .44s var(--bh-feedback);\n}\n.maito-billow-headline-button:hover .maito-billow-headline-wedge{transform:translateY(-2px)}\n.maito-billow-headline-button:active .maito-billow-headline-wedge{\n  transform:scale(.97) rotate(-.6deg);\n  filter:drop-shadow(0 1px 2px rgba(59,36,102,.08)) drop-shadow(0 3px 5px rgba(59,36,102,.22));\n  transition-duration:.14s;transition-timing-function:var(--bh-feedback);\n}\n\n.maito-billow-headline-face{fill:var(--bh-ink);stroke:var(--bh-ink);stroke-width:10px;stroke-linejoin:round}\n.maito-billow-headline-back{fill:var(--bh-bg);stroke:var(--bh-bg);stroke-width:16px;stroke-linejoin:round}\n.maito-billow-headline-glow{opacity:0}\n.maito-billow-headline-ring{fill:none;stroke:var(--bh-accent);stroke-width:22px;stroke-linejoin:round;opacity:0;transition:opacity .16s var(--bh-feedback)}\n.maito-billow-headline-button:focus-visible .maito-billow-headline-ring{opacity:1}\n\n/* words travel along the wedge's diagonal: leave fast, arrive on a spring */\n.maito-billow-headline-word{\n  font-family:inherit;font-weight:600;font-variant-numeric:tabular-nums;\n  opacity:0;\n  transition:transform .18s var(--bh-feedback), opacity .16s var(--bh-feedback);\n}\n.maito-billow-headline-word[data-at=\"next\"]{transform:translate(-30px,13px)}\n.maito-billow-headline-word[data-at=\"prev\"]{transform:translate(30px,-13px)}\n.maito-billow-headline-word[data-at=\"now\"]{\n  opacity:1;transform:translate(0,0);\n  transition:transform .46s var(--bh-spring) .04s, opacity .2s var(--bh-feedback) .04s;\n}\n\n.maito-billow-headline-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n@media (prefers-reduced-motion: reduce){\n  .maito-billow-headline-wedge,\n  .maito-billow-headline-ring,\n  .maito-billow-headline-word,\n  .maito-billow-headline-word[data-at=\"now\"]{transition:none}\n  .maito-billow-headline-word[data-at]{transform:none}\n}\n"
+      "content": ".maito-billow-headline{\n  --bh-bg:var(--maito-bg, #ffffff);\n  --bh-ink:var(--maito-fg, #111111);\n  --bh-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));\n  --bh-accent:var(--maito-accent, #111111);\n  --bh-indigo:var(--maito-accent-2, var(--maito-accent, #111111));\n  --bh-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  --bh-spring:cubic-bezier(.34,1.56,.64,1);\n  --bh-feedback:cubic-bezier(.22,1,.36,1);\n  position:relative;width:100%;max-width:340px;\n  font-family:inherit;color:var(--bh-ink);\n}\n.maito-billow-headline-button{\n  display:block;width:100%;padding:0;margin:0;border:0;background:none;\n  cursor:pointer;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;\n}\n.maito-billow-headline-svg{display:block;width:100%;height:auto;overflow:visible}\n\n/* press commits, release springs back */\n.maito-billow-headline-wedge{\n  transform-box:fill-box;transform-origin:50% 60%;\n  filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 22%, transparent));\n  transition:transform .44s var(--bh-spring), filter .44s var(--bh-feedback);\n}\n.maito-billow-headline-button:hover .maito-billow-headline-wedge{transform:translateY(-2px)}\n.maito-billow-headline-button:active .maito-billow-headline-wedge{\n  transform:scale(.97) rotate(-.6deg);\n  filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 3px 5px color-mix(in oklch, #000 22%, transparent));\n  transition-duration:.14s;transition-timing-function:var(--bh-feedback);\n}\n\n.maito-billow-headline-face{fill:var(--bh-ink);stroke:var(--bh-ink);stroke-width:10px;stroke-linejoin:round}\n.maito-billow-headline-back{fill:var(--bh-bg);stroke:var(--bh-bg);stroke-width:16px;stroke-linejoin:round}\n.maito-billow-headline-glow{opacity:0}\n.maito-billow-headline-ring{fill:none;stroke:var(--bh-accent);stroke-width:22px;stroke-linejoin:round;opacity:0;transition:opacity .16s var(--bh-feedback)}\n.maito-billow-headline-button:focus-visible .maito-billow-headline-ring{opacity:1}\n\n/* words travel along the wedge's diagonal: leave fast, arrive on a spring */\n.maito-billow-headline-word{\n  font-family:inherit;font-weight:600;font-variant-numeric:tabular-nums;\n  opacity:0;\n  transition:transform .18s var(--bh-feedback), opacity .16s var(--bh-feedback);\n}\n.maito-billow-headline-word[data-at=\"next\"]{transform:translate(-30px,13px)}\n.maito-billow-headline-word[data-at=\"prev\"]{transform:translate(30px,-13px)}\n.maito-billow-headline-word[data-at=\"now\"]{\n  opacity:1;transform:translate(0,0);\n  transition:transform .46s var(--bh-spring) .04s, opacity .2s var(--bh-feedback) .04s;\n}\n\n.maito-billow-headline-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n@media (prefers-reduced-motion: reduce){\n  .maito-billow-headline-wedge,\n  .maito-billow-headline-ring,\n  .maito-billow-headline-word,\n  .maito-billow-headline-word[data-at=\"now\"]{transition:none}\n  .maito-billow-headline-word[data-at]{transform:none}\n}\n"
     }
   ],
   "categories": [
@@ -34,12 +34,12 @@
   "docs": "Live: https://maito.dev/components/billow-headline\n\n```tsx\nimport { BillowHeadline } from \"@/components/maito/billow-headline/BillowHeadline\";\n\n<BillowHeadline />\n```\n\nProps:\n\n- `as` (`\"h1\" | \"h2\"`):\n- `className` (`string`):\n- `index` (`number`):\n- `onIndexChange` (`(index: number) => void`):\n- `words` (`string[]`):\n",
   "meta": {
     "url": "https://maito.dev/components/billow-headline",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/billow-headline.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/billow-headline.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "press",
-    "changes": "Reduced to the cut-out wedge alone, restyled to the light purple base, with a spring word swap and an aurora flash.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "BillowHeadline",
       "files": [
@@ -55,11 +55,9 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-fg"
       ]
     }
   }

@@ -19,7 +19,7 @@
       "path": "components/living-digits/LivingDigits.css",
       "type": "registry:file",
       "target": "@components/maito/living-digits/LivingDigits.css",
-      "content": ".maito-living-digits-root{\n  --ld-bg:var(--maito-surface,#ffffff);--ld-ink:var(--maito-ink,#121016);--ld-ink-2:var(--maito-ink-2,#6e6880);\n  --ld-haze:var(--maito-haze,#dccbf8);--ld-accent:var(--maito-accent,#8f3df2);--ld-indigo:var(--maito-indigo,#6b4cf6);--ld-orchid:var(--maito-orchid,#b25cf0);\n  position:relative;box-sizing:border-box;display:flex;justify-content:center;align-items:flex-start;width:100%;margin:0 auto;\n  color:var(--ld-ink);font-family:inherit;font-weight:600;font-size:min(72px,15vw);line-height:1.15;letter-spacing:-0.01em;\n  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;\n}\n.maito-living-digits-root[data-variant=compact]{font-size:min(40px,10vw)}\n.maito-living-digits-root[data-variant=hero]{font-size:min(104px,19vw)}\n.maito-living-digits-cell{display:flex;align-items:flex-start}\n.maito-living-digits-digit{\n  position:relative;display:block;box-sizing:border-box;margin:0;padding:0 .03em;border:0;border-radius:.16em;background:none;\n  color:inherit;font:inherit;letter-spacing:inherit;font-variant-numeric:inherit;cursor:pointer;outline:none;\n  -webkit-tap-highlight-color:transparent;touch-action:manipulation;\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-living-digits-digit:hover{transform:translateY(-1px)}\n.maito-living-digits-digit:active{transform:scale(.97)}\n.maito-living-digits-digit:focus-visible{outline:2px solid var(--ld-accent);outline-offset:3px}\n.maito-living-digits-new{animation:maito-living-digits-in 440ms cubic-bezier(.34,1.56,.64,1) both}\n.maito-living-digits-lift{display:block}\n.maito-living-digits-win{display:block;height:1.15em;overflow:hidden}\n.maito-living-digits-strip{display:flex;flex-direction:column}\n.maito-living-digits-glyph{display:block;height:1.15em;text-align:center}\n.maito-living-digits-glow{\n  position:absolute;left:14%;right:14%;bottom:-.04em;height:max(3px,.05em);border-radius:999px;pointer-events:none;\n  background:linear-gradient(90deg,var(--ld-bg),var(--ld-haze),var(--ld-orchid),var(--ld-indigo));\n  opacity:0;transform:scaleX(.4);\n}\n.maito-living-digits-sep{display:block;color:var(--ld-ink-2);font-weight:500}\n.maito-living-digits-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n@keyframes maito-living-digits-in{from{opacity:0;transform:translateY(.18em) scale(.7)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){\n  .maito-living-digits-digit{transition:none}\n  .maito-living-digits-digit:hover,.maito-living-digits-digit:active{transform:none}\n  .maito-living-digits-new{animation:none}\n}\n"
+      "content": ".maito-living-digits-root{\n  --ld-bg:var(--maito-bg, #ffffff);--ld-ink:var(--maito-fg, #111111);--ld-ink-2:var(--maito-muted, #6b6b6b);\n  --ld-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));--ld-accent:var(--maito-accent, #111111);--ld-indigo:var(--maito-accent-2, var(--maito-accent, #111111));--ld-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));\n  position:relative;box-sizing:border-box;display:flex;justify-content:center;align-items:flex-start;width:100%;margin:0 auto;\n  color:var(--ld-ink);font-family:inherit;font-weight:600;font-size:min(72px,15vw);line-height:1.15;letter-spacing:-0.01em;\n  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;\n}\n.maito-living-digits-root[data-variant=compact]{font-size:min(40px,10vw)}\n.maito-living-digits-root[data-variant=hero]{font-size:min(104px,19vw)}\n.maito-living-digits-cell{display:flex;align-items:flex-start}\n.maito-living-digits-digit{\n  position:relative;display:block;box-sizing:border-box;margin:0;padding:0 .03em;border:0;border-radius:.16em;background:none;\n  color:inherit;font:inherit;letter-spacing:inherit;font-variant-numeric:inherit;cursor:pointer;outline:none;\n  -webkit-tap-highlight-color:transparent;touch-action:manipulation;\n  transition:transform 160ms cubic-bezier(.22,1,.36,1);\n}\n.maito-living-digits-digit:hover{transform:translateY(-1px)}\n.maito-living-digits-digit:active{transform:scale(.97)}\n.maito-living-digits-digit:focus-visible{outline:2px solid var(--ld-accent);outline-offset:3px}\n.maito-living-digits-new{animation:maito-living-digits-in 440ms cubic-bezier(.34,1.56,.64,1) both}\n.maito-living-digits-lift{display:block}\n.maito-living-digits-win{display:block;height:1.15em;overflow:hidden}\n.maito-living-digits-strip{display:flex;flex-direction:column}\n.maito-living-digits-glyph{display:block;height:1.15em;text-align:center}\n.maito-living-digits-glow{\n  position:absolute;left:14%;right:14%;bottom:-.04em;height:max(3px,.05em);border-radius:999px;pointer-events:none;\n  background:linear-gradient(90deg,var(--ld-bg),var(--ld-haze),var(--ld-orchid),var(--ld-indigo));\n  opacity:0;transform:scaleX(.4);\n}\n.maito-living-digits-sep{display:block;color:var(--ld-ink-2);font-weight:500}\n.maito-living-digits-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n@keyframes maito-living-digits-in{from{opacity:0;transform:translateY(.18em) scale(.7)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){\n  .maito-living-digits-digit{transition:none}\n  .maito-living-digits-digit:hover,.maito-living-digits-digit:active{transform:none}\n  .maito-living-digits-new{animation:none}\n}\n"
     }
   ],
   "categories": [
@@ -33,12 +33,12 @@
   "docs": "Live: https://maito.dev/components/living-digits\n\n```tsx\nimport { LivingDigits } from \"@/components/maito/living-digits/LivingDigits\";\n\n<LivingDigits />\n```\n\nProps:\n\n- `variant` (`\"card\" | \"hero\" | \"compact\"`): Size of the digits. One of: compact, card, hero.\n- `value` (`number`): The number shown; changes roll digit by digit. From 0 to 2000.\n- `className` (`string`):\n",
   "meta": {
     "url": "https://maito.dev/components/living-digits",
-    "versionUrl": "https://maito.dev/r/v/2.0.0/living-digits.json",
+    "versionUrl": "https://maito.dev/r/v/2.2.0/living-digits.json",
     "license": "MIT",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "updated": "2026-12-09",
     "interaction": "press",
-    "changes": "Reduced to one number: the character bodies, card, title, delta and tooltip are gone, and each changed digit now winds back, rolls on a spring and settles.",
+    "changes": "Sizes to its container; content comes in through props; shadows stay dark in dark mode.",
     "api": {
       "export": "LivingDigits",
       "files": [
@@ -52,12 +52,10 @@
       },
       "tokens": [
         "--maito-accent",
-        "--maito-haze",
-        "--maito-indigo",
-        "--maito-ink",
-        "--maito-ink-2",
-        "--maito-orchid",
-        "--maito-surface"
+        "--maito-accent-2",
+        "--maito-bg",
+        "--maito-fg",
+        "--maito-muted"
       ]
     }
   }

@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-train-track-chart-root {
-  --ttc-bg: var(--maito-surface, #ffffff);
-  --ttc-ink: var(--maito-ink, #121016);
-  --ttc-ink-2: var(--maito-ink-2, #6e6880);
-  --ttc-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --ttc-haze: var(--maito-haze, #dccbf8);
-  --ttc-accent: var(--maito-accent, #8f3df2);
-  --ttc-indigo: var(--maito-indigo, #6b4cf6);
-  --ttc-orchid: var(--maito-orchid, #b25cf0);
+  --ttc-bg: var(--maito-bg, #ffffff);
+  --ttc-ink: var(--maito-fg, #111111);
+  --ttc-ink-2: var(--maito-muted, #6b6b6b);
+  --ttc-line: var(--maito-border, rgba(17,17,17,.1));
+  --ttc-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ttc-accent: var(--maito-accent, #111111);
+  --ttc-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --ttc-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position: relative;
   width: min(100%, 420px);
   margin: 0 auto;
@@ -89,7 +89,7 @@
   stroke: var(--ttc-accent);
   stroke-width: 2.5;
   pointer-events: none;
-  filter: drop-shadow(0 1px 2px rgba(59, 36, 102, 0.08)) drop-shadow(0 6px 10px rgba(59, 36, 102, 0.22));
+  filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 6px 10px color-mix(in oklch, #000 22%, transparent));
 }
 
 .maito-train-track-chart-readout {

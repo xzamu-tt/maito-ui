@@ -28,17 +28,17 @@ import { TrainTrackChart } from "@/components/maito/train-track-chart/TrainTrack
 |---|---|---|---|---|---|
 | `period` | Period | `"month" \| "year"` | `"month"` | "month", "year" | Which period of data to show. One of: month, year. |
 | `selected` | Selected | `number` | `0` | 0–3 | Index of the chosen category, starting at 0. From 0 to 3. |
+| `categories` | — | `string[]` | — | — | Category names, one per segment. |
+| `values` | — | `TrainTrackValues` | — | — | Amounts per category for each period, in the same order as categories. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -29,16 +29,15 @@ import { SetupChecklist } from "@/components/maito/setup-checklist/SetupChecklis
 | `done` | Done | `number` | `2` | 0–5 | Steps done on first render. From 0 to 5. |
 | `next` | Next | `number` | `0` | counter, +1 per press | Checks the next step. A counter. Each increase runs the action once. |
 | `undo` | Undo | `number` | `0` | counter, +1 per press | Unchecks the last checked step. A counter. Each increase runs the action once. |
+| `tasks` | — | `string[]` | — | — | One name per setup step. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

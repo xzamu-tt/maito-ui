@@ -11,7 +11,9 @@ type Vars = CSSProperties & Record<`--${string}`, string>;
 type Doc = { id: number; g: number; title: string; x: number; y: number };
 
 /* simulated library: six groups of six documents, scattered with a fixed seed */
-const GROUPS = [
+export type ConstellationGroup = { name: string; at: [number, number]; items: string[] };
+
+export const DEFAULT_GROUPS: ConstellationGroup[] = [
   { name: "Pricing", at: [0.13, 0.28], items: ["Pricing guide", "Enterprise tiers", "Discount policy", "Annual plans", "Free trial limits", "Pricing FAQ"] },
   { name: "Onboarding", at: [0.43, 0.16], items: ["Welcome checklist", "First project setup", "Invite your team", "Import data", "Onboarding emails", "Product tour"] },
   { name: "Security", at: [0.78, 0.24], items: ["SSO setup", "Two-factor auth", "Audit log", "Data retention", "Access roles", "Security review"] },
@@ -21,45 +23,52 @@ const GROUPS = [
 ];
 const RATIO = 5 / 9; /* the field is 9:5, so line lengths and angles are known without measuring */
 
-const DOCS: Doc[] = [];
-{
+type Edge = { a: number; b: number; len: string; rot: string };
+function layout(groups: ConstellationGroup[]) {
+  const DOCS: Doc[] = [];
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  GROUPS.forEach((g, gi) => g.items.forEach(title => {
+  groups.forEach((g, gi) => g.items.forEach(title => {
     const a = rnd() * Math.PI * 2, r = 0.35 + rnd() * 0.65;
     DOCS.push({ id: DOCS.length, g: gi, title, x: 6 + (g.at[0] + Math.cos(a) * r * 0.1) * 88, y: 10 + (g.at[1] + Math.sin(a) * r * 0.17) * 80 });
   }));
+  /* constellation lines: a minimum spanning tree inside each group */
+  const EDGES: Edge[] = [];
+  groups.forEach((_, gi) => {
+    const m = DOCS.filter(d => d.g === gi), inT = [m[0]], out = m.slice(1);
+    if (!m.length) return;
+    while (out.length) {
+      let best: { a: Doc; b: Doc; d: number } | null = null;
+      for (const a of inT) for (const b of out) { const d = Math.hypot(a.x - b.x, (a.y - b.y) * RATIO); if (!best || d < best.d) best = { a, b, d }; }
+      if (!best) break;
+      const { a, b, d } = best;
+      EDGES.push({ a: a.id, b: b.id, len: `${d.toFixed(2)}%`, rot: `${(Math.atan2((b.y - a.y) * RATIO, b.x - a.x) * 180 / Math.PI).toFixed(1)}deg` });
+      inT.push(b); out.splice(out.indexOf(b), 1);
+    }
+  });
+  return { DOCS, EDGES };
 }
-/* constellation lines: a minimum spanning tree inside each group */
-const EDGES: { a: number; b: number; len: string; rot: string }[] = [];
-GROUPS.forEach((_, gi) => {
-  const m = DOCS.filter(d => d.g === gi), inT = [m[0]], out = m.slice(1);
-  while (out.length) {
-    let best: { a: Doc; b: Doc; d: number } | null = null;
-    for (const a of inT) for (const b of out) { const d = Math.hypot(a.x - b.x, (a.y - b.y) * RATIO); if (!best || d < best.d) best = { a, b, d }; }
-    if (!best) break;
-    const { a, b, d } = best;
-    EDGES.push({ a: a.id, b: b.id, len: `${d.toFixed(2)}%`, rot: `${(Math.atan2((b.y - a.y) * RATIO, b.x - a.x) * 180 / Math.PI).toFixed(1)}deg` });
-    inT.push(b); out.splice(out.indexOf(b), 1);
-  }
-});
+const DEFAULT_LAYOUT = layout(DEFAULT_GROUPS);
 const pct = (n: number) => `${n.toFixed(2)}%`;
 
-function score(d: Doc, t: string) {
+function score(groups: ConstellationGroup[], d: Doc, t: string) {
   const title = d.title.toLowerCase();
   if (title.startsWith(t)) return 1;
   if (title.split(" ").some(w => w.startsWith(t))) return 0.9;
   if (title.includes(t)) return 0.8;
-  if (GROUPS[d.g].name.toLowerCase().includes(t)) return 0.7;
+  if (groups[d.g]?.name.toLowerCase().includes(t)) return 0.7;
   return 0;
 }
 
 export interface ConstellationSearchProps {
   query?: string;
   placeholder?: string;
+  /** Groups of documents: name, center in the field (0 to 1) and titles. */
+  groups?: ConstellationGroup[];
 }
 
-export function ConstellationSearch({ query = "", placeholder = "Search an idea…" }: ConstellationSearchProps) {
+export function ConstellationSearch({ query = "", placeholder = "Search an idea…", groups = DEFAULT_GROUPS }: ConstellationSearchProps) {
+  const { DOCS, EDGES } = useMemo(() => (groups === DEFAULT_GROUPS ? DEFAULT_LAYOUT : layout(groups)), [groups]);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [q, setQ] = useState(query);
   const [active, setActive] = useState<number | null>(null);
@@ -75,9 +84,9 @@ export function ConstellationSearch({ query = "", placeholder = "Search an idea�
   const ranked = useMemo(() => {
     if (!t) return [] as number[];
     const s = new Map<number, number>();
-    for (const d of DOCS) { const v = score(d, t); if (v > 0) s.set(d.id, v); }
+    for (const d of DOCS) { const v = score(groups, d, t); if (v > 0) s.set(d.id, v); }
     return [...s.keys()].sort((a, b) => (s.get(b) ?? 0) - (s.get(a) ?? 0)).map(id => ({ id, s: s.get(id) ?? 0 })).map(r => r.id * 10 + Math.round(r.s * 10) - 7);
-  }, [t]);
+  }, [t, DOCS, groups]);
   /* ranked packs id and score tier; unpack once per render */
   const order = ranked.map(n => Math.floor(n / 10));
   const rank = new Map(order.map((id, i) => [id, i]));

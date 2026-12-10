@@ -1,6 +1,6 @@
 # Stamp Streak
 
-A daily streak grid for React where each day is a round button that takes an aurora seal with a stamped landing.
+A daily streak grid for React where each day is a round button that takes an accent seal with a stamped landing.
 
 [Live demo](https://maito.dev/components/stamp-streak) · Press interaction
 
@@ -34,12 +34,10 @@ import { StampStreak } from "@/components/maito/stamp-streak/StampStreak";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

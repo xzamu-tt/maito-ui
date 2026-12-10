@@ -31,7 +31,7 @@ export type LowTideSidebarProps = {
   className?: string;
 };
 
-const SAMPLE: LowTideItem[] = [
+export const SAMPLE: LowTideItem[] = [
   { id: "home", label: "Home", icon: "home" },
   { id: "projects", label: "Projects", icon: "projects" },
   { id: "messages", label: "Messages", icon: "messages" },

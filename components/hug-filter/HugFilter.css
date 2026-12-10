@@ -2,13 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-hug-filter-root{
-  --hf-bg:var(--maito-surface,#ffffff);--hf-ink:var(--maito-ink,#121016);--hf-line:var(--maito-line,rgba(18,16,22,.08));
-  --hf-haze:var(--maito-haze,#dccbf8);--hf-accent:var(--maito-accent,#8f3df2);--hf-indigo:var(--maito-indigo,#6b4cf6);--hf-orchid:var(--maito-orchid,#b25cf0);
+  --hf-bg:var(--maito-bg, #ffffff);--hf-ink:var(--maito-fg, #111111);--hf-line:var(--maito-border, rgba(17,17,17,.1));
+  --hf-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));--hf-accent:var(--maito-accent, #111111);--hf-indigo:var(--maito-accent-2, var(--maito-accent, #111111));--hf-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --hf-spring:cubic-bezier(.34,1.56,.64,1);--hf-snap:cubic-bezier(.22,1,.36,1);
-  position:relative;box-sizing:border-box;width:330px;max-width:100%;margin:0 auto;padding:8px 0;
+  position:relative;box-sizing:border-box;width:330px;max-width:100%;margin:0 auto;padding:8px 0;container-type:inline-size;
   color:var(--hf-ink);font-family:inherit;font-size:13px;font-weight:500;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
 }
 .maito-hug-filter-row{position:relative;width:330px;height:40px}
+@container (max-width:329px){.maito-hug-filter-row{transform-origin:0 50%;scale:.96}}
 .maito-hug-filter-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* the chip travels on the button; the face carries press, lean and squeeze */
@@ -20,15 +21,15 @@
 .maito-hug-filter-chip:focus-visible{outline:2px solid var(--hf-accent);outline-offset:3px}
 .maito-hug-filter-face{
   box-sizing:border-box;display:grid;place-items:center;width:100%;height:100%;border-radius:999px;
-  background:var(--hf-bg);border:1px solid var(--hf-line);box-shadow:0 1px 2px rgba(59,36,102,.08);
+  background:var(--hf-bg);border:1px solid var(--hf-line);box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transition:transform 440ms var(--hf-spring),box-shadow 180ms var(--hf-snap),border-color 180ms var(--hf-snap),color 180ms var(--hf-snap);
 }
 .maito-hug-filter-on .maito-hug-filter-face{
   color:var(--hf-accent);font-weight:600;border-color:var(--hf-haze);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 @media (hover:hover){.maito-hug-filter-chip:hover .maito-hug-filter-face{transform:translateY(-1px)}}
-.maito-hug-filter-chip:active .maito-hug-filter-face{transform:scale(.97);box-shadow:0 1px 2px rgba(59,36,102,.08);transition-duration:140ms;transition-timing-function:var(--hf-snap)}
+.maito-hug-filter-chip:active .maito-hug-filter-face{transform:scale(.97);box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);transition-duration:140ms;transition-timing-function:var(--hf-snap)}
 .maito-hug-filter-wind .maito-hug-filter-face{transition-duration:120ms;transition-timing-function:var(--hf-snap)}
 .maito-hug-filter-squeeze .maito-hug-filter-face{transform:translateX(-3px) scale(.95,1);transition-duration:140ms;transition-timing-function:var(--hf-snap)}
 

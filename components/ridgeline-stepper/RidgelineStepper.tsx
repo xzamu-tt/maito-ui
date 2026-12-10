@@ -18,7 +18,7 @@ export interface RidgelineStepperProps {
   onStepChange?: (step: number) => void;
 }
 
-const DEFAULT_LABELS = ["Account", "Profile", "Plan", "Payment", "Review", "Invite", "Launch"];
+export const DEFAULT_LABELS = ["Account", "Profile", "Plan", "Payment", "Review", "Invite", "Launch"];
 const HF = [0.74, 0.58, 0.93, 0.66, 1, 0.61, 0.85];
 const PW = 140, PAD = 24, B = 112, VH = 116, TOP = 14;
 const STIFF = 150, DAMP = 15, KICK = 1.7;

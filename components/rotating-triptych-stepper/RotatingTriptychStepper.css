@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-rotating-triptych-stepper-root {
-  --rts-bg: var(--maito-surface, #ffffff);
-  --rts-ink: var(--maito-ink, #121016);
-  --rts-ink-2: var(--maito-ink-2, #6e6880);
-  --rts-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --rts-haze: var(--maito-haze, #dccbf8);
-  --rts-accent: var(--maito-accent, #8f3df2);
-  --rts-indigo: var(--maito-indigo, #6b4cf6);
-  --rts-orchid: var(--maito-orchid, #b25cf0);
+  --rts-bg: var(--maito-bg, #ffffff);
+  --rts-ink: var(--maito-fg, #111111);
+  --rts-ink-2: var(--maito-muted, #6b6b6b);
+  --rts-line: var(--maito-border, rgba(17,17,17,.1));
+  --rts-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --rts-accent: var(--maito-accent, #111111);
+  --rts-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --rts-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --rts-f: 200px;
   --rts-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --rts-quick: cubic-bezier(0.22, 1, 0.36, 1);
@@ -65,8 +65,8 @@
 }
 .maito-rotating-triptych-stepper-glow {
   inset: -4px;
-  background: conic-gradient(from 210deg, #ffffff, var(--rts-haze), var(--rts-orchid), var(--rts-indigo), #ffffff);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 4px 10px -4px rgba(59, 36, 102, 0.22);
+  background: conic-gradient(from 210deg, var(--maito-bg, #ffffff), var(--rts-haze), var(--rts-orchid), var(--rts-indigo), var(--maito-bg, #ffffff));
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 4px 10px -4px color-mix(in oklch, #000 22%, transparent);
   transform: scale(0.3);
   transition: opacity 160ms var(--rts-quick), transform 160ms var(--rts-quick);
 }
@@ -95,7 +95,7 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08), 0 10px 28px -10px rgba(59, 36, 102, 0.22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: opacity 160ms var(--rts-quick), transform 160ms var(--rts-quick);
 }
 .maito-rotating-triptych-stepper-dial:hover { transform: translateY(-1px); }

@@ -1,6 +1,6 @@
 # Star Rating
 
-A five-star rating input for React whose stars fill in sequence with a purple gradient and the last one hops into place.
+A five-star rating input for React whose stars fill in sequence with an accent gradient and the last one hops into place.
 
 [Live demo](https://maito.dev/components/star-rating) · Press interaction
 
@@ -30,16 +30,15 @@ import { StarRating } from "@/components/maito/star-rating/StarRating";
 | `size` | Size | `"large" \| "small"` | `"large"` | "large", "small" | Large stars or a small row. One of: large, small. |
 | `className` | — | `string` | — | — |  |
 | `onChange` | — | `(value: number) => void` | — | — |  |
+| `words` | — | `string[]` | — | — | Spoken word for each rating, 0 to 5. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-mist` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

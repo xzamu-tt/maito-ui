@@ -11,7 +11,7 @@ const p = "maito-lit-swap-card";
 
 export type Currency = { code: string; symbol: string; name: string; perUsd: number; decimals: number };
 
-const DEFAULT_CURRENCIES: Currency[] = [
+export const DEFAULT_CURRENCIES: Currency[] = [
   { code: "USD", symbol: "$", name: "US dollars", perUsd: 1, decimals: 2 },
   { code: "EUR", symbol: "€", name: "euros", perUsd: 0.9214, decimals: 2 },
   { code: "GBP", symbol: "£", name: "pounds", perUsd: 0.7861, decimals: 2 },

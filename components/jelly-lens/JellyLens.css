@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-jelly-lens{
-  --jl-bg:var(--maito-surface,#ffffff);--jl-mist:var(--maito-mist,#fbfaff);--jl-ink:var(--maito-ink,#121016);
-  --jl-ink-2:var(--maito-ink-2,#6e6880);--jl-line:var(--maito-line,rgba(18,16,22,.08));--jl-haze:var(--maito-haze,#dccbf8);
-  --jl-accent:var(--maito-accent,#8f3df2);--jl-indigo:var(--maito-indigo,#6b4cf6);--jl-orchid:var(--maito-orchid,#b25cf0);
+  --jl-bg:var(--maito-bg, #ffffff);--jl-mist:color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));--jl-ink:var(--maito-fg, #111111);
+  --jl-ink-2:var(--maito-muted, #6b6b6b);--jl-line:var(--maito-border, rgba(17,17,17,.1));--jl-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --jl-accent:var(--maito-accent, #111111);--jl-indigo:var(--maito-accent-2, var(--maito-accent, #111111));--jl-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position:relative;box-sizing:border-box;width:min(100%,360px);height:200px;margin:0 auto;overflow:hidden;
   border-radius:16px;background:var(--jl-bg);border:1px solid var(--jl-line);
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-family:inherit;letter-spacing:-.01em;color:var(--jl-ink);user-select:none;-webkit-user-select:none;
 }
 .maito-jelly-lens-layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--jl-bg)}
@@ -29,7 +29,7 @@
 .maito-jelly-lens-jelly{position:relative;width:100%;height:100%;transform:scale(.82)}
 .maito-jelly-lens-shadow,.maito-jelly-lens-ring,.maito-jelly-lens-body{position:absolute;border-radius:50%}
 .maito-jelly-lens-shadow{
-  inset:0;opacity:0;box-shadow:0 2px 4px rgba(59,36,102,.1),0 18px 34px -8px rgba(59,36,102,.34);
+  inset:0;opacity:0;box-shadow:0 2px 4px color-mix(in oklch, #000 10%, transparent),0 18px 34px -8px color-mix(in oklch, #000 34%, transparent);
   transition:opacity 180ms cubic-bezier(.22,1,.36,1);
 }
 .maito-jelly-lens-ring{
@@ -39,7 +39,7 @@
 .maito-jelly-lens-lens[data-held] .maito-jelly-lens-shadow,.maito-jelly-lens-lens[data-held] .maito-jelly-lens-ring{opacity:1}
 .maito-jelly-lens-body{
   inset:0;overflow:hidden;background:var(--jl-mist);
-  box-shadow:0 0 0 1px var(--jl-line),0 1px 2px rgba(59,36,102,.08),0 6px 14px -6px rgba(59,36,102,.22);
+  box-shadow:0 0 0 1px var(--jl-line),0 1px 2px color-mix(in oklch, #000 8%, transparent),0 6px 14px -6px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-jelly-lens-view{position:absolute;left:0;top:0;transform-origin:48px 48px;pointer-events:none}
 .maito-jelly-lens-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

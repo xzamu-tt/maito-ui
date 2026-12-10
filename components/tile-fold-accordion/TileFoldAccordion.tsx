@@ -34,7 +34,7 @@ export type TileFoldAccordionProps = {
 
 const UNIT: Record<TileFoldSize, number> = { compact: 32, default: 48, large: 64 };
 
-const DEFAULT_ITEMS: TileFoldItem[] = [
+export const DEFAULT_ITEMS: TileFoldItem[] = [
   {
     id: "shipping",
     title: "Shipping",

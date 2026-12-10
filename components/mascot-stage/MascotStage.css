@@ -2,12 +2,12 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-mascot-stage-root{
-  --ms-bg:var(--maito-surface,#ffffff);
-  --ms-ink:var(--maito-ink,#121016);
-  --ms-haze:var(--maito-haze,#dccbf8);
-  --ms-accent:var(--maito-accent,#8f3df2);
-  --ms-indigo:var(--maito-indigo,#6b4cf6);
-  --ms-orchid:var(--maito-orchid,#b25cf0);
+  --ms-bg:var(--maito-bg, #ffffff);
+  --ms-ink:var(--maito-fg, #111111);
+  --ms-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --ms-accent:var(--maito-accent, #111111);
+  --ms-indigo:var(--maito-accent-2, var(--maito-accent, #111111));
+  --ms-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ms-size:120px;
   display:flex;align-items:center;justify-content:center;width:100%;
   padding-top:calc(var(--ms-size) * .5);
@@ -27,7 +27,7 @@
 
 .maito-mascot-stage-shadow{
   position:absolute;left:8%;right:8%;bottom:calc(var(--ms-size) * -.05);height:calc(var(--ms-size) * .1);
-  border-radius:50%;background:rgba(59,36,102,.22);filter:blur(6px);
+  border-radius:50%;background:color-mix(in oklch, var(--maito-fg, #111111) 22%, transparent);filter:blur(6px);
   pointer-events:none;
 }
 

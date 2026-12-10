@@ -1,6 +1,6 @@
 # Ghost Frame Loader
 
-A progress frame for React: a purple ribbon springs clockwise around an empty frame, the percent rolls with it, and at 100 the frame closes in aurora.
+A progress frame for React: an accent ribbon springs clockwise around an empty frame, the percent rolls with it, and at 100 the frame closes in accent.
 
 [Live demo](https://maito.dev/components/ghost-frame-loader) · Press interaction
 
@@ -26,7 +26,7 @@ import { GhostFrameLoader } from "@/components/maito/ghost-frame-loader/GhostFra
 
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
-| `progress` | Progress | `number` | `60` | 0–100 % | Progress from 0 to 100; 100 confirms in aurora. From 0% to 100%. |
+| `progress` | Progress | `number` | `60` | 0–100 % | Progress from 0 to 100; 100 confirms in the accent gradient. From 0% to 100%. |
 | `shape` | Shape | `GhostFrameLoaderShape` | `"square"` | "square", "circle" | Square frame, or a circle for avatars and round buttons. One of: square, circle. |
 | `size` | Size | `GhostFrameLoaderSize` | `"card"` | "inline", "button", "card", "page" | 16px inline, 20px button, 36px card or 64px page. One of: inline, button, card, page. |
 | `className` | — | `string` | — | — |  |
@@ -35,12 +35,11 @@ import { GhostFrameLoader } from "@/components/maito/ghost-frame-loader/GhostFra
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-ink-2` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
+- `--maito-muted` (see [tokens.css](../../tokens.css))
 
 ---
 

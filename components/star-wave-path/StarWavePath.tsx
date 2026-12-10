@@ -21,7 +21,7 @@ export type StarWavePathProps = {
   className?: string;
 };
 
-const DEFAULT_STEPS: WaveStep[] = [{ label: "Account" }, { label: "Team" }, { label: "Payment" }, { label: "Done" }];
+export const DEFAULT_STEPS: WaveStep[] = [{ label: "Account" }, { label: "Team" }, { label: "Payment" }, { label: "Done" }];
 
 const H = 92;
 const MID = 70;

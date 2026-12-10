@@ -9,7 +9,7 @@ import "../../tokens.css";
 
 export type ScribbleSelectVariant = "loop" | "line";
 
-const OPTIONS = ["Day", "Week", "Month", "Year"];
+export const DEFAULT_OPTIONS = ["Day", "Week", "Month", "Year"];
 
 type Box = { x: number; y: number; w: number; h: number };
 type Pt = [number, number];
@@ -19,7 +19,7 @@ const PEN = "cubic-bezier(.65,0,.35,1)";
 const FEEDBACK = "cubic-bezier(.22,1,.36,1)";
 const seeded = (seed: number) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-const clamp = (i: number) => Math.min(OPTIONS.length - 1, Math.max(0, Math.round(i)));
+const clamp = (i: number, n: number) => Math.min(n - 1, Math.max(0, Math.round(i)));
 
 /* Catmull-Rom through the points, as cubic Béziers */
 function smooth(p: Pt[]) {
@@ -115,11 +115,15 @@ function erase(p: SVGPathElement | null, dur: number) {
 export function ScribbleSelect({
   variant = "loop",
   selected = 1,
+  options = DEFAULT_OPTIONS,
 }: {
   variant?: ScribbleSelectVariant;
   selected?: number;
+  /** The option labels, in order. */
+  options?: string[];
 }) {
-  const [index, setIndex] = useState(clamp(selected));
+  const OPTIONS = options;
+  const [index, setIndex] = useState(clamp(selected, OPTIONS.length));
   const [hover, setHover] = useState(-1);
   const gid = `maito-scribble-select-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const group = useRef<HTMLDivElement>(null);
@@ -129,7 +133,7 @@ export function ScribbleSelect({
   const ghost = useRef<SVGPathElement | null>(null);
   const seed = useRef(7);
 
-  useEffect(() => setIndex(clamp(selected)), [selected]);
+  useEffect(() => setIndex(clamp(selected, OPTIONS.length)), [selected, OPTIONS.length]);
 
   const box = (i: number): Box => {
     const g = group.current!.getBoundingClientRect(), r = radios.current[i]!.getBoundingClientRect();

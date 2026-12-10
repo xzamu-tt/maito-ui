@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-ink-seep-loader-root {
-  --isl-bg: var(--maito-surface, #ffffff);
-  --isl-mist: var(--maito-mist, #fbfaff);
-  --isl-ink: var(--maito-ink, #121016);
-  --isl-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --isl-haze: var(--maito-haze, #dccbf8);
-  --isl-accent: var(--maito-accent, #8f3df2);
-  --isl-indigo: var(--maito-indigo, #6b4cf6);
-  --isl-orchid: var(--maito-orchid, #b25cf0);
+  --isl-bg: var(--maito-bg, #ffffff);
+  --isl-mist: color-mix(in oklch, var(--maito-accent, #111111) 4%, var(--maito-bg, #ffffff));
+  --isl-ink: var(--maito-fg, #111111);
+  --isl-line: var(--maito-border, rgba(17,17,17,.1));
+  --isl-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --isl-accent: var(--maito-accent, #111111);
+  --isl-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --isl-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --isl-u: 1;
   --isl-spring: cubic-bezier(.34, 1.56, .64, 1);
   --isl-snap: cubic-bezier(.22, 1, .36, 1);
@@ -20,7 +20,7 @@
   border-radius: 16px;
   background: var(--isl-bg);
   border: 1px solid var(--isl-line);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   box-sizing: border-box;
 }
 .maito-ink-seep-loader-inline { --isl-u: .6; border-radius: 12px; }

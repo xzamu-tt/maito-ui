@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-vine-form {
-  --vf-bg: var(--maito-surface, #ffffff);
-  --vf-ink: var(--maito-ink, #121016);
-  --vf-ink-2: var(--maito-ink-2, #6e6880);
-  --vf-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --vf-haze: var(--maito-haze, #dccbf8);
-  --vf-accent: var(--maito-accent, #8f3df2);
-  --vf-indigo: var(--maito-indigo, #6b4cf6);
-  --vf-orchid: var(--maito-orchid, #b25cf0);
+  --vf-bg: var(--maito-bg, #ffffff);
+  --vf-ink: var(--maito-fg, #111111);
+  --vf-ink-2: var(--maito-muted, #6b6b6b);
+  --vf-line: var(--maito-border, rgba(17,17,17,.1));
+  --vf-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --vf-accent: var(--maito-accent, #111111);
+  --vf-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --vf-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --vf-d: 0ms;
   position: relative;
   display: grid;
@@ -106,7 +106,7 @@
   border: 1px solid var(--vf-line);
   border-radius: 999px;
   background: var(--vf-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-vine-form-field::after {
@@ -126,7 +126,7 @@
 .maito-vine-form-field:hover { transform: translateY(-1px); }
 .maito-vine-form-field:active {
   transform: scale(.97);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .12), 0 4px 10px -6px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 12%, transparent), 0 4px 10px -6px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-vine-form-on .maito-vine-form-field {
   animation: maito-vine-form-nod 480ms cubic-bezier(.34, 1.56, .64, 1);

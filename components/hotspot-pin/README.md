@@ -1,6 +1,6 @@
 # Hotspot Pin
 
-A hotspot pin for React that dips, springs open and releases a short label above it, with one ripple and an aurora-filled dot while open.
+A hotspot pin for React that dips, springs open and releases a short label above it, with one ripple and an accent-filled dot while open.
 
 [Live demo](https://maito.dev/components/hotspot-pin) · Press interaction
 
@@ -33,12 +33,10 @@ import { HotspotPin } from "@/components/maito/hotspot-pin/HotspotPin";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

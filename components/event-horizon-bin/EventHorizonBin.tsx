@@ -17,6 +17,8 @@ export interface EventHorizonBinProps {
   /** Count shown in the well before anything is dropped. */
   archived?: number;
   className?: string;
+  /** Names of the items to archive; `items` shows the first ones. */
+  labels?: string[];
 }
 
 type RGB = [number, number, number];
@@ -26,10 +28,38 @@ type Bit = { id: number; r0: number; a0: number; s0: number; f: number; t0: numb
 type Drag = { id: number; pid: number; sx: number; sy: number; dx: number; dy: number; base: DOMRect; on: boolean; over: boolean; hist: { t: number; x: number; y: number }[] };
 type Box = { left: number; top: number; width: number; height: number };
 
-const LABELS = ["Invoice", "Draft", "Receipt", "Old logo", "Notes", "Backup", "Mockup", "Report"];
-// Resting tiles: ink at low strength on white. Active tiles: the aurora (indigo, accent, orchid, haze).
-const REST: RGB[] = [[198, 198, 199], [210, 210, 211], [219, 219, 220], [229, 229, 230], [236, 236, 237], [243, 243, 243]];
-const AURORA: RGB[] = [[107, 76, 246], [143, 61, 242], [178, 92, 240], [199, 148, 244], [220, 203, 248], [236, 226, 251]];
+export const DEFAULT_LABELS = ["Invoice", "Draft", "Receipt", "Old logo", "Notes", "Backup", "Mockup", "Report"];
+// Resting tiles: ink at low strength on the background. Active tiles: the accent, from full strength to a faint wash.
+type Pal = { rest: RGB[]; hot: RGB[] };
+const REST_K = [0.24, 0.19, 0.15, 0.11, 0.08, 0.05];
+const HOT_K = [0.45, 0.18, 0.09];
+const mixRgb = (a: RGB, b: RGB, k: number): RGB => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+
+/* Any CSS colour (var, color-mix, oklch) as 0-255 RGB: the browser computes it, one painted pixel gives the channels. */
+function readRgb(host: Element, color: string): RGB {
+  const probe = document.createElement("i");
+  probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
+  probe.style.color = color;
+  host.appendChild(probe);
+  const computed = getComputedStyle(probe).color;
+  probe.remove();
+  const px = document.createElement("canvas");
+  px.width = px.height = 1;
+  const c = px.getContext("2d", { willReadFrequently: true })!;
+  c.fillStyle = computed;
+  c.fillRect(0, 0, 1, 1);
+  const d = c.getImageData(0, 0, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+
+function palette(host: Element): Pal {
+  const bg = readRgb(host, "var(--ehb-bg)"), ink = readRgb(host, "var(--ehb-ink)");
+  const accent = readRgb(host, "var(--ehb-accent)"), indigo = readRgb(host, "var(--ehb-indigo)");
+  return {
+    rest: REST_K.map((k) => mixRgb(bg, ink, k)),
+    hot: [indigo, accent, mixRgb(accent, indigo, 0.5), ...HOT_K.map((k) => mixRgb(bg, accent, k))],
+  };
+}
 const WEIGHTS = [0.14, 0.17, 0.2, 0.2, 0.17, 0.12];
 const TAU = Math.PI * 2;
 const D = 232;
@@ -55,8 +85,8 @@ function pick(rnd: () => number) {
   return WEIGHTS.length - 1;
 }
 
-function tint(lv: number, heat: number) {
-  const a = REST[lv], b = AURORA[lv];
+function tint(pal: Pal, lv: number, heat: number) {
+  const a = pal.rest[lv], b = pal.hot[lv];
   const k = clamp01(heat);
   return `rgb(${Math.round(a[0] + (b[0] - a[0]) * k)},${Math.round(a[1] + (b[1] - a[1]) * k)},${Math.round(a[2] + (b[2] - a[2]) * k)})`;
 }
@@ -100,6 +130,7 @@ export function EventHorizonBin({
   restore = 0,
   archived = 128,
   className,
+  labels: LABELS = DEFAULT_LABELS,
 }: EventHorizonBinProps) {
   const count = Math.max(1, Math.min(LABELS.length, Math.round(items)));
 
@@ -122,6 +153,7 @@ export function EventHorizonBin({
 
   const eng = useRef({
     geo: null as Geo | null,
+    pal: { rest: REST_K.map(() => [229, 229, 229] as RGB), hot: REST_K.map(() => [17, 17, 17] as RGB) } as Pal,
     ang: [] as number[],
     vel: [] as number[],
     dpr: 1,
@@ -170,7 +202,7 @@ export function EventHorizonBin({
       for (let i = 0; i < ring.n; i++) {
         const a = base + i * step;
         const ux = Math.cos(a), uy = Math.sin(a);
-        ctx.fillStyle = tint(ring.lv[i], heat);
+        ctx.fillStyle = tint(e.pal, ring.lv[i], heat);
         diamond(ctx, c + r * ux, c + r * uy, ux, uy, h);
       }
     });
@@ -199,7 +231,7 @@ export function EventHorizonBin({
       if (alpha <= 0) continue;
       const ux = Math.cos(a), uy = Math.sin(a);
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = tint(b.f, 1);
+      ctx.fillStyle = tint(e.pal, b.f, 1);
       diamond(ctx, e.cx + r * ux, e.cy + r * uy, ux, uy, (b.s0 * depth) / 2);
     }
     ctx.globalAlpha = 1;
@@ -327,6 +359,7 @@ export function EventHorizonBin({
     e.ang = e.geo.rings.map(() => 0);
     e.vel = e.geo.rings.map(() => 0);
     const cv = wellRef.current;
+    if (cv?.parentElement) e.pal = palette(cv.parentElement);
     if (cv) { cv.width = Math.round(D * e.dpr); cv.height = Math.round(D * e.dpr); }
     const onChange = () => { e.reduce = mq.matches; };
     mq.addEventListener("change", onChange);

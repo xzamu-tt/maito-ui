@@ -1,6 +1,6 @@
 # Melt Merge
 
-Two liquid blobs for React: drag one into the other and they melt into a single aurora blob; press it to split them again.
+Two liquid blobs for React: drag one into the other and they melt into a single accent-gradient blob; press it to split them again.
 
 [Live demo](https://maito.dev/components/melt-merge) · Drag interaction
 
@@ -32,11 +32,9 @@ import { MeltMerge } from "@/components/maito/melt-merge/MeltMerge";
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-curl-scale-root {
-  --cs-bg: var(--maito-surface, #ffffff);
-  --cs-ink: var(--maito-ink, #121016);
-  --cs-ink-2: var(--maito-ink-2, #6e6880);
-  --cs-haze: var(--maito-haze, #dccbf8);
-  --cs-accent: var(--maito-accent, #8f3df2);
-  --cs-indigo: var(--maito-indigo, #6b4cf6);
-  --cs-orchid: var(--maito-orchid, #b25cf0);
+  --cs-bg: var(--maito-bg, #ffffff);
+  --cs-ink: var(--maito-fg, #111111);
+  --cs-ink-2: var(--maito-muted, #6b6b6b);
+  --cs-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --cs-accent: var(--maito-accent, #111111);
+  --cs-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --cs-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --cs-n: 50;
   position: relative;
   box-sizing: border-box;

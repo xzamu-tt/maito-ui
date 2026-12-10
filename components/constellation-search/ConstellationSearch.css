@@ -2,14 +2,14 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-constellation-search {
-  --cs-bg: var(--maito-surface, #ffffff);
-  --cs-ink: var(--maito-ink, #121016);
-  --cs-ink-2: var(--maito-ink-2, #6e6880);
-  --cs-line: var(--maito-line, rgba(18, 16, 22, .08));
-  --cs-haze: var(--maito-haze, #dccbf8);
-  --cs-accent: var(--maito-accent, #8f3df2);
-  --cs-indigo: var(--maito-indigo, #6b4cf6);
-  --cs-orchid: var(--maito-orchid, #b25cf0);
+  --cs-bg: var(--maito-bg, #ffffff);
+  --cs-ink: var(--maito-fg, #111111);
+  --cs-ink-2: var(--maito-muted, #6b6b6b);
+  --cs-line: var(--maito-border, rgba(17,17,17,.1));
+  --cs-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --cs-accent: var(--maito-accent, #111111);
+  --cs-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --cs-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --cs-delay: 0ms;
   --cs-size: 1;
   --cs-rot: 0deg;
@@ -22,7 +22,7 @@
   border: 1px solid var(--cs-line);
   border-radius: 16px;
   background: var(--cs-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   color: var(--cs-ink);
   font: inherit;
   font-weight: 500;
@@ -92,7 +92,7 @@
   inset: 0;
   border-radius: 999px;
   background: radial-gradient(circle at 34% 28%, var(--cs-bg) 0%, var(--cs-haze) 26%, var(--cs-orchid) 60%, var(--cs-indigo) 100%);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 4px 10px -2px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 4px 10px -2px color-mix(in oklch, #000 22%, transparent);
   opacity: 0;
   transition: opacity 640ms ease-in-out;
 }
@@ -165,7 +165,7 @@
   border: 1px solid var(--cs-line);
   border-radius: 999px;
   background: var(--cs-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, .08), 0 10px 28px -10px rgba(59, 36, 102, .22);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;

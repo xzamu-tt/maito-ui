@@ -9,6 +9,17 @@ import "../../tokens.css";
 
 const p = "maito-light-trail-signature";
 
+/* A token as a colour the canvas accepts: color-mix() is computed by the browser first. */
+function tokenColor(host: Element, name: string): string {
+  const probe = document.createElement("i");
+  probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
+  probe.style.color = `var(${name})`;
+  host.appendChild(probe);
+  const c = getComputedStyle(probe).color;
+  probe.remove();
+  return c;
+}
+
 export type LightTrailSignatureProps = {
   size?: "default" | "compact";
   label?: string;
@@ -92,7 +103,7 @@ export const LightTrailSignature = forwardRef<LightTrailSignatureHandle, LightTr
   const inputRef = useRef<HTMLInputElement>(null);
   const strokesRef = useRef<Stroke[]>([]);
   const penRef = useRef<{ stroke: Stroke; pen: Pen } | null>(null);
-  const colorsRef = useRef({ ink: "#121016", indigo: "#6b4cf6", orchid: "#b25cf0" });
+  const colorsRef = useRef({ ink: "#111111", indigo: "#111111", orchid: "#111111" });
   const typedWidthRef = useRef(0);
   const frameRef = useRef(0);
   const holdRef = useRef(0);
@@ -239,9 +250,8 @@ export const LightTrailSignature = forwardRef<LightTrailSignatureHandle, LightTr
   useEffect(() => {
     const ink = inkRef.current, glow = glowRef.current, root = rootRef.current;
     if (!ink || !glow || !root) return;
-    const cs = getComputedStyle(root);
-    const read = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback;
-    colorsRef.current = { ink: read("--lts-ink", "#121016"), indigo: read("--lts-indigo", "#6b4cf6"), orchid: read("--lts-orchid", "#b25cf0") };
+    const read = (name: string, fallback: string) => tokenColor(root, name) || fallback;
+    colorsRef.current = { ink: read("--lts-ink", "#111111"), indigo: read("--lts-indigo", "#111111"), orchid: read("--lts-orchid", "#111111") };
     const fit = () => {
       const dpr = window.devicePixelRatio || 1;
       const w = Math.round(ink.clientWidth * dpr), h = Math.round(ink.clientHeight * dpr);

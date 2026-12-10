@@ -2,13 +2,13 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-activity-thread-root {
-  --at-bg: var(--maito-surface, #ffffff);
-  --at-ink: var(--maito-ink, #121016);
-  --at-line: var(--maito-line, rgba(18, 16, 22, 0.08));
-  --at-haze: var(--maito-haze, #dccbf8);
-  --at-accent: var(--maito-accent, #8f3df2);
-  --at-indigo: var(--maito-indigo, #6b4cf6);
-  --at-orchid: var(--maito-orchid, #b25cf0);
+  --at-bg: var(--maito-bg, #ffffff);
+  --at-ink: var(--maito-fg, #111111);
+  --at-line: var(--maito-border, rgba(17,17,17,.1));
+  --at-haze: color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));
+  --at-accent: var(--maito-accent, #111111);
+  --at-indigo: var(--maito-accent-2, var(--maito-accent, #111111));
+  --at-orchid: color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --at-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --at-snap: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
@@ -100,8 +100,8 @@
 .maito-activity-thread-mark::after {
   background: linear-gradient(90deg, var(--at-bg), var(--at-haze) 22%, var(--at-orchid) 62%, var(--at-indigo));
   box-shadow:
-    0 1px 2px rgba(59, 36, 102, 0.08),
-    0 10px 28px -10px rgba(59, 36, 102, 0.22);
+    0 1px 2px color-mix(in oklch, #000 8%, transparent),
+    0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   opacity: 0;
 }
 
@@ -173,12 +173,12 @@
   border: 1px solid var(--at-line);
   border-radius: 999px;
   background: var(--at-bg);
-  box-shadow: 0 1px 2px rgba(59, 36, 102, 0.08);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   font-size: 12px;
   line-height: 1;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  filter: drop-shadow(0 8px 10px rgba(59, 36, 102, 0.16));
+  filter: drop-shadow(0 8px 10px color-mix(in oklch, #000 16%, transparent));
   transition:
     transform 400ms var(--at-spring),
     filter 400ms var(--at-spring);
@@ -186,7 +186,7 @@
 
 .maito-activity-thread-tree:active .maito-activity-thread-chip {
   transform: scale(0.97);
-  filter: drop-shadow(0 2px 3px rgba(59, 36, 102, 0.16));
+  filter: drop-shadow(0 2px 3px color-mix(in oklch, #000 16%, transparent));
   transition-duration: 140ms;
   transition-timing-function: var(--at-snap);
 }

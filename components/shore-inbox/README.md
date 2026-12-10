@@ -30,16 +30,15 @@ import { ShoreInbox } from "@/components/maito/shore-inbox/ShoreInbox";
 | `tide` | Sweep oldest | `number` | `0` | counter, +1 per press | Push the oldest notification off the end. A counter. Each increase runs the action once. |
 | `max` | Stack size | `number` | `5` | 3–5 | Most notifications before the oldest is pushed out. From 3 to 5. |
 | `className` | — | `string` | `""` | — |  |
+| `notices` | — | `string[]` | — | — | Notification texts; the first three start in the stack, the rest arrive in turn. |
 
 ## Tokens
 
 - `--maito-accent` (see [tokens.css](../../tokens.css))
-- `--maito-haze` (see [tokens.css](../../tokens.css))
-- `--maito-indigo` (see [tokens.css](../../tokens.css))
-- `--maito-ink` (see [tokens.css](../../tokens.css))
-- `--maito-line` (see [tokens.css](../../tokens.css))
-- `--maito-orchid` (see [tokens.css](../../tokens.css))
-- `--maito-surface` (see [tokens.css](../../tokens.css))
+- `--maito-accent-2` (see [tokens.css](../../tokens.css))
+- `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-border` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

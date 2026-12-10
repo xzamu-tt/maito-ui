@@ -2,8 +2,8 @@
 /* Generated from the Maito source. To change it, read CONTRIBUTING.md */
 
 .maito-mode-dock-root{
-  --md-bg:var(--maito-surface,#ffffff);--md-ink-2:var(--maito-ink-2,#6e6880);--md-line:var(--maito-line,rgba(18,16,22,.08));
-  --md-haze:var(--maito-haze,#dccbf8);--md-accent:var(--maito-accent,#8f3df2);--md-indigo:var(--maito-indigo,#6b4cf6);--md-orchid:var(--maito-orchid,#b25cf0);
+  --md-bg:var(--maito-bg, #ffffff);--md-ink-2:var(--maito-muted, #6b6b6b);--md-line:var(--maito-border, rgba(17,17,17,.1));
+  --md-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));--md-accent:var(--maito-accent, #111111);--md-indigo:var(--maito-accent-2, var(--maito-accent, #111111));--md-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --md-size:38px;--md-ext:58px;--md-gap:6px;--md-pad:8px;
   --md-spring:cubic-bezier(.34,1.56,.64,1);--md-quick:cubic-bezier(.22,1,.36,1);
   box-sizing:border-box;position:relative;display:flex;justify-content:center;max-width:100%;
@@ -18,7 +18,7 @@
   width:calc(var(--md-size) * 3 + var(--md-ext) + var(--md-gap) * 2 + var(--md-pad) * 2);
   height:calc(var(--md-size) + var(--md-pad) * 2);
   background:var(--md-bg);border:1px solid var(--md-line);border-radius:999px;
-  box-shadow:0 1px 2px rgba(59,36,102,.08),0 10px 28px -10px rgba(59,36,102,.22);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
 }
 .maito-mode-dock-mode{
   --md-i:0;--md-shift:0;
@@ -58,7 +58,7 @@
 
 .maito-mode-dock-knob{
   position:absolute;top:4px;left:4px;width:calc(var(--md-size) - 8px);height:calc(var(--md-size) - 8px);border-radius:50%;
-  background:var(--md-bg);box-shadow:0 1px 2px rgba(59,36,102,.22);opacity:0;transform:scale(.5);pointer-events:none;
+  background:var(--md-bg);box-shadow:0 1px 2px color-mix(in oklch, #000 22%, transparent);opacity:0;transform:scale(.5);pointer-events:none;
   transition:transform 200ms var(--md-quick),opacity 160ms var(--md-quick);
 }
 .maito-mode-dock-mode[aria-checked="true"] .maito-mode-dock-knob{opacity:1;transform:none;transition:transform 460ms var(--md-spring) 40ms,opacity 140ms var(--md-quick) 40ms}

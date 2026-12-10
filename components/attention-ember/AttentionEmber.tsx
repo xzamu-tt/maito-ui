@@ -24,7 +24,7 @@ export interface AttentionEmberProps {
   className?: string;
 }
 
-const DEFAULT_ITEMS: WaitingItem[] = [
+export const DEFAULT_ITEMS: WaitingItem[] = [
   { title: "Refund #4821", minutes: 14 },
   { title: "Theme fix", minutes: 6 },
   { title: "Sign NDA", minutes: 3 },

@@ -36,7 +36,7 @@ export type LensPlanRibbonProps = {
 
 export type LensPlanRibbonHandle = { next: () => void; prev: () => void };
 
-const DEMO_PLANS: Plan[] = [
+export const DEMO_PLANS: Plan[] = [
   { id: "free", name: "Free" },
   { id: "personal", name: "Personal" },
   { id: "team", name: "Team" },
