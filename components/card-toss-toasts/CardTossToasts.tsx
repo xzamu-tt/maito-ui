@@ -17,6 +17,8 @@ const s = {
   text: "maito-card-toss-toasts-text",
   title: "maito-card-toss-toasts-title",
   detail: "maito-card-toss-toasts-detail",
+  close: "maito-card-toss-toasts-close",
+  clear: "maito-card-toss-toasts-clear",
 };
 
 export type CardToastTone = "success" | "error" | "warning" | "info";
@@ -67,6 +69,7 @@ const STACK_Y = [0, -20, -37, -51];
 const STACK_R = [-3, 5, -8, 10];
 const STACK_K = [1, 0.95, 0.9, 0.86];
 const DRAG_OUT = 80;
+const TAP_SLOP = 8;
 const SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
 
 export const CardTossToasts = forwardRef<CardTossToastsHandle, CardTossToastsProps>(function CardTossToasts(
@@ -90,15 +93,27 @@ export const CardTossToasts = forwardRef<CardTossToastsHandle, CardTossToastsPro
   const [landing, setLanding] = useState<Set<string>>(() => new Set());
   const [hover, setHover] = useState(false);
   const [held, setHeld] = useState(false);
+  const [open, setOpen] = useState(false);
   const [focusId, setFocusId] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef(new Map<string, HTMLDivElement>());
   const returnFocus = useRef<HTMLElement | null>(null);
-  const drag = useRef<{ id: string; face: HTMLElement; x0: number; dx: number; t: number; v: number } | null>(null);
+  const drag = useRef<{
+    id: string;
+    face: HTMLElement;
+    pointer: number;
+    free: boolean;
+    x0: number;
+    y0: number;
+    dx: number;
+    moved: boolean;
+    t: number;
+    v: number;
+  } | null>(null);
 
   const live = items.filter((t) => !t.out);
   const rank = (id: string) => live.length - 1 - live.findIndex((t) => t.id === id);
-  const expanded = hover || focusId !== null;
+  const expanded = hover || open || focusId !== null;
   const front = live[live.length - 1];
 
   const itemsRef = useRef<Item[]>([]);
@@ -175,6 +190,31 @@ export const CardTossToasts = forwardRef<CardTossToastsHandle, CardTossToastsPro
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
+  // A tapped pile stays open until a tap lands somewhere else.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: globalThis.PointerEvent) => {
+      if (rootRef.current?.contains(e.target as Node)) return;
+      setOpen(false);
+      setFocusId(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
+
+  useEffect(() => {
+    if (items.length && !live.length) {
+      setOpen(false);
+      setFocusId(null);
+    }
+  }, [items, live.length]);
+
+  const clearAll = () => {
+    [...live].reverse().forEach((t) => dismiss(t.id));
+    setOpen(false);
+    setFocusId(null);
+  };
+
   const poseOf = (t: Item) => {
     if (t.out) {
       const width = rootRef.current?.offsetWidth ?? 340;
@@ -191,10 +231,24 @@ export const CardTossToasts = forwardRef<CardTossToastsHandle, CardTossToastsPro
   };
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>, t: Item) => {
-    if (e.button !== 0 || t.out || (!expanded && rank(t.id) !== 0)) return;
+    if (e.button !== 0 || t.out || drag.current) return;
     const face = e.currentTarget.firstElementChild as HTMLElement;
+    // A closed pile only throws its front card; a tap on any card opens it.
+    const free = expanded || rank(t.id) === 0;
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { id: t.id, face, x0: e.clientX, dx: 0, t: performance.now(), v: 0 };
+    drag.current = {
+      id: t.id,
+      face,
+      pointer: e.pointerId,
+      free,
+      x0: e.clientX,
+      y0: e.clientY,
+      dx: 0,
+      moved: false,
+      t: performance.now(),
+      v: 0,
+    };
+    if (!free) return;
     face.style.transition = "transform 140ms cubic-bezier(0.22, 1, 0.36, 1)";
     face.style.transform = "scale(0.97)";
     face.setAttribute("data-held", "");
@@ -203,9 +257,11 @@ export const CardTossToasts = forwardRef<CardTossToastsHandle, CardTossToastsPro
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const d = drag.current;
-    if (!d) return;
+    if (!d || d.pointer !== e.pointerId) return;
     const now = performance.now();
     const dx = e.clientX - d.x0;
+    if (Math.hypot(dx, e.clientY - d.y0) > TAP_SLOP) d.moved = true;
+    if (!d.free) return;
     d.v = d.v * 0.6 + ((dx - d.dx) / Math.max(1, now - d.t)) * 0.4;
     d.dx = dx;
     d.t = now;
@@ -214,20 +270,30 @@ export const CardTossToasts = forwardRef<CardTossToastsHandle, CardTossToastsPro
     d.face.toggleAttribute("data-armed", Math.abs(dx) > DRAG_OUT);
   };
 
-  const onPointerUp = () => {
+  const settle = (face: HTMLElement) => {
+    face.removeAttribute("data-armed");
+    face.style.transition = `transform 460ms ${SPRING}`;
+    face.style.transform = "";
+  };
+
+  /** cancelled: the browser took the finger to scroll the page, so nothing is thrown or opened. */
+  const release = (e: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
     const d = drag.current;
-    if (!d) return;
+    if (!d || d.pointer !== e.pointerId) return;
     drag.current = null;
     setHeld(false);
     d.face.removeAttribute("data-held");
-    if (Math.abs(d.dx) > DRAG_OUT || Math.abs(d.v) > 0.8) {
+    if (!cancelled && d.free && (Math.abs(d.dx) > DRAG_OUT || (d.moved && Math.abs(d.v) > 0.8))) {
       // The card keeps its offset and the pile throws it the rest of the way.
       d.face.setAttribute("data-armed", "");
       dismiss(d.id, Math.sign(d.dx || d.v) || 1, Math.abs(d.v));
-    } else {
-      d.face.removeAttribute("data-armed");
-      d.face.style.transition = `transform 460ms ${SPRING}`;
-      d.face.style.transform = "";
+      return;
+    }
+    if (d.free) settle(d.face);
+    // A mouse already opens the pile by hovering it.
+    if (!cancelled && !d.moved && e.pointerType !== "mouse") {
+      setOpen((o) => !o);
+      setFocusId(null);
     }
   };
 
@@ -263,6 +329,7 @@ export const CardTossToasts = forwardRef<CardTossToastsHandle, CardTossToastsPro
       aria-label={ariaLabel}
       data-placement={placement}
       data-fixed={fixed || undefined}
+      data-open={expanded || undefined}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
       onPointerLeave={() => setHover(false)}
     >
@@ -294,15 +361,15 @@ export const CardTossToasts = forwardRef<CardTossToastsHandle, CardTossToastsPro
               transitionDuration: t.out ? `${t.out.ms}ms` : undefined,
               transitionDelay: delay ? `${delay}ms` : undefined,
             }}
-            onFocus={() => setFocusId(t.id)}
+            onFocus={(e) => e.target.matches(":focus-visible") && setFocusId(t.id)}
             onBlur={(e) => {
               if (!rootRef.current?.contains(e.relatedTarget as Node)) setFocusId(null);
             }}
             onKeyDown={(e) => onKeyDown(e, t)}
             onPointerDown={(e) => onPointerDown(e, t)}
             onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
+            onPointerUp={(e) => release(e, false)}
+            onPointerCancel={(e) => release(e, true)}
           >
             <div className={s.face}>
               <div className={s.body}>
@@ -311,11 +378,34 @@ export const CardTossToasts = forwardRef<CardTossToastsHandle, CardTossToastsPro
                   <p className={s.title}>{t.title}</p>
                   {t.detail && <p className={s.detail}>{t.detail}</p>}
                 </div>
+                <button
+                  type="button"
+                  className={s.close}
+                  aria-label="Dismiss"
+                  data-on={(!t.out && (expanded || k === 0)) || undefined}
+                  tabIndex={!t.out && (expanded || k === 0) ? 0 : -1}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={() => dismiss(t.id)}
+                >
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4 4l8 8M12 4l-8 8" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
         );
       })}
+      {expanded && live.length > 1 && (
+        <button
+          type="button"
+          className={s.clear}
+          style={{ bottom: Math.min(live.length, max) * (H + GAP) }}
+          onClick={clearAll}
+        >
+          Clear all
+        </button>
+      )}
     </div>
   );
 });

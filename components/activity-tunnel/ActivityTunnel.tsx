@@ -105,6 +105,8 @@ export function ActivityTunnel({
   const [kbd, setKbd] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [anchor, setAnchor] = useState(0);
+  const [sel, setSel] = useState<number | null>(null);
+  const [touching, setTouching] = useState(false);
 
   const vals = useMemo(() => {
     const out: number[][] = [];
@@ -141,22 +143,26 @@ export function ActivityTunnel({
   const target = hover ?? (kbd || pinned ? active : null);
   const safeAnchor = Math.min(anchor, zMax);
   const shown = target && target.d < n ? target : null;
-  const holeValue = shown ? Math.max(0, vals[shown.d][shown.h]) : totals[safeAnchor] ?? 0;
+  const front = sel !== null && sel < n ? sel : safeAnchor;
+  const holeValue = shown ? Math.max(0, vals[shown.d][shown.h]) : totals[front] ?? 0;
   const [firstValue] = useState(holeValue);
 
+  const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const press = useRef<{ x: number; y: number; scrub: boolean; multi: boolean } | null>(null);
+  const railDrag = useRef(false);
   const gridRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const numRef = useRef<HTMLElement>(null);
   const st = useRef({
     S: 0, dpr: 1, z: 0, zT: 0, v: 0, raw: 0, num: firstValue, numT: firstValue, popK: 1, prev: null as (Cell & { k: number; t0: number }) | null, col: PALETTE, zMax: 0, fit: 0, r0: 0.2, n: 14, t0: -1, last: 0, raf: 0, reduced: false,
-    levels: [] as number[][], now: START, target: null as Cell | null, kbd: false,
+    levels: [] as number[][], now: START, target: null as Cell | null, sel: null as number | null, kbd: false,
     popKey: "", popT0: -1e9, snap: 0 as ReturnType<typeof setTimeout> | 0, pts: new Map<number, { x: number; y: number }>(), pinch: 0,
   });
   const kickRef = useRef<() => void>(() => {});
 
   const s = st.current;
-  s.n = n; s.r0 = r0; s.fit = fit; s.zMax = zMax; s.levels = levels; s.numT = holeValue; s.now = now; s.target = target; s.kbd = kbd;
+  s.n = n; s.r0 = r0; s.fit = fit; s.zMax = zMax; s.levels = levels; s.numT = holeValue; s.now = now; s.target = target; s.kbd = kbd; s.sel = sel;
 
   useEffect(() => {
     let t: ReturnType<typeof setTimeout>;
@@ -229,6 +235,16 @@ export function ActivityTunnel({
         rings.push({ d, ...g });
       }
       const at = (r: number, a: number) => [c + r * Math.sin(a), c - r * Math.cos(a)];
+
+      const picked = em ? undefined : rings.find(g => g.d === S.sel);
+      if (picked) {
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = S.col.accent;
+        ctx.globalAlpha = 0.6 * picked.fade;
+        ctx.beginPath();
+        ctx.arc(c, c, picked.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
       if (em) {
         ctx.lineWidth = 1;
@@ -376,6 +392,7 @@ export function ActivityTunnel({
       e.preventDefault();
       S.zT = next;
       setHover(null);
+      setSel(null);
       if (S.snap) clearTimeout(S.snap);
       S.snap = setTimeout(() => settle(S.zT), 160);
       kick();
@@ -425,6 +442,25 @@ export function ActivityTunnel({
     if (z !== S.zT) { S.zT = z; setAnchor(z); }
   };
 
+  /** A finger is wider than a tile, so touch takes the nearest one by ring and angle. */
+  const nearest = (x: number, y: number): Cell | null => {
+    const S = st.current;
+    if (!S.S) return null;
+    const c = S.S / 2, dx = x - c, dy = y - c;
+    const r = Math.hypot(dx, dy);
+    if (r > OUT * S.S) return null;
+    const last = Math.min(S.n - 1, Math.floor(S.z) + S.fit);
+    const d = Math.round(clamp(Math.log(Math.max(1, r) / (S.r0 * S.S)) / LQ + S.z, Math.ceil(S.z - 0.5), last));
+    const a = Math.atan2(dx, -dy) - ((d - S.z) * STEP) / 2;
+    return { d, h: ((Math.round(a / STEP) % 24) + 24) % 24 };
+  };
+  const choose = (cell: Cell | null) => {
+    setKbd(false);
+    setSel(null);
+    if (cell) { setActive(cell); setPinned(true); }
+    else setPinned(false);
+  };
+
   const onPointerMove = (e: ReactPointerEvent) => {
     const S = st.current;
     const p = local(e);
@@ -437,6 +473,15 @@ export function ActivityTunnel({
         if (S.pinch) { S.raw = clamp(S.raw - Math.log(dist / S.pinch) / LQ, -2, S.zMax + 2); S.zT = band(S.raw, S.zMax); }
         S.pinch = dist;
         kickRef.current();
+        return;
+      }
+      const g = press.current;
+      if (!g || g.multi) return;
+      // Sideways starts the scrub (up and down belongs to the page); after that the finger moves freely.
+      if (!g.scrub && Math.abs(p.x - g.x) > 8 && Math.abs(p.x - g.x) > Math.abs(p.y - g.y)) g.scrub = true;
+      if (g.scrub) {
+        const cell = nearest(p.x, p.y);
+        if (cell) { choose(cell); setTouching(true); }
       }
       return;
     }
@@ -445,26 +490,65 @@ export function ActivityTunnel({
   };
   const onPointerDown = (e: ReactPointerEvent) => {
     const S = st.current;
+    const p = local(e);
     if (e.pointerType === "touch") {
-      S.pts.set(e.pointerId, local(e));
-      if (S.pts.size === 2) { S.pinch = 0; S.raw = S.zT; return; }
+      S.pts.set(e.pointerId, p);
+      if (S.pts.size === 2) { S.pinch = 0; S.raw = S.zT; if (press.current) press.current.multi = true; setTouching(false); return; }
+      press.current = { ...p, scrub: false, multi: false };
+      return;
     }
-    const c = pick(local(e).x, local(e).y);
-    setKbd(false);
-    if (c) { setActive(c); setPinned(true); }
-    else setPinned(false);
+    choose(pick(p.x, p.y));
   };
   const onPointerEnd = (e: ReactPointerEvent) => {
     const S = st.current;
     if (!S.pts.delete(e.pointerId)) return;
+    const g = press.current;
+    if (e.type === "pointerup" && g && !g.scrub && !g.multi) choose(nearest(g.x, g.y));
+    if (!S.pts.size) { press.current = null; setTouching(false); }
     if (S.pinch && S.pts.size < 2) {
       S.pinch = 0;
       S.zT = clamp(Math.round(S.zT), 0, S.zMax);
       setAnchor(S.zT);
+      setSel(null);
       setPinned(false);
       kickRef.current();
     }
   };
+
+  /** Day strip: the oldest day on the left, today on the right. */
+  const goDay = (day: number) => {
+    const d = Math.round(clamp(day, 0, n - 1));
+    const S = st.current;
+    S.zT = clamp(d, 0, S.zMax);
+    S.last = 0;
+    setAnchor(S.zT);
+    setSel(d);
+    setPinned(false);
+    setKbd(false);
+    kickRef.current();
+  };
+  const railDay = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const b = e.currentTarget.getBoundingClientRect();
+    goDay(n - 1 - Math.floor(clamp((e.clientX - b.left) / b.width, 0, 0.999) * n));
+  };
+  const onRailKey = (e: KeyboardEvent) => {
+    const to = ({ ArrowLeft: front + 1, ArrowDown: front + 1, ArrowRight: front - 1, ArrowUp: front - 1, PageDown: front + 7, PageUp: front - 7, Home: n - 1, End: 0 } as Record<string, number>)[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    goDay(to);
+  };
+
+  const open = pinned || sel !== null;
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => {
+      if (rootRef.current?.contains(e.target as Node)) return;
+      setPinned(false);
+      setSel(null);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
 
   const onKeyDown = (e: KeyboardEvent) => {
     let d = Math.min(active.d, n - 1), h = active.h;
@@ -477,11 +561,12 @@ export function ActivityTunnel({
       case "PageUp": d = Math.max(0, d - 7); break;
       case "Home": h = 0; break;
       case "End": h = 23; break;
-      case "Escape": setKbd(false); setPinned(false); return;
+      case "Escape": setKbd(false); setPinned(false); setSel(null); return;
       default: return;
     }
     e.preventDefault();
     setHover(null);
+    setSel(null);
     setKbd(true);
     setActive({ d, h });
     reveal(d);
@@ -492,38 +577,70 @@ export function ActivityTunnel({
     S.zT = 0;
     setAnchor(0);
     setPinned(false);
+    setSel(null);
     setActive({ d: 0, h: now.hour });
     kickRef.current();
   };
 
   const holePct = `${(2 * (1 - HALF) * r0 - 0.012) * 100}%`;
+  const top = Math.max(1, ...totals);
 
   return (
-    <div ref={stageRef} className={`maito-activity-tunnel-root${className ? ` ${className}` : ""}`}>
-      <div
-        ref={gridRef}
-        className="maito-activity-tunnel-grid"
-        role="grid"
-        tabIndex={0}
-        aria-label={ariaLabel}
-        aria-activedescendant={cellId(active.d < n ? active : { d: 0, h: active.h })}
-        onKeyDown={onKeyDown}
-        onFocus={e => { if (e.currentTarget.matches(":focus-visible")) setKbd(true); }}
-        onBlur={() => { setKbd(false); setPinned(false); }}
-        onPointerMove={onPointerMove}
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onPointerLeave={e => { onPointerEnd(e); setHover(null); }}
-      >
-        <canvas ref={canvasRef} className="maito-activity-tunnel-canvas" aria-hidden="true" />
-        <div className="maito-activity-tunnel-sr">{rows}</div>
+    <div ref={rootRef} className={`maito-activity-tunnel-root${className ? ` ${className}` : ""}`}>
+      <div ref={stageRef} className="maito-activity-tunnel-stage">
+        <div
+          ref={gridRef}
+          className="maito-activity-tunnel-grid"
+          role="grid"
+          tabIndex={0}
+          aria-label={ariaLabel}
+          aria-activedescendant={cellId(active.d < n ? active : { d: 0, h: active.h })}
+          onKeyDown={onKeyDown}
+          onFocus={e => { if (e.currentTarget.matches(":focus-visible")) setKbd(true); }}
+          onBlur={() => { setKbd(false); setPinned(false); }}
+          onPointerMove={onPointerMove}
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onPointerLeave={e => { onPointerEnd(e); setHover(null); }}
+        >
+          <canvas ref={canvasRef} className="maito-activity-tunnel-canvas" aria-hidden="true" />
+          <div className="maito-activity-tunnel-sr">{rows}</div>
+        </div>
+        <button type="button" className="maito-activity-tunnel-hole" style={{ width: holePct }} tabIndex={-1} aria-label="Back to today" onClick={home}>
+          <b ref={numRef} className="maito-activity-tunnel-value">{String(firstValue)}</b>
+          <span className="maito-activity-tunnel-day">{dayName(shown ? shown.d : front)}</span>
+          {shown && <span className="maito-activity-tunnel-day">{hourText(shown.h)}</span>}
+        </button>
+        {touching && shown && (
+          <div className="maito-activity-tunnel-peek" aria-hidden="true">{`${dayName(shown.d)} ${hourText(shown.h)} · ${holeValue} ${unit}`}</div>
+        )}
       </div>
-      <button type="button" className="maito-activity-tunnel-hole" style={{ width: holePct }} tabIndex={-1} aria-label="Back to today" onClick={home}>
-        <b ref={numRef} className="maito-activity-tunnel-value">{String(firstValue)}</b>
-        <span className="maito-activity-tunnel-day">{shown ? `${dayName(shown.d)} ${hourText(shown.h)}` : dayName(safeAnchor)}</span>
-      </button>
-      <div className="maito-activity-tunnel-sr" aria-live="polite">{`${dayName(safeAnchor)}: ${totals[safeAnchor]} ${unit}`}</div>
+      <div
+        className="maito-activity-tunnel-rail"
+        role="slider"
+        tabIndex={0}
+        aria-label="Day"
+        aria-valuemin={0}
+        aria-valuemax={n - 1}
+        aria-valuenow={n - 1 - front}
+        aria-valuetext={`${dayName(front)}: ${totals[front]} ${unit}`}
+        onKeyDown={onRailKey}
+        onPointerDown={e => { railDrag.current = true; e.currentTarget.setPointerCapture(e.pointerId); if (e.pointerType !== "touch") railDay(e); }}
+        onPointerMove={e => { if (railDrag.current) railDay(e); }}
+        onPointerUp={e => { if (railDrag.current) railDay(e); railDrag.current = false; }}
+        onPointerCancel={() => { railDrag.current = false; }}
+      >
+        {totals.map((_, i) => {
+          const d = n - 1 - i;
+          return (
+            <span key={d} className="maito-activity-tunnel-slot" data-on={d === front ? "" : undefined} data-near={d >= safeAnchor && d <= safeAnchor + fit ? "" : undefined}>
+              <span className="maito-activity-tunnel-bar" style={{ height: `${12 + 88 * (totals[d] / top)}%` }} />
+            </span>
+          );
+        })}
+      </div>
+      <div className="maito-activity-tunnel-sr" aria-live="polite">{`${dayName(front)}: ${totals[front]} ${unit}`}</div>
     </div>
   );
 }

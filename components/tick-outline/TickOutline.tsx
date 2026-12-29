@@ -43,7 +43,10 @@ export function TickOutline({ mode = "position", section = 1, sections = DEFAULT
   const [focus, setFocus] = useState(() => clamp(section - 1));
   const [open, setOpen] = useState(false);
   const [live, setLive] = useState("");
+  const [dragging, setDragging] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const touch = useRef(false);
+  const drag = useRef<{ y: number; from: number; to: number; row: number } | null>(null);
   const rowRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const select = (i: number) => {
@@ -69,6 +72,39 @@ export function TickOutline({ mode = "position", section = 1, sections = DEFAULT
     const nav = navRef.current;
     if (nav && !nav.contains(e.relatedTarget as Node | null) && !nav.matches(":hover")) setOpen(false);
   };
+  /* a finger has no hover: the names stay until a press outside */
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: globalThis.PointerEvent) => { if (!navRef.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+
+  /* the thumb is the handle: drag it along the ticks, let go to choose */
+  const grab = (e: PointerEvent<HTMLSpanElement>) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { y: e.clientY, from: active, to: active, row: rowRefs.current[0]?.offsetHeight || 24 };
+    setDragging(true);
+    setOpen(true);
+  };
+  const slide = (e: PointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const to = clamp(d.from + (e.clientY - d.y) / d.row);
+    if (to === d.to) return;
+    d.to = to;
+    setActive(to);
+    setFocus(to);
+  };
+  const drop = () => {
+    const d = drag.current;
+    if (!d) return;
+    drag.current = null;
+    setDragging(false);
+    select(d.to);
+  };
   const onKey = (e: KeyboardEvent) => {
     const move = ({ ArrowUp: focus - 1, ArrowDown: focus + 1, Home: 0, End: LAST } as Record<string, number>)[e.key];
     if (move !== undefined) {
@@ -89,6 +125,8 @@ export function TickOutline({ mode = "position", section = 1, sections = DEFAULT
         className={c("outline")}
         aria-label="Outline"
         data-open={open ? "" : undefined}
+        data-drag={dragging ? "" : undefined}
+        onPointerDownCapture={(e) => { touch.current = e.pointerType === "touch"; }}
         style={{ "--a": active } as CSSProperties}
         onPointerEnter={onEnter}
         onPointerLeave={onLeave}
@@ -97,6 +135,7 @@ export function TickOutline({ mode = "position", section = 1, sections = DEFAULT
         onKeyDown={onKey}
       >
         <span className={c("thumb")} aria-hidden="true" />
+        <span className={c("grip")} aria-hidden="true" onPointerDown={grab} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} />
         <ul className={c("list")} role="list">
           {SECTIONS.map((it, i) => {
             const cur = i === active;
@@ -111,7 +150,7 @@ export function TickOutline({ mode = "position", section = 1, sections = DEFAULT
                   tabIndex={i === focus ? 0 : -1}
                   aria-current={cur ? "true" : undefined}
                   onFocus={() => setFocus(i)}
-                  onClick={() => select(i)}
+                  onClick={() => { select(i); if (touch.current) setOpen(true); }}
                 >
                   <span className={c("lab")}>{it.title}</span>
                   <span className={c("tick")} />

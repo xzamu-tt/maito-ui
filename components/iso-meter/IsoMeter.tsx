@@ -28,6 +28,8 @@ const UNITS = Array.from({ length: MAX }, (_, n) => n).sort((a, b) => {
 });
 const CELLS = Array.from({ length: CAP }, (_, n) => n);
 const INSET = 0.1;
+/* finger travel that adds or removes one unit */
+const SLIDE = 14;
 
 export type IsoMeterProps = {
   /** Accessible name of the meter. */
@@ -48,7 +50,7 @@ export function IsoMeter({ label = "Seats", value = 7, onValueChange }: IsoMeter
   const { v, from } = st;
   const live = useRef(v);
   live.current = v;
-  const dragging = useRef(false);
+  const drag = useRef<{ x: number; y: number; v: number; on: boolean } | null>(null);
 
   const set = (next: number) => {
     const nv = clamp(next);
@@ -58,26 +60,47 @@ export function IsoMeter({ label = "Seats", value = 7, onValueChange }: IsoMeter
     onValueChange?.(nv);
   };
 
-  /* unit under the pointer, as the value it stands for */
-  const hit = (e: PointerEvent) => {
+  /* unit under the finger; between shapes, the top of the nearest cell wins */
+  const hit = (e: PointerEvent<HTMLDivElement>) => {
     const el = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-unit]");
-    return el ? Number(el.getAttribute("data-unit")) : 0;
+    if (el) return Number(el.getAttribute("data-unit"));
+    const box = e.currentTarget.querySelector("svg")!.getBoundingClientRect();
+    const scale = box.width / W;
+    const px = (e.clientX - box.left) / scale - OX, py = (e.clientY - box.top) / scale - OY;
+    let best = 0, reach = EDGE * EDGE;
+    for (const n of CELLS) {
+      const { i, j } = place(n);
+      const height = Math.floor(live.current / CAP) + (n < live.current % CAP ? 1 : 0);
+      const d = (px - (i - j) * C30 * EDGE) ** 2 + (py - ((i + j + 1) * S30 - height) * EDGE) ** 2;
+      if (d < reach) { reach = d; best = Math.max(0, height - 1) * CAP + n + 1; }
+    }
+    return best;
   };
+
+  /* slide sideways to scrub, tap to jump; a vertical swipe stays with the page */
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
-    const u = hit(e);
-    if (!u) return;
-    dragging.current = true;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    /* pressing the top unit takes it off */
-    set(u === live.current ? u - 1 : u);
+    drag.current = { x: e.clientX, y: e.clientY, v: live.current, on: false };
   };
-  const onMove = (e: PointerEvent) => {
-    if (!dragging.current) return;
-    const u = hit(e);
-    if (u) set(u);
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!d.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - d.y)) {
+      d.on = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    if (d.on) set(d.v + dx / SLIDE);
   };
-  const onUp = () => { dragging.current = false; };
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || d.on || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) return;
+    const u = hit(e);
+    /* tapping the top unit takes it off */
+    if (u) set(u === live.current ? u - 1 : u);
+  };
+  const onCancel = () => { drag.current = null; };
 
   const onKey = (e: KeyboardEvent) => {
     const d = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[e.key];
@@ -93,68 +116,82 @@ export function IsoMeter({ label = "Seats", value = 7, onValueChange }: IsoMeter
   };
 
   return (
-    <div
-      className="maito-iso-meter"
-      role="slider"
-      tabIndex={0}
-      aria-label={label}
-      aria-valuemin={0}
-      aria-valuemax={MAX}
-      aria-valuenow={v}
-      aria-valuetext={`${v} of ${CAP}`}
-      onKeyDown={onKey}
-      onPointerDown={onDown}
-      onPointerMove={onMove}
-      onPointerUp={onUp}
-      onPointerCancel={onUp}
-    >
-      <svg className="maito-iso-meter-svg" width={W} height={H} viewBox={`0 0 ${W.toFixed(2)} ${H.toFixed(2)}`} aria-hidden="true">
-        <defs>
-          <linearGradient id={aurora} x1="0" y1="0" x2="1" y2="1">
-            <stop className="maito-iso-meter-a0" offset="0" />
-            <stop className="maito-iso-meter-a1" offset="0.34" />
-            <stop className="maito-iso-meter-a2" offset="0.7" />
-            <stop className="maito-iso-meter-a3" offset="1" />
-          </linearGradient>
-        </defs>
-        <g transform={`translate(${OX.toFixed(2)} ${OY.toFixed(2)})`}>
-          {CELLS.map(n => {
-            const { i, j } = place(n);
-            return (
-              <polygon
-                key={n}
-                className="maito-iso-meter-cell"
-                data-unit={n + 1}
-                points={quad([i + INSET, j + INSET, 0], [i + 1 - INSET, j + INSET, 0], [i + 1 - INSET, j + 1 - INSET, 0], [i + INSET, j + 1 - INSET, 0])}
-              />
-            );
-          })}
-          {UNITS.map(n => {
-            const { i, j, k } = place(n);
-            const top = quad([i, j, k + 1], [i + 1, j, k + 1], [i + 1, j + 1, k + 1], [i, j + 1, k + 1]);
-            return (
-              <g
-                key={n}
-                className={
-                  "maito-iso-meter-cube" +
-                  (n < v ? " maito-iso-meter-on" : "") +
-                  (n === v - 1 ? " maito-iso-meter-top" : "") +
-                  (n >= CAP ? " maito-iso-meter-over" : "")
-                }
-                data-unit={n + 1}
-                style={{ "--im-d": `${delay(n)}ms` } as CSSProperties}
-              >
-                <g className="maito-iso-meter-lift">
-                  <polygon className="maito-iso-meter-left" points={quad([i, j + 1, k + 1], [i + 1, j + 1, k + 1], [i + 1, j + 1, k], [i, j + 1, k])} />
-                  <polygon className="maito-iso-meter-right" points={quad([i + 1, j, k + 1], [i + 1, j + 1, k + 1], [i + 1, j + 1, k], [i + 1, j, k])} />
-                  <polygon className="maito-iso-meter-cap" points={top} />
-                  <polygon className="maito-iso-meter-glow" points={top} fill={`url(#${aurora})`} />
+    <div className="maito-iso-meter">
+      <div className="maito-iso-meter-readout" aria-hidden="true">
+        <b className="maito-iso-meter-count">{v}</b>
+        <span className="maito-iso-meter-total">/ {CAP}</span>
+      </div>
+      <div
+        className="maito-iso-meter-pad"
+        role="slider"
+        tabIndex={0}
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={MAX}
+        aria-valuenow={v}
+        aria-valuetext={`${v} of ${CAP}`}
+        onKeyDown={onKey}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onCancel}
+      >
+        <svg className="maito-iso-meter-svg" viewBox={`0 0 ${W.toFixed(2)} ${H.toFixed(2)}`} aria-hidden="true">
+          <defs>
+            <linearGradient id={aurora} x1="0" y1="0" x2="1" y2="1">
+              <stop className="maito-iso-meter-a0" offset="0" />
+              <stop className="maito-iso-meter-a1" offset="0.34" />
+              <stop className="maito-iso-meter-a2" offset="0.7" />
+              <stop className="maito-iso-meter-a3" offset="1" />
+            </linearGradient>
+          </defs>
+          <g transform={`translate(${OX.toFixed(2)} ${OY.toFixed(2)})`}>
+            {CELLS.map(n => {
+              const { i, j } = place(n);
+              return (
+                <polygon
+                  key={n}
+                  className="maito-iso-meter-cell"
+                  data-unit={n + 1}
+                  points={quad([i + INSET, j + INSET, 0], [i + 1 - INSET, j + INSET, 0], [i + 1 - INSET, j + 1 - INSET, 0], [i + INSET, j + 1 - INSET, 0])}
+                />
+              );
+            })}
+            {UNITS.map(n => {
+              const { i, j, k } = place(n);
+              const top = quad([i, j, k + 1], [i + 1, j, k + 1], [i + 1, j + 1, k + 1], [i, j + 1, k + 1]);
+              return (
+                <g
+                  key={n}
+                  className={
+                    "maito-iso-meter-cube" +
+                    (n < v ? " maito-iso-meter-on" : "") +
+                    (n === v - 1 ? " maito-iso-meter-top" : "") +
+                    (n >= CAP ? " maito-iso-meter-over" : "")
+                  }
+                  data-unit={n + 1}
+                  style={{ "--im-d": `${delay(n)}ms` } as CSSProperties}
+                >
+                  <g className="maito-iso-meter-lift">
+                    <polygon className="maito-iso-meter-left" points={quad([i, j + 1, k + 1], [i + 1, j + 1, k + 1], [i + 1, j + 1, k], [i, j + 1, k])} />
+                    <polygon className="maito-iso-meter-right" points={quad([i + 1, j, k + 1], [i + 1, j + 1, k + 1], [i + 1, j + 1, k], [i + 1, j, k])} />
+                    <polygon className="maito-iso-meter-cap" points={top} />
+                    <polygon className="maito-iso-meter-glow" points={top} fill={`url(#${aurora})`} />
+                  </g>
                 </g>
-              </g>
-            );
-          })}
-        </g>
-      </svg>
+              );
+            })}
+          </g>
+        </svg>
+      </div>
+      <div className="maito-iso-meter-steps">
+        <button type="button" className="maito-iso-meter-step" aria-label="Remove one" disabled={v <= 0} onClick={() => set(live.current - 1)}>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10h12" /></svg>
+        </button>
+        <button type="button" className="maito-iso-meter-step maito-iso-meter-add" aria-label="Add one" disabled={v >= MAX} onClick={() => set(live.current + 1)}>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4v12" /></svg>
+        </button>
+      </div>
     </div>
   );
 }

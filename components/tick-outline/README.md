@@ -2,7 +2,7 @@
 
 A document outline for React drawn as a column of small ticks, one per heading, with a gradient thumb that travels to the chosen tick.
 
-[Live demo](https://maito.dev/components/tick-outline) · Hover interaction
+[Live demo](https://maito.dev/components/tick-outline) · Press interaction
 
 ## Usage
 

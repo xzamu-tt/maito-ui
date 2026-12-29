@@ -1,8 +1,8 @@
 # Color Loupe
 
-A magnifying lens for React that shows any image or chart in gray and brings back its color only inside the lens.
+A magnifying lens for React that shows an image or chart in gray and brings back its color only inside the lens.
 
-[Live demo](https://maito.dev/components/color-loupe) · Hover interaction
+[Live demo](https://maito.dev/components/color-loupe) · Drag interaction
 
 ## Usage
 

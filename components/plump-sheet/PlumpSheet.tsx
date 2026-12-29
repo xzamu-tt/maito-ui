@@ -16,6 +16,8 @@ const s = {
   aurora: "maito-plump-sheet-aurora",
   head: "maito-plump-sheet-head",
   body: "maito-plump-sheet-body",
+  thumb: "maito-plump-sheet-thumb",
+  chevron: "maito-plump-sheet-chevron",
 };
 
 export type PlumpSheetSnap = "closed" | "peek" | "half" | "full";
@@ -42,6 +44,7 @@ const WIND_MS = 110;
 const WIND_PX = 6;
 const SQUASH_IN = 90;
 const SQUASH_OUT = 420;
+const TAP_SLOP = 6;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -52,7 +55,7 @@ const backOut = (t: number) => {
 
 type Motion =
   | { kind: "idle" }
-  | { kind: "drag"; pointer: number; startY: number; fromY: number; lastT: number; lastY: number }
+  | { kind: "drag"; pointer: number; startY: number; fromY: number; lastT: number; lastY: number; tap: boolean }
   | { kind: "spring"; target: number; peak: number }
   | { kind: "wind"; from: number; target: number; start: number }
   | { kind: "squash"; start: number };
@@ -63,7 +66,8 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
 ) {
   const rootRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
-  const headRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const thumbRef = useRef<HTMLButtonElement>(null);
   const gripRef = useRef<HTMLDivElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
   const bodyId = useId();
@@ -87,6 +91,13 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
     [peekHeight],
   );
   const yOf = useCallback((name: PlumpSheetSnap) => store.current.h - visibleOf(name, store.current.h), [visibleOf]);
+
+  // Ends the scroll area where the block ends, so everything can be reached at any resting height.
+  const fit = useCallback(() => {
+    const st = store.current;
+    const body = bodyRef.current;
+    if (body) body.style.marginBottom = `${Math.max(0, yOf(st.snap === "closed" ? "full" : st.snap) - st.h * 0.08)}px`;
+  }, [yOf]);
 
   const paint = useCallback((sx = 1, sy = 1) => {
     const st = store.current;
@@ -157,6 +168,10 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
       const st = store.current;
       const wasClosed = st.snap === "closed";
       st.snap = name;
+      fit();
+      if ((name === "closed" || name === "peek") && document.activeElement === thumbRef.current) {
+        gripRef.current?.focus({ preventScroll: true });
+      }
       const target = yOf(name);
       const fromRest = st.motion.kind === "idle" && Math.abs(target - st.y) > 1;
       if (st.reduce) {
@@ -182,7 +197,7 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
       if (announce) onSnapChange?.(name);
       if (!st.reduce) run();
     },
-    [yOf, run, paint, onSnapChange],
+    [yOf, fit, run, paint, onSnapChange],
   );
 
   useLayoutEffect(() => {
@@ -195,6 +210,7 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
       st.h = h;
       if (st.motion.kind === "idle") st.y = yOf(st.snap);
       else if (st.motion.kind === "spring" || st.motion.kind === "wind") st.motion.target = yOf(st.snap);
+      fit();
       paint();
     };
     st.h = -1;
@@ -206,27 +222,31 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
       cancelAnimationFrame(st.frame);
       st.frame = 0;
     };
-  }, [yOf, paint]);
+  }, [yOf, fit, paint]);
 
   useEffect(() => {
     if (snap && snap !== store.current.snap) settleTo(snap, false);
   }, [snap, settleTo]);
 
-  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+  const onPointerDown = (e: PointerEvent<HTMLElement>) => {
     if (e.button !== 0) return;
     const st = store.current;
+    // A tap that catches the sheet mid-flight only stops it; it does not also step.
+    const tap = st.motion.kind === "idle" || st.motion.kind === "squash";
     cancelAnimationFrame(st.frame);
     st.frame = 0;
     e.currentTarget.setPointerCapture(e.pointerId);
-    st.motion = { kind: "drag", pointer: e.pointerId, startY: e.clientY, fromY: st.y, lastT: performance.now(), lastY: st.y };
+    st.motion = { kind: "drag", pointer: e.pointerId, startY: e.clientY, fromY: st.y, lastT: performance.now(), lastY: st.y, tap };
     e.currentTarget.setAttribute("data-held", "");
     paint();
   };
 
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+  const onPointerMove = (e: PointerEvent<HTMLElement>) => {
     const st = store.current;
     const m = st.motion;
     if (m.kind !== "drag" || m.pointer !== e.pointerId) return;
+    if (Math.abs(e.clientY - m.startY) < TAP_SLOP && m.tap) return;
+    m.tap = false;
     const top = yOf("full");
     const bottom = yOf("peek");
     const raw = m.fromY + e.clientY - m.startY;
@@ -242,11 +262,17 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
     paint(1 - stretch / 2, 1 + stretch);
   };
 
-  const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
+  const onPointerUp = (e: PointerEvent<HTMLElement>) => {
     const st = store.current;
     const m = st.motion;
     if (m.kind !== "drag" || m.pointer !== e.pointerId) return;
-    headRef.current?.removeAttribute("data-held");
+    e.currentTarget.removeAttribute("data-held");
+    if (m.tap && e.type === "pointerup") {
+      st.motion = { kind: "idle" };
+      if (e.currentTarget === thumbRef.current) step(-1);
+      else raise();
+      return;
+    }
     const idle = performance.now() - m.lastT;
     st.v *= Math.exp(-idle / 80);
     const ys = OPEN.map((n) => ({ n, y: yOf(n) }));
@@ -268,6 +294,9 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
     if (next !== store.current.snap) settleTo(next);
   };
 
+  // One tap on the top strip goes up a point, and back to half from the top.
+  const raise = () => (store.current.snap === "full" ? settleTo("half") : step(1));
+
   const onGripKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const map: Record<string, () => void> = {
       ArrowUp: () => step(1),
@@ -276,6 +305,8 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
       ArrowLeft: () => step(-1),
       Home: () => settleTo("peek"),
       End: () => settleTo("full"),
+      Enter: raise,
+      " ": raise,
     };
     if (!map[e.key]) return;
     e.preventDefault();
@@ -291,16 +322,9 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
 
   const index = Math.max(0, OPEN.indexOf(resting));
   return (
-    <div ref={rootRef} className={[s.root, className].filter(Boolean).join(" ")} style={style}>
-      <div ref={sheetRef} className={s.sheet} role="dialog" aria-label="Sheet" onKeyDown={onSheetKey}>
-        <div
-          ref={headRef}
-          className={s.head}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-        >
+    <div ref={rootRef} className={[s.root, className].filter(Boolean).join(" ")} style={style} onKeyDown={onSheetKey}>
+      <div ref={sheetRef} className={s.sheet} role="dialog" aria-label="Sheet">
+        <div className={s.head} onClick={(e) => e.target === e.currentTarget && raise()}>
           <div
             ref={gripRef}
             className={s.grip}
@@ -314,14 +338,33 @@ export const PlumpSheet = forwardRef<HTMLDivElement, PlumpSheetProps>(function P
             aria-valuenow={index + 1}
             aria-valuetext={SPOKEN[resting]}
             onKeyDown={onGripKey}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
           >
             <span className={s.handle}>
               <span className={s.aurora} />
             </span>
           </div>
         </div>
-        <div className={s.body} id={bodyId}>{children}</div>
+        <div ref={bodyRef} className={s.body} id={bodyId}>{children}</div>
       </div>
+      {(resting === "half" || resting === "full") && (
+        <button
+          ref={thumbRef}
+          type="button"
+          className={s.thumb}
+          aria-label="Lower sheet"
+          onClick={(e) => e.detail === 0 && step(-1)}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+        >
+          <svg className={s.chevron} viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 6 7-6" /></svg>
+        </button>
+      )}
     </div>
   );
 });

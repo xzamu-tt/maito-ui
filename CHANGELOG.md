@@ -2,6 +2,19 @@
 
 Every version below stays installable at its own URL, `https://maito.dev/r/v/<version>/<name>.json`.
 
+## 2026-12-28
+
+- activity-tunnel 2.3.0 (minor): Built for one thumb: a day strip flies through the tunnel, a tap picks the nearest tile and a sideways drag scrubs across hours.
+- card-toss-toasts 2.3.0 (minor): Built for a phone: tap the pile to fan it open, tap outside to close, a dismiss button on each card and Clear all.
+- color-loupe 2.3.0 (minor): Built for a thumb: tap to place the lens, slide sideways to drag it, zoom buttons on touch, and the page still scrolls.
+- iso-meter 2.3.0 (minor): Built for one thumb: big count on top, sideways slide to scrub, large minus and plus buttons, and page scrolling is no longer blocked.
+- peek-over-profile 2.3.0 (minor): Built for a thumb: larger faces on touch, slide across the row to browse, tap again to close.
+- plump-sheet 2.3.0 (minor): Built for one thumb: tap the top to raise it, a second handle at the bottom lowers it, and a swipe beside the grip scrolls the page.
+- sparkle-fan-menu 2.3.0 (minor): Hold and flick toward a tool without reaching it, the active tool is named above the fan, and swiping the button scrolls the page.
+- thermal-map 2.3.0 (minor): Built for one thumb: the value sits above the map, taps pick the nearest region, and a rail of bars lets you slide through every region.
+- tick-outline 2.3.0 (minor): Built for one thumb: taller ticks on touch screens, names that open on tap and close outside, and a thumb you can drag.
+- wake-track 2.3.0 (minor): Built for a phone: the day wraps into six rows, swiping sideways paints, the page still scrolls, and Undo reverts a stroke.
+
 ## 2026-12-09
 
 - activity-thread 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.

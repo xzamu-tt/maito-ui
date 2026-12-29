@@ -20,7 +20,7 @@
 }
 
 /* the row of faces */
-.maito-peek-over-profile-row{position:relative;display:flex;align-items:center}
+.maito-peek-over-profile-row{position:relative;display:flex;align-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .maito-peek-over-profile-person{
   box-sizing:border-box;position:relative;z-index:1;flex:none;width:44px;height:44px;margin:0;padding:3px;
   border:0;background:none;border-radius:999px;font:inherit;color:inherit;cursor:pointer;
@@ -45,7 +45,7 @@
   font-size:13px;font-weight:600;line-height:1;
 }
 /* hover whispers, press commits */
-.maito-peek-over-profile-person:hover{transform:translateY(-2px)}
+@media (hover:hover){.maito-peek-over-profile-person:hover{transform:translateY(-2px)}}
 .maito-peek-over-profile-person:active{transform:scale(.97);transition-duration:140ms;transition-timing-function:var(--pop-ease)}
 /* the peek: dips first (curve starts below zero), rises, overshoots, rests */
 .maito-peek-over-profile-person.maito-peek-over-profile-active{
@@ -80,6 +80,12 @@
 .maito-peek-over-profile-name,.maito-peek-over-profile-role{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 .maito-peek-over-profile-name{font-size:15px;font-weight:600}
 .maito-peek-over-profile-role{font-size:13px;color:var(--pop-ink-2)}
+
+/* finger: each face keeps 44px of its own past the overlap */
+@media (pointer:coarse){
+  .maito-peek-over-profile-person{width:56px;height:56px}
+  .maito-peek-over-profile-face{font-size:15px}
+}
 
 .maito-peek-over-profile-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 

@@ -14,7 +14,7 @@
   --wt-feedback:cubic-bezier(.22,1,.36,1);
   --wt-d:0ms;
   box-sizing:border-box;position:relative;overflow:hidden;
-  width:560px;max-width:100%;padding:48px 28px 16px;
+  width:560px;max-width:100%;container:maito-wake-track / inline-size;
   border:1px solid var(--wt-line);border-radius:16px;
   background:var(--wt-bg);color:var(--wt-ink);
   box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
@@ -22,9 +22,11 @@
 }
 .maito-wake-track *,.maito-wake-track *::before,.maito-wake-track *::after{box-sizing:border-box}
 
+.maito-wake-track-body{padding:48px 28px 16px}
+.maito-wake-track-head,.maito-wake-track-foot,.maito-wake-track-hour{display:none}
 .maito-wake-track-track{position:relative;height:48px}
-.maito-wake-track-grid{position:absolute;inset:-8px 0;padding:8px 0;cursor:crosshair;touch-action:none;outline:none;user-select:none;-webkit-user-select:none}
-.maito-wake-track-row{display:flex;height:100%}
+.maito-wake-track-grid{position:absolute;inset:-8px 0;padding:8px 0;display:flex;cursor:crosshair;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
+.maito-wake-track-row{display:flex;flex:1 1 0;min-width:0;height:100%}
 .maito-wake-track-cell{flex:1 1 0;min-width:0;height:100%;padding:0 .5px;border-radius:999px;outline:none}
 .maito-wake-track-cell:focus-visible{outline:2px solid var(--wt-accent);outline-offset:2px}
 
@@ -64,6 +66,25 @@
 .maito-wake-track-axis{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;line-height:1;color:var(--wt-ink-2);font-variant-numeric:tabular-nums}
 
 .maito-wake-track-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Phone: the day wraps into six four-hour rows, read out above the finger. */
+@container maito-wake-track (max-width:480px){
+  .maito-wake-track-body{padding:16px 14px 12px}
+  .maito-wake-track-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+  .maito-wake-track-value{font-size:24px;line-height:1.2;font-weight:600;white-space:nowrap}
+  .maito-wake-track-value[data-erase]{color:var(--wt-ink-2);text-decoration:line-through;text-decoration-thickness:1px}
+  .maito-wake-track-total{font-size:13px;color:var(--wt-ink-2)}
+  .maito-wake-track-track{height:auto}
+  .maito-wake-track-grid{position:static;flex-direction:column;gap:6px;padding:0}
+  .maito-wake-track-row{flex:none;height:44px}
+  .maito-wake-track-hour{display:block;flex:none;width:26px;align-self:flex-end;font-size:12px;line-height:1;color:var(--wt-ink-2);font-variant-numeric:tabular-nums}
+  .maito-wake-track-cell{padding:10px 2px 0}
+  .maito-wake-track-tip,.maito-wake-track-axis{display:none}
+  .maito-wake-track-foot{display:flex;justify-content:flex-end;margin-top:12px}
+  .maito-wake-track-undo{min-width:88px;height:44px;margin:0;padding:0 18px;border:1px solid var(--wt-line);border-radius:999px;background:var(--wt-bg);color:var(--wt-ink);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation}
+  .maito-wake-track-undo:disabled{opacity:.4;cursor:default}
+  .maito-wake-track-undo:focus-visible{outline:2px solid var(--wt-accent);outline-offset:2px}
+}
 
 @media (prefers-reduced-motion:reduce){
   .maito-wake-track-bar,.maito-wake-track-bar::before,.maito-wake-track-fill,.maito-wake-track-fill::after,

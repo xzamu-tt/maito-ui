@@ -1,6 +1,6 @@
 # Fan Menu
 
-A round add button for React whose tools spring out along an arc, a half circle above it or a quarter circle from a corner.
+A round add button for React whose tools fan out on an arc: tap one, or hold and flick toward it and read its name above your finger.
 
 [Live demo](https://maito.dev/components/sparkle-fan-menu) · Press interaction
 

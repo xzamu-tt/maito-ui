@@ -48,7 +48,8 @@ const ICONS: Record<FanIcon, string> = {
 };
 
 const HOLD_MS = 300;
-const HIT_PX = 40;
+const DEAD_PX = 24;
+const SLOP_PX = 10;
 
 /* where each tool sits: angle in degrees (0 = right, -90 = up) and radius */
 const spots = (n: number, layout: FanLayout, size: FanSize) => {
@@ -85,7 +86,7 @@ export function SparkleFanMenu({
   const root = useRef<HTMLDivElement>(null);
   const center = useRef<HTMLButtonElement>(null);
   const items = useRef<(HTMLButtonElement | null)[]>([]);
-  const hold = useRef({ timer: 0, held: false, skipClick: false });
+  const hold = useRef({ timer: 0, held: false, skipClick: false, x: 0, y: 0 });
   const focusOnOpen = useRef<number | null>(null);
   const closeTimer = useRef(0);
 
@@ -129,25 +130,34 @@ export function SparkleFanMenu({
     closeTimer.current = window.setTimeout(() => { setPicked(null); close(); }, still ? 0 : 360);
   };
 
+  /* the direction from the center picks the tool, so the thumb never has to reach it or cover it */
   const hit = (x: number, y: number) => {
     const box = center.current!.getBoundingClientRect();
     const dx = x - (box.left + box.width / 2), dy = y - (box.top + box.height / 2);
-    let best: number | null = null, dist = HIT_PX;
+    if (Math.hypot(dx, dy) < DEAD_PX) return null;
+    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+    let best: number | null = null, off = (layout === "arc" ? 180 : 90) / n / 2 + 12;
     at.forEach((s, i) => {
-      const d = Math.hypot(dx - s.x, dy - s.y);
-      if (d < dist) { dist = d; best = i; }
+      const d = Math.abs(((angle - s.a + 540) % 360) - 180);
+      if (d < off) { off = d; best = i; }
     });
     return best;
   };
 
-  /* press and hold, slide to a tool, let go to choose it */
+  /* press and hold, slide toward a tool, let go to choose it */
+  const begin = () => { clearTimeout(hold.current.timer); hold.current.held = true; show(null); };
   const down = (e: PointerEvent<HTMLButtonElement>) => {
+    hold.current.skipClick = false;
     if (e.button !== 0 || open) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    hold.current.held = false;
-    hold.current.timer = window.setTimeout(() => { hold.current.held = true; show(null); }, HOLD_MS);
+    hold.current = { ...hold.current, held: false, x: e.clientX, y: e.clientY };
+    hold.current.timer = window.setTimeout(begin, HOLD_MS);
   };
-  const move = (e: PointerEvent) => { if (hold.current.held) setFocus(hit(e.clientX, e.clientY)); };
+  const move = (e: PointerEvent<HTMLButtonElement>) => {
+    const h = hold.current;
+    if (h.held) setFocus(hit(e.clientX, e.clientY));
+    else if (e.pointerType === "mouse" && e.buttons === 1 && !open && Math.hypot(e.clientX - h.x, e.clientY - h.y) > SLOP_PX) begin();
+  };
   const up = (e: PointerEvent) => {
     clearTimeout(hold.current.timer);
     if (!hold.current.held) return;
@@ -157,6 +167,14 @@ export function SparkleFanMenu({
     if (i !== null) pick(i);
   };
   const cancel = () => { clearTimeout(hold.current.timer); hold.current.held = false; };
+
+  /* a swipe scrolls the page; once the hold has opened the fan, the finger belongs to the menu */
+  useEffect(() => {
+    const button = center.current!;
+    const keep = (e: TouchEvent) => { if (hold.current.held && e.cancelable) e.preventDefault(); };
+    button.addEventListener("touchmove", keep, { passive: false });
+    return () => button.removeEventListener("touchmove", keep);
+  }, []);
 
   const toggle = (e: MouseEvent) => {
     if (hold.current.skipClick) { hold.current.skipClick = false; return; }
@@ -232,6 +250,10 @@ export function SparkleFanMenu({
       >
         <span className={c("plus")} aria-hidden="true" />
       </button>
+
+      <span className={c("name", (picked ?? focus) !== null && open && "shown")} style={{ "--sfm-r": `${at[0].r}px` } as CSSProperties} aria-hidden="true">
+        {tools[picked ?? focus ?? 0]?.label}
+      </span>
 
       <span className={c("sr")} aria-live="polite">{said}</span>
     </div>

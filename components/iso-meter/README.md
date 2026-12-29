@@ -1,6 +1,6 @@
 # Iso Meter
 
-An isometric cube meter for React: each unit is a cube, and you click, drag or use the arrow keys to set the count.
+An isometric cube meter for React: slide sideways, tap a cell or use the big plus and minus buttons to set the count.
 
 [Live demo](https://maito.dev/components/iso-meter) · Slide interaction
 

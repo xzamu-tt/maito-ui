@@ -26,7 +26,7 @@ import { CardTossToasts } from "@/components/maito/card-toss-toasts/CardTossToas
 
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
-| `placement` | Placement | `"end" \| "center"` | `"end"` | "end", "center" | Bottom corner or bottom center. One of: end, center. |
+| `placement` | Placement | `"end" \| "center"` | `"end"` | "end", "center" | Bottom corner or bottom center on wide screens. One of: end, center. |
 | `duration` | Duration | `number` | `5000` | 2000–10000 ms | Time before a toast leaves on its own. From 2000 ms to 10000 ms. |
 | `max` | Pile | `number` | `4` | 1–4 | Cards shown in the pile. From 1 to 4. |
 | `ariaLabel` | — | `string` | `"Notifications"` | — |  |

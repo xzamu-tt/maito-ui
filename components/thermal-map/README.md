@@ -1,8 +1,8 @@
 # Thermal Map
 
-A dotted world map for React where each region heats the dots around it, and selecting a region sends a ripple out from it.
+A dotted world heat map for React: tap or slide to pick a region, read its value above the map and watch a ripple run out.
 
-[Live demo](https://maito.dev/components/thermal-map) · Hover interaction
+[Live demo](https://maito.dev/components/thermal-map) · Press interaction
 
 ## Usage
 
@@ -28,7 +28,7 @@ import { ThermalMap } from "@/components/maito/thermal-map/ThermalMap";
 |---|---|---|---|---|---|
 | `mode` | Mode | `ThermalMode` | `"field"` | "field", "spots" | Spread the heat into a glow or keep it in tight spots. One of: field, spots. |
 | `format` | — | `(n: number) => string` | — | — | Formats every number shown. |
-| `onSelect` | — | `(point: ThermalPoint) => void` | — | — | Called on click, Enter or Space over a region. |
+| `onSelect` | — | `(point: ThermalPoint) => void` | — | — | Called on tap, click, Enter or Space on a region. |
 | `points` | — | `ThermalPoint[]` | — | — | Regions and their values. Defaults to a set of sample cities. |
 
 ## Tokens

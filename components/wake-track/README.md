@@ -1,6 +1,6 @@
 # Wake Track
 
-A 24-hour strip for React where you drag to paint the times a job runs, in 15-minute steps.
+A 24-hour schedule for React: tap or swipe to paint when a job runs, in 15-minute steps.
 
 [Live demo](https://maito.dev/components/wake-track) · Drag interaction
 

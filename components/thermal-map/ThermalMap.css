@@ -17,27 +17,24 @@
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
 }
 .maito-thermal-map-field{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.maito-thermal-map-map{position:relative;box-sizing:border-box;margin:12px;aspect-ratio:360 / 136;border-radius:10px;outline:none;touch-action:pan-y}
+.maito-thermal-map-readout{position:relative;display:flex;align-items:baseline;gap:8px;min-width:0;padding:14px 16px 0;line-height:34px;white-space:nowrap}
+.maito-thermal-map-value{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.maito-thermal-map-label{font-size:13px;color:var(--tm-ink-2);overflow:hidden;text-overflow:ellipsis}
+.maito-thermal-map-map{position:relative;box-sizing:border-box;margin:12px;aspect-ratio:360 / 136;border-radius:10px;outline:none;cursor:pointer;touch-action:pan-y}
 .maito-thermal-map-map:focus-visible{outline:2px solid var(--tm-accent);outline-offset:2px}
-.maito-thermal-map-tip{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
-.maito-thermal-map-tip[data-glide]{transition:transform 200ms cubic-bezier(.22,1,.36,1)}
-.maito-thermal-map-pill{
-  display:flex;align-items:baseline;gap:6px;white-space:nowrap;box-sizing:border-box;
-  padding:5px 11px;border-radius:999px;border:1px solid var(--tm-line);background:var(--tm-bg);
-  box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
-  font-size:13px;line-height:18px;
-  opacity:0;transform:translateY(4px) scale(.9);transform-origin:50% 100%;
-  transition:opacity 140ms cubic-bezier(.22,1,.36,1),transform 160ms cubic-bezier(.22,1,.36,1);
+.maito-thermal-map-rail{position:relative;display:flex;align-items:flex-end;height:56px;margin:0 12px 12px;cursor:pointer;touch-action:pan-y}
+.maito-thermal-map-bar{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.maito-thermal-map-bar::before{
+  content:"";width:64%;max-width:14px;height:calc(10px + 46px * var(--tm-h));border-radius:999px;
+  background:color-mix(in oklch, var(--tm-accent) calc(var(--tm-h) * 55%), var(--tm-haze));
+  transform-origin:50% 100%;transform:scaleY(.86);
+  transition:transform 440ms cubic-bezier(.34,1.56,.64,1),background-color 140ms cubic-bezier(.22,1,.36,1);
 }
-.maito-thermal-map-tip[data-on] .maito-thermal-map-pill{
-  opacity:1;transform:none;
-  transition:opacity 140ms cubic-bezier(.22,1,.36,1),transform 440ms cubic-bezier(.34,1.56,.64,1);
+.maito-thermal-map-bar[data-on]::before{background:var(--tm-accent);transform:none}
+@media (hover:hover){
+  .maito-thermal-map-bar:hover::before{transform:none}
 }
-.maito-thermal-map-value{font-weight:600;font-variant-numeric:tabular-nums}
-.maito-thermal-map-label{color:var(--tm-ink-2)}
 .maito-thermal-map-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){
-  .maito-thermal-map-tip[data-glide],
-  .maito-thermal-map-pill,
-  .maito-thermal-map-tip[data-on] .maito-thermal-map-pill{transition:none}
+  .maito-thermal-map-bar::before{transition:none}
 }

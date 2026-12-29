@@ -1,8 +1,8 @@
 # Activity Tunnel
 
-An hourly activity heatmap for React rolled into a tunnel: each ring is a day, each rhombus an hour, and the wheel flies you into the past.
+An hourly activity heatmap for React rolled into a tunnel: each ring is a day, each rhombus an hour, and a day strip flies you into the past.
 
-[Live demo](https://maito.dev/components/activity-tunnel) · Hover interaction
+[Live demo](https://maito.dev/components/activity-tunnel) · Drag interaction
 
 ## Usage
 

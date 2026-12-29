@@ -10,6 +10,10 @@ import "../../tokens.css";
 
 const s = {
   root: "maito-color-loupe",
+  stage: "maito-color-loupe-stage",
+  zoomBar: "maito-color-loupe-zoom",
+  step: "maito-color-loupe-step",
+  value: "maito-color-loupe-value",
   base: "maito-color-loupe-base",
   content: "maito-color-loupe-content",
   lens: "maito-color-loupe-lens",
@@ -39,7 +43,10 @@ const SIZES = { compact: [88, 4], regular: [152, 5], large: [240, 6] } as const;
 const MIN = 1.2;
 const MAX = 4;
 const STEP = 1.25;
-const LIFT = 72;
+/* finger clearance, drag slop, and the width under which the lens shrinks */
+const GAP = 22;
+const SLOP = 6;
+const WIDE = 480;
 const STIFF = 260;
 const DAMP = 24;
 
@@ -63,7 +70,7 @@ const BARS = DATA.flatMap((m, i) => {
 
 function Chart() {
   return (
-    <svg className={s.chart} viewBox={`0 0 ${W} ${H}`} width="100%" aria-hidden="true">
+    <svg className={s.chart} viewBox={`0 0 ${W} ${H}`} width="100%" preserveAspectRatio="none" aria-hidden="true">
       {BARS.map((b) => (
         <rect key={b.key} className={s.bar} data-k={b.k} x={b.x} y={b.y} width={b.w} height={b.h} rx="3" />
       ))}
@@ -84,15 +91,17 @@ export function ColorLoupe({
 }: ColorLoupeProps) {
   const content = children ?? <Chart />;
   const label = ariaLabel ?? (children ? "Inspectable image" : "Stacked bar chart");
-  const [D, R] = SIZES[size];
-  const G = D - 2 * R;
-
   const [box, setBox] = useState({ w: 0, h: 0 });
+  const fit = box.w ? clamp(box.w / WIDE, 0.72, 1) : 1;
+  const D = Math.round(SIZES[size][0] * fit);
+  const R = SIZES[size][1];
+  const G = D - 2 * R;
   const [shown, setShown] = useState(restAt !== null);
   const [pinned, setPinned] = useState(false);
   const [pressed, setPressed] = useState(false);
   const [z, setZ] = useState(clamp(zoom, MIN, MAX));
 
+  const wrap = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const lens = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
@@ -106,7 +115,8 @@ export function ColorLoupe({
     reduce: false,
     shown: restAt !== null,
     pinned: false,
-    touch: false,
+    held: false,
+    drag: null as null | { id: number; x: number; y: number; moved: boolean },
     pointers: new Map<number, { x: number; y: number }>(),
     pinch: null as null | { dist: number; zoom: number },
   });
@@ -254,6 +264,18 @@ export function ColorLoupe({
     };
   }, [nudgeZoom]);
 
+  /* a lens placed by finger goes back to rest on a tap outside (a scroll is not a click) */
+  useEffect(() => {
+    const away = (e: MouseEvent) => {
+      if (!st.current.held || wrap.current?.contains(e.target as Node)) return;
+      st.current.held = false;
+      pin(false);
+      rest();
+    };
+    document.addEventListener("click", away);
+    return () => document.removeEventListener("click", away);
+  }, [pin, rest]);
+
   const local = (e: PointerEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
@@ -274,7 +296,24 @@ export function ColorLoupe({
     if (k.pinch && k.pointers.size === 2) {
       const [a, b] = [...k.pointers.values()];
       setZ(clamp((k.pinch.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / k.pinch.dist, MIN, MAX));
-    } else if (k.touch) aimAt(p.x, p.y - LIFT);
+      return;
+    }
+    const d = k.drag;
+    if (!d || d.id !== e.pointerId) return;
+    if (!d.moved) {
+      if (Math.hypot(p.x - d.x, p.y - d.y) < SLOP) return;
+      d.moved = true;
+      k.held = true;
+      pin(false);
+      if (!k.shown) {
+        show(true);
+        aimAt(p.x, p.y, true);
+      }
+    }
+    /* the lens rides above the finger; near the top edge it moves beside it */
+    const off = D / 2 + GAP;
+    if (p.y - off >= D * 0.3) aimAt(p.x, p.y - off);
+    else aimAt(p.x > geo.current.box.w / 2 ? p.x - off : p.x + off, p.y);
   };
 
   const onPointerLeave = (e: PointerEvent<HTMLDivElement>) => {
@@ -295,13 +334,11 @@ export function ColorLoupe({
     if (k.pointers.size === 2) {
       const [a, b] = [...k.pointers.values()];
       k.pinch = { dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), zoom: zRef.current };
+      k.drag = null;
       return;
     }
-    k.touch = true;
-    pin(false);
-    const fresh = !k.shown;
-    show(true);
-    aimAt(p.x, p.y - LIFT, fresh);
+    /* nothing moves yet: this may be the start of a page scroll */
+    k.drag = { id: e.pointerId, x: p.x, y: p.y, moved: false };
   };
 
   const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
@@ -319,9 +356,23 @@ export function ColorLoupe({
     }
     k.pointers.delete(e.pointerId);
     if (k.pointers.size < 2) k.pinch = null;
-    if (k.pointers.size === 0 && k.touch) {
-      k.touch = false;
+    const d = k.drag;
+    if (!d || d.id !== e.pointerId) return;
+    k.drag = null;
+    if (e.type === "pointercancel") return;
+    const p = local(e);
+    if (d.moved) pin(true);
+    else if (k.pinned && Math.hypot(p.x - k.aim.x, p.y - k.aim.y) < D / 2) {
+      /* tap on the pinned lens: let it go */
+      k.held = false;
+      pin(false);
       rest();
+    } else {
+      const fresh = !k.shown;
+      show(true);
+      aimAt(p.x, p.y, fresh);
+      k.held = true;
+      pin(true);
     }
   };
 
@@ -351,45 +402,56 @@ export function ColorLoupe({
   const vars = { ...style, "--cl-d": `${D}px`, "--cl-r": `${R}px` } as CSSProperties;
 
   return (
-    <div
-      ref={root}
-      className={className ? `${s.root} ${className}` : s.root}
-      style={vars}
-      role="img"
-      aria-label={label}
-      tabIndex={0}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      onPointerDown={onPointerDown}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-      onKeyDown={onKeyDown}
-      onFocus={() => {
-        if (!st.current.shown) show(true);
-      }}
-    >
-      <div className={s.base} aria-hidden="true">{content}</div>
+    <div ref={wrap} className={className ? `${s.root} ${className}` : s.root} style={vars}>
+      <div
+        ref={root}
+        className={s.stage}
+        role="img"
+        aria-label={label}
+        tabIndex={0}
+        onPointerMove={onPointerMove}
+        onPointerLeave={onPointerLeave}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onKeyDown={onKeyDown}
+        onFocus={() => {
+          if (!st.current.shown) show(true);
+        }}
+      >
+        <div className={s.base} aria-hidden="true">{content}</div>
 
-      <div ref={lens} className={s.lens} aria-hidden="true">
-        <div
-          className={s.shell}
-          data-shown={shown ? "" : undefined}
-          data-pinned={pinned ? "" : undefined}
-          data-pressed={pressed ? "" : undefined}
-        >
-          <div className={s.rim} />
-          <div className={s.aurora} />
-          <div className={s.glass}>
-            <div ref={inner} className={s.content} style={{ width: box.w || undefined, height: box.h || undefined }}>
-              {content}
+        <div ref={lens} className={s.lens} aria-hidden="true">
+          <div
+            className={s.shell}
+            data-shown={shown ? "" : undefined}
+            data-pinned={pinned ? "" : undefined}
+            data-pressed={pressed ? "" : undefined}
+          >
+            <div className={s.rim} />
+            <div className={s.aurora} />
+            <div className={s.glass}>
+              <div ref={inner} className={s.content} style={{ width: box.w || undefined, height: box.h || undefined }}>
+                {content}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <p className={s.sr} aria-live="polite">
-        {shown ? `${z.toFixed(1)}×${pinned ? ", pinned" : ""}` : ""}
-      </p>
+        <p className={s.sr} aria-live="polite">
+          {shown ? `${z.toFixed(1)}×${pinned ? ", pinned" : ""}` : ""}
+        </p>
+      </div>
+      {/* touch only: the one-tap form of the pinch */}
+      <div className={s.zoomBar}>
+        <button type="button" className={s.step} aria-label="Zoom out" disabled={z <= MIN} onClick={() => nudgeZoom(-1)}>
+          −
+        </button>
+        <span className={s.value} aria-hidden="true">{z.toFixed(1)}×</span>
+        <button type="button" className={s.step} aria-label="Zoom in" disabled={z >= MAX} onClick={() => nudgeZoom(1)}>
+          +
+        </button>
+      </div>
     </div>
   );
 }

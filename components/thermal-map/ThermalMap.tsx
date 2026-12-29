@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import "./ThermalMap.css";
 import "../../tokens.css";
 
@@ -28,7 +28,7 @@ export interface ThermalMapProps {
   mode?: ThermalMode;
   /** Formats every number shown. */
   format?: (n: number) => string;
-  /** Called on click, Enter or Space over a region. */
+  /** Called on tap, click, Enter or Space on a region. */
   onSelect?: (point: ThermalPoint) => void;
 }
 
@@ -373,7 +373,8 @@ function createField(canvas: HTMLCanvasElement, onActive: (a: Active | null) => 
 
     hover(px: number | null, py?: number) {
       if (px == null || py == null || !S.laid) return select(null);
-      const reach = Math.max(3 * PITCH, 1.2 * sigmaAt(performance.now()));
+      /* at least a 44px target around each region, the nearest one wins */
+      const reach = Math.max(22, 1.2 * sigmaAt(performance.now()));
       let best: Tracked | null = null, bd = reach * reach;
       for (const p of S.list as Tracked[]) {
         const d = (px - p.sx) ** 2 + (py - p.sy) ** 2;
@@ -446,43 +447,37 @@ export function ThermalMap({ points = SAMPLE_CITIES, mode = "field", format = fo
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
-  const tipRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const start = useRef<{ x: number; y: number; on: boolean } | null>(null);
   const numRef = useRef<HTMLElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
   const liveRef = useRef<HTMLParagraphElement>(null);
   const fieldRef = useRef<Field | null>(null);
-  const props = useRef({ format, onSelect });
-  props.current = { format, onSelect };
+  const props = useRef({ points, format, onSelect });
+  props.current = { points, format, onSelect };
 
   useLayoutEffect(() => {
-    const root = rootRef.current!, map = mapRef.current!, tip = tipRef.current!, num = numRef.current!;
-    let shown = 0, raf = 0;
+    const root = rootRef.current!, map = mapRef.current!, num = numRef.current!, rail = railRef.current!;
+    let shown = 0, raf = 0, ready = false;
 
-    const showTip = (a: Active | null) => {
+    /* The readout sits above the map, where a finger never covers it. With no region it shows the total. */
+    const showReadout = (a: Active | null) => {
       const prev = map.getAttribute("aria-activedescendant");
       if (prev) document.getElementById(prev)?.removeAttribute("aria-selected");
-      if (!a) {
-        tip.removeAttribute("data-on");
-        map.removeAttribute("aria-activedescendant");
-        return;
-      }
-      const optId = `${uid}-${a.point.id}`, f = props.current.format, open = tip.hasAttribute("data-on");
-      map.setAttribute("aria-activedescendant", optId);
-      document.getElementById(optId)?.setAttribute("aria-selected", "true");
-      nameRef.current!.textContent = a.point.label;
-      num.textContent = f(a.value);
-      const tw = tip.offsetWidth, th = tip.offsetHeight;
-      const x = clamp(a.x - tw / 2, 6, root.clientWidth - tw - 6);
-      const y = a.y - th - 12 < 6 ? a.y + 12 : a.y - th - 12;
-      tip.toggleAttribute("data-glide", open);
-      tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
-      tip.setAttribute("data-on", "");
+      rail.querySelector("[data-on]")?.removeAttribute("data-on");
+      const { points, format: f } = props.current;
+      if (a) {
+        const optId = `${uid}-${a.point.id}`;
+        map.setAttribute("aria-activedescendant", optId);
+        document.getElementById(optId)?.setAttribute("aria-selected", "true");
+        rail.querySelector(`[data-id="${a.point.id}"]`)?.setAttribute("data-on", "");
+      } else map.removeAttribute("aria-activedescendant");
+      nameRef.current!.textContent = a ? a.point.label : "Total";
 
       /* the value rolls from the number on screen to the new one */
       cancelAnimationFrame(raf);
-      const from = shown, to = a.value, t0 = performance.now();
-      if (!open || from === to || reduced()) { shown = to; return; }
-      num.textContent = f(from);
+      const from = shown, to = a ? a.value : points.reduce((n, p) => n + p.value, 0), t0 = performance.now();
+      if (!ready || from === to || reduced()) { ready = true; shown = to; num.textContent = f(to); return; }
       const roll = (now: number) => {
         const k = ease(clamp((now - t0) / 180, 0, 1));
         shown = from + (to - from) * k;
@@ -492,7 +487,7 @@ export function ThermalMap({ points = SAMPLE_CITIES, mode = "field", format = fo
       raf = requestAnimationFrame(roll);
     };
 
-    const field = createField(canvasRef.current!, showTip);
+    const field = createField(canvasRef.current!, showReadout);
     fieldRef.current = field;
 
     const measure = () => field.layout(root.clientWidth, root.clientHeight, { x: map.offsetLeft, y: map.offsetTop, w: map.offsetWidth, h: map.offsetHeight });
@@ -500,22 +495,50 @@ export function ThermalMap({ points = SAMPLE_CITIES, mode = "field", format = fo
     ro.observe(root);
     const io = new IntersectionObserver(([e]) => field.setVisible(e.isIntersecting));
     io.observe(root);
-    return () => { ro.disconnect(); io.disconnect(); cancelAnimationFrame(raf); field.destroy(); fieldRef.current = null; };
+    /* a tap outside closes the selection; a scroll does not fire click */
+    const outside = (e: MouseEvent) => { if (!root.contains(e.target as Node)) field.select(null); };
+    document.addEventListener("click", outside);
+    return () => { document.removeEventListener("click", outside); ro.disconnect(); io.disconnect(); cancelAnimationFrame(raf); field.destroy(); fieldRef.current = null; };
   }, [uid]);
 
   useEffect(() => { fieldRef.current?.setPoints(points); }, [points]);
   useEffect(() => { fieldRef.current?.setMode(mode); }, [mode]);
 
-  const local = (e: PointerEvent): [number, number] => {
-    const r = rootRef.current!.getBoundingClientRect();
-    return [e.clientX - r.left, e.clientY - r.top];
-  };
+  const sorted = [...points].sort((a, b) => b.value - a.value);
+  const top = Math.max(1, sorted[0]?.value ?? 1);
   const choose = () => {
     const p = fieldRef.current?.activePoint();
     if (!p) return;
     if (liveRef.current) liveRef.current.textContent = `${p.label} selected`;
     props.current.onSelect?.(p);
   };
+  /* tap or slide sideways; a vertical swipe stays with the page */
+  const pickMap = (x: number, y: number) => {
+    const r = rootRef.current!.getBoundingClientRect();
+    fieldRef.current?.hover(x - r.left, y - r.top);
+  };
+  const pickRail = (x: number) => {
+    const r = railRef.current!.getBoundingClientRect();
+    const bar = railRef.current!.children[clamp(Math.floor(((x - r.left) / r.width) * sorted.length), 0, sorted.length - 1)];
+    if (bar) fieldRef.current?.select(bar.getAttribute("data-id"));
+  };
+  const gesture = (pick: (x: number, y: number) => void) => ({
+    onPointerDown: (e: PointerEvent) => {
+      start.current = { x: e.clientX, y: e.clientY, on: false };
+      fieldRef.current?.press(true);
+    },
+    onPointerMove: (e: PointerEvent<HTMLDivElement>) => {
+      const s = start.current;
+      if (!s) return;
+      const dx = Math.abs(e.clientX - s.x), dy = Math.abs(e.clientY - s.y);
+      if (!s.on && dx > 8 && dx > dy) { s.on = true; e.currentTarget.setPointerCapture(e.pointerId); }
+      if (s.on) pick(e.clientX, e.clientY);
+    },
+    onPointerUp: () => { start.current = null; fieldRef.current?.press(false); },
+    onPointerCancel: () => { start.current = null; fieldRef.current?.press(false); },
+    onClick: (e: { clientX: number; clientY: number }) => { pick(e.clientX, e.clientY); choose(); },
+  });
+  const mapGesture = gesture(pickMap);
   const onKeyDown = (e: KeyboardEvent) => {
     const field = fieldRef.current;
     if (!field) return;
@@ -530,19 +553,17 @@ export function ThermalMap({ points = SAMPLE_CITIES, mode = "field", format = fo
     }
   };
 
-  const sorted = [...points].sort((a, b) => b.value - a.value);
-
   return (
     <div className={P + "root"} ref={rootRef}>
       <canvas className={P + "field"} ref={canvasRef} aria-hidden="true" />
+      <div className={P + "readout"} aria-hidden="true">
+        <b className={P + "value"} ref={numRef} /><span className={P + "label"} ref={nameRef} />
+      </div>
       <div
         className={P + "map"} ref={mapRef} role="listbox" tabIndex={0} aria-label="Regions by value"
-        onPointerMove={e => { if (e.pointerType === "mouse") fieldRef.current?.hover(...local(e)); }}
-        onPointerDown={e => { fieldRef.current?.hover(...local(e)); fieldRef.current?.press(true); }}
-        onPointerUp={() => fieldRef.current?.press(false)}
-        onPointerCancel={() => fieldRef.current?.press(false)}
-        onPointerLeave={e => { fieldRef.current?.press(false); if (e.pointerType === "mouse") fieldRef.current?.hover(null); }}
-        onClick={choose}
+        {...mapGesture}
+        onPointerMove={e => { if (e.pointerType === "mouse") pickMap(e.clientX, e.clientY); else mapGesture.onPointerMove(e); }}
+        onPointerLeave={e => { if (e.pointerType === "mouse") { fieldRef.current?.press(false); fieldRef.current?.hover(null); } }}
         onKeyDown={onKeyDown}
         onKeyUp={() => fieldRef.current?.press(false)}
         onFocus={e => { if (e.currentTarget.matches(":focus-visible")) fieldRef.current?.step(0, 0); }}
@@ -552,8 +573,10 @@ export function ThermalMap({ points = SAMPLE_CITIES, mode = "field", format = fo
           <div key={p.id} id={`${uid}-${p.id}`} role="option" aria-selected="false" className={P + "sr"}>{`${p.label}: ${format(p.value)}`}</div>
         ))}
       </div>
-      <div className={P + "tip"} ref={tipRef} aria-hidden="true">
-        <div className={P + "pill"}><b className={P + "value"} ref={numRef} /><span className={P + "label"} ref={nameRef} /></div>
+      <div className={P + "rail"} ref={railRef} aria-hidden="true" {...gesture(pickRail)}>
+        {sorted.map(p => (
+          <span key={p.id} data-id={p.id} className={P + "bar"} style={{ "--tm-h": p.value / top } as CSSProperties} />
+        ))}
       </div>
       <p className={P + "sr"} ref={liveRef} aria-live="polite" />
     </div>

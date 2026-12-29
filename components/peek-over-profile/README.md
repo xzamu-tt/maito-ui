@@ -1,8 +1,8 @@
 # Peek-Over Profile
 
-A row of overlapping faces for React where a face dips, peeks up and opens one shared name card that glides between people.
+A row of overlapping faces for React where a face peeks up and opens one shared name card that glides between people.
 
-[Live demo](https://maito.dev/components/peek-over-profile) · Hover interaction
+[Live demo](https://maito.dev/components/peek-over-profile) · Slide interaction
 
 ## Usage
 

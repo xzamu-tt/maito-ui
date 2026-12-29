@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import "./PeekOverProfile.css";
 import "../../tokens.css";
 
@@ -74,6 +74,7 @@ export const DEFAULT_GROUPS: Record<string, PeekGroupData> = {
 };
 
 const MIN = 3, MAX = 5, LEAVE_MS = 200, CLOSE_MS = 220, CARD_W = 208, EDGE = 16;
+const SLOP = 6;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const initials = (name: string) => name.split(/\s+/).map(w => w.charAt(0)).join("").slice(0, 2).toUpperCase();
 
@@ -100,6 +101,8 @@ export function PeekOverProfile({
   const faceRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const tIntent = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const tLeave = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /* finger on the row: where it landed and what was open then */
+  const touch = useRef({ x: 0, down: false, scrubbed: false, was: null as number | null });
   const [width, setWidth] = useState(CARD_W);
   const [announce, setAnnounce] = useState("");
 
@@ -184,6 +187,36 @@ export function PeekOverProfile({
 
   const open = (i: number) => { setActive(i); setFocus(i); };
   const close = () => setActive(null);
+  const nearest = (x: number) => {
+    let best = 0, dist = Infinity;
+    faceRefs.current.slice(0, want).forEach((b, i) => {
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      const d = Math.abs(x - (r.left + r.width / 2));
+      if (d < dist) { dist = d; best = i; }
+    });
+    return best;
+  };
+  const down = (e: PointerEvent) => {
+    const finger = e.pointerType === "touch";
+    touch.current = { x: e.clientX, down: finger, scrubbed: false, was: finger ? active : null };
+  };
+  /* sliding sideways scrubs through people; vertical stays with the page */
+  const move = (e: PointerEvent) => {
+    const t = touch.current;
+    if (!t.down || (!t.scrubbed && Math.abs(e.clientX - t.x) < SLOP)) return;
+    t.scrubbed = true;
+    const i = nearest(e.clientX);
+    if (i !== active) open(i);
+  };
+  const up = () => { touch.current.down = false; };
+  /* a tap opens, a second tap on the same face closes */
+  const press = (i: number) => {
+    const t = touch.current;
+    if (t.scrubbed) { t.scrubbed = false; return; }
+    if (t.was === i) close(); else open(i);
+    t.was = null;
+  };
   const intent = (i: number) => {
     clearTimeout(tIntent.current); clearTimeout(tLeave.current);
     if (active !== null || delay <= 0) open(i);
@@ -218,6 +251,10 @@ export function PeekOverProfile({
         aria-label={data.label}
         onPointerEnter={() => clearTimeout(tLeave.current)}
         onPointerLeave={leave}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
       >
         {data.people.slice(0, shown).map((p, i) => (
           <button
@@ -229,9 +266,9 @@ export function PeekOverProfile({
             aria-label={p.name}
             disabled={i >= want}
             tabIndex={i === focus ? 0 : -1}
-            onPointerEnter={() => intent(i)}
+            onPointerEnter={e => { if (e.pointerType !== "touch") intent(i); }}
             onPointerLeave={() => clearTimeout(tIntent.current)}
-            onClick={() => open(i)}
+            onClick={() => press(i)}
             onFocus={() => { if (active !== i) open(i); }}
           >
             <span className={s.face} aria-hidden="true">{initials(p.name)}</span>

@@ -13,7 +13,7 @@
 | [Chapter Strip](audiobook-player/) | `audiobook-player/` | Drag | — |
 | [Iso Heatmap](iso-heatmap/) | `iso-heatmap/` | Hover | — |
 | [Time Scrub Headline](time-scrub-headline/) | `time-scrub-headline/` | Drag | — |
-| [Thermal Map](thermal-map/) | `thermal-map/` | Hover | — |
+| [Thermal Map](thermal-map/) | `thermal-map/` | Press | — |
 | [Variant Tile Picker](variant-tile-picker/) | `variant-tile-picker/` | Press | — |
 | [Tether Select](tether-select/) | `tether-select/` | Drag | — |
 | [Archimedes Estimate](archimedes-estimate/) | `archimedes-estimate/` | Hover | — |
@@ -47,7 +47,7 @@
 | [Vogue Frame Tour](vogue-frame-tour/) | `vogue-frame-tour/` | Press | — |
 | [Access Thread](specimen-app-frame/) | `specimen-app-frame/` | Press | — |
 | [Activity Thread](activity-thread/) | `activity-thread/` | Hover | — |
-| [Activity Tunnel](activity-tunnel/) | `activity-tunnel/` | Hover | — |
+| [Activity Tunnel](activity-tunnel/) | `activity-tunnel/` | Drag | — |
 | [Amber Budget](amber-budget/) | `amber-budget/` | Press | — |
 | [Annotated Line Chart](annotated-line-chart/) | `annotated-line-chart/` | Hover | — |
 | [Answering Wall](answering-wall/) | `answering-wall/` | Press | — |
@@ -89,7 +89,7 @@
 | [Cloud Veil Stack](cloud-veil-stack/) | `cloud-veil-stack/` | Drag | — |
 | [Coin Flip Toggle](coin-flip-toggle/) | `coin-flip-toggle/` | Press | — |
 | [Collision Converter](collision-converter/) | `collision-converter/` | Drag | — |
-| [Color Loupe](color-loupe/) | `color-loupe/` | Hover | — |
+| [Color Loupe](color-loupe/) | `color-loupe/` | Drag | — |
 | [Condensation Countdown](condensation-countdown/) | `condensation-countdown/` | Press | — |
 | [Condense Stepper](condense-form/) | `condense-form/` | Press | — |
 | [Confidence Halo](confidence-halo/) | `confidence-halo/` | Hover | — |
@@ -222,7 +222,7 @@
 | [Paper Overlap Filter](paper-overlap-filter/) | `paper-overlap-filter/` | Drag | — |
 | [Peak Callout Chart](peak-callout-chart/) | `peak-callout-chart/` | Drag | — |
 | [Peek Period Switcher](peek-period-switcher/) | `peek-period-switcher/` | Press | — |
-| [Peek-Over Profile](peek-over-profile/) | `peek-over-profile/` | Hover | — |
+| [Peek-Over Profile](peek-over-profile/) | `peek-over-profile/` | Slide | — |
 | [Peeker Alerts](peeker-alerts/) | `peeker-alerts/` | Press | — |
 | [Peel Stack](peel-stack/) | `peel-stack/` | Drag | — |
 | [Peel Sticker Card](peel-sticker-card/) | `peel-sticker-card/` | Drag | — |
@@ -305,7 +305,7 @@
 | [Tenure Rings](tenure-rings/) | `tenure-rings/` | Hover | — |
 | [Thought Hand](thought-hand/) | `thought-hand/` | Press | — |
 | [Thread Connect](thread-connect/) | `thread-connect/` | Press | — |
-| [Tick Outline](tick-outline/) | `tick-outline/` | Hover | — |
+| [Tick Outline](tick-outline/) | `tick-outline/` | Press | — |
 | [Tide Gauge](tide-gauge/) | `tide-gauge/` | Press | — |
 | [Tide Inbox](tide-inbox/) | `tide-inbox/` | Press | — |
 | [Tile Avatar](tile-avatar/) | `tile-avatar/` | Press | — |

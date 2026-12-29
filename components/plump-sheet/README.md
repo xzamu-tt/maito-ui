@@ -1,6 +1,6 @@
 # Plump Sheet
 
-A bottom sheet for React that behaves like a soft object: it follows your finger, keeps its momentum when you catch it mid-flight and lands with a short squash.
+A soft bottom sheet for React made for one thumb: tap or drag it between three heights, with a second handle that stays at the bottom while it is up.
 
 [Live demo](https://maito.dev/components/plump-sheet) · Drag interaction
 
