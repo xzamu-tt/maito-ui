@@ -26,7 +26,7 @@ import { VoiceIris } from "@/components/maito/voice-iris/VoiceIris";
 
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
-| `size` | Size | `"inline" \| "large" \| "medium"` | `"large"` | "large", "medium", "inline" | Size of the iris button. One of: large, medium, inline. |
+| `size` | Size | `"large" \| "inline" \| "medium"` | `"large"` | "large", "medium", "inline" | Size of the iris button. One of: large, medium, inline. |
 | `talk` | Talk | `number` | `0` | counter, +1 per press | Starts or stops listening. A counter. Each increase runs the action once. |
 | `cancel` | Cancel | `number` | `0` | counter, +1 per press | Returns to ready. A counter. Each increase runs the action once. |
 

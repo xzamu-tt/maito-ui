@@ -30,7 +30,7 @@
     "svg",
     "animation"
   ],
-  "docs": "Live: https://maito.dev/components/voice-iris\n\n```tsx\nimport { VoiceIris } from \"@/components/maito/voice-iris/VoiceIris\";\n\n<VoiceIris />\n```\n\nProps:\n\n- `size` (`\"inline\" | \"large\" | \"medium\"`): Size of the iris button. One of: large, medium, inline.\n- `talk` (`number`): Starts or stops listening. A counter. Each increase runs the action once.\n- `cancel` (`number`): Returns to ready. A counter. Each increase runs the action once.\n",
+  "docs": "Live: https://maito.dev/components/voice-iris\n\n```tsx\nimport { VoiceIris } from \"@/components/maito/voice-iris/VoiceIris\";\n\n<VoiceIris />\n```\n\nProps:\n\n- `size` (`\"large\" | \"inline\" | \"medium\"`): Size of the iris button. One of: large, medium, inline.\n- `talk` (`number`): Starts or stops listening. A counter. Each increase runs the action once.\n- `cancel` (`number`): Returns to ready. A counter. Each increase runs the action once.\n",
   "meta": {
     "url": "https://maito.dev/components/voice-iris",
     "versionUrl": "https://maito.dev/r/v/2.3.0/voice-iris.json",
@@ -46,7 +46,7 @@
         "VoiceIris.css"
       ],
       "props": {
-        "size": "\"inline\" | \"large\" | \"medium\"",
+        "size": "\"large\" | \"inline\" | \"medium\"",
         "talk": "number",
         "cancel": "number"
       },

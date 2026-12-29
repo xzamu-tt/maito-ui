@@ -30,7 +30,7 @@
     "roll",
     "spring"
   ],
-  "docs": "Live: https://maito.dev/components/living-digits\n\n```tsx\nimport { LivingDigits } from \"@/components/maito/living-digits/LivingDigits\";\n\n<LivingDigits />\n```\n\nProps:\n\n- `variant` (`\"card\" | \"hero\" | \"compact\"`): Size of the digits. One of: compact, card, hero.\n- `value` (`number`): The number shown; changes roll digit by digit. From 0 to 2000.\n- `className` (`string`):\n",
+  "docs": "Live: https://maito.dev/components/living-digits\n\n```tsx\nimport { LivingDigits } from \"@/components/maito/living-digits/LivingDigits\";\n\n<LivingDigits />\n```\n\nProps:\n\n- `variant` (`\"compact\" | \"hero\" | \"card\"`): Size of the digits. One of: compact, card, hero.\n- `value` (`number`): The number shown; changes roll digit by digit. From 0 to 2000.\n- `className` (`string`):\n",
   "meta": {
     "url": "https://maito.dev/components/living-digits",
     "versionUrl": "https://maito.dev/r/v/2.3.0/living-digits.json",
@@ -46,7 +46,7 @@
         "LivingDigits.css"
       ],
       "props": {
-        "variant": "\"card\" | \"hero\" | \"compact\"",
+        "variant": "\"compact\" | \"hero\" | \"card\"",
         "value": "number",
         "className": "string"
       },

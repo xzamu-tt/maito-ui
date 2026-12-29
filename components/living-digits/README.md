@@ -26,7 +26,7 @@ import { LivingDigits } from "@/components/maito/living-digits/LivingDigits";
 
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
-| `variant` | Size | `"card" \| "hero" \| "compact"` | `"card"` | "compact", "card", "hero" | Size of the digits. One of: compact, card, hero. |
+| `variant` | Size | `"compact" \| "hero" \| "card"` | `"card"` | "compact", "card", "hero" | Size of the digits. One of: compact, card, hero. |
 | `value` | Value | `number` | `1284` | 0–2000 | The number shown; changes roll digit by digit. From 0 to 2000. |
 | `className` | — | `string` | — | — |  |
 

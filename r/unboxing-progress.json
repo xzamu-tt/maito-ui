@@ -30,7 +30,7 @@
     "segments",
     "animation"
   ],
-  "docs": "Live: https://maito.dev/components/unboxing-progress\n\n```tsx\nimport { UnboxingProgress } from \"@/components/maito/unboxing-progress/UnboxingProgress\";\n\n<UnboxingProgress />\n```\n\nProps:\n\n- `size` (`\"inline\" | \"card\" | \"hero\"`): Small inline pill, a card, or a large hero. One of: inline, card, hero.\n- `label` (`string`): Name of the job. Up to 16 characters.\n- `restart` (`number`): Runs the three steps again. A counter. Each increase runs the action once.\n- `fail` (`number`): Fails the current run. A counter. Each increase runs the action once.\n- `className` (`string`):\n- `onDone` (`() => void`): Called when the third step ends.\n- `steps` (`UnboxingStep[]`): The three step names, each as [name, running form].\n",
+  "docs": "Live: https://maito.dev/components/unboxing-progress\n\n```tsx\nimport { UnboxingProgress } from \"@/components/maito/unboxing-progress/UnboxingProgress\";\n\n<UnboxingProgress />\n```\n\nProps:\n\n- `size` (`\"inline\" | \"hero\" | \"card\"`): Small inline pill, a card, or a large hero. One of: inline, card, hero.\n- `label` (`string`): Name of the job. Up to 16 characters.\n- `restart` (`number`): Runs the three steps again. A counter. Each increase runs the action once.\n- `fail` (`number`): Fails the current run. A counter. Each increase runs the action once.\n- `className` (`string`):\n- `onDone` (`() => void`): Called when the third step ends.\n- `steps` (`UnboxingStep[]`): The three step names, each as [name, running form].\n",
   "meta": {
     "url": "https://maito.dev/components/unboxing-progress",
     "versionUrl": "https://maito.dev/r/v/2.3.0/unboxing-progress.json",
@@ -46,7 +46,7 @@
         "UnboxingProgress.css"
       ],
       "props": {
-        "size": "\"inline\" | \"card\" | \"hero\"",
+        "size": "\"inline\" | \"hero\" | \"card\"",
         "label": "string",
         "restart": "number",
         "fail": "number",

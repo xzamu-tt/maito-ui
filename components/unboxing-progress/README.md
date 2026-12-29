@@ -26,7 +26,7 @@ import { UnboxingProgress } from "@/components/maito/unboxing-progress/UnboxingP
 
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
-| `size` | Size | `"inline" \| "card" \| "hero"` | `"card"` | "inline", "card", "hero" | Small inline pill, a card, or a large hero. One of: inline, card, hero. |
+| `size` | Size | `"inline" \| "hero" \| "card"` | `"card"` | "inline", "card", "hero" | Small inline pill, a card, or a large hero. One of: inline, card, hero. |
 | `label` | Label | `string` | `"Annual Report"` | up to 16 characters | Name of the job. Up to 16 characters. |
 | `restart` | Restart | `number` | `0` | counter, +1 per press | Runs the three steps again. A counter. Each increase runs the action once. |
 | `fail` | Fail | `number` | `0` | counter, +1 per press | Fails the current run. A counter. Each increase runs the action once. |

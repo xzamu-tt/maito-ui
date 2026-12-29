@@ -29,7 +29,7 @@
     "drag",
     "spring"
   ],
-  "docs": "Live: https://maito.dev/components/hug-carousel\n\n```tsx\nimport { HugCarousel } from \"@/components/maito/hug-carousel/HugCarousel\";\n\n<HugCarousel />\n```\n\nProps:\n\n- `size` (`\"hero\" | \"regular\"`): Regular cards or larger hero cards. One of: regular, hero.\n- `count` (`number`): How many cards the carousel holds. From 2 to 8.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `defaultIndex` (`number`):\n- `index` (`number`): Controlled active card.\n- `items` (`HugItem[]`): Cards to show. Defaults to eight sample plans.\n- `onChange` (`(index: number) => void`):\n- `style` (`CSSProperties`):\n",
+  "docs": "Live: https://maito.dev/components/hug-carousel\n\n```tsx\nimport { HugCarousel } from \"@/components/maito/hug-carousel/HugCarousel\";\n\n<HugCarousel />\n```\n\nProps:\n\n- `size` (`\"regular\" | \"hero\"`): Regular cards or larger hero cards. One of: regular, hero.\n- `count` (`number`): How many cards the carousel holds. From 2 to 8.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `defaultIndex` (`number`):\n- `index` (`number`): Controlled active card.\n- `items` (`HugItem[]`): Cards to show. Defaults to eight sample plans.\n- `onChange` (`(index: number) => void`):\n- `style` (`CSSProperties`):\n",
   "meta": {
     "url": "https://maito.dev/components/hug-carousel",
     "versionUrl": "https://maito.dev/r/v/2.3.0/hug-carousel.json",
@@ -45,7 +45,7 @@
         "HugCarousel.css"
       ],
       "props": {
-        "size": "\"hero\" | \"regular\"",
+        "size": "\"regular\" | \"hero\"",
         "count": "number",
         "ariaLabel": "string",
         "className": "string",

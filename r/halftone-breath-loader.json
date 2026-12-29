@@ -29,7 +29,7 @@
     "halftone",
     "canvas"
   ],
-  "docs": "Live: https://maito.dev/components/halftone-breath-loader\n\n```tsx\nimport { HalftoneBreathLoader } from \"@/components/maito/halftone-breath-loader/HalftoneBreathLoader\";\n\n<HalftoneBreathLoader />\n```\n\nProps:\n\n- `shape` (`\"square\" | \"circle\"`): Square plate or round disc. One of: square, circle.\n- `size` (`\"inline\" | \"large\" | \"standard\"`): Inline, standard or loading screen. One of: inline, standard, large.\n- `progress` (`number`): Share already loaded. Zero waits without a known end. From 0 to 1.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `key` (`Key`):\n- `ref` (`RefObject<HTMLSpanElement | null> | ((instanc...`): Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).\n- `status` (`\"loading\" | \"done\"`):\n- `style` (`CSSProperties`):\n",
+  "docs": "Live: https://maito.dev/components/halftone-breath-loader\n\n```tsx\nimport { HalftoneBreathLoader } from \"@/components/maito/halftone-breath-loader/HalftoneBreathLoader\";\n\n<HalftoneBreathLoader />\n```\n\nProps:\n\n- `shape` (`\"square\" | \"circle\"`): Square plate or round disc. One of: square, circle.\n- `size` (`\"large\" | \"inline\" | \"standard\"`): Inline, standard or loading screen. One of: inline, standard, large.\n- `progress` (`number`): Share already loaded. Zero waits without a known end. From 0 to 1.\n- `ariaLabel` (`string`):\n- `className` (`string`):\n- `key` (`Key`):\n- `ref` (`RefObject<HTMLSpanElement | null> | ((instanc...`): Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).\n- `status` (`\"loading\" | \"done\"`):\n- `style` (`CSSProperties`):\n",
   "meta": {
     "url": "https://maito.dev/components/halftone-breath-loader",
     "versionUrl": "https://maito.dev/r/v/2.2.0/halftone-breath-loader.json",
@@ -46,7 +46,7 @@
       ],
       "props": {
         "shape": "\"square\" | \"circle\"",
-        "size": "\"inline\" | \"large\" | \"standard\"",
+        "size": "\"large\" | \"inline\" | \"standard\"",
         "progress": "number",
         "ariaLabel": "string",
         "className": "string",

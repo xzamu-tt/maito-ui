@@ -27,7 +27,7 @@ import { HalftoneBreathLoader } from "@/components/maito/halftone-breath-loader/
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
 | `shape` | Shape | `"square" \| "circle"` | `"square"` | "square", "circle" | Square plate or round disc. One of: square, circle. |
-| `size` | Size | `"inline" \| "large" \| "standard"` | `"standard"` | "inline", "standard", "large" | Inline, standard or loading screen. One of: inline, standard, large. |
+| `size` | Size | `"large" \| "inline" \| "standard"` | `"standard"` | "inline", "standard", "large" | Inline, standard or loading screen. One of: inline, standard, large. |
 | `progress` | Progress | `number` | `0` | 0–1 | Share already loaded. Zero waits without a known end. From 0 to 1. |
 | `ariaLabel` | — | `string` | `"Loading"` | — |  |
 | `className` | — | `string` | `""` | — |  |

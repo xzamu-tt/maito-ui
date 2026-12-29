@@ -26,7 +26,7 @@ import { RelayGridLoader } from "@/components/maito/relay-grid-loader/RelayGridL
 
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
-| `size` | Size | `"inline" \| "large" \| "default"` | `"default"` | "default", "large", "inline" | A 3×3 grid, a 4×4 grid, or a single row next to text. One of: default, large, inline. |
+| `size` | Size | `"large" \| "default" \| "inline"` | `"default"` | "default", "large", "inline" | A 3×3 grid, a 4×4 grid, or a single row next to text. One of: default, large, inline. |
 | `value` | Progress | `number` | `33` | 0–100 % | 0 to 100. The pulse runs to the matching node and the nodes behind it stay lit. From 0% to 100%. |
 | `status` | Status | `"error" \| "running"` | `"running"` | "running", "error" | Error hides the pulse and marks the next node. One of: running, error. |
 | `label` | — | `string` | `"Loading"` | — |  |

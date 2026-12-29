@@ -26,7 +26,7 @@ import { HugCarousel } from "@/components/maito/hug-carousel/HugCarousel";
 
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
-| `size` | Size | `"hero" \| "regular"` | `"regular"` | "regular", "hero" | Regular cards or larger hero cards. One of: regular, hero. |
+| `size` | Size | `"regular" \| "hero"` | `"regular"` | "regular", "hero" | Regular cards or larger hero cards. One of: regular, hero. |
 | `count` | Cards | `number` | `6` | 2–8 | How many cards the carousel holds. From 2 to 8. |
 | `ariaLabel` | — | `string` | `"Plans"` | — |  |
 | `className` | — | `string` | — | — |  |
