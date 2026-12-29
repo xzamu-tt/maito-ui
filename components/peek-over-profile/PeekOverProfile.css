@@ -92,7 +92,10 @@
 @media (prefers-reduced-motion:reduce){
   .maito-peek-over-profile-person,.maito-peek-over-profile-person.maito-peek-over-profile-active,.maito-peek-over-profile-person.maito-peek-over-profile-leaving{transition:none;animation:none}
   .maito-peek-over-profile-person::before,.maito-peek-over-profile-person.maito-peek-over-profile-active::before,.maito-peek-over-profile-pos{transition:none}
-  .maito-peek-over-profile-person:hover,.maito-peek-over-profile-person:active{transform:none}
+  .maito-peek-over-profile-person:active {transform:none}
+@media (hover: hover) {
+  .maito-peek-over-profile-person:hover {transform:none}
+}
   .maito-peek-over-profile-person.maito-peek-over-profile-active,.maito-peek-over-profile-person.maito-peek-over-profile-active:active{transform:translateY(-10px) scale(1.1)}
   .maito-peek-over-profile-card,.maito-peek-over-profile-card.maito-peek-over-profile-open{transition:none}
 }

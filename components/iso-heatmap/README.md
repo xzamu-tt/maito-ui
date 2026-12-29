@@ -2,7 +2,7 @@
 
 An activity heatmap for React that draws each day as an isometric tower of cubes and lifts the day you point at.
 
-[Live demo](https://maito.dev/components/iso-heatmap) · Hover interaction
+[Live demo](https://maito.dev/components/iso-heatmap) · Press interaction
 
 ## Usage
 

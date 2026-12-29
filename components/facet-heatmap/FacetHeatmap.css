@@ -12,7 +12,7 @@
 .maito-facet-heatmap-root *,.maito-facet-heatmap-root *::before,.maito-facet-heatmap-root *::after{box-sizing:border-box}
 
 .maito-facet-heatmap-scene{perspective:900px}
-.maito-facet-heatmap-wall{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:1fr;gap:2px;transform-style:preserve-3d}
+.maito-facet-heatmap-wall{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:1fr;gap:2px;transform-style:preserve-3d;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 
 /* a tile: flat level color, an aurora layer for the active moment, four lit faces on top */
 .maito-facet-heatmap-cell{
@@ -69,6 +69,7 @@
 .maito-facet-heatmap-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 
 @media (max-width:420px){.maito-facet-heatmap-root{padding:12px}}
+@media (hover:none){.maito-facet-heatmap-root{padding-top:48px}}
 @media (prefers-reduced-motion:reduce){
   .maito-facet-heatmap-enter,.maito-facet-heatmap-val{animation:none}
   .maito-facet-heatmap-cell,.maito-facet-heatmap-cell.maito-facet-heatmap-active,.maito-facet-heatmap-cell::before,.maito-facet-heatmap-tip,.maito-facet-heatmap-pill,.maito-facet-heatmap-show .maito-facet-heatmap-pill{transition:none}

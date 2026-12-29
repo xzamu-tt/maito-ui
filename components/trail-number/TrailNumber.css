@@ -10,7 +10,8 @@
   --tn-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   position:relative; box-sizing:border-box; display:block;
   width:3ch; max-width:100%; height:244px; /* 100 points × 1.8px + 64px digit */
-  border-radius:16px; outline:none;
+  border-radius:16px; outline:none; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none; -webkit-user-select:none;
   color:var(--tn-ink);
   font-family:inherit; font-weight:600; font-size:64px; line-height:1;
   letter-spacing:-0.01em; font-variant-numeric:tabular-nums;
@@ -39,7 +40,11 @@
   animation:maito-trail-number-in 480ms cubic-bezier(.34,1.56,.64,1) both;
   transition:opacity 180ms cubic-bezier(.22,1,.36,1), transform 180ms cubic-bezier(.22,1,.36,1);
 }
-.maito-trail-number-ghost:hover .maito-trail-number-fade{opacity:.85; transform:translateX(2px)}
+.maito-trail-number-ghost{transition:transform 320ms cubic-bezier(.22,1,.36,1)}
+@media (hover: hover){
+  .maito-trail-number-ghost:hover .maito-trail-number-fade{opacity:.85; transform:translateX(2px)}
+}
+.maito-trail-number[data-open] .maito-trail-number-fade{opacity:.8; transform:scale(.62); transform-origin:left top}
 
 @keyframes maito-trail-number-in{from{opacity:0; transform:scale(.94)}}
 
@@ -48,5 +53,6 @@
 @media (prefers-reduced-motion:reduce){
   .maito-trail-number-ink,
   .maito-trail-number-aurora,
+  .maito-trail-number-ghost,
   .maito-trail-number-fade{animation:none; transition:none}
 }

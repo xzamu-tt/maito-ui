@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import "./BasketChart.css";
 import "../../tokens.css";
 
@@ -129,12 +129,41 @@ export function BasketChart({
     const z = chart.clientWidth / VB_W;
     const half = tip.offsetWidth / 2;
     const x = Math.min(Math.max((X0 + slot * (active + 0.5)) * z, half + 2), chart.clientWidth - half - 2);
-    const y = (BOT - totals[active] * k - LIFT - 8) * z;
+    /* under a finger the pill stays above the tallest bar, where the thumb does not cover it */
+    const y = (touch.current ? TOP - 20 : BOT - totals[active] * k - LIFT - 8) * z;
     if (!tipOn.current) { tip.style.transition = "none"; }
     tip.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
     if (!tipOn.current) { void tip.offsetWidth; tip.style.transition = ""; }
     tipOn.current = true;
   });
+
+  /* one surface picks the nearest bar, so a finger can slide across them */
+  const touch = useRef(false);
+  const press = useRef<{ x: number; prev: number } | null>(null);
+  const barAt = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return Math.max(0, Math.min(n - 1, Math.floor((((e.clientX - r.left) / r.width) * VB_W - X0) / slot)));
+  };
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    touch.current = e.pointerType !== "mouse";
+    press.current = { x: e.clientX, prev: on ? active : -1 };
+    select(barAt(e));
+  };
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    touch.current = e.pointerType !== "mouse";
+    select(barAt(e));
+  };
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    const p = press.current;
+    press.current = null;
+    if (p && touch.current && p.prev === barAt(e) && Math.abs(e.clientX - p.x) < 10) select(-1);
+  };
+  useEffect(() => {
+    if (!on) return;
+    const out = (e: globalThis.PointerEvent) => { if (!chartRef.current?.contains(e.target as Node)) setActive(-1); };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, [on]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") select(active < 0 ? 0 : Math.min(n - 1, active + 1));
@@ -158,7 +187,11 @@ export function BasketChart({
         role="img"
         aria-label={ariaLabel}
         onKeyDown={onKey}
-        onPointerLeave={() => select(-1)}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={() => select(press.current?.prev ?? -1)}
+        onPointerLeave={e => { if (e.pointerType === "mouse") select(-1); }}
         onBlur={() => select(-1)}
         onFocus={e => { if (e.currentTarget.matches(":focus-visible")) select(n - 1); }}
       >
@@ -192,11 +225,6 @@ export function BasketChart({
               </g>
             );
           })}
-          <g fill="transparent">
-            {bars.map((_, i) => (
-              <rect key={i} x={X0 + slot * i} y={0} width={slot} height={VB_H} onPointerEnter={() => select(i)} />
-            ))}
-          </g>
         </svg>
         <div ref={tipRef} className={`${s.tip}${on ? " " + s.on : ""}`} aria-hidden="true">
           {shown?.label}

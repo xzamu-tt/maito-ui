@@ -60,7 +60,7 @@ export function ArchOdometer({
   const rootRef = useRef<HTMLDivElement>(null);
   const strips = useRef<(HTMLSpanElement | null)[]>([]);
   const holdTimer = useRef(0);
-  const drag = useRef<{ y: number; base: number; t: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; touch: boolean; base: number; t: number } | null>(null);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
@@ -140,16 +140,29 @@ export function ArchOdometer({
   }, [value, lo, hi, width]);
 
   const stopHold = () => window.clearTimeout(holdTimer.current);
+  /* A finger steps on release, so a scroll that starts on a button changes nothing. */
+  const tap = useRef(false);
   const startHold = (sign: number) => (e: ReactPointerEvent<HTMLButtonElement>) => {
     if (e.button !== 0) return;
     e.preventDefault();
     stopHold();
-    if (!by(sign)) return;
+    tap.current = e.pointerType !== "mouse";
+    if (!tap.current && !by(sign)) return;
     const tick = () => {
+      tap.current = false;
       if (!by(sign)) return;
       holdTimer.current = window.setTimeout(tick, HOLD_EVERY_MS);
     };
     holdTimer.current = window.setTimeout(tick, HOLD_DELAY_MS);
+  };
+
+  const cancelHold = () => {
+    tap.current = false;
+    stopHold();
+  };
+  const click = (sign: number) => (e: { detail: number }) => {
+    if (e.detail === 0 || tap.current) by(sign);
+    tap.current = false;
   };
 
   const onDown = (e: ReactPointerEvent<HTMLSpanElement>) => {
@@ -160,13 +173,13 @@ export function ArchOdometer({
     s.antiUntil = 0;
     s.vel = 0;
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { y: e.clientY, base: s.pos, t: performance.now() };
+    drag.current = { x: e.clientX, y: e.clientY, touch: e.pointerType !== "mouse", base: s.pos, t: performance.now() };
   };
   const onMove = (e: ReactPointerEvent<HTMLSpanElement>) => {
     const g = drag.current;
     if (!g) return;
     const s = sim.current;
-    const raw = g.base + (g.y - e.clientY) / DRAG_PX;
+    const raw = g.base + (g.touch ? e.clientX - g.x : g.y - e.clientY) / DRAG_PX;
     const near = clamp(raw);
     const pos = reduced() ? near : raw > hi ? hi + band(raw - hi) : raw < lo ? lo - band(lo - raw) : raw;
     const now = performance.now();
@@ -215,8 +228,8 @@ export function ArchOdometer({
   return (
     <div ref={rootRef} className={[p, className].filter(Boolean).join(" ")}>
       <button type="button" className={`${p}-btn`} tabIndex={-1} aria-label="Decrease" data-off={cur <= lo || undefined}
-        onPointerDown={startHold(-1)} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold}
-        onClick={(e) => e.detail === 0 && by(-1)}>
+        onPointerDown={startHold(-1)} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={cancelHold}
+        onContextMenu={(e) => e.preventDefault()} onClick={click(-1)}>
         <svg className={`${p}-icon`} viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" /></svg>
       </button>
       <span
@@ -254,8 +267,8 @@ export function ArchOdometer({
         <span className={`${p}-glow`} aria-hidden="true" />
       </span>
       <button type="button" className={`${p}-btn`} tabIndex={-1} aria-label="Increase" data-off={cur >= hi || undefined}
-        onPointerDown={startHold(1)} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold}
-        onClick={(e) => e.detail === 0 && by(1)}>
+        onPointerDown={startHold(1)} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={cancelHold}
+        onContextMenu={(e) => e.preventDefault()} onClick={click(1)}>
         <svg className={`${p}-icon`} viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10" /></svg>
       </button>
     </div>

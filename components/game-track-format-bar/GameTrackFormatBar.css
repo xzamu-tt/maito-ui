@@ -33,6 +33,27 @@
   padding: 4px;
 }
 
+/* Thumb: every cell is 44px; compact keeps its smaller disc inside it. */
+@media (pointer: coarse) {
+  .maito-game-track-format-bar {
+    --gtf-cell: 44px;
+  }
+  .maito-game-track-format-bar[data-size="compact"] {
+    --gtf-cell: 44px;
+    gap: 0;
+  }
+  .maito-game-track-format-bar[data-size="compact"] .maito-game-track-format-bar-cell {
+    background: radial-gradient(closest-side, var(--gtf-mist) 79%, transparent 82%);
+  }
+  .maito-game-track-format-bar[data-size="compact"] .maito-game-track-format-bar-fill {
+    inset: 4px;
+  }
+  .maito-game-track-format-bar[data-size="compact"] .maito-game-track-format-bar-glyph {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 /* Arrival: cells spring in left to right, once. */
 .maito-game-track-format-bar-cell {
   position: relative;
@@ -146,8 +167,12 @@
     transition: none;
   }
   .maito-game-track-format-bar-cell,
-  .maito-game-track-format-bar-cell:hover,
-  .maito-game-track-format-bar-cell:active {
+.maito-game-track-format-bar-cell:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-game-track-format-bar-cell:hover {
+    transform: none;
+  }
+}
 }

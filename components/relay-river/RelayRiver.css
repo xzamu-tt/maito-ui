@@ -20,6 +20,8 @@
 }
 
 .maito-relay-river-river {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   position: relative;
   height: 120px;
 }
@@ -101,7 +103,7 @@
   font: inherit;
   color: var(--rr-bg);
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;

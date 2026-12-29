@@ -51,8 +51,10 @@
   opacity: 0;
 }
 
-.maito-glass-word-field:hover {
+@media (hover: hover) {
+  .maito-glass-word-field:hover {
   transform: translateY(-1px);
+}
 }
 
 .maito-glass-word-field:has(> .maito-glass-word-field-input:active) {
@@ -212,8 +214,12 @@
   .maito-glass-word-field-wave {
     animation: none;
   }
-  .maito-glass-word-field:hover,
   .maito-glass-word-field:has(> .maito-glass-word-field-input:active) {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-glass-word-field:hover {
+    transform: none;
+  }
+}
 }

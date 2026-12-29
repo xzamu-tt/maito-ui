@@ -52,6 +52,13 @@
   transition: transform 460ms var(--gzc-spring);
 }
 
+/* the compact eye is smaller than a fingertip: widen what it catches */
+.maito-gaze-citations[data-size="compact"] .maito-gaze-citations-eye::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
 /* the deep shadow lives on its own layer so a press can tighten it */
 .maito-gaze-citations-eye::before {
   content: "";
@@ -220,10 +227,14 @@
     transition: none !important;
   }
 
-  .maito-gaze-citations-eye:hover,
   .maito-gaze-citations-eye:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-gaze-citations-eye:hover {
+    transform: none;
+  }
+}
 
   .maito-gaze-citations-num {
     animation: none;

@@ -120,7 +120,9 @@ export function PeelStack({ count = 12, approve = 0, undo = 0, className = "" }:
     root.current?.removeAttribute("data-press");
     const vx = e.type === "pointerup" && e.timeStamp - d.t < 90 ? d.vx : 0;
     const reach = d.x + vx * 140;
-    if (e.type === "pointerup" && Math.abs(reach) > ARM) send(reach > 0 ? 1 : -1, { x: d.x, y: d.y, vx });
+    /* a plain tap does what a fling does */
+    if (e.type === "pointerup" && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 8) send(1);
+    else if (e.type === "pointerup" && Math.abs(reach) > ARM) send(reach > 0 ? 1 : -1, { x: d.x, y: d.y, vx });
     else d.el.style.transform = "";
   };
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -177,6 +179,11 @@ export function PeelStack({ count = 12, approve = 0, undo = 0, className = "" }:
           </div>
         );
       })}
+      {s.gone.length > 0 && (
+        <button type="button" className="maito-peel-stack-back" aria-label="Bring back" onKeyDown={(e) => e.stopPropagation()} onClick={bringBack}>
+          Back
+        </button>
+      )}
       <div className="maito-peel-stack-sr" aria-live="polite">{s.queue.length} left</div>
     </div>
   );

@@ -13,7 +13,7 @@
   font-family:inherit;font-weight:500;font-size:16px;line-height:1.2;letter-spacing:-.01em;color:var(--dvp-ink);
 }
 .maito-dog-ear-version-peel *{box-sizing:border-box}
-.maito-dog-ear-version-peel-stage{position:relative;width:100%;height:240px;overflow:clip;overflow-clip-margin:80px}
+.maito-dog-ear-version-peel-stage{position:relative;width:100%;height:240px;touch-action:pan-y;overflow:clip;overflow-clip-margin:80px}
 .maito-dog-ear-version-peel-sheet,.maito-dog-ear-version-peel-flap,.maito-dog-ear-version-peel-cast,.maito-dog-ear-version-peel-glow{position:absolute;left:0;top:0;width:calc(100% - 12px);height:226px;border-radius:16px}
 /* the air above the stack: the lifted page fades out softly at the left, right and bottom limits of the piece */
 .maito-dog-ear-version-peel-air{position:absolute;left:0;right:0;top:-16px;bottom:-42px;z-index:12;pointer-events:none;

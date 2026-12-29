@@ -23,6 +23,7 @@ const s = {
 /* Inter caps sit between 13.7% and 86.4% of a line-height:1 box */
 const CAP_TOP = 0.137, CAP_H = 0.727;
 const HOLD = 0.4; /* seconds a press must last to count as push-to-talk */
+const ARM = 200; /* ms a finger rests before it records, so a scroll can pass over */
 const STAGGER = 0.04, DIP = 0.11; /* settle: per-letter delay, then a short counter-move */
 const K = 170, C = 14; /* settle spring: stiffness, damping (overshoots once) */
 
@@ -255,7 +256,8 @@ export function LetteredLevelMeter({ word = "VOICE NOTE", limit = 60, gain = 1, 
     L.raf = requestAnimationFrame(frame);
   };
 
-  useEffect(() => () => { cancelAnimationFrame(live.current.raf); stopMic(); }, []);
+  const arm = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => { clearTimeout(arm.current); cancelAnimationFrame(live.current.raf); stopMic(); }, []);
 
   /* a new word starts clean */
   const firstWord = useRef(true);
@@ -300,7 +302,19 @@ export function LetteredLevelMeter({ word = "VOICE NOTE", limit = 60, gain = 1, 
   const onDown = (e: PointerEvent<HTMLButtonElement>) => {
     if (e.button !== 0) return;
     e.currentTarget.setPointerCapture?.(e.pointerId);
-    down();
+    if (e.pointerType !== "touch") return down();
+    /* touch: a tap is left to onClick; only a finger that stays starts a hold */
+    clearTimeout(arm.current);
+    press.current = { at: performance.now(), started: false, skip: false };
+    if (!live.current.rec) arm.current = setTimeout(() => {
+      press.current.started = press.current.skip = true;
+      start();
+    }, ARM);
+  };
+  const onUp = (e: PointerEvent<HTMLButtonElement>) => {
+    clearTimeout(arm.current);
+    if (e.pointerType === "touch" && !press.current.started) press.current.at = 0;
+    else up();
   };
   const onClick = () => {
     if (press.current.skip) { press.current.skip = false; return; }
@@ -318,8 +332,9 @@ export function LetteredLevelMeter({ word = "VOICE NOTE", limit = 60, gain = 1, 
         aria-pressed={phase === "rec"}
         aria-describedby={uid}
         onPointerDown={onDown}
-        onPointerUp={up}
-        onPointerCancel={up}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+        onContextMenu={(e) => e.preventDefault()}
         onKeyDown={onKey}
         onKeyUp={onKeyUp}
         onClick={onClick}

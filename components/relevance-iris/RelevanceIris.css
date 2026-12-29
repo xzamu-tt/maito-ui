@@ -55,7 +55,8 @@
   border: 1px solid var(--ri-line);
   border-radius: 50%;
   background: var(--ri-mist);
-  touch-action: manipulation;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -149,7 +150,6 @@
   height: 0;
 }
 
-.maito-relevance-iris-item:hover,
 .maito-relevance-iris-item.maito-relevance-iris-is-active { z-index: 2; }
 
 .maito-relevance-iris-tile {
@@ -178,7 +178,11 @@
   transition: transform .16s var(--ri-quick);
 }
 
-.maito-relevance-iris-tile:hover .maito-relevance-iris-dot { transform: translateY(-1.5px); }
+@media (hover: hover) {
+  .maito-relevance-iris-item:hover { z-index: 2; }
+  .maito-relevance-iris-tile:hover .maito-relevance-iris-dot { transform: translateY(-1.5px); }
+  .maito-relevance-iris-tile:hover + .maito-relevance-iris-label { opacity: 1; background: var(--ri-bg); color: var(--ri-ink); }
+}
 .maito-relevance-iris-tile:active .maito-relevance-iris-dot { transform: scale(.82); }
 
 .maito-relevance-iris-item.maito-relevance-iris-is-active .maito-relevance-iris-dot {
@@ -203,7 +207,6 @@
 
 .maito-relevance-iris-item.maito-relevance-iris-is-named .maito-relevance-iris-label { opacity: 1; }
 
-.maito-relevance-iris-tile:hover + .maito-relevance-iris-label,
 .maito-relevance-iris-item.maito-relevance-iris-is-active .maito-relevance-iris-label {
   opacity: 1;
   background: var(--ri-bg);

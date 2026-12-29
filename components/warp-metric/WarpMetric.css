@@ -27,7 +27,9 @@
   letter-spacing: -0.01em;
   transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
 }
-.maito-warp-metric-root:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-warp-metric-root:hover { transform: translateY(-1px); }
+}
 
 .maito-warp-metric-label { font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--wm-ink-2); }
 
@@ -111,7 +113,9 @@
   .maito-warp-metric-root .maito-warp-metric-num,
   .maito-warp-metric-root .maito-warp-metric-strip,
   .maito-warp-metric-root .maito-warp-metric-bar { transition: none; }
-  .maito-warp-metric-root:hover,
   .maito-warp-metric-root[data-phase] .maito-warp-metric-num { transform: none; filter: none; }
+@media (hover: hover) {
+  .maito-warp-metric-root:hover { transform: none; filter: none; }
+}
   .maito-warp-metric-root[data-phase] .maito-warp-metric-bar { opacity: 0; }
 }

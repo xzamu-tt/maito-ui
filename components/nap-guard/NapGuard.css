@@ -25,13 +25,17 @@
   -webkit-font-smoothing: antialiased;
 }
 .maito-nap-guard[data-size="kiosk"] { font-size: 24px; }
+.maito-nap-guard[data-size="kiosk"] .maito-nap-guard-pill { margin: 0; }
+.maito-nap-guard[data-size="kiosk"] .maito-nap-guard-face { inset: 0; }
+.maito-nap-guard[data-size="kiosk"] .maito-nap-guard-aura { inset: -2px; }
 
 .maito-nap-guard-pill {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: .5em;
-  margin: 0;
+  min-height: 44px;
+  margin: -4px 0;
   padding: .6em 1em .6em .85em;
   border: 0;
   border-radius: 999px;
@@ -44,7 +48,9 @@
   filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 14%, transparent));
   transition: transform 460ms var(--ng-spring), filter 460ms var(--ng-feedback);
 }
-.maito-nap-guard-pill:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-nap-guard-pill:hover { transform: translateY(-1px); }
+}
 /* press and the refill dip share one commit pose; release springs back */
 .maito-nap-guard-pill:active,
 .maito-nap-guard-kick .maito-nap-guard-pill {
@@ -58,7 +64,7 @@
 /* aurora rim: shows only at the refill / sign-in moment, then fades */
 .maito-nap-guard-aura {
   position: absolute;
-  inset: -2px;
+  inset: 2px -2px;
   border-radius: 999px;
   background: linear-gradient(100deg, var(--ng-bg), var(--ng-haze) 30%, var(--ng-orchid) 65%, var(--ng-indigo));
   opacity: 0;
@@ -67,7 +73,7 @@
 .maito-nap-guard-kick .maito-nap-guard-aura { opacity: 1; transition: opacity 140ms var(--ng-feedback); }
 .maito-nap-guard-face {
   position: absolute;
-  inset: 0;
+  inset: 4px 0;
   border-radius: 999px;
   background: var(--ng-bg);
   box-shadow: inset 0 0 0 1px var(--ng-line);
@@ -131,8 +137,10 @@
   .maito-nap-guard-time,
   .maito-nap-guard-out,
   .maito-nap-guard-reel { transition: none; }
-  .maito-nap-guard-pill:hover,
   .maito-nap-guard-pill:active,
-  .maito-nap-guard-kick .maito-nap-guard-pill { transform: none; }
+.maito-nap-guard-kick .maito-nap-guard-pill { transform: none; }
+@media (hover: hover) {
+  .maito-nap-guard-pill:hover { transform: none; }
+}
   .maito-nap-guard-kick .maito-nap-guard-aura { opacity: 0; }
 }

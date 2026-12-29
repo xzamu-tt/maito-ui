@@ -89,22 +89,27 @@ export function HandleGaugeCalendar({ size = "compact", today = 4, label = "Ship
     setPicked(t);
   };
 
-  /* press a day, or press and slide across days to scrub */
-  const down = useRef(-1);
-  const cellAt = (el: Element | null) => {
-    const c = el?.closest<HTMLElement>(`.${P}cell`);
-    return c && gridRef.current?.contains(c) ? Number(c.dataset.i) : -1;
+  /* one surface picks the nearest day, so a finger never has to hit a tiny drawer */
+  const down = useRef<{ x: number; y: number; on: boolean } | null>(null);
+  const pick = (x: number, y: number) => {
+    const r = gridRef.current!.getBoundingClientRect();
+    const at = (p: number, n: number) => Math.max(0, Math.min(n - 1, Math.floor(p * n)));
+    setPicked(Math.min(last, at((x - r.left) / r.width, WEEKS) * 7 + at((y - r.top) / r.height, 7)));
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (down.current < 0) return;
-    const i = cellAt(document.elementFromPoint(e.clientX, e.clientY));
-    if (i < 0 || i > last || i === down.current) return;
-    down.current = i;
-    setPicked(i);
+    const d = down.current;
+    if (!d) return;
+    if (!d.on) {
+      const dx = Math.abs(e.clientX - d.x), dy = Math.abs(e.clientY - d.y);
+      if (Math.max(dx, dy) < 6 || (e.pointerType !== "mouse" && dx < dy)) return;
+      d.on = true;
+    }
+    pick(e.clientX, e.clientY);
   };
   const release = () => {
-    down.current = -1;
+    down.current = null;
   };
+  const stepDay = (by: number) => setPicked(Math.max(0, Math.min(last, sel + by)));
 
   return (
     <div className={`${P}root ${P}${size === "large" ? "large" : "compact"}${className ? ` ${className}` : ""}`}>
@@ -115,15 +120,15 @@ export function HandleGaugeCalendar({ size = "compact", today = 4, label = "Ship
         aria-label="Daily activity, 20 weeks"
         onKeyDown={onKey}
         onPointerDown={(e) => {
-          down.current = cellAt(e.target as Element);
+          down.current = { x: e.clientX, y: e.clientY, on: false };
+          if (e.pointerType !== "mouse") e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={onMove}
         onPointerUp={release}
         onPointerCancel={release}
         onPointerLeave={release}
         onClick={(e) => {
-          const i = cellAt(e.target as Element);
-          if (i >= 0 && i <= last) setPicked(i);
+          if (e.detail) pick(e.clientX, e.clientY);
         }}
       >
         {DIGITS.slice(0, 7).map((row) => (
@@ -164,24 +169,32 @@ export function HandleGaugeCalendar({ size = "compact", today = 4, label = "Ship
           </div>
         ))}
       </div>
-      <div className={`${P}readout`} aria-hidden="true">
-        <span>{SHORT.format(cur.t)}</span>
-        <span className={`${P}value`}>
-          <span className={`${P}num`}>
-            {[Math.floor(cur.v / 10), cur.v % 10].map((n, k) => (
-              <span key={k} className={`${P}digit${k === 0 ? ` ${P}tens` : ""}${k === 0 && n === 0 ? ` ${P}blank` : ""}`}>
-                <span className={`${P}reel`} style={{ transform: `translateY(${-n * 10}%)` }}>
-                  {DIGITS.map((x) => (
-                    <span key={x} className={`${P}n`}>
-                      {x}
-                    </span>
-                  ))}
+      <div className={`${P}bar`}>
+        <button type="button" className={`${P}step`} aria-label="Previous day" disabled={sel === 0} onClick={() => stepDay(-1)}>
+          ‹
+        </button>
+        <div className={`${P}readout`} aria-hidden="true">
+          <span>{SHORT.format(cur.t)}</span>
+          <span className={`${P}value`}>
+            <span className={`${P}num`}>
+              {[Math.floor(cur.v / 10), cur.v % 10].map((n, k) => (
+                <span key={k} className={`${P}digit${k === 0 ? ` ${P}tens` : ""}${k === 0 && n === 0 ? ` ${P}blank` : ""}`}>
+                  <span className={`${P}reel`} style={{ transform: `translateY(${-n * 10}%)` }}>
+                    {DIGITS.map((x) => (
+                      <span key={x} className={`${P}n`}>
+                        {x}
+                      </span>
+                    ))}
+                  </span>
                 </span>
-              </span>
-            ))}
+              ))}
+            </span>
+            {unit}
           </span>
-          {unit}
-        </span>
+        </div>
+        <button type="button" className={`${P}step`} aria-label="Next day" disabled={sel === last} onClick={() => stepDay(1)}>
+          ›
+        </button>
       </div>
       <div className={`${P}sr`} aria-live="polite">
         {`${LONG.format(cur.t)}, ${cur.v} ${unit}`}

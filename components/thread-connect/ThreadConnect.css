@@ -78,8 +78,10 @@
   -webkit-tap-highlight-color: transparent;
   transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.maito-thread-connect-node:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-thread-connect-node:hover {
+    transform: translateY(-1px);
+  }
 }
 /* Anticipation: the node dips while the thread is on its way, then springs back when it lands. */
 .maito-thread-connect-node[data-pending] {

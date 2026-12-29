@@ -20,7 +20,7 @@
   isolation:isolate;
   transition:transform .16s cubic-bezier(.22,1,.36,1);
 }
-.maito-mural-brush:hover{transform:translateY(-1px)}
+@media (hover: hover) { .maito-mural-brush:hover{transform:translateY(-1px)} }
 .maito-mural-brush:focus-visible{outline:2px solid var(--mbr-accent);outline-offset:3px}
 .maito-mural-brush-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .maito-mural-brush-paint{position:absolute;inset:0;pointer-events:none}
@@ -29,6 +29,7 @@
 .maito-mural-brush-seam{fill:none;stroke:var(--mbr-bg);stroke-width:2;stroke-linejoin:round}
 
 .maito-mural-brush-flood{cursor:default;transition:none}
-.maito-mural-brush-flood:hover{transform:none}
+@media (hover: hover) { .maito-mural-brush-flood:hover{transform:none} }
 .maito-mural-brush-flood .maito-mural-brush-paint{opacity:0}
-.maito-mural-brush-flood:hover .maito-mural-brush-paint,.maito-mural-brush-flood:focus-visible .maito-mural-brush-paint{opacity:1}
+.maito-mural-brush-flood.maito-mural-brush-tapped .maito-mural-brush-paint,.maito-mural-brush-flood:focus-visible .maito-mural-brush-paint{opacity:1}
+@media (hover: hover) { .maito-mural-brush-flood:hover .maito-mural-brush-paint{opacity:1} }

@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import "./GraphPaperPlanner.css";
 import "../../tokens.css";
 
@@ -59,6 +59,7 @@ export function GraphPaperPlanner({ cols = 10, rows = 4, unit = "h", reset = 0 }
   const block = useRef<HTMLButtonElement>(null);
   const face = useRef<HTMLSpanElement>(null);
   const grab = useRef<Grab | null>(null);
+  const dragged = useRef(false);
   const from = useRef<{ W: number; H: number } | null>(null);
   const first = useRef(true);
 
@@ -116,8 +117,21 @@ export function GraphPaperPlanner({ cols = 10, rows = 4, unit = "h", reset = 0 }
     commit({ w: nw, h: nh });
   }
 
+  /* one tap: the block stretches to the tapped cell */
+  function onTap(e: MouseEvent<HTMLDivElement>) {
+    if (dragged.current || e.detail === 0) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const nw = clamp(Math.ceil(((e.clientX - r.left) / r.width) * C), 1, C);
+    const nh = clamp(Math.ceil(((e.clientY - r.top) / r.height) * R), 1, R);
+    const a = nw === w && nh === h ? null : freeze();
+    if (a) commit({ w: nw, h: nh }, a);
+  }
+
   function onDown(e: PointerEvent<HTMLButtonElement>) {
+    dragged.current = false;
     if (e.button !== 0 || !grid.current) return;
+    /* a finger drags from the corner handle only; the rest of the block lets the page scroll */
+    if (e.pointerType === "touch" && !(e.target as Element).closest(`.${P}-handle`)) return;
     const a = freeze();
     if (!a) return;
     const last = { ...a, w, h };
@@ -134,7 +148,7 @@ export function GraphPaperPlanner({ cols = 10, rows = 4, unit = "h", reset = 0 }
     if (!g) return;
     const dx = e.clientX - g.x, dy = e.clientY - g.y;
     if (!g.moved && Math.hypot(dx, dy) < 3) return;
-    if (!g.moved) { g.moved = true; setPress(false); }
+    if (!g.moved) { g.moved = true; dragged.current = true; setPress(false); }
     const lo = g.cell - 2 * INSET;
     const W = band(g.W + dx, lo, C * g.cell - 2 * INSET), H = band(g.H + dy, lo, R * g.cell - 2 * INSET);
     g.last = { W, H, w: clamp(Math.round((W + 2 * INSET) / g.cell), 1, C), h: clamp(Math.round((H + 2 * INSET) / g.cell), 1, R) };
@@ -145,7 +159,7 @@ export function GraphPaperPlanner({ cols = 10, rows = 4, unit = "h", reset = 0 }
     const g = grab.current;
     grab.current = null;
     if (!g) return;
-    commit(cancel ? { w, h } : { w: g.last.w, h: g.last.h }, { W: g.last.W, H: g.last.H });
+    commit(cancel || !g.moved ? { w, h } : { w: g.last.w, h: g.last.h }, { W: g.last.W, H: g.last.H });
   }
 
   const vars: Vars = { "--cols": C, "--rows": R, "--w": w, "--h": h };
@@ -153,7 +167,12 @@ export function GraphPaperPlanner({ cols = 10, rows = 4, unit = "h", reset = 0 }
   return (
     <div className={P} style={vars}>
       <div className={`${P}-board`}>
-        <div ref={grid} className={`${P}-grid`}>
+        {drag && (
+          <span className={`${P}-peek`} aria-hidden="true">
+            {tw * th} {unit}
+          </span>
+        )}
+        <div ref={grid} className={`${P}-grid`} onClick={onTap}>
           {Array.from({ length: C * R }, (_, i) => (
             <span key={i} className={cx(`${P}-cell`, i % C < tw && Math.floor(i / C) < th && `${P}-on`)} aria-hidden="true" />
           ))}
@@ -178,6 +197,7 @@ export function GraphPaperPlanner({ cols = 10, rows = 4, unit = "h", reset = 0 }
               </span>
               <span className={`${P}-grip`} aria-hidden="true" />
             </span>
+            <span className={`${P}-handle`} aria-hidden="true" />
           </button>
         </div>
       </div>

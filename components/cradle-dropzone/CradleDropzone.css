@@ -43,7 +43,9 @@
   transition: opacity 160ms var(--cd-feedback);
 }
 .maito-cradle-dropzone[data-phase="over"] .maito-cradle-dropzone-zone::before { opacity: 1; }
-.maito-cradle-dropzone-zone:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-cradle-dropzone-zone:hover { transform: translateY(-1px); }
+}
 .maito-cradle-dropzone-zone:active { transform: scale(.97); transition-duration: 140ms; transition-timing-function: var(--cd-feedback); }
 .maito-cradle-dropzone-zone:active::after { opacity: .35; }
 .maito-cradle-dropzone-zone:focus-visible { outline: 2px solid var(--cd-accent); outline-offset: 3px; }
@@ -100,6 +102,12 @@
 .maito-cradle-dropzone-digit { height: 1.4em; color: var(--cd-ink); font-weight: 600; }
 .maito-cradle-dropzone[data-size="sm"] .maito-cradle-dropzone-label { font-size: 14px; }
 
+.maito-cradle-dropzone-coarse { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .maito-cradle-dropzone-fine { display: none; }
+  .maito-cradle-dropzone-coarse { display: inline; }
+}
+
 .maito-cradle-dropzone-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @keyframes maito-cradle-dropzone-label-in {
@@ -115,7 +123,9 @@
   .maito-cradle-dropzone-arrow,
   .maito-cradle-dropzone-check,
   .maito-cradle-dropzone-strip { transition: none !important; }
-  .maito-cradle-dropzone-zone:hover,
   .maito-cradle-dropzone-zone:active { transform: none; }
+@media (hover: hover) {
+  .maito-cradle-dropzone-zone:hover { transform: none; }
+}
   .maito-cradle-dropzone-label { animation: none; }
 }

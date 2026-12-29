@@ -125,6 +125,35 @@
   height: 1em;
 }
 
+.maito-share-splitter-steps {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  display: flex;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+.maito-share-splitter-step {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--ss-line);
+  border-radius: 999px;
+  background: var(--ss-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.maito-share-splitter-step:active {
+  background: var(--ss-haze);
+}
+.maito-share-splitter-step:focus-visible {
+  outline: 2px solid var(--ss-accent);
+  outline-offset: 2px;
+}
+
 .maito-share-splitter-sr {
   position: absolute;
   width: 1px;

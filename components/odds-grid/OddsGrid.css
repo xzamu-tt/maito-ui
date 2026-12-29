@@ -67,6 +67,8 @@
   .maito-odds-grid-track,
   .maito-odds-grid-cell,
   .maito-odds-grid-fill{transition:none}
-  .maito-odds-grid-grid[data-press="true"],
-  .maito-odds-grid-cell:hover{transform:none}
+  .maito-odds-grid-grid[data-press="true"] {transform:none}
+@media (hover: hover) {
+  .maito-odds-grid-cell:hover {transform:none}
+}
 }

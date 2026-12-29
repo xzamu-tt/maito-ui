@@ -24,6 +24,29 @@
 }
 .maito-cycle-coil-held { cursor: grabbing; }
 
+/* on touch the thumb hides the marker: the picked cycle shows above the coil while held */
+.maito-cycle-coil-readout {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--maito-fg, #111111);
+  color: var(--cc-bg);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms;
+}
+@media (hover: none) {
+  .maito-cycle-coil-held .maito-cycle-coil-readout { opacity: 1; }
+}
+
 .maito-cycle-coil-svg {
   display: block;
   width: 100%;
@@ -83,6 +106,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .maito-cycle-coil-aurora,
+  .maito-cycle-coil-readout,
   .maito-cycle-coil-dot { transition: none; }
   .maito-cycle-coil-halo { animation: none; }
 }

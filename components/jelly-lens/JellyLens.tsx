@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import "./JellyLens.css";
 import "../../tokens.css";
 
@@ -46,6 +46,15 @@ export function JellyLens({ zoom = 1.15, value: BASE = DEFAULT_VALUE, altValue: 
     held: false, offX: 0, offY: 0, lastT: 0,
     raf: 0, prev: 0, reduced: false, said: "",
   });
+
+  /* touch: after a finger uses the lens, the whole amount shows above, clear of the finger */
+  const [shown, setShown] = useState(false);
+  const touch = useRef<null | { x: number; from: number; moved: boolean }>(null);
+  useEffect(() => {
+    const out = (e: globalThis.PointerEvent) => { if (!rootRef.current?.contains(e.target as Node)) setShown(false); };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, []);
 
   const api = useRef({ start: () => {}, paint: () => {} });
 
@@ -165,7 +174,7 @@ export function JellyLens({ zoom = 1.15, value: BASE = DEFAULT_VALUE, altValue: 
   };
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || e.pointerType !== "mouse") return;
     const m = sim.current, { px, py } = local(e);
     e.currentTarget.setPointerCapture(e.pointerId);
     m.held = true; m.tx = m.ty = null;
@@ -178,7 +187,7 @@ export function JellyLens({ zoom = 1.15, value: BASE = DEFAULT_VALUE, altValue: 
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const m = sim.current;
-    if (!m.held) return;
+    if (!m.held || e.pointerType !== "mouse") return;
     const { px, py } = local(e);
     const nx = band(px - m.offX, R, m.w - R), ny = band(py - m.offY, R, m.h - R);
     const dt = Math.max(0.004, (e.timeStamp - m.lastT) / 1000);
@@ -193,11 +202,57 @@ export function JellyLens({ zoom = 1.15, value: BASE = DEFAULT_VALUE, altValue: 
 
   const onUp = (e: PointerEvent<HTMLDivElement>) => {
     const m = sim.current;
-    if (!m.held) return;
+    if (!m.held || e.pointerType !== "mouse") return;
     m.held = false;
     const sp = Math.hypot(m.vx, m.vy), cap = 2400;
     if (sp > cap) { m.vx *= cap / sp; m.vy *= cap / sp; }
     e.currentTarget.removeAttribute("data-held");
+    api.current.start();
+  };
+
+  /* a finger drags anywhere on the card, sideways, and the lens stays on the price; a tap sends it there */
+  const valueY = () => {
+    const v = valueRef.current!.getBoundingClientRect();
+    return v.top + v.height / 2 - rootRef.current!.getBoundingClientRect().top;
+  };
+  const touchDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") return;
+    const m = sim.current;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    touch.current = { x: e.clientX, from: m.x, moved: false };
+    m.lastT = e.timeStamp;
+  };
+  const touchMove = (e: PointerEvent<HTMLDivElement>) => {
+    const t = touch.current, m = sim.current;
+    if (!t) return;
+    const dx = e.clientX - t.x;
+    if (!t.moved && Math.abs(dx) < 8) return;
+    if (!t.moved) {
+      t.moved = true; m.held = true; m.tx = m.ty = null; m.vx = m.vy = 0;
+      lensRef.current!.setAttribute("data-held", "");
+      setShown(true);
+    }
+    const nx = band(t.from + dx, R, m.w - R);
+    m.vx = m.vx * 0.4 + ((nx - m.x) / Math.max(0.004, (e.timeStamp - m.lastT) / 1000)) * 0.6;
+    m.vy = 0;
+    m.lastT = e.timeStamp;
+    m.x = nx; m.y = valueY();
+    api.current.paint();
+    api.current.start();
+  };
+  const touchEnd = (e: PointerEvent<HTMLDivElement>) => {
+    const t = touch.current, m = sim.current;
+    if (!t) return;
+    touch.current = null;
+    if (t.moved) {
+      m.held = false;
+      m.vx = clamp(m.vx, -1200, 1200);
+      lensRef.current!.removeAttribute("data-held");
+    } else if (e.type === "pointerup") {
+      m.tx = clamp(local(e).px, R, m.w - R);
+      m.ty = valueY();
+      setShown(true);
+    } else return;
     api.current.start();
   };
 
@@ -219,13 +274,13 @@ export function JellyLens({ zoom = 1.15, value: BASE = DEFAULT_VALUE, altValue: 
 
   const layer = (alt: boolean) => (
     <div className={`${P}-layer${alt ? ` ${P}-alt` : ""}`}>
-      <span className={`${P}-label`}>Total</span>
+      <span className={`${P}-label${shown && !alt ? ` ${P}-told` : ""}`}>{shown && !alt ? ALT : "Total"}</span>
       <span ref={alt ? undefined : valueRef} className={`${P}-value`}>{alt ? ALT : BASE}</span>
     </div>
   );
 
   return (
-    <div ref={rootRef} className={[P, className].filter(Boolean).join(" ")}>
+    <div ref={rootRef} className={[P, className].filter(Boolean).join(" ")} onPointerDown={touchDown} onPointerMove={touchMove} onPointerUp={touchEnd} onPointerCancel={touchEnd}>
       {layer(false)}
       <div
         ref={lensRef} className={`${P}-lens`} role="slider" tabIndex={0}

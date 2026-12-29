@@ -16,7 +16,7 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  max-width: 260px;
+  max-width: 300px;
   padding: 0 8px;
   color: var(--tws-ink);
   font-family: inherit;
@@ -69,7 +69,7 @@
   display: block;
   box-sizing: border-box;
   width: 100%;
-  height: 40px;
+  height: 44px;
   margin: 0;
   padding: 0 14px;
   border: 1px solid var(--tws-line);
@@ -82,6 +82,7 @@
   letter-spacing: inherit;
   cursor: pointer;
   outline: none;
+  touch-action: manipulation;
   transition: transform 380ms var(--tws-spring);
 }
 /* aurora ring, only on the lit floor */
@@ -102,7 +103,9 @@
 .maito-tower-stepper-lit .maito-tower-stepper-btn::before { opacity: 1; }
 .maito-tower-stepper-lit .maito-tower-stepper-btn { font-weight: 600; }
 
-.maito-tower-stepper-btn:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-tower-stepper-btn:where(:not(.maito-tower-stepper-off)):hover { transform: translateY(-1px); }
+}
 .maito-tower-stepper-btn:active {
   transform: scale(.97);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 12%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
@@ -120,8 +123,7 @@
   color: var(--tws-ink-2);
   cursor: default;
 }
-.maito-tower-stepper-off:hover,
-.maito-tower-stepper-off:active { transform: none; box-shadow: none; }
+.maito-tower-stepper-btn.maito-tower-stepper-off:active { transform: none; box-shadow: none; }
 .maito-tower-stepper-off .maito-tower-stepper-name { opacity: .6; }
 
 .maito-tower-stepper-nudge-a { animation: maito-tower-stepper-nudge-a 200ms var(--tws-snap); }
@@ -159,6 +161,8 @@
   .maito-tower-stepper-land,
   .maito-tower-stepper-nudge-a,
   .maito-tower-stepper-nudge-b { animation: none; }
-  .maito-tower-stepper-btn:hover,
   .maito-tower-stepper-btn:active { transform: none; }
+@media (hover: hover) {
+  .maito-tower-stepper-btn:hover { transform: none; }
+}
 }

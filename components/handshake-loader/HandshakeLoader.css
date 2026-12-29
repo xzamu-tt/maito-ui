@@ -99,7 +99,9 @@
   transition: transform 420ms var(--hl-spring);
 }
 .maito-handshake-loader-dot > * { grid-area: 1 / 1; border-radius: 999px; }
-.maito-handshake-loader-node:hover .maito-handshake-loader-dot { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-handshake-loader-node:hover .maito-handshake-loader-dot { transform: translateY(-1px); }
+}
 .maito-handshake-loader-node:active .maito-handshake-loader-dot { transform: scale(.86); transition: transform 140ms var(--hl-feedback); }
 
 .maito-handshake-loader-base {

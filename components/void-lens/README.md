@@ -2,7 +2,7 @@
 
 A draggable round lens for React over a field of 3,214 dots: it opens a hole in the field and lists the records under it.
 
-[Live demo](https://maito.dev/components/void-lens) · Drag interaction
+[Live demo](https://maito.dev/components/void-lens) · Press interaction
 
 ## Usage
 

@@ -1,8 +1,8 @@
 # Orbit Brackets
 
-Two bracket arcs orbit a disc, grow with progress, face the pointer and close into an accent ring at 100.
+Two bracket arcs orbit a disc, grow with progress, face the pointer or a tap and close into an accent ring at 100.
 
-[Live demo](https://maito.dev/components/orbit-brackets) · Hover interaction
+[Live demo](https://maito.dev/components/orbit-brackets) · Press interaction
 
 ## Usage
 

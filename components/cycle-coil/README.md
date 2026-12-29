@@ -36,6 +36,7 @@ import { CycleCoil } from "@/components/maito/cycle-coil/CycleCoil";
 - `--maito-accent` (see [tokens.css](../../tokens.css))
 - `--maito-accent-2` (see [tokens.css](../../tokens.css))
 - `--maito-bg` (see [tokens.css](../../tokens.css))
+- `--maito-fg` (see [tokens.css](../../tokens.css))
 
 ---
 

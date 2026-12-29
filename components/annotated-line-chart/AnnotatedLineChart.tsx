@@ -71,7 +71,7 @@ export function AnnotatedLineChart({
   const tip = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLElement>(null);
   const when = useRef<HTMLSpanElement>(null);
-  const sim = useRef({ x: 0, v: 0, raf: 0, on: false, tipW: 0 });
+  const sim = useRef({ x: 0, v: 0, raf: 0, on: false, tipW: 0, touch: false });
 
   const geo = size.W ? build(vals, size.W, size.H) : null;
   const geoRef = useRef(geo);
@@ -101,7 +101,7 @@ export function AnnotatedLineChart({
     }
     const half = s.tipW / 2 + 8;
     dot.current.style.transform = drop.current.style.transform = `translate3d(${x}px,${y}px,0)`;
-    tip.current.style.transform = `translate3d(${clamp(x, half, g.W - half)}px,${y - 16}px,0) rotate(${clamp(-v * 0.012, -7, 7)}deg)`;
+    tip.current.style.transform = `translate3d(${clamp(x, half, g.W - half)}px,${s.touch ? PAD.t - 16 : y - 16}px,0) rotate(${clamp(-v * 0.012, -7, 7)}deg)`;
   };
 
   /* spring toward the hovered day; continues from the current position and speed */
@@ -128,7 +128,16 @@ export function AnnotatedLineChart({
 
   useEffect(() => { setCursor(null); }, [range]);
 
+  /* a finger's marker stays after lifting, until a tap elsewhere */
+  useEffect(() => {
+    if (cursor === null) return;
+    const out = (e: globalThis.PointerEvent) => { if (!root.current?.contains(e.target as Node)) setCursor(null); };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, [cursor]);
+
   const at = (e: PointerEvent<HTMLDivElement>) => {
+    sim.current.touch = e.pointerType !== "mouse"; /* the pill rides the top edge, clear of the thumb */
     const r = e.currentTarget.getBoundingClientRect();
     const i = clamp(Math.round(((e.clientX - r.left - PAD.x) / (r.width - PAD.x * 2)) * (n - 1)), 0, n - 1);
     if (i !== cursor) setCursor(i);
@@ -157,7 +166,8 @@ export function AnnotatedLineChart({
       aria-label={`${label} per day`}
       onPointerDown={at}
       onPointerMove={at}
-      onPointerLeave={() => setCursor(null)}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") setCursor(null); }}
+      onPointerCancel={() => setCursor(null)}
       onBlur={() => setCursor(null)}
       onKeyDown={onKey}
     >

@@ -144,8 +144,12 @@
   .maito-nigiri-tray-strip {
     transition: none;
   }
-  .maito-nigiri-tray-slot:hover,
   .maito-nigiri-tray-slot.maito-nigiri-tray-pressed {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-nigiri-tray-slot:hover {
+    transform: none;
+  }
+}
 }

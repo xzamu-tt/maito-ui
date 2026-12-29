@@ -106,8 +106,8 @@
 .maito-credit-tag-copy {
   position: relative;
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   margin: 0;
   padding: 0;
   border: 1px solid var(--ct-line);
@@ -150,7 +150,9 @@
   .maito-credit-tag .maito-credit-tag-copy,
   .maito-credit-tag .maito-credit-tag-copy::before,
   .maito-credit-tag .maito-credit-tag-copy .maito-credit-tag-ic { transition: none; }
-  .maito-credit-tag .maito-credit-tag-pill:hover,
   .maito-credit-tag .maito-credit-tag-pill:active,
-  .maito-credit-tag .maito-credit-tag-copy:active { transform: none; }
+.maito-credit-tag .maito-credit-tag-copy:active { transform: none; }
+@media (hover: hover) {
+  .maito-credit-tag .maito-credit-tag-pill:hover { transform: none; }
+}
 }

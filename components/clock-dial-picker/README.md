@@ -1,6 +1,6 @@
 # Clock Dial Picker
 
-A round clock dial for React: drag one knob around the rim to pick a time, and the hand springs onto the nearest five minutes.
+A round clock dial for React: tap the face or drag the knob to pick a time, then fine tune it with five minute and AM or PM buttons.
 
 [Live demo](https://maito.dev/components/clock-dial-picker) · Drag interaction
 

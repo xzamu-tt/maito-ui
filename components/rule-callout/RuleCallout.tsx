@@ -55,7 +55,7 @@ function Slider({ rule, level, className }: { rule: RuleCalloutRule; level: numb
 
   const railRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const m = useRef({ x: shown, v: 0, target: shown, raf: 0, last: 0, drag: false, pending: false, still: false });
+  const m = useRef({ x: shown, v: 0, target: shown, raf: 0, last: 0, drag: false, pending: false, still: false, before: shown });
   const seenLevel = useRef(level);
 
   const paint = () => {
@@ -126,6 +126,7 @@ function Slider({ rule, level, className }: { rule: RuleCalloutRule; level: numb
   };
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
+    m.current.before = m.current.target;
     m.current.drag = true;
     m.current.pending = false;
     m.current.target = fromPointer(e);
@@ -135,6 +136,15 @@ function Slider({ rule, level, className }: { rule: RuleCalloutRule; level: numb
   const onMove = (e: PointerEvent) => {
     if (!m.current.drag) return;
     m.current.target = fromPointer(e);
+    run();
+  };
+  /* the finger turned out to be scrolling the page: put the value back */
+  const onCancel = () => {
+    const s = m.current;
+    if (!s.drag) return;
+    s.drag = false;
+    setPressed(false);
+    s.target = s.before;
     run();
   };
   const onUp = () => {
@@ -188,7 +198,7 @@ function Slider({ rule, level, className }: { rule: RuleCalloutRule; level: numb
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={onCancel}
         onKeyDown={onKey}
       >
         {Array.from({ length: sc.ticks }, (_, n) => {

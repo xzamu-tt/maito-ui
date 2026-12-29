@@ -22,9 +22,12 @@
 .maito-signal-tab-carousel *,.maito-signal-tab-carousel *::before,.maito-signal-tab-carousel *::after{box-sizing:border-box}
 
 .maito-signal-tab-carousel-bar{
-  display:flex;gap:3px;margin:0 12px;padding:0 12px;list-style:none;
+  position:relative;display:flex;gap:3px;margin:0 12px;padding:0 12px;list-style:none;
+  cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;
   border-radius:999px;background:var(--stc-bg);border:1px solid var(--stc-line);box-shadow:var(--stc-shadow);
 }
+/* 46px touch strip around the 30px bar */
+.maito-signal-tab-carousel-bar::before{content:"";position:absolute;inset:-9px -12px}
 .maito-signal-tab-carousel-cell{flex:1 1 0;min-width:4px;display:flex}
 .maito-signal-tab-carousel-seg{
   flex:1;display:flex;align-items:center;height:28px;padding:0;border:0;border-radius:999px;
@@ -49,7 +52,9 @@
   opacity:1;transform:none;
   transition:opacity 160ms var(--stc-feedback) 380ms,transform 460ms var(--stc-spring) 380ms;
 }
-.maito-signal-tab-carousel-seg:hover .maito-signal-tab-carousel-pip{transform:translateY(-1px)}
+@media (hover: hover){
+  .maito-signal-tab-carousel-seg:hover .maito-signal-tab-carousel-pip{transform:translateY(-1px)}
+}
 .maito-signal-tab-carousel-seg:active .maito-signal-tab-carousel-pip{transform:scale(.97,.7);transition-duration:120ms}
 .maito-signal-tab-carousel-seg[data-landed] .maito-signal-tab-carousel-pip{animation:maito-signal-tab-carousel-catch 460ms var(--stc-spring)}
 
@@ -92,6 +97,8 @@
   .maito-signal-tab-carousel-pip,.maito-signal-tab-carousel-pip::before,.maito-signal-tab-carousel-pip::after,
   .maito-signal-tab-carousel-seg[data-lit] .maito-signal-tab-carousel-pip::after{transition:none;animation:none}
   .maito-signal-tab-carousel-seg[data-landed] .maito-signal-tab-carousel-pip{animation:none}
-  .maito-signal-tab-carousel-seg:hover .maito-signal-tab-carousel-pip,
-  .maito-signal-tab-carousel-seg:active .maito-signal-tab-carousel-pip{transform:none}
+  .maito-signal-tab-carousel-seg:active .maito-signal-tab-carousel-pip {transform:none}
+@media (hover: hover) {
+  .maito-signal-tab-carousel-seg:hover .maito-signal-tab-carousel-pip {transform:none}
+}
 }

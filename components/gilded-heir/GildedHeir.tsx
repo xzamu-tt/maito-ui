@@ -224,6 +224,8 @@ export function GildedHeir({ plaque = "Cover", labels = DEFAULT_LABELS }: Gilded
     const setBeckon = (k: number) => slots.forEach((s, i) => s.classList.toggle("maito-gilded-heir-beckon", i === k));
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0 || held) return;
+      /* a finger carries the frame only by its label, so a swipe on the cover still scrolls the page */
+      if (e.pointerType === "touch" && !(e.target as Element).closest(".maito-gilded-heir-tag")) return;
       const g = group.getBoundingClientRect(), px = e.clientX - g.left, py = e.clientY - g.top;
       dropRider();
       want = -1;

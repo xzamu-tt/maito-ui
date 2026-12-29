@@ -30,13 +30,15 @@
 @keyframes maito-bell-bloom-halo{0%{opacity:0}28%{opacity:.9}100%{opacity:0}}
 
 .maito-bell-bloom-card{position:relative;display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 16px;margin:0;
-  border:1px solid var(--bb-line);border-radius:16px;background:var(--bb-bg);color:inherit;cursor:pointer;
+  border:1px solid var(--bb-line);border-radius:16px;background:var(--bb-bg);color:inherit;cursor:pointer;touch-action:pan-y;
   font:inherit;font-size:15px;line-height:1;letter-spacing:inherit;text-align:left;white-space:nowrap;
   box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transition:transform 420ms var(--bb-spring)}
 .maito-bell-bloom-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);transition:opacity 160ms var(--bb-snap)}
-.maito-bell-bloom-card:hover{transform:translateY(-1px)}
+@media (hover:hover){
+  .maito-bell-bloom-card:hover{transform:translateY(-1px)}
+}
 .maito-bell-bloom-card:active{transform:scale(.97);transition:transform 140ms var(--bb-snap)}
 .maito-bell-bloom-card:active::after{opacity:.3}
 .maito-bell-bloom-card:focus-visible{outline:2px solid var(--bb-accent);outline-offset:2px}

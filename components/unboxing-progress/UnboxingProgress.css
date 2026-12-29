@@ -46,7 +46,9 @@
   padding: 0.6em 0.9em 0.6em 0.7em;
   border-radius: 999px;
 }
-.maito-unboxing-progress-fail .maito-unboxing-progress-tile:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-unboxing-progress-fail .maito-unboxing-progress-tile:hover { transform: translateY(-1px); }
+}
 .maito-unboxing-progress-fail .maito-unboxing-progress-tile:active {
   transform: scale(0.97);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 4px 10px -6px color-mix(in oklch, #000 22%, transparent);

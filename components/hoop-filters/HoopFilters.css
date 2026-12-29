@@ -15,7 +15,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 36px 8px;
+  gap: 40px 8px;
   width: 100%;
   max-width: 372px;
   margin: 0 auto;
@@ -33,13 +33,15 @@
   position: relative;
   z-index: 1;
   margin: 0;
-  padding: 8px 14px;
+  min-height: 44px;
+  padding: 8px 16px;
+  touch-action: manipulation;
   border: 1px solid var(--hf-line);
   border-radius: 999px;
   background: var(--hf-bg);
   color: var(--hf-ink);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 16px;
   letter-spacing: inherit;
   white-space: nowrap;
@@ -47,7 +49,9 @@
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 160ms cubic-bezier(.22, 1, .36, 1), border-color 160ms cubic-bezier(.22, 1, .36, 1), color 160ms cubic-bezier(.22, 1, .36, 1), background-color 160ms cubic-bezier(.22, 1, .36, 1);
 }
-.maito-hoop-filters-chip:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-hoop-filters-chip:hover { transform: translateY(-1px); }
+}
 .maito-hoop-filters-chip:active {
   transform: scale(.97);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 3px 8px -6px color-mix(in oklch, #000 22%, transparent);
@@ -103,7 +107,7 @@
   touch-action: none;
 }
 .maito-hoop-filters-ring:active { cursor: grabbing; }
-.maito-hoop-filters-ring::before { content: ""; position: absolute; inset: -9px; border-radius: 999px; }
+.maito-hoop-filters-ring::before { content: ""; position: absolute; inset: -11px; border-radius: 999px; }
 .maito-hoop-filters-ring::after { content: ""; position: absolute; inset: 3.5px; border-radius: 999px; background: var(--hf-bg); }
 
 .maito-hoop-filters-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -112,6 +116,8 @@
   .maito-hoop-filters-chip,
   .maito-hoop-filters-drop,
   .maito-hoop-filters-on .maito-hoop-filters-drop { transition: none; }
-  .maito-hoop-filters-chip:hover,
   .maito-hoop-filters-chip:active { transform: none; }
+@media (hover: hover) {
+  .maito-hoop-filters-chip:hover { transform: none; }
+}
 }

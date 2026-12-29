@@ -52,6 +52,9 @@ const Hole = memo(function Hole({ x, y, r, level, text, width, delay }: { x: num
   );
 });
 
+/* how far above the finger the rub shows, in px */
+const LIFT = 36;
+
 export function ChalkWitness({ depth = 4, eraser = 56, history = DEFAULT_HISTORY, className }: ChalkWitnessProps) {
   const HISTORY = history;
   const LAST = HISTORY.length - 1;
@@ -98,6 +101,15 @@ export function ChalkWitness({ depth = 4, eraser = 56, history = DEFAULT_HISTORY
   useEffect(() => {
     if (hover) setLive(`Version ${LAST - hover + 1}`);
   }, [hover]);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const out = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setPeek(0);
+    };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, []);
 
   /** Pointer position in board pixels, corrected for the press scale. */
   const local = (e: { clientX: number; clientY: number }): Point => {
@@ -165,8 +177,14 @@ export function ChalkWitness({ depth = 4, eraser = 56, history = DEFAULT_HISTORY
     setHover(levelAt(to));
   };
 
-  const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+  /* a finger rubs sideways (up and down stays the page's scroll); the rub lands above it */
+  const finger = useRef<null | { id: number; x: number; y: number }>(null);
+  const under = (e: ReactPointerEvent<HTMLDivElement>): Point => {
+    const p = local(e);
+    return e.pointerType === "mouse" ? p : { x: p.x, y: Math.max(hr * 0.5, p.y - LIFT) };
+  };
+
+  const begin = (e: ReactPointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     cancelAnimationFrame(raf.current);
     window.clearTimeout(timer.current);
@@ -174,17 +192,31 @@ export function ChalkWitness({ depth = 4, eraser = 56, history = DEFAULT_HISTORY
     setPeek(0);
     setPressed(true);
     setLens(true);
-    const p = local(e);
+    const p = under(e);
     const d = { id: e.pointerId, raw: p, pos: p, v: { x: 0, y: 0 }, t: e.timeStamp };
     drag.current = d;
     move(d, p);
   };
 
+  const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    if (e.pointerType === "mouse") begin(e);
+    else finger.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  };
+
   const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const f = finger.current;
+    if (f && f.id === e.pointerId) {
+      const dx = Math.abs(e.clientX - f.x);
+      if (dx < 8 || dx < Math.abs(e.clientY - f.y)) return;
+      finger.current = null;
+      begin(e);
+      return;
+    }
     const d = drag.current;
     const el = boardRef.current;
-    if (!d || d.id !== e.pointerId || !pressed || !el) return;
-    const p = local(e);
+    if (!d || d.id !== e.pointerId || !el) return;
+    const p = under(e);
     const dt = Math.max(1, e.timeStamp - d.t);
     d.v = { x: d.v.x * 0.4 + ((p.x - d.raw.x) / dt) * 0.6, y: d.v.y * 0.4 + ((p.y - d.raw.y) / dt) * 0.6 };
     d.raw = p;
@@ -193,6 +225,13 @@ export function ChalkWitness({ depth = 4, eraser = 56, history = DEFAULT_HISTORY
   };
 
   const onUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const f = finger.current;
+    if (f && f.id === e.pointerId) {
+      finger.current = null;
+      /* one tap goes one version back, then returns to the latest */
+      if (e.type === "pointerup" && Math.hypot(e.clientX - f.x, e.clientY - f.y) <= 10) setPeek((n) => (n < reach ? n + 1 : 0));
+      return;
+    }
     const d = drag.current;
     const el = boardRef.current;
     if (!d || d.id !== e.pointerId || !pressed) return;
@@ -241,6 +280,7 @@ export function ChalkWitness({ depth = 4, eraser = 56, history = DEFAULT_HISTORY
 
   return (
     <div
+      ref={rootRef}
       className={`maito-chalk-witness-root${pressed ? " maito-chalk-witness-is-pressed" : ""}${view ? " maito-chalk-witness-is-past" : ""}${className ? ` ${className}` : ""}`}
       role="slider"
       tabIndex={0}

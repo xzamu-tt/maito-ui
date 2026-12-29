@@ -29,7 +29,9 @@
   transform:translateY(var(--ipes-y)) rotate(var(--ipes-r)) scale(var(--ipes-s));
   transition:transform .42s var(--ipes-soft);
 }
-.maito-ink-promise-empty-state-slot:hover{--ipes-y:-1px}
+@media (hover: hover) {
+  .maito-ink-promise-empty-state-slot:hover {--ipes-y:-1px}
+}
 .maito-ink-promise-empty-state-slot[data-phase="wind"]{--ipes-r:-3.4deg;--ipes-s:.97;transition:transform .11s var(--ipes-soft)}
 .maito-ink-promise-empty-state-slot[data-phase="kept"]{--ipes-r:0deg;transition:transform .48s var(--ipes-spring)}
 .maito-ink-promise-empty-state-slot:active{--ipes-y:0px;--ipes-s:.97;transition:transform .14s var(--ipes-soft)}

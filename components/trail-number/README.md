@@ -1,8 +1,8 @@
 # Trail Number
 
-A number for React that springs to its new level and leaves faded copies of its earlier values behind.
+A number for React that springs to its new level and leaves faded copies behind; tap it to read the earlier values side by side.
 
-[Live demo](https://maito.dev/components/trail-number) · Hover interaction
+[Live demo](https://maito.dev/components/trail-number) · Press interaction
 
 ## Usage
 

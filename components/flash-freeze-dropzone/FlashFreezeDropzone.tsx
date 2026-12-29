@@ -62,7 +62,7 @@ export function FlashFreezeDropzone({ add = 0, className, files = DEFAULT_FILES 
   const [phase, setPhase] = useState<Phase>("idle");
   const [over, setOver] = useState(false);
   const zoneRef = useRef<HTMLButtonElement>(null);
-  const api = useRef<{ sample: () => void } | null>(null);
+  const api = useRef<{ sample: () => void; clear: () => void } | null>(null);
 
   useEffect(() => {
     const zone = zoneRef.current!;
@@ -148,7 +148,7 @@ export function FlashFreezeDropzone({ add = 0, className, files = DEFAULT_FILES 
     zone.addEventListener("pointermove", onMove); zone.addEventListener("pointerenter", onIn); zone.addEventListener("pointerleave", onOut);
     picker.addEventListener("change", onPick);
 
-    api.current = { sample: () => start(files[sampleI++ % files.length], .5) };
+    api.current = { sample: () => start(files[sampleI++ % files.length], .5), clear };
     timer = window.setTimeout(() => api.current?.sample(), 300);
     return () => {
       cancelAnimationFrame(raf); clearTimeout(timer); api.current = null;
@@ -190,6 +190,12 @@ export function FlashFreezeDropzone({ add = 0, className, files = DEFAULT_FILES 
           </svg>
         </span>
       </button>
+      {phase !== "idle" && (
+        <button type="button" className={`${P}-remove`} aria-label="Remove file"
+          onClick={() => { api.current?.clear(); zoneRef.current?.focus({ preventScroll: true }); }}>
+          <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" /><path d="M10 10l8 8M18 10l-8 8" /></svg>
+        </button>
+      )}
       <input type="file" data-k="picker" hidden tabIndex={-1} />
       <span className={`${P}-sr`} data-k="live" aria-live="polite" />
     </div>

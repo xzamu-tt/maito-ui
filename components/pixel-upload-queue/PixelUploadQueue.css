@@ -215,10 +215,14 @@
   .maito-pixel-upload-queue-done .maito-pixel-upload-queue-seg::after {
     transition: none;
   }
-  .maito-pixel-upload-queue-row:hover,
   .maito-pixel-upload-queue-row:active {
     transform: none !important;
   }
+@media (hover: hover) {
+  .maito-pixel-upload-queue-row:hover {
+    transform: none !important;
+  }
+}
   .maito-pixel-upload-queue-check,
   .maito-pixel-upload-queue-new,
   .maito-pixel-upload-queue-done .maito-pixel-upload-queue-seg {

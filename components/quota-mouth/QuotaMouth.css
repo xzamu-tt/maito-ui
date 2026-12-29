@@ -72,6 +72,9 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-quota-mouth-dial,.maito-quota-mouth-plate,.maito-quota-mouth-band,.maito-quota-mouth-aurora,.maito-quota-mouth-slot,.maito-quota-mouth-ring{transition:none}
-  .maito-quota-mouth-dial:hover,.maito-quota-mouth-dial:active{transform:none}
+  .maito-quota-mouth-dial:active {transform:none}
+@media (hover: hover) {
+  .maito-quota-mouth-dial:hover {transform:none}
+}
   .maito-quota-mouth-grow,.maito-quota-mouth-spit,.maito-quota-mouth-eaten{animation:none}
 }

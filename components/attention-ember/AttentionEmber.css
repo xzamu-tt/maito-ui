@@ -48,15 +48,16 @@
   transition:opacity .16s var(--ae-out),transform .42s var(--ae-spring);
 }
 .maito-attention-ember-hot .maito-attention-ember-done{background:var(--ae-ink);color:var(--ae-bg);border-color:var(--ae-ink)}
-.maito-attention-ember-hot .maito-attention-ember-done,.maito-attention-ember-row:hover .maito-attention-ember-done,.maito-attention-ember-row:focus-within .maito-attention-ember-done{opacity:1;transform:none}
-.maito-attention-ember-row .maito-attention-ember-done:hover{transform:translateY(-1px)}
+@media (hover:hover){.maito-attention-ember-row:hover .maito-attention-ember-done{opacity:1;transform:none}}
+.maito-attention-ember-hot .maito-attention-ember-done,.maito-attention-ember-row:focus-within .maito-attention-ember-done{opacity:1;transform:none}
+@media (hover:hover){.maito-attention-ember-row .maito-attention-ember-done:hover{transform:translateY(-1px)}}
 .maito-attention-ember-row .maito-attention-ember-done:active{transform:scale(.97);box-shadow:0 1px 1px color-mix(in oklch, #000 8%, transparent);transition:opacity .16s var(--ae-out),transform .12s var(--ae-out)}
 .maito-attention-ember-done:focus-visible{outline:2px solid var(--ae-accent);outline-offset:2px}
 
 .maito-attention-ember-ember{position:absolute;left:0;top:0;width:0;height:0;z-index:2;cursor:grab;touch-action:none}
 .maito-attention-ember-ember:active{cursor:grabbing}
 .maito-attention-ember-ember>span{position:absolute;border-radius:50%;pointer-events:none}
-.maito-attention-ember-hit{left:-20px;top:-20px;width:40px;height:40px}
+.maito-attention-ember-hit{left:-22px;top:-22px;width:44px;height:44px}
 .maito-attention-ember-ember .maito-attention-ember-hit{pointer-events:auto}
 .maito-attention-ember-halo{
   left:-18px;top:-18px;width:36px;height:36px;
@@ -83,6 +84,12 @@
 .maito-attention-ember-shown{opacity:1;transform:none;transition-delay:.12s}
 .maito-attention-ember-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 
+@media (pointer:coarse){
+  .maito-attention-ember-row .maito-attention-ember-done{position:relative;isolation:isolate;height:44px;min-width:60px;border:0;background:none;box-shadow:none;opacity:1;transform:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .maito-attention-ember-done::before{content:"";position:absolute;inset:7px 0;z-index:-1;border:1px solid var(--ae-line);border-radius:999px;background:var(--ae-bg)}
+  .maito-attention-ember-hot .maito-attention-ember-done::before{background:var(--ae-ink);border-color:var(--ae-ink)}
+  .maito-attention-ember-row .maito-attention-ember-done:active{transform:scale(.97)}
+}
 @media (prefers-reduced-motion:reduce){
   .maito-attention-ember-root *{animation:none!important;transition:none!important}
 }

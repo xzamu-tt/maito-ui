@@ -1,6 +1,6 @@
 # Gel Window Lens
 
-A draggable filter lens for React: slide a glass window over a list and the rows that match light up inside it, with a rolling count.
+A filter lens for React: tap a row or slide a glass window over a list and matching rows light up inside it, with a rolling count.
 
 [Live demo](https://maito.dev/components/gel-window-lens) · Drag interaction
 

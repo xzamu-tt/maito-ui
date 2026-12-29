@@ -65,8 +65,10 @@
   pointer-events: none;
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.maito-moire-filter-pill:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-moire-filter-pill:hover {
+    transform: translateY(-1px);
+  }
 }
 .maito-moire-filter-pill:active {
   transform: scale(0.97);
@@ -183,8 +185,12 @@
   .maito-moire-filter-on .maito-moire-filter-slide {
     transition: none;
   }
-  .maito-moire-filter-pill:hover,
   .maito-moire-filter-pill:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-moire-filter-pill:hover {
+    transform: none;
+  }
+}
 }

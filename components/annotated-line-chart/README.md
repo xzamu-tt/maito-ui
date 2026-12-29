@@ -2,7 +2,7 @@
 
 A line chart for React whose marker springs along the curve to the day under the pointer while its value rolls.
 
-[Live demo](https://maito.dev/components/annotated-line-chart) · Hover interaction
+[Live demo](https://maito.dev/components/annotated-line-chart) · Slide interaction
 
 ## Usage
 

@@ -1,8 +1,8 @@
 # Pleat History
 
-A version dial for React: a ring of pleats you twist to pick a saved version, with the chosen pleat lit in an accent gradient.
+A version dial for React: slide or twist a ring of pleats to pick a saved version, with the chosen pleat lit in an accent gradient.
 
-[Live demo](https://maito.dev/components/pleat-history) · Drag interaction
+[Live demo](https://maito.dev/components/pleat-history) · Slide interaction
 
 ## Usage
 

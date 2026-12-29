@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import "./ConstellationSearch.css";
 import "../../tokens.css";
 
@@ -76,6 +76,10 @@ export function ConstellationSearch({ query = "", placeholder = "Search an ideaâ
   const [hovered, setHovered] = useState<number | null>(null);
   const [live, setLive] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const finger = useRef(false);
+  const scrub = useRef(false);
+  const [pinned, setPinned] = useState(false);
   const first = useRef(true);
 
   useEffect(() => setQ(query), [query]);
@@ -109,6 +113,40 @@ export function ConstellationSearch({ query = "", placeholder = "Search an ideaâ
     setLive(`Opened ${DOCS[id].title}`);
   }
 
+  /* touch: the whole sky is one surface, the nearest dot wins */
+  function nearest(e: PointerEvent<HTMLDivElement>) {
+    const b = e.currentTarget.getBoundingClientRect();
+    let best: number | null = null, min = 44;
+    for (const id of pool) {
+      const d = Math.hypot(b.left + (DOCS[id].x / 100) * b.width - e.clientX, b.top + (DOCS[id].y / 100) * b.height - e.clientY);
+      if (d < min) { min = d; best = id; }
+    }
+    return best;
+  }
+  function skyDown(e: PointerEvent<HTMLDivElement>) {
+    finger.current = e.pointerType !== "mouse";
+    setPinned(finger.current);
+    if (!finger.current) return;
+    scrub.current = true;
+    setHovered(nearest(e));
+  }
+  function skyUp(e: PointerEvent<HTMLDivElement>) {
+    if (!scrub.current) return;
+    scrub.current = false;
+    const id = nearest(e);
+    setHovered(null);
+    if (id != null) open(id);
+    else { setActive(null); setOpened(null); }
+  }
+  useEffect(() => {
+    const out = (e: globalThis.PointerEvent) => {
+      if (e.pointerType === "mouse" || rootRef.current?.contains(e.target as Node)) return;
+      setActive(null); setOpened(null); setHovered(null);
+    };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, []);
+
   function onKey(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       if (!pool.length) return;
@@ -126,8 +164,14 @@ export function ConstellationSearch({ query = "", placeholder = "Search an ideaâ
   const tip = tipId == null ? null : DOCS[tipId];
 
   return (
-    <div className="maito-constellation-search">
-      <div className="maito-constellation-search-sky" role="listbox" id={`${uid}-list`} aria-label="Documents" onPointerLeave={() => setHovered(null)}>
+    <div className="maito-constellation-search" ref={rootRef}>
+      <div className="maito-constellation-search-sky" role="listbox" id={`${uid}-list`} aria-label="Documents"
+        onPointerDown={skyDown}
+        onPointerMove={e => { if (scrub.current) setHovered(nearest(e)); }}
+        onPointerUp={skyUp}
+        onPointerCancel={() => { scrub.current = false; setHovered(null); }}
+        onPointerLeave={e => { if (e.pointerType === "mouse") setHovered(null); }}
+      >
         {EDGES.map(e => {
           const on = rank.has(e.a) && rank.has(e.b);
           const d = on ? Math.min(Math.max(rank.get(e.a) ?? 0, rank.get(e.b) ?? 0), 8) * 30 + 180 : 0;
@@ -145,7 +189,7 @@ export function ConstellationSearch({ query = "", placeholder = "Search an ideaâ
           const lit = r != null;
           const cls = ["maito-constellation-search-star"];
           if (lit) cls.push("maito-constellation-search-is-lit"); else if (t) cls.push("maito-constellation-search-is-dim");
-          if (act === d.id) cls.push("maito-constellation-search-is-active");
+          if (act === d.id || (pinned && hovered === d.id)) cls.push("maito-constellation-search-is-active");
           if (opened === d.id) cls.push("maito-constellation-search-is-open");
           return (
             <span
@@ -159,7 +203,7 @@ export function ConstellationSearch({ query = "", placeholder = "Search an ideaâ
               style={{ left: pct(d.x), top: pct(d.y), "--cs-delay": `${lit ? Math.min(r, 8) * 30 : 0}ms`, "--cs-size": lit ? `${0.7 + (tier.get(d.id) ?? 0) * 0.1}` : "1" } as Vars}
               onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(d.id); }}
               onMouseDown={e => e.preventDefault()}
-              onClick={() => { open(d.id); inputRef.current?.focus(); }}
+              onClick={() => { if (finger.current) return; open(d.id); inputRef.current?.focus(); }}
             >
               <span className="maito-constellation-search-ping" />
               <span className="maito-constellation-search-halo" />
@@ -171,7 +215,9 @@ export function ConstellationSearch({ query = "", placeholder = "Search an ideaâ
           <span
             key={tip.id}
             aria-hidden="true"
-            className={`maito-constellation-search-tip${tip.y < 24 ? " maito-constellation-search-is-below" : ""}`}
+            className={`maito-constellation-search-tip${pinned
+              ? ` maito-constellation-search-is-pinned${tip.y < 30 ? " maito-constellation-search-is-low" : ""}`
+              : tip.y < 24 ? " maito-constellation-search-is-below" : ""}`}
             style={{ "--cs-x": pct(tip.x), "--cs-y": pct(tip.y) } as Vars}
           >
             <span className="maito-constellation-search-tip-label">{tip.title}</span>
@@ -201,6 +247,15 @@ export function ConstellationSearch({ query = "", placeholder = "Search an ideaâ
           onKeyDown={onKey}
         />
       </label>
+      {order.length > 0 && (
+        <div className="maito-constellation-search-results">
+          {order.slice(0, 3).map(id => (
+            <button key={id} type="button" className="maito-constellation-search-result" aria-pressed={opened === id} onClick={() => { setPinned(true); open(id); }}>
+              {DOCS[id].title}
+            </button>
+          ))}
+        </div>
+      )}
       <span className="maito-constellation-search-live" aria-live="polite">{live}</span>
     </div>
   );

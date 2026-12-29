@@ -22,7 +22,7 @@
 
 .maito-arch-odometer-value{
   position:relative;box-sizing:border-box;display:flex;padding:4px 8px 8px;
-  border-radius:12px;outline:none;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;
+  border-radius:12px;outline:none;cursor:ns-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;
 }
 .maito-arch-odometer-value:focus-visible{outline:2px solid var(--ao-accent);outline-offset:2px}
 
@@ -53,7 +53,7 @@
   position:relative;flex:none;box-sizing:border-box;display:grid;place-items:center;
   width:40px;height:40px;padding:0;border-radius:999px;cursor:pointer;
   border:1px solid var(--ao-line);background:var(--ao-bg);color:var(--ao-ink);
-  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
   transition:transform .42s var(--ao-spring),opacity .16s var(--ao-feedback);
 }
 .maito-arch-odometer-btn::after{
@@ -61,15 +61,28 @@
   box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 6px 14px -6px color-mix(in oklch, #000 22%, transparent);
   transition:opacity .16s var(--ao-feedback);
 }
-.maito-arch-odometer-btn:hover{transform:translateY(-1px)}
+@media (hover: hover){.maito-arch-odometer-btn:hover{transform:translateY(-1px)}}
 .maito-arch-odometer-btn:active{transform:scale(.97);transition-duration:.14s;transition-timing-function:var(--ao-feedback)}
 .maito-arch-odometer-btn:active::after{opacity:.35}
 .maito-arch-odometer-btn:focus-visible{outline:2px solid var(--ao-accent);outline-offset:2px}
 .maito-arch-odometer-btn[data-off]{opacity:.35}
 .maito-arch-odometer-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 
+/* Finger: the number slides sideways like a ruler, so up and down still scrolls the page. */
+@media (pointer: coarse){
+  .maito-arch-odometer-btn{width:48px;height:48px}
+  .maito-arch-odometer-value{cursor:ew-resize;padding-inline:14px}
+  .maito-arch-odometer-value::after{
+    content:"";position:absolute;left:14px;right:14px;bottom:0;height:5px;pointer-events:none;
+    background:repeating-linear-gradient(90deg,var(--ao-ink) 0 1px,transparent 1px 8px);opacity:.22;
+  }
+}
+
 @media (prefers-reduced-motion: reduce){
   .maito-arch-odometer-btn,.maito-arch-odometer-btn::after,.maito-arch-odometer-window{transition:none}
-  .maito-arch-odometer-btn:hover,.maito-arch-odometer-btn:active{transform:none}
+  .maito-arch-odometer-btn:active {transform:none}
+@media (hover: hover) {
+  .maito-arch-odometer-btn:hover {transform:none}
+}
   .maito-arch-odometer-glow{display:none}
 }

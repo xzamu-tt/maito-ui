@@ -41,8 +41,10 @@
   transition: transform 440ms var(--eb-spring), box-shadow 200ms var(--eb-feedback);
 }
 
-.maito-endpaper-balance:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-endpaper-balance:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .maito-endpaper-balance:active {
@@ -150,6 +152,26 @@
   transition-delay: calc(var(--eb-i) * 25ms + 300ms);
 }
 
+/* on touch the thumb covers the digits: a copy of the amount sits above while peeking */
+.maito-endpaper-balance-peek {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--eb-ink);
+  color: var(--eb-bg);
+  font-size: 22px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (hover: none) {
+  .maito-endpaper-balance-peek { display: block; }
+}
+
 .maito-endpaper-balance-sr {
   position: absolute;
   width: 1px;
@@ -168,8 +190,12 @@
     transition: none;
   }
 
-  .maito-endpaper-balance:hover,
   .maito-endpaper-balance:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-endpaper-balance:hover {
+    transform: none;
+  }
+}
 }

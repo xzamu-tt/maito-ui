@@ -1,8 +1,8 @@
 # Huddle Presence
 
-An avatar huddle for React: overlapping avatars squeeze together, then spring apart on hover or focus, and one press follows a person with an accent ring.
+An avatar huddle for React: overlapping avatars spring apart on tap, hover or focus, and one tap or slide follows a person with an accent ring.
 
-[Live demo](https://maito.dev/components/huddle-presence) · Hover interaction
+[Live demo](https://maito.dev/components/huddle-presence) · Press interaction
 
 ## Usage
 

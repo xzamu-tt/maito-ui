@@ -26,6 +26,7 @@ function createLens(root: HTMLElement, seed0: number, R0: number): Engine {
   const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cv = q<HTMLCanvasElement>("cv"), ctx = cv.getContext("2d")!, stage = q<HTMLDivElement>("stage");
   const tip = q<HTMLDivElement>("tip"), tipV = q<HTMLElement>("tipV"), tipD = q<HTMLElement>("tipD"), live = q<HTMLElement>("live");
+  const rail = q<HTMLDivElement>("rail"), knob = q<HTMLElement>("knob");
   const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   const nf = new Intl.NumberFormat("en-US");
 
@@ -87,6 +88,7 @@ function createLens(root: HTMLElement, seed0: number, R0: number): Engine {
     const dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     cv.style.height = h + "px";
+    tip.dataset.h = String(h);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const last = DAYS - 1, lastRow = today.getDay();
     const first = last - ((weeks - 1) * 7 + lastRow);
@@ -159,6 +161,8 @@ function createLens(root: HTMLElement, seed0: number, R0: number): Engine {
       if (tipShown !== tipTarget) busy = true;
       tipV.textContent = nf.format(Math.round(tipShown));
     }
+    const kx = store.lens?.x ?? (store.field ? store.field.x : w - 28);
+    knob.style.transform = `translateX(${Math.round(Math.max(0, Math.min(w - 56, kx - 28)))}px)`;
     if (busy || (store.field && now - store.field.t < 900)) schedule();
   }
   const schedule = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -171,7 +175,7 @@ function createLens(root: HTMLElement, seed0: number, R0: number): Engine {
     tipTarget = value; tipD.textContent = label;
     if (!tip.classList.contains(on)) { tipShown = value; tipV.textContent = nf.format(value); }
     const tw = tip.offsetWidth;
-    const tf = `translate(${Math.round(Math.max(0, Math.min(L.w - tw, x - tw / 2)))}px,${Math.round(Math.max(0, y - L.a * 4 - 36))}px)`;
+    const tf = `translate(${Math.round(Math.max(0, Math.min(L.w - tw, x - tw / 2)))}px,${Math.round(rail.offsetHeight ? 0 : Math.max(0, y - L.a * 4 - 36))}px)`;
     if (!tip.classList.contains(on)) { tip.style.transition = "none"; tip.style.transform = tf; void tip.offsetWidth; tip.style.transition = ""; }
     else tip.style.transform = tf;
     tip.classList.add(on);
@@ -212,12 +216,22 @@ function createLens(root: HTMLElement, seed0: number, R0: number): Engine {
   }
   const setR = (r: number) => { store.R = Math.max(10, Math.min(150, r)); schedule(); };
 
-  const pos = (e: PointerEvent) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  /* on the thumb rail the finger only steers sideways: the lens stays on the middle row, in sight */
+  let onRail = false, start = { x: 0, y: 0 };
+  const pos = (e: PointerEvent) => {
+    const r = stage.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: onRail ? (L.cells.find((c) => c.r === 3) ?? L.cells[0]).y : e.clientY - r.top };
+  };
   const onMove = (e: PointerEvent) => { store.lens = pos(e); hoverTip(store.lens); schedule(); };
-  const onDown = (e: PointerEvent) => { if (!e.isPrimary) return; store.lens = pos(e); store.pressed = true; hoverTip(store.lens); schedule(); };
+  const onDown = (e: PointerEvent) => { if (!e.isPrimary) return; onRail = rail.contains(e.target as Node); start = { x: e.clientX, y: e.clientY }; store.lens = pos(e); store.pressed = true; hoverTip(store.lens); schedule(); };
   const onUp = (e: PointerEvent) => {
     const was = store.pressed; store.pressed = false;
-    if (e.type === "pointerup" && was) freeze();
+    if (e.type === "pointerup" && was) {
+      /* a second tap on the picked days lets them go */
+      const f = store.field, l = store.lens;
+      const again = e.pointerType !== "mouse" && f && l && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8 && Math.hypot(l.x - f.x, l.y - f.y) < store.R / 2;
+      if (again) clearAll(); else freeze();
+    }
     if (e.pointerType !== "mouse") { store.lens = null; restTip(); }
     schedule();
   };
@@ -310,6 +324,7 @@ export function EffectorLensCalendar({ radius = 46, seed = 11, clear = 0, classN
     <div ref={rootRef} className={`${p}root${className ? ` ${className}` : ""}`}>
       <div className={`${p}stage`} data-r="stage" tabIndex={0} role="application" aria-roledescription="calendar lens" aria-label="Daily activity grid">
         <canvas className={`${p}canvas`} data-r="cv" />
+        <div className={`${p}rail`} data-r="rail" aria-hidden="true"><i className={`${p}knob`} data-r="knob" /></div>
         <div className={`${p}tip`} data-r="tip" aria-hidden="true"><b className={`${p}value`} data-r="tipV" /><span data-r="tipD" /></div>
       </div>
       <p className={`${p}sr`} aria-live="polite" data-r="live" />

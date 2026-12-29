@@ -121,12 +121,16 @@
 
 /* hover: a whisper */
 @media (hover: hover) and (pointer: fine) {
+  @media (hover: hover) {
   .maito-shadowbox-card:hover .maito-shadowbox-card-pane { transform: translateZ(6px); }
+}
 }
 
 /* selected: the pane springs out past the front of the box */
-.maito-shadowbox-card-is-selected .maito-shadowbox-card-pane,
-.maito-shadowbox-card-is-selected:hover .maito-shadowbox-card-pane { transform: translateZ(84px); }
+.maito-shadowbox-card-is-selected .maito-shadowbox-card-pane { transform: translateZ(84px); }
+@media (hover: hover) {
+  .maito-shadowbox-card-is-selected:hover .maito-shadowbox-card-pane { transform: translateZ(84px); }
+}
 .maito-shadowbox-card-is-selected .maito-shadowbox-card-aurora {
   opacity: 1;
   transition: opacity 520ms ease-in-out 40ms;

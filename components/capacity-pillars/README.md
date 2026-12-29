@@ -1,8 +1,8 @@
 # Capacity Pillars
 
-A capacity slider for React drawn as one pillar of seats that fill on a spring as you drag, with a rolling count.
+A capacity slider for React drawn as one pillar of seats: tap a seat or slide sideways and they fill on a spring under a rolling count.
 
-[Live demo](https://maito.dev/components/capacity-pillars) · Drag interaction
+[Live demo](https://maito.dev/components/capacity-pillars) · Slide interaction
 
 ## Usage
 

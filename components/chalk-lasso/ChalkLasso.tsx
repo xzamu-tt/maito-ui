@@ -187,11 +187,28 @@ export function ChalkLasso({ photos = 6, columns = 3 }: ChalkLassoProps) {
       live.textContent = sel.size ? `${sel.size} selected` : "None selected";
     }
 
-    let drag: { x: number; y: number; tile: number; pts: P2[] | null; path: SVGPathElement | null; shift: boolean; centers: P2[] } | null = null;
+    let drag: { x: number; y: number; touch: boolean; tile: number; pts: P2[] | null; path: SVGPathElement | null; shift: boolean; centers: P2[] } | null = null;
+    /* a thumb can also just swipe through tiles: a fairly straight stroke picks what it crosses */
+    const straight = (pts: P2[]) => {
+      let len = 0;
+      for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      const a = pts[0], b = pts[pts.length - 1];
+      return Math.hypot(b[0] - a[0], b[1] - a[1]) > len * 0.75;
+    };
+    const crossed = (i: number, c: P2, pts: P2[]) => {
+      const reach = tiles[i].offsetWidth * 0.3;
+      return pts.some((b, k) => {
+        if (!k) return false;
+        const a = pts[k - 1], dx = b[0] - a[0], dy = b[1] - a[1];
+        const t = Math.max(0, Math.min(1, ((c[0] - a[0]) * dx + (c[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+        return Math.hypot(a[0] + dx * t - c[0], a[1] + dy * t - c[1]) < reach;
+      });
+    };
     const arm = (pts: P2[] | null) => {
       const hit: number[] = [];
+      const swipe = !!pts && !!drag?.touch && straight(pts);
       tiles.forEach((t, i) => {
-        const on = !!pts && pts.length > 2 && !!drag && inside(drag.centers[i], pts);
+        const on = !!pts && pts.length > 2 && !!drag && (swipe ? crossed(i, drag.centers[i], pts) : inside(drag.centers[i], pts));
         if (on) hit.push(i);
         t.toggleAttribute("data-armed", on);
       });
@@ -201,7 +218,7 @@ export function ChalkLasso({ photos = 6, columns = 3 }: ChalkLassoProps) {
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
       const [x, y] = local(e), tile = (e.target as Element).closest(".maito-chalk-lasso-tile");
-      drag = { x, y, tile: tile ? tiles.indexOf(tile as HTMLDivElement) : -1, pts: null, path: null, shift: e.shiftKey,
+      drag = { x, y, touch: e.pointerType === "touch", tile: tile ? tiles.indexOf(tile as HTMLDivElement) : -1, pts: null, path: null, shift: e.shiftKey,
         centers: tiles.map((_, i) => { const r = rectOf(i); return [r.x + r.w / 2, r.y + r.h / 2] as P2; }) };
       stage.setPointerCapture(e.pointerId);
     };

@@ -37,7 +37,7 @@
 .maito-discard-trail-trail {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px 8px;
   min-height: 32px;
 }
 
@@ -88,6 +88,7 @@
 }
 
 .maito-discard-trail-x {
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
@@ -99,15 +100,25 @@
   color: var(--dt-ink-2);
   opacity: .7;
 }
+/* 44px touch area around the smaller shapes */
+.maito-discard-trail-x::after,
+.maito-discard-trail-pill::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.maito-discard-trail-x::after { inset: -6px; }
 .maito-discard-trail-x svg,
 .maito-discard-trail-pill svg {
   width: 14px;
   height: 14px;
   flex: none;
 }
-.maito-discard-trail-x:hover {
-  opacity: 1;
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-discard-trail-x:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
 }
 .maito-discard-trail-x:active {
   opacity: 1;
@@ -153,10 +164,12 @@
 .maito-discard-trail-pill svg {
   color: var(--dt-accent);
 }
-.maito-discard-trail-pill:hover {
-  opacity: 1;
-  transform: translateY(-1px);
-  box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 8px 18px -10px color-mix(in oklch, #000 30%, transparent);
+@media (hover: hover) {
+  .maito-discard-trail-pill:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+    box-shadow: inset 0 0 0 1px var(--dt-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 8px 18px -10px color-mix(in oklch, #000 30%, transparent);
+  }
 }
 .maito-discard-trail-pill:active {
   opacity: 1;

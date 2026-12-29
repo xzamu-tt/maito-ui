@@ -53,5 +53,8 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-die-cut-sticker-peel{transition:none}
-  .maito-die-cut-sticker-peel:hover,.maito-die-cut-sticker-peel:active{transform:rotate(var(--dcs-rot))}
+  .maito-die-cut-sticker-peel:active {transform:rotate(var(--dcs-rot))}
+@media (hover: hover) {
+  .maito-die-cut-sticker-peel:hover {transform:rotate(var(--dcs-rot))}
+}
 }

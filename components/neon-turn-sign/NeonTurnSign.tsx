@@ -11,6 +11,8 @@ import "../../tokens.css";
 const s = {
   root: "maito-neon-turn-sign-root",
   back: "maito-neon-turn-sign-back",
+  wrap: "maito-neon-turn-sign-wrap",
+  prev: "maito-neon-turn-sign-prev",
   sr: "maito-neon-turn-sign-sr",
   label: "maito-neon-turn-sign-label",
   number: "maito-neon-turn-sign-number",
@@ -92,6 +94,7 @@ export function NeonTurnSign({
   const odd = beat % 2 === 1;
 
   return (
+    <div className={s.wrap}>
     <div
       className={[s.root, back && s.back, className].filter(Boolean).join(" ")}
       tabIndex={0}
@@ -119,6 +122,8 @@ export function NeonTurnSign({
       </span>
       <span className={[s.glow, beat > 0 && (odd ? s.sweepA : s.sweepB)].filter(Boolean).join(" ")} aria-hidden="true" />
       <span className={s.sr} aria-live="polite">{announce}</span>
+    </div>
+    <button type="button" className={s.prev} aria-label="Previous turn" disabled={shown <= lo} onClick={() => go(shown - 1)}>−</button>
     </div>
   );
 }

@@ -26,10 +26,25 @@
   border-radius: 16px;
   outline: none;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
 }
 .maito-neon-arch-gauge-held .maito-neon-arch-gauge-sensor { cursor: grabbing; }
+
+/* short handle on the knob, for fingers only: the one spot that does not scroll the page */
+.maito-neon-arch-gauge-grip {
+  position: absolute;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 999px;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (pointer: fine) {
+  .maito-neon-arch-gauge-grip { pointer-events: none; }
+}
 
 .maito-neon-arch-gauge-art {
   position: absolute;

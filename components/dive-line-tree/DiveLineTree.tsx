@@ -13,6 +13,10 @@ const ROOT = "__lead";
 const TOP = 30;
 const GAP = 68;
 const HALF = 17;
+/* below this width the tree stacks into one indented column */
+const NARROW = 520;
+const ROW = 48;
+const INDENT = 24;
 
 export type DiveAgentState = "queued" | "running" | "done";
 
@@ -114,6 +118,10 @@ function markKind(a: DiveAgent, i: number) {
   return i === a.done && a.state === "running" ? "now" : "todo";
 }
 
+function elbow(x0: number, y0: number, x1: number, y1: number) {
+  return `M${x0} ${y0}L${x0} ${y1 - 8}Q${x0} ${y1} ${x0 + 8} ${y1}L${x1} ${y1}`;
+}
+
 function rope(x0: number, y0: number, x1: number, y1: number) {
   const m = (y0 + y1) / 2;
   return `M${x0} ${y0}C${x0} ${m} ${x1} ${m} ${x1} ${y1}`;
@@ -147,12 +155,19 @@ export function DiveLineTree({
     return () => cancelAnimationFrame(raf);
   }, [width, ready]);
 
-  const { nodes, height } = useMemo(() => layout(agents, Math.max(width, 1)), [agents, width]);
+  const { nodes, height: treeHeight } = useMemo(() => layout(agents, Math.max(width, 1)), [agents, width]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.a.id, n])), [nodes]);
 
   const hiddenBy = (n: Node) => n.ancestors.find((id) => ui.collapsed.includes(id));
   const visible = [ROOT, ...nodes.filter((n) => !hiddenBy(n)).map((n) => n.a.id)];
-  const spot = (id: string) => (id === ROOT ? { x: width / 2, y: TOP } : byId.get(id)!);
+  const narrow = width > 0 && width < NARROW;
+  /* stacked: x is the left edge, y the row among the visible nodes; height stays put when folding */
+  const height = narrow ? (nodes.length + 1) * ROW : treeHeight;
+  const spot = (id: string) => {
+    if (!narrow) return id === ROOT ? { x: width / 2, y: TOP } : byId.get(id)!;
+    const depth = id === ROOT ? 0 : byId.get(id)!.depth;
+    return { x: depth * INDENT, y: visible.indexOf(id) * ROW + ROW / 2 };
+  };
 
   const focusItem = (id: string) => {
     send({ type: "focus", id });
@@ -223,8 +238,8 @@ export function DiveLineTree({
         data-gone={owner ? true : undefined}
         data-fold={ui.touched.includes(id) ? (closed ? "in" : "out") : undefined}
         style={{
-          transform: `translate(${at.x}px, ${at.y}px) translate(-50%, -50%)${owner ? " scale(.6)" : ""}`,
-          maxWidth: n ? n.room : Math.max(0, width - 8),
+          transform: `translate(${at.x}px, ${at.y}px) translate(${narrow ? "0" : "-50%"}, -50%)${owner ? " scale(.6)" : ""}`,
+          maxWidth: narrow ? width - (n?.depth ?? 0) * INDENT - 10 : n ? n.room : Math.max(0, width - 8),
           "--dlt-i": n ? n.pos + n.depth - 1 : 0,
         } as CSSProperties}
         onFocus={() => send({ type: "focus", id })}
@@ -258,13 +273,17 @@ export function DiveLineTree({
       <svg className={`${p}-ropes`} width={Math.max(width, 1)} height={height} aria-hidden="true">
         {nodes.map((n) => {
           const from = spot(n.parent);
+          const to = spot(hiddenBy(n) ?? n.a.id);
+          const d = !narrow
+            ? rope(from.x, from.y + HALF, n.x, n.y - HALF)
+            : elbow(from.x + 14, from.y + HALF, hiddenBy(n) ? from.x + 22 : to.x, hiddenBy(n) ? from.y + HALF + 8 : to.y);
           return (
             <path
               key={n.a.id}
               className={`${p}-rope`}
               data-gone={hiddenBy(n) ? true : undefined}
-              style={{ transformOrigin: `${from.x}px ${from.y}px`, "--dlt-i": n.pos + n.depth - 1 } as CSSProperties}
-              d={rope(from.x, from.y + HALF, n.x, n.y - HALF)}
+              style={{ transformOrigin: `${from.x + (narrow ? 14 : 0)}px ${from.y}px`, d: `path("${d}")`, "--dlt-i": n.pos + n.depth - 1 } as CSSProperties}
+              d={d}
             />
           );
         })}

@@ -94,8 +94,10 @@
   .maito-keycap-legend-key.maito-keycap-legend-down .maito-keycap-legend-face,
   .maito-keycap-legend-key.maito-keycap-legend-down .maito-keycap-legend-shadow{transition:none}
   .maito-keycap-legend-keys:active,
-  .maito-keycap-legend-keys:hover .maito-keycap-legend-face,
-  .maito-keycap-legend-key.maito-keycap-legend-down .maito-keycap-legend-face,
-  .maito-keycap-legend-key.maito-keycap-legend-down .maito-keycap-legend-shadow{transform:none}
+.maito-keycap-legend-key.maito-keycap-legend-down .maito-keycap-legend-face,
+.maito-keycap-legend-key.maito-keycap-legend-down .maito-keycap-legend-shadow {transform:none}
+@media (hover: hover) {
+  .maito-keycap-legend-keys:hover .maito-keycap-legend-face {transform:none}
+}
   .maito-keycap-legend-aurora,.maito-keycap-legend-lit .maito-keycap-legend-aurora{transform:translateX(-60%)}
 }

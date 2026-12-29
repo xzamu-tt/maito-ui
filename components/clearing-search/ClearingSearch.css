@@ -64,6 +64,12 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+/* the touch area reaches past the small chip */
+.maito-clearing-search-chip::after {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
+}
 .maito-clearing-search-off {
   pointer-events: none;
 }
@@ -98,8 +104,10 @@
   white-space: nowrap;
   transition: transform 440ms var(--cs-spring);
 }
-.maito-clearing-search-chip:hover .maito-clearing-search-face {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-clearing-search-chip:hover .maito-clearing-search-face {
+    transform: translateY(-1px);
+  }
 }
 .maito-clearing-search-chip:active .maito-clearing-search-face {
   transform: scale(0.97);

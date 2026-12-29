@@ -40,6 +40,7 @@ export function SunrayAvailability() {
   const [focus, setFocus] = useState(0);
   const [hover, setHover] = useState(-1);
   const [press, setPress] = useState(-1);
+  const [at, setAt] = useState(-1);
   const svgRef = useRef<SVGSVGElement>(null);
   const rayRefs = useRef<(SVGGElement | null)[]>([]);
   const bladeRefs = useRef<(SVGGElement | null)[]>([]);
@@ -119,6 +120,7 @@ export function SunrayAvailability() {
     held.current = -1;
     drag.current = null;
     setPress(-1);
+    setAt(-1);
   };
 
   const onDown = (e: PointerEvent) => {
@@ -127,6 +129,7 @@ export function SunrayAvailability() {
     drag.current = { start: q.i, last: q.i, paint: !mine[q.i], sweep: false, x: e.clientX, y: e.clientY, moved: false, t: e.timeStamp };
     svgRef.current?.setPointerCapture(e.pointerId);
     setPress(q.i);
+    setAt(q.i);
   };
 
   const onMove = (e: PointerEvent) => {
@@ -137,7 +140,10 @@ export function SunrayAvailability() {
       if (h !== hover) setHover(h);
       return;
     }
-    g.moved = g.moved || Math.hypot(e.clientX - g.x, e.clientY - g.y) > 6;
+    /* a finger must head sideways first, so a page scroll never paints hours */
+    const dx = Math.abs(e.clientX - g.x), dy = Math.abs(e.clientY - g.y);
+    g.moved = g.moved || (e.pointerType === "mouse" ? Math.hypot(dx, dy) > 6 : dx > 10 && dx > dy);
+    if (e.pointerType !== "mouse" && !g.moved) return;
     if (q.i !== g.last && q.d > BASE - 20) {
       const next = [...mine];
       if (!g.sweep) next[g.start] = g.paint;
@@ -148,6 +154,7 @@ export function SunrayAvailability() {
       }
       g.sweep = true;
       g.last = q.i;
+      setAt(q.i);
       held.current = -1;
       setPress(-1);
       setMine(next);
@@ -268,7 +275,7 @@ export function SunrayAvailability() {
             </g>
           </g>
           <text className="maito-sunray-availability-unit" x={C} y={C + 34}>
-            hrs
+            {at < 0 ? "hrs" : slotTxt(at)}
           </text>
         </g>
       </svg>

@@ -211,7 +211,7 @@ export function VoiceRingRecorder({ mode = "tap", limit = 30, onSend }: VoiceRin
   const onKeyUp = (e: ReactKeyboardEvent) => { if (hold && (e.key === " " || e.key === "Enter")) api.current?.finish(); };
 
   return (
-    <div ref={rootRef} className={c("root")} data-status={status}>
+    <div ref={rootRef} className={c("root")} data-status={status} data-mode={mode}>
       <div className={c("stage")}>
         <span className={c("track")} />
         <canvas ref={cvRef} className={c("wave")} aria-hidden="true" />

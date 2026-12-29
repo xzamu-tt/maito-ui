@@ -1,6 +1,6 @@
 # Arch Odometer
 
-A quantity stepper for React whose digits roll like a mechanical odometer on a spring, by button, keyboard or drag.
+A quantity stepper for React whose digits roll like a mechanical odometer on a spring, by button, keyboard or slide.
 
 [Live demo](https://maito.dev/components/arch-odometer) · Drag interaction
 

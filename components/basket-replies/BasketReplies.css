@@ -49,6 +49,7 @@
   outline: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+  min-height: 44px;
   transition:
     transform 460ms var(--br-spring) var(--br-d),
     opacity 180ms var(--br-snap) var(--br-d);
@@ -88,9 +89,11 @@
   transition: transform 420ms var(--br-spring);
 }
 
-.maito-basket-replies-chip:hover .maito-basket-replies-body {
-  transform: translateY(-1px);
-  transition: transform 160ms var(--br-snap);
+@media (hover: hover) {
+  .maito-basket-replies-chip:hover .maito-basket-replies-body {
+    transform: translateY(-1px);
+    transition: transform 160ms var(--br-snap);
+  }
 }
 
 .maito-basket-replies-chip:active .maito-basket-replies-body {
@@ -178,12 +181,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .maito-basket-replies-chip,
-  .maito-basket-replies-body,
-  .maito-basket-replies-aurora,
-  .maito-basket-replies-face::after,
-  .maito-basket-replies-chip:hover .maito-basket-replies-body,
-  .maito-basket-replies-chip:active .maito-basket-replies-body,
-  .maito-basket-replies-on .maito-basket-replies-aurora {
+.maito-basket-replies-body,
+.maito-basket-replies-aurora,
+.maito-basket-replies-face::after,
+.maito-basket-replies-chip:active .maito-basket-replies-body,
+.maito-basket-replies-on .maito-basket-replies-aurora {
     transition: none;
   }
+@media (hover: hover) {
+  .maito-basket-replies-chip:hover .maito-basket-replies-body {
+    transition: none;
+  }
+}
 }

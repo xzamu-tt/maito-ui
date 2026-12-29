@@ -15,7 +15,7 @@
   user-select:none;-webkit-user-select:none;
 }
 .maito-groove-scrubber-dial{
-  position:relative;display:block;border-radius:999px;outline:none;cursor:grab;touch-action:none;
+  position:relative;display:block;border-radius:999px;outline:none;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;
   background:var(--gs-bg);border:1px solid var(--gs-line);
   box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent);
   transition:transform 460ms cubic-bezier(.34,1.56,.64,1);
@@ -53,6 +53,9 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-groove-scrubber-dial,.maito-groove-scrubber-dial::before,.maito-groove-scrubber-thumb{transition:none}
-  .maito-groove-scrubber-dial:hover,.maito-groove-scrubber-dragging .maito-groove-scrubber-dial{transform:none}
+  .maito-groove-scrubber-dragging .maito-groove-scrubber-dial {transform:none}
+@media (hover: hover) {
+  .maito-groove-scrubber-dial:hover {transform:none}
+}
   .maito-groove-scrubber-dragging .maito-groove-scrubber-thumb{transform:none}
 }

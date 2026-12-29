@@ -95,7 +95,7 @@
   animation: maito-postmark-progress-hit 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--pp-d) both;
 }
 .maito-postmark-progress-mon {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -173,10 +173,14 @@
   .maito-postmark-progress-day[data-checked="true"] .maito-postmark-progress-mark {
     transition: none;
   }
-  .maito-postmark-progress-day:hover,
   .maito-postmark-progress-day:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-postmark-progress-day:hover {
+    transform: none;
+  }
+}
   .maito-postmark-progress-face[data-hit="true"] {
     animation: none;
   }

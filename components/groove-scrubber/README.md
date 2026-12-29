@@ -1,6 +1,6 @@
 # Groove Scrubber
 
-A spiral slider for React: spin the disc to move along one long groove, with inertia on release and a rubber-band at both ends.
+A spiral slider for React: slide or turn the disc along one long groove, or tap a ring, with inertia and a rubber-band.
 
 [Live demo](https://maito.dev/components/groove-scrubber) · Drag interaction
 

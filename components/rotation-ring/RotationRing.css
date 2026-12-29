@@ -89,5 +89,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .maito-rotation-ring-face, .maito-rotation-ring-face::before { transition: none; }
-  .maito-rotation-ring-face:hover, .maito-rotation-ring-face:active { transform: none; transition: none; }
+  .maito-rotation-ring-face:active { transform: none; transition: none; }
+@media (hover: hover) {
+  .maito-rotation-ring-face:hover { transform: none; transition: none; }
+}
 }

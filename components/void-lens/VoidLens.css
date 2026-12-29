@@ -14,7 +14,7 @@
   font:inherit;font-size:13px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--vlens-ink);
   -webkit-user-select:none;user-select:none;
 }
-.maito-void-lens-f{position:relative;min-height:200px;border-radius:16px;touch-action:none;cursor:grab;outline:none}
+.maito-void-lens-f{position:relative;min-height:200px;border-radius:16px;touch-action:pan-y;-webkit-touch-callout:none;cursor:grab;outline:none}
 .maito-void-lens-f:active{cursor:grabbing}
 .maito-void-lens-f:focus-visible{outline:2px solid var(--vlens-accent);outline-offset:6px}
 .maito-void-lens-dots{display:block;width:100%}
@@ -25,7 +25,7 @@
   transition:transform 160ms cubic-bezier(.22,1,.36,1)}
 .maito-void-lens-disc::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
   box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);transition:opacity 160ms cubic-bezier(.22,1,.36,1)}
-.maito-void-lens-f:hover .maito-void-lens-disc{transform:translateY(-1px)}
+@media (hover:hover){.maito-void-lens-f:hover .maito-void-lens-disc{transform:translateY(-1px)}}
 .maito-void-lens-pressed .maito-void-lens-disc{transform:none}
 .maito-void-lens-pressed .maito-void-lens-disc::after{opacity:.35}
 .maito-void-lens-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden}
@@ -39,9 +39,22 @@
   background:linear-gradient(135deg,var(--vlens-bg),var(--vlens-haze) 30%,var(--vlens-orchid) 65%,var(--vlens-indigo))}
 .maito-void-lens-pop[aria-selected=true]::before{animation:maito-void-lens-pop 420ms cubic-bezier(.34,1.56,.64,1) both}
 .maito-void-lens-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.maito-void-lens-now,.maito-void-lens-bar{display:none}
+@media (pointer:coarse){
+  .maito-void-lens-now{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 16px;white-space:nowrap}
+  .maito-void-lens-now b{font-size:17px;font-weight:600}
+  .maito-void-lens-now span{color:var(--vlens-ink-2)}
+  .maito-void-lens-bar{display:flex;justify-content:center;gap:12px;margin-top:16px}
+  .maito-void-lens-bar button{min-width:52px;height:48px;padding:0 20px;border:1px solid var(--vlens-line);border-radius:999px;background:var(--vlens-bg);color:var(--vlens-ink);font:inherit;font-size:15px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .maito-void-lens-bar button:nth-child(2){min-width:140px;background:var(--vlens-ink);color:var(--vlens-bg)}
+  .maito-void-lens-bar button[aria-pressed=true]{background:var(--vlens-accent);border-color:var(--vlens-accent)}
+  .maito-void-lens-bar button:focus-visible{outline:2px solid var(--vlens-accent);outline-offset:2px}
+}
 @keyframes maito-void-lens-pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){
   .maito-void-lens-disc,.maito-void-lens-disc::after{transition:none}
-  .maito-void-lens-f:hover .maito-void-lens-disc{transform:none}
+  @media (hover: hover) {
+  .maito-void-lens-f:hover .maito-void-lens-disc {transform:none}
+}
   .maito-void-lens-pop[aria-selected=true]::before{animation:none}
 }

@@ -209,7 +209,7 @@ export function WarpBreadcrumb({ tree = DEFAULT_TREE, depth = 2, rings = 5, onNa
                     onClick={() => front && go(n.children[i], { ...preview, [n.id]: i })}
                   >
                     <circle className={`${P}focus`} r={13} />
-                    <circle className={`${P}hit`} r={14} />
+                    <circle className={`${P}hit`} r={18} />
                     <circle className={`${P}dot`} r={6} style={i === pi ? { fill: `url(#${gid})` } : undefined} />
                   </g>
                 ))}
@@ -224,6 +224,15 @@ export function WarpBreadcrumb({ tree = DEFAULT_TREE, depth = 2, rings = 5, onNa
         </span>
         <span className={`${P}next`}>{next ? next.name : " "}</span>
       </p>
+      <button
+        type="button"
+        className={`${P}up`}
+        disabled={!cur.parent}
+        aria-label={cur.parent ? `Up to ${cur.parent.name}` : "Top level"}
+        onClick={() => cur.parent && go(cur.parent)}
+      >
+        ↑ {cur.parent ? cur.parent.name : cur.name}
+      </button>
       <p className={`${P}sr`} aria-live="polite">
         {live}
       </p>

@@ -56,6 +56,21 @@ export function JargonTip({
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  /* keep the tip inside the screen when the term sits near an edge */
+  useEffect(() => {
+    const place = () => {
+      const root = rootRef.current, tip = root?.querySelector<HTMLElement>(".maito-jargon-tip-tip");
+      if (!root || !tip) return;
+      const r = root.getBoundingClientRect(), mid = r.left + r.width / 2, half = tip.offsetWidth / 2;
+      const max = document.documentElement.clientWidth - 12;
+      const shift = Math.max(12 - (mid - half), Math.min(0, max - (mid + half)));
+      root.style.setProperty("--jt-shift", `${shift.toFixed(1)}px`);
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [open, TERM]);
+
   useEffect(() => {
     if (!open) return;
     const down = (ev: PointerEvent) => {

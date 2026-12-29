@@ -17,6 +17,9 @@
   max-width: 560px;
   margin-inline: auto;
   color: var(--wl-ink);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -66,7 +69,7 @@
   place-items: center;
   border-radius: 999px;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   outline: none;
@@ -98,8 +101,10 @@
   transition: opacity 160ms var(--wl-feedback);
 }
 
-.maito-wireframe-lanes-handle:hover .maito-wireframe-lanes-knob {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-wireframe-lanes-handle:hover .maito-wireframe-lanes-knob {
+    transform: translateY(-1px);
+  }
 }
 
 .maito-wireframe-lanes-handle[data-dragging] .maito-wireframe-lanes-knob {

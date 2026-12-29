@@ -33,7 +33,7 @@
   transform-box:view-box;transform-origin:130px 130px;
   transition:transform .46s var(--wr-spring);
 }
-.maito-wrench-ring-seg:hover{transform:scale(1.015)}
+@media (hover: hover) { .maito-wrench-ring-seg:hover{transform:scale(1.015)} }
 .maito-wrench-ring-seg:active{transform:scale(.97);transition:transform .14s var(--wr-feedback)}
 
 .maito-wrench-ring-empty{fill:var(--wr-ink);stroke:var(--wr-ink);stroke-width:5;stroke-linejoin:round;opacity:.08}
@@ -58,5 +58,8 @@
 @media (prefers-reduced-motion:reduce){
   .maito-wrench-ring-ring svg,.maito-wrench-ring-seg,.maito-wrench-ring-seg:active,
   .maito-wrench-ring-full,.maito-wrench-ring-pct{transition:none}
-  .maito-wrench-ring-seg:hover,.maito-wrench-ring-seg:active{transform:none}
+  .maito-wrench-ring-seg:active {transform:none}
+@media (hover: hover) {
+  .maito-wrench-ring-seg:hover {transform:none}
+}
 }

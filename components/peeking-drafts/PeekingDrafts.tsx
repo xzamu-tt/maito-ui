@@ -438,6 +438,19 @@ export function PeekingDrafts({
           })}
         </div>
       </div>
+      <div className={`${P}-chips`} role="group" aria-label="Restore a version">
+        {initial.map((k) => (
+          <button
+            key={k}
+            type="button"
+            className={`${P}-chip`}
+            aria-pressed={order[0] === k}
+            onClick={() => restore(order.indexOf(k), 0)}
+          >
+            v{vnum(k)}
+          </button>
+        ))}
+      </div>
       <span id={`${uid}-help`} hidden>
         Drag left or press Enter to restore.
       </span>

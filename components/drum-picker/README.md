@@ -1,6 +1,6 @@
 # Drum Picker
 
-A time or day picker for React whose values turn around a drum as you drag, scroll or press arrows.
+A time or day picker for React whose values turn around a drum as you tap, drag sideways, scroll or press the arrows.
 
 [Live demo](https://maito.dev/components/drum-picker) · Drag interaction
 

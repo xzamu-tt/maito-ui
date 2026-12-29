@@ -442,7 +442,8 @@ export function HomewardGlobe({
     const my = (e.clientY - rect.top) * k;
     const R = s.size * FILL;
     let best: HomewardCity | null = null;
-    let bestD = 16 * 16;
+    const reach = e.pointerType === "touch" ? 28 : 16;
+    let bestD = reach * reach;
     for (const c of s.cities) {
       const [x, y, z] = rotate(vec(c.lat, c.lon), s.view);
       if (z <= 0) continue;
@@ -459,6 +460,12 @@ export function HomewardGlobe({
     if (id === home) return;
     setHome(id);
     onHomeChange?.(id);
+  };
+
+  const step = (d: number) => {
+    const i = cities.findIndex((c) => c.id === homeCity.id);
+    const next = cities[(i + d + cities.length) % cities.length];
+    if (next) makeHome(next.id);
   };
 
   const onDown = (e: ReactPointerEvent<HTMLCanvasElement>) => {
@@ -481,7 +488,8 @@ export function HomewardGlobe({
       const dy = e.clientY - d.y;
       const dt = Math.max(8, now - d.t) / 1000;
       const raw = d.raw + dy / R;
-      const lat = band(raw);
+      // a finger only spins sideways: vertical movement belongs to the page
+      const lat = e.pointerType === "touch" ? s.view.lat : band(raw);
       const cap = (n: number) => Math.max(-6, Math.min(6, n));
       s.vel = { lon: cap(s.vel.lon * 0.5 + (-dx / R / dt) * 0.5), lat: cap(s.vel.lat * 0.5 + ((lat - s.view.lat) / dt) * 0.5) };
       s.view.lon -= dx / R;
@@ -530,10 +538,18 @@ export function HomewardGlobe({
           onPointerLeave={() => !live.current.drag && setHover(null)}
         />
       </div>
-      <span className={`${p}-pill`} aria-hidden="true">
-        <span className={`${p}-mark`} />
-        <span key={homeCity.id} className={`${p}-name`}>{homeCity.name}</span>
-      </span>
+      <div className={`${p}-bar`}>
+        <button type="button" className={`${p}-step`} aria-label="Previous city" onClick={() => step(-1)}>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" /></svg>
+        </button>
+        <span className={`${p}-pill`} aria-hidden="true">
+          <span className={`${p}-mark`} />
+          <span key={homeCity.id} className={`${p}-name`}>{homeCity.name}</span>
+        </span>
+        <button type="button" className={`${p}-step`} aria-label="Next city" onClick={() => step(1)}>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5" /></svg>
+        </button>
+      </div>
       <ul className={`${p}-list`} aria-label="Cities">
         {cities.map((c) => (
           <li key={c.id}>

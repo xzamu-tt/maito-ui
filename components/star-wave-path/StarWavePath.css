@@ -103,8 +103,8 @@
 
 .maito-star-wave-path-stops {
   position: relative;
-  height: 36px;
-  margin: 4px 0 0;
+  height: 44px;
+  margin: -2px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -120,7 +120,7 @@
 .maito-star-wave-path-stop {
   position: relative;
   flex: none;
-  min-height: 32px;
+  min-height: 44px;
   padding: 0 11px;
   border: 0;
   border-radius: 999px;
@@ -138,7 +138,7 @@
 .maito-star-wave-path-stop::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 6px 0;
   border-radius: 999px;
   background: var(--swp-bg);
   border: 1px solid var(--swp-line);

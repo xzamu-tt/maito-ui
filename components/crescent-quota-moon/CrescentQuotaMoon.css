@@ -46,7 +46,9 @@
   transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1);
 }
 .maito-crescent-quota-moon-disc::after { content: ""; position: absolute; inset: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--cqm-line); pointer-events: none; }
-.maito-crescent-quota-moon-moon:hover .maito-crescent-quota-moon-disc { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-crescent-quota-moon-moon:hover .maito-crescent-quota-moon-disc { transform: translateY(-1px); }
+}
 .maito-crescent-quota-moon-moon.maito-crescent-quota-moon-press { cursor: grabbing; }
 .maito-crescent-quota-moon-moon.maito-crescent-quota-moon-press .maito-crescent-quota-moon-disc { transform: scale(.97); transition: transform 140ms cubic-bezier(.22, 1, .36, 1); }
 .maito-crescent-quota-moon-aurora {
@@ -72,5 +74,8 @@
   .maito-crescent-quota-moon-disc, .maito-crescent-quota-moon-moon.maito-crescent-quota-moon-press .maito-crescent-quota-moon-disc,
   .maito-crescent-quota-moon-aurora, .maito-crescent-quota-moon-full .maito-crescent-quota-moon-aurora,
   .maito-crescent-quota-moon-strip { transition: none; }
-  .maito-crescent-quota-moon-moon:hover .maito-crescent-quota-moon-disc, .maito-crescent-quota-moon-moon.maito-crescent-quota-moon-press .maito-crescent-quota-moon-disc { transform: none; }
+  .maito-crescent-quota-moon-moon.maito-crescent-quota-moon-press .maito-crescent-quota-moon-disc { transform: none; }
+@media (hover: hover) {
+  .maito-crescent-quota-moon-moon:hover .maito-crescent-quota-moon-disc { transform: none; }
+}
 }

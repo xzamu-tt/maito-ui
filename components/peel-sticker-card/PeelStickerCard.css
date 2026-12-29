@@ -38,7 +38,7 @@
   letter-spacing: inherit;
   color: inherit;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -52,6 +52,20 @@
 .maito-peel-sticker-card-sticker:focus-visible {
   outline: 2px solid var(--psc-accent);
   outline-offset: 4px;
+}
+
+/* the curled corner: a diagonal pull from here never scrolls the page */
+.maito-peel-sticker-card-grip {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  width: 72px;
+  height: 72px;
+  touch-action: none;
+}
+.maito-peel-sticker-card-sticker[aria-pressed="true"] .maito-peel-sticker-card-grip {
+  pointer-events: none;
 }
 
 /* the place the sticker leaves behind */

@@ -23,6 +23,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
 const COLS = 4;
 const STAGGER = 30;
 const MAX_STEPS = 8;
+const PX_PER_SEAT = 12;
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -56,7 +57,7 @@ export function CapacityPillars({
   const [prop, setProp] = useState(count);
   const [dragging, setDragging] = useState(false);
   const grid = useRef<HTMLDivElement>(null);
-  const box = useRef<{ top: number; height: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; from: number; moved: boolean; touch: boolean } | null>(null);
 
   /* props that change after mount are folded into state during render */
   if (cap !== capacity) {
@@ -86,67 +87,101 @@ export function CapacityPillars({
     set(step[e.key]);
   };
 
-  /* the pointer sets the level 1:1; past either end the tiles follow with resistance */
-  const track = (y: number) => {
-    const b = box.current;
-    if (!b) return;
-    const level = (b.top + b.height - y) / b.height;
-    const over = level > 1 ? (level - 1) * b.height : level < 0 ? level * b.height : 0;
-    if (grid.current) grid.current.style.transform = over ? `translateY(${-Math.sign(over) * Math.min(12, Math.abs(over) * 0.22)}px)` : "";
-    set(Math.round(clamp(level, 0, 1) * capacity));
+  /* the seat nearest to the pointer, counted from the bottom row, left to right */
+  const seatAt = (x: number, y: number) => {
+    const r = grid.current!.getBoundingClientRect();
+    const col = clamp(Math.floor(((x - r.left) / r.width) * COLS), 0, COLS - 1);
+    const row = clamp(Math.floor(((r.bottom - y) / r.height) * rows), 0, rows - 1);
+    return row * COLS + col + 1;
+  };
+  const nudge = (px: number) => {
+    if (grid.current) grid.current.style.transform = px ? `translateX(${px}px)` : "";
   };
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || !grid.current) return;
-    const r = grid.current.getBoundingClientRect();
-    box.current = { top: r.top, height: r.height };
-    e.currentTarget.setPointerCapture(e.pointerId);
-    setDragging(true);
-    track(e.clientY);
+    if (e.button !== 0) return;
+    drag.current = { x: e.clientX, y: e.clientY, from: fill.now, moved: false, touch: e.pointerType === "touch" };
   };
-  const onMove = (e: PointerEvent) => { if (dragging) track(e.clientY); };
-  const onUp = () => {
-    if (!dragging) return;
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved) {
+      const dy = e.clientY - d.y;
+      /* a thumb scrubs sideways and leaves up and down to the page */
+      if (d.touch ? Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) : Math.hypot(dx, dy) < 4) return;
+      d.moved = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setDragging(true);
+    }
+    if (!d.touch) return set(seatAt(e.clientX, e.clientY));
+    const raw = d.from + Math.round(dx / PX_PER_SEAT);
+    const over = raw > capacity ? raw - capacity : raw < 0 ? raw : 0;
+    nudge(Math.sign(over) * Math.min(12, Math.abs(over) * 3));
+    set(raw);
+  };
+  const end = (e: PointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const d = drag.current;
+    if (!d) return;
+    drag.current = null;
     setDragging(false);
-    box.current = null;
-    if (grid.current) grid.current.style.transform = "";
+    nudge(0);
+    if (d.moved || cancelled) return;
+    const n = seatAt(e.clientX, e.clientY);
+    /* tapping the newest seat empties it */
+    set(n === fill.now ? n - 1 : n);
   };
 
   return (
     <div className={c("root")}>
-      <div
-        className={`${c("pillar")} ${dragging ? c("dragging") : ""}`}
-        role="slider"
-        tabIndex={0}
-        aria-label={ariaLabel}
-        aria-orientation="vertical"
-        aria-valuemin={0}
-        aria-valuemax={capacity}
-        aria-valuenow={fill.now}
-        aria-valuetext={`${fill.now} of ${capacity}`}
-        style={{ "--t": rows > 7 ? "17px" : "24px" } as Vars}
-        onKeyDown={onKey}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-      >
+      <div className={`${c("pillar")} ${dragging ? c("dragging") : ""}`} style={{ "--t": rows > 7 ? "22px" : "32px" } as Vars}>
         <div className={c("figure")} aria-hidden="true">
           <span className={c("num")}><Digits value={fill.now} /></span>
           <span className={c("total")}>/{capacity}</span>
         </div>
-        <div ref={grid} className={c("grid")} aria-hidden="true">
-          {Array.from({ length: capacity }, (_, j) => {
-            const on = j < fill.now;
-            const steps = on ? j - fill.from : fill.from - 1 - j;
-            return (
-              <span key={j} className={c("tile")} style={{ gridRow: rows - Math.floor(j / COLS) }}>
-                <span
-                  className={`${c("seat")} ${on ? c("on") : ""} ${j === fill.now - 1 ? c("lead") : ""}`}
-                  style={{ transitionDelay: `${clamp(steps, 0, MAX_STEPS) * STAGGER}ms` }}
-                />
-              </span>
-            );
-          })}
+        <div
+          className={c("seats")}
+          role="slider"
+          tabIndex={0}
+          aria-label={ariaLabel}
+          aria-orientation="vertical"
+          aria-valuemin={0}
+          aria-valuemax={capacity}
+          aria-valuenow={fill.now}
+          aria-valuetext={`${fill.now} of ${capacity}`}
+          onKeyDown={onKey}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={(e) => end(e, false)}
+          onPointerCancel={(e) => end(e, true)}
+        >
+          <div ref={grid} className={c("grid")} aria-hidden="true">
+            {Array.from({ length: capacity }, (_, j) => {
+              const on = j < fill.now;
+              const steps = on ? j - fill.from : fill.from - 1 - j;
+              return (
+                <span key={j} className={c("tile")} style={{ gridRow: rows - Math.floor(j / COLS) }}>
+                  <span
+                    className={`${c("seat")} ${on ? c("on") : ""} ${j === fill.now - 1 ? c("lead") : ""}`}
+                    style={{ transitionDelay: `${clamp(steps, 0, MAX_STEPS) * STAGGER}ms` }}
+                  />
+                </span>
+              );
+            })}
+          </div>
+        </div>
+        <div className={c("steps")}>
+          {([-1, 1] as const).map((by) => (
+            <button
+              key={by}
+              type="button"
+              className={c("step")}
+              aria-label={by < 0 ? "Remove one" : "Add one"}
+              aria-disabled={by < 0 ? fill.now === 0 : fill.now === capacity}
+              onClick={() => set(fill.now + by)}
+            >
+              {by < 0 ? "−" : "+"}
+            </button>
+          ))}
         </div>
       </div>
       <p className={c("sr")} aria-live="polite">{`${fill.now} of ${capacity}`}</p>

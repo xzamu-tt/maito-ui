@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import "./DeadlineRunway.css";
 import "../../tokens.css";
 
@@ -67,7 +67,8 @@ export function DeadlineRunway({
   const [gone, setGone] = useState<number[]>([]);
   const [wake, setWake] = useState(0); // counts completions: each one sends a ripple up the runway
   const [rolls, setRolls] = useState(false); // times roll only after the clock has moved
-  const [focused, setFocused] = useState(-1);
+  const [picked, setPicked] = useState(-1); // task chosen by touch or focus; -1 means the nearest one
+  const rootRef = useRef<HTMLElement>(null);
   const [live, setLive] = useState("");
   const timers = useRef<number[]>([]);
 
@@ -102,7 +103,7 @@ export function DeadlineRunway({
 
   const focusAt = (i: number) => listRef.current?.querySelector<HTMLButtonElement>(`[data-i="${i}"]`)?.focus();
 
-  const complete = (i: number) => {
+  const complete = (i: number, refocus = true) => {
     if (done.includes(i) || gone.includes(i)) return;
     const at = shown.indexOf(i);
     const next = shown[at + 1] ?? shown[at - 1];
@@ -110,23 +111,53 @@ export function DeadlineRunway({
     setWake((w) => w + 1);
     setLive(`${tasks[i].title} done`);
     onComplete?.(i);
-    if (next !== undefined) focusAt(next);
+    setPicked(-1);
+    if (refocus && next !== undefined) focusAt(next);
     timers.current.push(window.setTimeout(() => setGone((g) => [...g, i]), TAKEOFF_MS));
   };
 
   const onKey = (e: KeyboardEvent<HTMLUListElement>) => {
-    const at = shown.indexOf(focused);
+    const at = shown.indexOf(picked);
     if (at < 0 || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
     e.preventDefault();
     focusAt(shown[Math.max(0, Math.min(shown.length - 1, at + (e.key === "ArrowUp" ? 1 : -1)))]);
   };
 
-  const rove = shown.includes(focused) ? focused : shown[0];
+  const target: number | undefined = shown.includes(picked) ? picked : shown[0];
+  const at = target === undefined ? -1 : shown.indexOf(target);
+  useEffect(() => {
+    if (picked < 0) return;
+    const away = (e: Event) => {
+      if (!rootRef.current?.contains(e.target as Node)) setPicked(-1);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [picked]);
+
+  /* The runway is one touch surface: a tap picks the stripe closest to the finger. */
+  const onTap = (e: MouseEvent<HTMLUListElement>) => {
+    if (e.detail === 0) return;
+    let best = -1;
+    let gap = Infinity;
+    e.currentTarget.querySelectorAll<HTMLButtonElement>("[data-i]:not(:disabled)").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(e.clientY - (r.top + r.height / 2));
+      if (d < gap) {
+        gap = d;
+        best = Number(el.dataset.i);
+      }
+    });
+    setPicked(best);
+  };
+
   const order = tasks.map((_, i) => i).filter((i) => !gone.includes(i)).sort((a, b) => tasks[a].hours - tasks[b].hours);
 
   return (
-    <section className={`${P}root${compact ? ` ${P}compact` : ""}${className ? ` ${className}` : ""}`} aria-label="Deadlines">
-      <ul ref={listRef} className={`${P}list`} onKeyDown={onKey}>
+    <section ref={rootRef} className={`${P}root${compact ? ` ${P}compact` : ""}${className ? ` ${className}` : ""}`} aria-label="Deadlines">
+      <p className={`${P}read`} aria-hidden="true">
+        {picked >= 0 && target === picked && `${tasks[picked].title} · ${rel(Math.max(0, left(picked)))}`}
+      </p>
+      <ul ref={listRef} className={`${P}list`} onKeyDown={onKey} onClick={onTap}>
         {order.map((i) => {
           const isDone = done.includes(i);
           const rank = shown.indexOf(i);
@@ -139,19 +170,20 @@ export function DeadlineRunway({
           return (
             <li
               key={i}
-              className={`${P}item${isDone ? ` ${P}done` : on ? "" : ` ${P}off`}`}
-              style={{ transform: `translate3d(0, ${r2(y)}cqw, 0) scale(${r2(1 / z)})`, zIndex: isDone ? 99 : 60 - Math.round(z * 10) }}
+              className={`${P}item${isDone ? ` ${P}done` : on ? "" : ` ${P}off`}${i === target ? ` ${P}pick` : ""}`}
+              style={{ "--dlr-z": r2(z), transform: `translate3d(0, ${r2(y)}cqw, 0) scale(${r2(1 / z)})`, zIndex: isDone ? 99 : 60 - Math.round(z * 10) } as CSSProperties}
               aria-hidden={on ? undefined : true}
             >
               <button
                 type="button"
                 data-i={i}
                 className={`${P}hit`}
-                tabIndex={i === rove ? 0 : -1}
+                tabIndex={i === target ? 0 : -1}
                 disabled={!on}
                 aria-label={`${tasks[i].title}, ${time}`}
-                onFocus={() => setFocused(i)}
-                onClick={() => complete(i)}
+                onFocus={() => setPicked(i)}
+                /* Enter and Space complete; pointer taps bubble to the list and only pick */
+                onClick={(e) => e.detail === 0 && complete(i)}
               >
                 <span
                   key={isDone ? "done" : wake}
@@ -170,6 +202,24 @@ export function DeadlineRunway({
           );
         })}
       </ul>
+      <div className={`${P}dock`}>
+        <button type="button" className={`${P}key`} aria-label="Nearer task" disabled={at <= 0} onClick={() => setPicked(shown[at - 1])}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+        <button
+          type="button"
+          className={`${P}key ${P}go`}
+          aria-label={target === undefined ? "Done" : `Done: ${tasks[target].title}`}
+          disabled={target === undefined}
+          onClick={() => target !== undefined && complete(target, false)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+          Done
+        </button>
+        <button type="button" className={`${P}key`} aria-label="Farther task" disabled={at < 0 || at >= shown.length - 1} onClick={() => setPicked(shown[at + 1])}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
+        </button>
+      </div>
       <p className={`${P}sr`} aria-live="polite">
         {live}
       </p>

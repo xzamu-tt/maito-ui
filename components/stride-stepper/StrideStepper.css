@@ -13,8 +13,9 @@
   position: relative;
   display: flex;
   justify-content: center;
-  max-width: 100%;
-  padding: 20px 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 44px 0 16px;
   font: inherit;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -23,57 +24,82 @@
 
 .maito-stride-stepper-track {
   position: relative;
-  height: 40px;
-  max-width: 100%;
+  flex: none;
+  height: 44px;
   margin: 0;
   padding: 0;
   list-style: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .maito-stride-stepper-slot {
   position: absolute;
   inset: 0 auto auto 0;
-  height: 40px;
+  height: 44px;
   display: flex;
   align-items: center;
+}
+
+.maito-stride-stepper-ready .maito-stride-stepper-slot {
   transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* the button is the whole slot; the circle inside is what you see */
 .maito-stride-stepper-dot {
   appearance: none;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 100%;
+  height: 44px;
   margin: 0;
   padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-stride-stepper-face {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
   border: 1px solid var(--ss-line);
   border-radius: 999px;
   background: var(--ss-bg);
   color: var(--ss-ink-2);
-  font: inherit;
   font-size: 13px;
   font-weight: 500;
-  cursor: pointer;
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
-  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.maito-stride-stepper-dot:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-stride-stepper-dot:hover .maito-stride-stepper-face {
+    transform: translateY(-1px);
+  }
 }
 
-.maito-stride-stepper-dot:active {
+.maito-stride-stepper-dot:active .maito-stride-stepper-face {
   transform: scale(0.97);
 }
 
 .maito-stride-stepper-dot:focus-visible {
+  outline: none;
+}
+
+.maito-stride-stepper-dot:focus-visible .maito-stride-stepper-face {
   outline: 2px solid var(--ss-accent);
   outline-offset: 3px;
 }
 
-.maito-stride-stepper-done {
+.maito-stride-stepper-done .maito-stride-stepper-face {
   background: var(--ss-mist);
   border-color: var(--ss-haze);
   color: var(--ss-accent);
@@ -82,23 +108,39 @@
 
 /* the current step's button is the slot under the pill */
 .maito-stride-stepper-here {
-  width: 116px;
-  height: 40px;
-  opacity: 0;
   cursor: default;
 }
 
-.maito-stride-stepper-here:hover,
-.maito-stride-stepper-here:active {
-  transform: none;
+.maito-stride-stepper-here .maito-stride-stepper-face {
+  opacity: 0;
 }
 
-.maito-stride-stepper-here:focus-visible {
+.maito-stride-stepper-here:focus-visible .maito-stride-stepper-face {
   opacity: 1;
+  width: 108px;
+  height: 40px;
   background: none;
   border-color: transparent;
   box-shadow: none;
   color: transparent;
+}
+
+/* the step under the finger, named above it */
+.maito-stride-stepper-tip {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border: 1px solid var(--ss-line);
+  border-radius: 999px;
+  background: var(--ss-bg);
+  color: var(--ss-accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
+  pointer-events: none;
 }
 
 .maito-stride-stepper-float {
@@ -108,8 +150,9 @@
 .maito-stride-stepper-pill {
   display: grid;
   place-items: center;
-  width: 116px;
+  width: 108px;
   height: 40px;
+  margin-block: 2px;
   border-radius: 999px;
   background: linear-gradient(115deg, var(--ss-bg) -30%, var(--ss-haze) -5%, var(--ss-orchid) 45%, var(--ss-indigo) 100%);
   color: var(--ss-bg);
@@ -125,7 +168,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  max-width: 96px;
+  max-width: 90px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -156,8 +199,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .maito-stride-stepper-slot,
-  .maito-stride-stepper-dot {
+  .maito-stride-stepper-ready .maito-stride-stepper-slot,
+  .maito-stride-stepper-face {
     transition: none;
   }
 

@@ -2,7 +2,7 @@
 
 A total for React that splits into a fan of rays when pressed, one ray per part and as long as its share.
 
-[Live demo](https://maito.dev/components/prism-lens) · Press interaction
+[Live demo](https://maito.dev/components/prism-lens) · Slide interaction
 
 ## Usage
 

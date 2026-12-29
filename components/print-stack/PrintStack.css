@@ -81,8 +81,10 @@
   transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
 }
 
-.maito-print-stack-stage:hover .maito-print-stack-front .maito-print-stack-body {
+@media (hover: hover) {
+  .maito-print-stack-stage:hover .maito-print-stack-front .maito-print-stack-body {
   transform: translateY(-2px);
+}
 }
 
 .maito-print-stack-stage:active .maito-print-stack-front .maito-print-stack-body {

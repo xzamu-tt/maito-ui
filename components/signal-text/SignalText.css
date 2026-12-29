@@ -130,8 +130,10 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-signal-text-surface,
-  .maito-signal-text-surface:hover,
-  .maito-signal-text-surface:active{transition:none;transform:none}
+.maito-signal-text-surface:active {transition:none;transform:none}
+@media (hover: hover) {
+  .maito-signal-text-surface:hover {transition:none;transform:none}
+}
   .maito-signal-text-weave,
   .maito-signal-text-dim,
   .maito-signal-text-lit,

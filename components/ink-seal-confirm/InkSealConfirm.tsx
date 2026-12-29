@@ -40,6 +40,8 @@ export function InkSealConfirm({
   const sealRef = useRef<HTMLSpanElement>(null);
   /* p = how much ink has welled up, 0..1. One loop moves it, so every change starts from where it is. */
   const eng = useRef({ p: 0, dir: 0, last: 0, raf: 0, done: false });
+  /* A finger on a confirmed seal only undoes it on release, so a swipe that scrolls the page leaves it. */
+  const undo = useRef(false);
   const live = useRef({ mode, holdMs, onStamp });
   live.current = { mode, holdMs, onStamp };
   const m = MODES[mode];
@@ -90,6 +92,7 @@ export function InkSealConfirm({
     run(1);
   };
   const end = () => {
+    undo.current = false;
     if (eng.current.dir <= 0) return;
     setHolding(false);
     run(-1);
@@ -118,8 +121,8 @@ export function InkSealConfirm({
         className="maito-ink-seal-confirm-button"
         aria-label={done ? `${m.past}, press to undo` : `Hold to ${m.verb}`}
         aria-pressed={done}
-        onPointerDown={ev => { if (ev.button) return; ev.currentTarget.setPointerCapture(ev.pointerId); begin(); }}
-        onPointerUp={end}
+        onPointerDown={ev => { if (ev.button) return; ev.currentTarget.setPointerCapture(ev.pointerId); if (eng.current.done) undo.current = true; else begin(); }}
+        onPointerUp={() => { if (undo.current) reset("Undone"); end(); }}
         onPointerCancel={end}
         onKeyDown={onKeyDown}
         onKeyUp={ev => { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); end(); } }}
@@ -130,6 +133,7 @@ export function InkSealConfirm({
         <span ref={sealRef} className="maito-ink-seal-confirm-seal" aria-hidden="true">
           <span className="maito-ink-seal-confirm-ink" />
           <span className="maito-ink-seal-confirm-ring" />
+          <span className="maito-ink-seal-confirm-gauge" />
           <svg className="maito-ink-seal-confirm-glyph" viewBox="0 0 24 24"><path d={m.icon} /></svg>
           <svg className="maito-ink-seal-confirm-glyph maito-ink-seal-confirm-glyph-on" viewBox="0 0 24 24"><path d={m.icon} /></svg>
         </span>

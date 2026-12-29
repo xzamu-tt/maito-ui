@@ -31,7 +31,7 @@
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   box-sizing: border-box;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -94,7 +94,25 @@
   margin-left: -26px;
   border-radius: 999px;
   pointer-events: auto;
+  touch-action: none;
   outline: none;
+}
+
+/* the value beside the tank, clear of the finger */
+.maito-load-bearing-tide-readout {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: -14px;
+  font-size: 20px;
+  line-height: 28px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+}
+
+@media (pointer: coarse) {
+  .maito-load-bearing-tide-active .maito-load-bearing-tide-readout {
+    opacity: 1;
+  }
 }
 
 .maito-load-bearing-tide-disc:focus-visible {

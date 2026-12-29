@@ -30,6 +30,14 @@ export function IceCoreBreadcrumb({ up = 0, down = 0, trail = DEFAULT_TRAIL, cla
   useEffect(() => { if (up !== prevUp.current) { prevUp.current = up; setDepth(d => Math.max(0, d - 1)); } }, [up]);
   useEffect(() => { if (down !== prevDown.current) { prevDown.current = down; setDepth(d => Math.min(LAST, d + 1)); } }, [down]);
 
+  /* a long path scrolls sideways: keep the current level in sight without moving the page */
+  useEffect(() => {
+    const crumb = crumbs.current[depth], nav = crumb?.closest("nav");
+    if (!crumb || !nav) return;
+    const c = crumb.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    nav.scrollLeft += c.left + c.width / 2 - (n.left + n.width / 2);
+  }, [depth, trail]);
+
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const step = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
     if (step) { e.preventDefault(); crumbs.current[Math.max(0, Math.min(LAST, i + step))]?.focus(); }

@@ -56,6 +56,7 @@ export function BlinkCopyField({
 
   const inputRef = useRef<HTMLInputElement>(null);
   const timers = useRef<number[]>([]);
+  const finger = useRef(false);
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -142,6 +143,10 @@ export function BlinkCopyField({
         readOnly
         spellCheck={false}
         aria-label="Value"
+        inputMode="none"
+        onPointerDown={(e) => { finger.current = e.pointerType === "touch"; }}
+        /* on a phone the whole field is the copy button */
+        onClick={(e) => { if (finger.current && status !== "error") { e.currentTarget.blur(); onCopy(); } }}
         onBlur={() => {
           if (status === "error") setStatus("idle");
         }}

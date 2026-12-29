@@ -89,5 +89,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .maito-balance-carousel-card, .maito-balance-carousel-col { transition: none; }
-  .maito-balance-carousel-card:hover, .maito-balance-carousel-card:active { transform: none; }
+  .maito-balance-carousel-card:active { transform: none; }
+@media (hover: hover) {
+  .maito-balance-carousel-card:hover { transform: none; }
+}
 }

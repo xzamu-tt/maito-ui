@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import "./SilkLoomUploader.css";
 import "../../tokens.css";
 
@@ -53,6 +53,7 @@ export function SilkLoomUploader({
   const [threads, setThreads] = useState<Thread[]>(() => seed(n0, f0, names));
   const rootRef = useRef<HTMLDivElement>(null);
   const first = useRef(true);
+  const [peek, setPeek] = useState(0); // id of the thread named above the cloth
   const dur = DUR[speed] ?? DUR.normal;
 
   /* a new loom when the setup changes */
@@ -95,8 +96,38 @@ export function SilkLoomUploader({
   const retry = (id: number) =>
     setThreads(prev => prev.map(t => (t.id === id && t.state === "error" ? { ...t, state: "up" } : t)));
 
+  useEffect(() => {
+    if (!peek) return;
+    const away = (e: Event) => {
+      if (!rootRef.current?.contains(e.target as Node)) setPeek(0);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [peek]);
+
+  /* The whole cloth is one touch surface: a tap picks the closest thread, and a snapped one wins when it is near. */
+  const onTap = (e: MouseEvent<HTMLDivElement>) => {
+    const rows = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(`.${p}-row`));
+    let i = rows.indexOf(e.target as HTMLElement);
+    if (e.detail > 0 || i < 0) {
+      const gap = rows.map((row) => {
+        const r = row.getBoundingClientRect();
+        return Math.abs(e.clientY - (r.top + r.height / 2));
+      });
+      const reach = gap.map((g, k) => (threads[k]?.state === "error" && g <= 22 ? g - 22 : g));
+      i = reach.indexOf(Math.min(...reach));
+    }
+    const t = threads[i];
+    if (!t) return;
+    setPeek(t.id);
+    retry(t.id);
+  };
+
+  const named = threads.find(t => t.id === peek);
+
   const onKey = (e: KeyboardEvent<HTMLDivElement>, i: number) => {
     const k = e.key, n = threads.length;
+    if (k === "Escape") return setPeek(0);
     const go = (j: number) => {
       e.preventDefault();
       (rootRef.current?.querySelectorAll(`.${p}-row`)[(j + n) % n] as HTMLElement | undefined)?.focus();
@@ -110,7 +141,10 @@ export function SilkLoomUploader({
 
   return (
     <div ref={rootRef} className={[p, className].filter(Boolean).join(" ")}>
-      <div className={`${p}-cloth`} role="group" aria-label="Files" data-done={complete}>
+      <span className={`${p}-tag`} aria-hidden="true" hidden={!named}>
+        {named && `${named.name} · ${named.state === "error" ? "snapped" : named.state === "done" ? "done" : `${pct(named)}%`}`}
+      </span>
+      <div className={`${p}-cloth`} role="group" aria-label="Files" data-done={complete} onClick={onTap}>
         {threads.map((t, i) => (
           <div
             key={t.id}
@@ -125,7 +159,8 @@ export function SilkLoomUploader({
             aria-valuenow={pct(t)}
             aria-valuetext={t.state === "error" ? `${pct(t)}%, snapped. Press R to retry` : t.state === "done" ? "Done" : `${pct(t)}%`}
             onKeyDown={e => onKey(e, i)}
-            onClick={() => retry(t.id)}
+            data-peek={peek === t.id || undefined}
+            onFocus={() => setPeek(t.id)}
           >
             <span className={`${p}-track`} aria-hidden="true">
               <span className={`${p}-fill`}>

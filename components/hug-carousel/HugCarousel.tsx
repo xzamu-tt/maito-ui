@@ -233,6 +233,7 @@ export function HugCarousel({
       go(Math.max(near - 3, Math.min(near + 3, Math.round(pos.current + vel.current * 0.16))));
       return;
     }
+    if (e.type === "pointercancel") return; /* the page took the swipe to scroll */
     const hit = (e.target as HTMLElement).closest<HTMLElement>("[data-slot]");
     if (hit) go(target.current + Math.round(ring(Number(hit.dataset.slot), target.current, n).d), true);
   };

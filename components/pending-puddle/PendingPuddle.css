@@ -21,7 +21,9 @@
   cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
   transition:transform 160ms cubic-bezier(.22,1,.36,1);
 }
-.maito-pending-puddle-pill:hover{transform:translateY(-1px)}
+@media (hover: hover) {
+  .maito-pending-puddle-pill:hover {transform:translateY(-1px)}
+}
 .maito-pending-puddle-pill:active{transform:none}
 .maito-pending-puddle-pill:focus-visible{outline:2px solid var(--pp-accent);outline-offset:4px}
 
@@ -61,5 +63,7 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-pending-puddle-pill{transition:none}
-  .maito-pending-puddle-pill:hover{transform:none}
+  @media (hover: hover) {
+  .maito-pending-puddle-pill:hover {transform:none}
+}
 }

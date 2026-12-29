@@ -13,7 +13,7 @@
   position: relative;
   box-sizing: border-box;
   width: min(348px, 100%);
-  padding: 10px 16px;
+  padding: 6px 16px;
   background: var(--ctu-bg);
   border: 1px solid var(--ctu-line);
   border-radius: 999px;
@@ -22,7 +22,9 @@
 .maito-clone-trail-undo-track {
   position: relative;
   display: flex;
-  height: 36px;
+  height: 44px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -72,7 +74,7 @@
   cursor: grab;
   transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1);
 }
-.maito-clone-trail-undo-head:focus-visible {
+.maito-clone-trail-undo-track:focus-visible .maito-clone-trail-undo-head {
   outline: 2px solid var(--ctu-accent);
   outline-offset: 3px;
 }
@@ -93,13 +95,16 @@
   filter: drop-shadow(0 4px 5px color-mix(in oklch, #000 30%, transparent));
   transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), filter 160ms cubic-bezier(.22, 1, .36, 1);
 }
-.maito-clone-trail-undo-head:hover .maito-clone-trail-undo-now { transform: translateY(-1.5px); }
+@media (hover: hover) { .maito-clone-trail-undo-head:hover .maito-clone-trail-undo-now { transform: translateY(-1.5px); } }
 .maito-clone-trail-undo-drag .maito-clone-trail-undo-now,
 .maito-clone-trail-undo-head:active .maito-clone-trail-undo-now {
   transform: scale(.97);
   filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 34%, transparent));
   transition-duration: 140ms, 140ms;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+@media (pointer: coarse) {
+  .maito-clone-trail-undo-drag .maito-clone-trail-undo-now { transform: translateY(-40px) scale(1.4); }
 }
 .maito-clone-trail-undo-g0 { stop-color: var(--ctu-bg); }
 .maito-clone-trail-undo-g1 { stop-color: var(--ctu-haze); }

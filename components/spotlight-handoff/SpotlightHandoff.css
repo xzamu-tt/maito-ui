@@ -48,7 +48,9 @@
   box-shadow:0 8px 18px -8px color-mix(in oklch, #000 45%, transparent);
   transition:opacity 160ms var(--sh-feedback);
 }
-.maito-spotlight-handoff-track:hover .maito-spotlight-handoff-puck{transform:translateY(-1px)}
+@media (hover:hover){
+  .maito-spotlight-handoff-track:hover .maito-spotlight-handoff-puck{transform:translateY(-1px)}
+}
 .maito-spotlight-handoff-track[data-pressed] .maito-spotlight-handoff-puck{
   transform:scale(.97);transition:transform 140ms var(--sh-feedback);
 }
@@ -76,6 +78,8 @@
 @media (prefers-reduced-motion:reduce){
   .maito-spotlight-handoff-puck,
   .maito-spotlight-handoff-puck::after{transition:none}
-  .maito-spotlight-handoff-track:hover .maito-spotlight-handoff-puck,
-  .maito-spotlight-handoff-track[data-pressed] .maito-spotlight-handoff-puck{transform:none}
+  .maito-spotlight-handoff-track[data-pressed] .maito-spotlight-handoff-puck {transform:none}
+@media (hover: hover) {
+  .maito-spotlight-handoff-track:hover .maito-spotlight-handoff-puck {transform:none}
+}
 }

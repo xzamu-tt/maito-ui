@@ -21,6 +21,7 @@ const s = {
   window: "maito-annotated-setup-ring-window",
   roll: "maito-annotated-setup-ring-roll",
   total: "maito-annotated-setup-ring-total",
+  name: "maito-annotated-setup-ring-name",
   sr: "maito-annotated-setup-ring-sr",
 };
 
@@ -71,6 +72,7 @@ export function AnnotatedSetupRing({
   const [on, setOn] = useState<string[]>(() => doneIds(steps));
   const [pressed, setPressed] = useState<string | null>(null);
   const [announce, setAnnounce] = useState("");
+  const [last, setLast] = useState<string | null>(null);
   const sig = steps.map((x) => `${x.id}:${x.done ? 1 : 0}`).join("|");
   const first = useRef(true);
 
@@ -91,6 +93,7 @@ export function AnnotatedSetupRing({
     const next = on.includes(step.id) ? on.filter((id) => id !== step.id) : [...on, step.id];
     const count = steps.filter((x) => next.includes(x.id)).length;
     setOn(next);
+    setLast(step.id);
     setAnnounce(count === n ? "All steps done." : `${count} of ${n} steps done.`);
     onStepSelect?.(step.id);
   };
@@ -157,6 +160,9 @@ export function AnnotatedSetupRing({
           </span>
         </span>
         <span className={s.total}>/{n}</span>
+      </div>
+      <div className={s.name} aria-hidden="true">
+        {steps.find((x) => x.id === last)?.label}
       </div>
       <p className={s.sr} aria-live="polite">
         {announce}

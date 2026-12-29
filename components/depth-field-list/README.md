@@ -1,6 +1,6 @@
 # Depth Field List
 
-A priority list for React that shows importance as depth: near rows are large and sharp, far rows shrink and soften, and you drag a row to change its depth.
+A priority list for React that shows importance as depth: tap a row to move it nearer or farther, or drag it by its grip.
 
 [Live demo](https://maito.dev/components/depth-field-list) · Drag interaction
 

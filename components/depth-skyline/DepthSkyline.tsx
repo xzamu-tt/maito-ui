@@ -226,9 +226,19 @@ export function DepthSkyline({
 
   const drag = useRef<{ x: number; from: number; target: number | null; moved: boolean; id: number; px: number; pt: number; v: number } | null>(null);
   const step = Math.max(24, W0 * 0.6);
+  /* far bars are thin: a tap between or above them takes the closest one */
+  const nearest = (el: HTMLElement, x: number) => {
+    let best: Element | null = null, min = 44;
+    el.querySelectorAll<HTMLElement>("[data-i]").forEach((bar) => {
+      if (bar.style.pointerEvents === "none") return;
+      const r = bar.getBoundingClientRect(), d = Math.max(r.left - x, 0, x - r.right);
+      if (d < min) { min = d; best = bar; }
+    });
+    return best as Element | null;
+  };
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
-    const hit = (e.target as Element).closest("[data-i]");
+    const hit = (e.target as Element).closest("[data-i]") ?? nearest(e.currentTarget, e.clientX);
     drag.current = { x: e.clientX, from: sim.current.x, target: hit ? Number(hit.getAttribute("data-i")) : null, moved: false, id: e.pointerId, px: sim.current.x, pt: e.timeStamp, v: 0 };
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -261,7 +271,8 @@ export function DepthSkyline({
     drag.current = null;
     if (!g) return;
     if (!g.moved) {
-      if (g.target !== null) go(g.target);
+      /* a cancelled touch is the page scrolling, not a tap */
+      if (g.target !== null && e.type === "pointerup") go(g.target);
       return;
     }
     setDragging(false);

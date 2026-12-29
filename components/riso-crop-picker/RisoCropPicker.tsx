@@ -15,6 +15,7 @@ const s = {
   box: "maito-riso-crop-picker-box",
   ring: "maito-riso-crop-picker-ring",
   handle: "maito-riso-crop-picker-handle",
+  grip: "maito-riso-crop-picker-grip",
   size: "maito-riso-crop-picker-size",
   times: "maito-riso-crop-picker-times",
   digit: "maito-riso-crop-picker-digit",
@@ -35,7 +36,7 @@ export type RisoCropPickerProps = {
 };
 
 type Mode = "new" | "move" | "nw" | "ne" | "sw" | "se";
-type Drag = { mode: Mode; px: number; py: number; start: Region; aspect: number | null; live: boolean; t: number };
+type Drag = { mode: Mode; px: number; py: number; start: Region; aspect: number | null; live: boolean; t: number; touch: boolean };
 
 const MIN = 24;
 const STEP = 8;
@@ -141,7 +142,15 @@ export function RisoCropPicker({
       frame.style.width = `${r.width}px`;
       frame.style.height = `${r.height}px`;
     }
-    sizeRef.current?.toggleAttribute("data-inside", r.y < 36);
+    const size = sizeRef.current;
+    size?.toggleAttribute("data-inside", r.y < 36);
+    if (size) {
+      /* under a finger the size stays at the top of the picker */
+      const top = drag.current?.touch;
+      size.style.left = top ? `${(rootRef.current!.clientWidth - size.offsetWidth) / 2 - v.x}px` : "";
+      size.style.top = top ? `${8 - v.y}px` : "";
+      size.style.bottom = top ? "auto" : "";
+    }
     const w = Math.round(r.width);
     const h = Math.round(r.height);
     setDims((d) => (d.w === w && d.h === h ? d : { w, h }));
@@ -252,7 +261,7 @@ export function RisoCropPicker({
     const v = view.current;
     // Catch the frame where it is drawn, so a grab in mid-glide does not jump.
     const start = { ...region.current, x: v.x, y: v.y };
-    drag.current = { mode, px: p.x, py: p.y, start, aspect: RATIOS[ratio], live: mode !== "new", t: e.timeStamp };
+    drag.current = { mode, px: p.x, py: p.y, start, aspect: RATIOS[ratio], live: mode !== "new", t: e.timeStamp, touch: e.pointerType !== "mouse" };
     e.currentTarget.setPointerCapture(e.pointerId);
     e.preventDefault();
     if (mode === "new") return;
@@ -311,9 +320,27 @@ export function RisoCropPicker({
     const d = drag.current;
     if (!d) return;
     drag.current = null;
-    if (!d.live) return;
     const v = view.current;
     const { w, h } = bounds();
+    if (e.type === "pointercancel") {
+      /* the page took the swipe to scroll: put the region back */
+      region.current = fit(d.start, w, h);
+      v.vx = v.vy = 0;
+      setHeld(false);
+      goal.current = 1;
+      run();
+      return;
+    }
+    if (!d.live) {
+      if (!d.touch) return;
+      /* a tap outside brings the region to the finger */
+      const r = region.current;
+      region.current = fit({ ...r, x: d.px - r.width / 2, y: d.py - r.height / 2 }, w, h);
+      run();
+      announce();
+      onChange?.(rounded(region.current));
+      return;
+    }
     if (d.mode === "move" && e.timeStamp - d.t < 80) {
       v.vx = clamp(v.vx, -2400, 2400);
       v.vy = clamp(v.vy, -2400, 2400);
@@ -372,6 +399,7 @@ export function RisoCropPicker({
           onKeyDown={onKeyDown}
         />
         <span className={s.ring} aria-hidden="true" />
+        <span className={s.grip} data-grip="move" aria-hidden="true" />
         {CORNERS.map((c) => (
           <span key={c} className={s.handle} data-grip={c} data-corner={c} aria-hidden="true" />
         ))}

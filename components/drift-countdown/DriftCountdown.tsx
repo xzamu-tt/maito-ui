@@ -20,7 +20,7 @@ export type DriftCountdownProps = {
 const H = 1, D = 24;
 const UNIT = { days: { size: D, one: "day", many: "days" }, hours: { size: H, one: "hour", many: "hours" } };
 const DIGITS = "0123456789".split("");
-const STEP = 28; /* px of drag per unit */
+const STEP = 28; /* px of sideways drag per unit */
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function DriftCountdown({ days = 12, unit = "days", onChange }: DriftCountdownProps) {
@@ -33,7 +33,7 @@ export function DriftCountdown({ days = 12, unit = "days", onChange }: DriftCoun
   const leftRef = useRef(start);
   /* x/v: spring offset of the number; d: live drag offset on top of it */
   const spring = useRef({ x: 0, v: 0, d: 0 });
-  const drag = useRef<{ y: number; steps: number; t: number; py: number; vel: number } | null>(null);
+  const drag = useRef<{ x: number; steps: number } | null>(null);
   const raf = useRef(0);
   const liveTimer = useRef(0);
 
@@ -43,7 +43,7 @@ export function DriftCountdown({ days = 12, unit = "days", onChange }: DriftCoun
 
   const place = () => {
     const s = spring.current;
-    if (numRef.current) numRef.current.style.transform = `translateY(${(s.x + s.d).toFixed(2)}px)`;
+    if (numRef.current) numRef.current.style.transform = `translate(${s.d.toFixed(2)}px, ${s.x.toFixed(2)}px)`;
   };
   /* one spring carries every nudge: it always continues from where it is, then stops */
   const run = () => {
@@ -100,38 +100,32 @@ export function DriftCountdown({ days = 12, unit = "days", onChange }: DriftCoun
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { y: e.clientY, steps: 0, t: e.timeStamp, py: e.clientY, vel: 0 };
+    drag.current = { x: e.clientX, steps: 0 };
     setHeld(true);
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const g = drag.current, s = spring.current;
     if (!g) return;
-    const dt = e.timeStamp - g.t;
-    if (dt > 0) { g.vel = ((e.clientY - g.py) / dt) * 1000; g.t = e.timeStamp; g.py = e.clientY; }
-    const dy = e.clientY - g.y;
-    let want = Math.round(dy / STEP);
-    /* up adds, down removes; each step re-centers the grip without a jump */
+    const dx = e.clientX - g.x;
+    const want = Math.round(dx / STEP);
+    /* right adds, left removes */
     while (want !== g.steps) {
-      const dir = want < g.steps ? 1 : -1;
-      if (!move(dir, false)) break;
-      g.steps -= dir;
-      if (!reduced()) s.x -= dir * STEP;
+      const dir = want > g.steps ? 1 : -1;
+      if (!move(dir, true)) break;
+      g.steps += dir;
     }
-    const rem = dy - g.steps * STEP;
-    /* 1:1 inside a step, rubber-band past the lower limit */
-    s.d = reduced() ? 0 : Math.abs(rem) > STEP / 2 ? Math.sign(rem) * (STEP / 2 + (Math.abs(rem) - STEP / 2) * 0.3) : rem;
+    s.d = reduced() ? 0 : Math.max(-10, Math.min(10, (dx - g.steps * STEP) * 0.4));
     place();
-    if (s.x) run();
   };
   const onUp = () => {
-    const g = drag.current, s = spring.current;
-    if (!g) return;
+    if (!drag.current) return;
     drag.current = null;
     setHeld(false);
-    s.x += s.d; s.d = 0;
-    s.v += Math.max(-600, Math.min(600, g.vel));
-    if (s.x || s.v) run();
+    spring.current.d = 0;
+    place();
+    run();
   };
+  const tap = (dir: number) => { if (!move(dir, true)) bump(); };
 
   const chars = [...String(n)];
 
@@ -164,6 +158,10 @@ export function DriftCountdown({ days = 12, unit = "days", onChange }: DriftCoun
         </span>
         <span className="maito-drift-countdown-unit" aria-hidden="true">{n === 1 ? u.one : u.many}</span>
         <span className="maito-drift-countdown-aurora" aria-hidden="true" />
+      </div>
+      <div className="maito-drift-countdown-steps">
+        <button type="button" className="maito-drift-countdown-step" aria-label={`One ${u.one} less`} disabled={n <= 1} onClick={() => tap(-1)}>−</button>
+        <button type="button" className="maito-drift-countdown-step" aria-label={`One ${u.one} more`} onClick={() => tap(1)}>+</button>
       </div>
       <p className="maito-drift-countdown-sr" aria-live="polite">{said}</p>
     </div>

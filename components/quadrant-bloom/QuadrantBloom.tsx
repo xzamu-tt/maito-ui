@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import "./QuadrantBloom.css";
 import "../../tokens.css";
 
@@ -24,6 +24,7 @@ const NEXT: Record<string, Record<number, number>> = {
 };
 const OPACITY = [0.35, 0.45, 0.6, 0.8, 1];
 const LO = 14, HI = 386, BAND = 12;
+const NEAR = 24, NEAR_PICKED = 16; /* finger reach around a dot, in px */
 
 /** A task dot: q is its quadrant (0 to 3), th its angle in radians inside the petal, t its distance from 0 to 1. */
 export type QuadrantTask = { name: string; q: number; th: number; t: number };
@@ -101,6 +102,9 @@ export function QuadrantBloom({
   const [free, setFree] = useState<Free | null>(null); /* the dot in the hand or in flight */
   const [hot, setHot] = useState<number | null>(null); /* the petal about to receive a dot */
   const [live, setLive] = useState("");
+  const [picked, setPicked] = useState<number | null>(null); /* the dot chosen by a tap */
+  const root = useRef<HTMLDivElement>(null);
+  const finger = useRef(false);
   const board = useRef<HTMLDivElement>(null);
   const grab = useRef<{ id: number; dx: number; dy: number; sx: number; sy: number; on: boolean; x: number; y: number; t: number; vx: number; vy: number } | null>(null);
   const fly = useRef<{ id: number; x: number; y: number; vx: number; vy: number } | null>(null);
@@ -114,6 +118,13 @@ export function QuadrantBloom({
   const itemOf = (id: number) => items.find(i => i.id === id);
 
   useEffect(() => () => { cancelAnimationFrame(raf.current); clearTimeout(pulse.current); }, []);
+
+  useEffect(() => {
+    if (picked === null) return;
+    const out = (e: globalThis.MouseEvent) => { if (!root.current?.contains(e.target as Node)) setPicked(null); };
+    document.addEventListener("click", out);
+    return () => document.removeEventListener("click", out);
+  }, [picked]);
 
   const land = () => { cancelAnimationFrame(raf.current); fly.current = null; };
 
@@ -146,13 +157,33 @@ export function QuadrantBloom({
     setLive(it.q !== q ? `${it.name} moved to ${QUAD[q]}` : `${it.name}, intensity ${Math.round(t * 100)}%`);
   };
 
-  const unit = (e: PointerEvent) => {
+  const unit = (e: { clientX: number; clientY: number }) => {
     const r = board.current!.getBoundingClientRect();
     return { x: (e.clientX - r.left) / r.width * 400, y: (e.clientY - r.top) / r.height * 400 };
   };
 
+  /* a finger never drags: tap a dot to pick it, then tap the place it goes, so the page keeps scrolling */
+  const onTap = (e: MouseEvent<HTMLDivElement>) => {
+    if (!finger.current || e.detail === 0) return;
+    const p = unit(e);
+    const px = board.current!.getBoundingClientRect().width / 400;
+    let near: number | null = null, best = picked === null ? NEAR : NEAR_PICKED;
+    pos.forEach((at, id) => { const d = Math.hypot(at.x - p.x, at.y - p.y) * px; if (d < best) { best = d; near = id; } });
+    if (near !== null) { setPicked(near === picked ? null : near); return; }
+    if (picked === null) return;
+    const from = pos.get(picked);
+    const x = clamp(p.x, LO, HI), y = clamp(p.y, LO, HI);
+    const q = quadOf(x, y), [u, v] = toLocal(q, x, y);
+    const to = fit(form, u, v);
+    setPicked(null);
+    if (!from) return;
+    move(picked, q, to.th, to.t);
+    setFree({ id: picked, x: from.x, y: from.y, held: false });
+    launch(picked, from.x, from.y, 0, 0);
+  };
+
   const onDotDown = (id: number) => (e: PointerEvent<HTMLButtonElement>) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || e.pointerType === "touch") return;
     const p = unit(e);
     /* a dot caught mid-flight is taken from where it is */
     const at = fly.current?.id === id ? fly.current : pos.get(id)!;
@@ -241,14 +272,18 @@ export function QuadrantBloom({
 
   const names = (qs: number[]) => (
     <div className="maito-quadrant-bloom-names" aria-hidden="true">
-      {qs.map(q => <span key={q} className={"maito-quadrant-bloom-name" + (hot === q ? " maito-quadrant-bloom-on" : "")}>{QUAD[q]}</span>)}
+      {qs.map(q => <span key={q} className={"maito-quadrant-bloom-name" + (hot === q || chosen?.q === q ? " maito-quadrant-bloom-on" : "")}>{QUAD[q]}</span>)}
     </div>
   );
 
+  const chosen = picked === null ? undefined : itemOf(picked);
+
   return (
-    <div className="maito-quadrant-bloom">
+    <div ref={root} className="maito-quadrant-bloom">
       {names([1, 0])}
-      <div ref={board} className="maito-quadrant-bloom-board" role="group" aria-label="Priority matrix">
+      {chosen && <span className="maito-quadrant-bloom-picked" aria-hidden="true">{chosen.name}</span>}
+      <div ref={board} className="maito-quadrant-bloom-board" role="group" aria-label="Priority matrix"
+        onPointerDownCapture={e => { finger.current = e.pointerType === "touch"; }} onClick={onTap}>
         <svg className="maito-quadrant-bloom-svg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
           <defs>
             <radialGradient id={`${uid}a`} gradientUnits="userSpaceOnUse" cx={C} cy={C} r="250">
@@ -276,7 +311,7 @@ export function QuadrantBloom({
             <button
               key={it.id}
               type="button"
-              className={"maito-quadrant-bloom-dot" + (mine ? " maito-quadrant-bloom-free" : "") + (mine && free.held ? " maito-quadrant-bloom-held" : "")}
+              className={"maito-quadrant-bloom-dot" + (mine ? " maito-quadrant-bloom-free" : "") + ((mine && free.held) || picked === it.id ? " maito-quadrant-bloom-held" : "")}
               style={{ "--qb-x": p.x.toFixed(2), "--qb-y": p.y.toFixed(2) } as Vars}
               aria-label={`${it.name}, ${QUAD[it.q]}`}
               onPointerDown={onDotDown(it.id)}

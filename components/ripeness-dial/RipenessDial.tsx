@@ -58,6 +58,15 @@ export function RipenessDial({ left = 3, total = 14, renew = 0, className = "" }
     return () => clearTimeout(t);
   }, [renew, T]);
 
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const out = (e: globalThis.PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setPreviewRaw(0);
+    };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, []);
+
   /* the number rolls up or down when the shown count changes */
   useEffect(() => {
     const was = prevEff.current;
@@ -85,8 +94,31 @@ export function RipenessDial({ left = 3, total = 14, renew = 0, className = "" }
     setPreview(days - Math.min(days, Math.round(f * T)));
   };
   const release = () => {
+    touch.current = null;
     setPress(false);
     setPreview(0);
+  };
+
+  /* a finger slides sideways to run the days, or taps a tick to hold that day */
+  const touch = useRef<null | { x: number; y: number; from: number; sliding: boolean }>(null);
+  const slide = (e: PointerEvent<HTMLDivElement>) => {
+    const t = touch.current;
+    if (!t) return;
+    const dx = e.clientX - t.x;
+    if (!t.sliding && (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - t.y))) return;
+    t.sliding = true;
+    setPreview(t.from - Math.round(dx / Math.max(16, Math.min(44, 240 / Math.max(1, days)))));
+  };
+  const lift = (e: PointerEvent<HTMLDivElement>) => {
+    const t = touch.current;
+    if (!t) return release();
+    touch.current = null;
+    setPress(false);
+    if (t.sliding) return setPreview(0);
+    if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width * 0.24) setPreview(0);
+    else scrub(e);
   };
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setPreview(preview + 1); }
@@ -102,6 +134,7 @@ export function RipenessDial({ left = 3, total = 14, renew = 0, className = "" }
 
   return (
     <div
+      ref={rootRef}
       className={`maito-ripeness-dial ${className}`}
       data-press={press}
       data-wave={wave !== null}
@@ -116,11 +149,12 @@ export function RipenessDial({ left = 3, total = 14, renew = 0, className = "" }
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
         setPress(true);
-        scrub(e);
+        if (e.pointerType === "mouse") scrub(e);
+        else touch.current = { x: e.clientX, y: e.clientY, from: preview, sliding: false };
       }}
-      onPointerMove={(e) => { if (press) scrub(e); }}
-      onPointerUp={release}
-      onPointerCancel={release}
+      onPointerMove={(e) => { if (touch.current) slide(e); else if (press) scrub(e); }}
+      onPointerUp={lift}
+      onPointerCancel={() => { touch.current = null; setPress(false); }}
       onKeyDown={key}
       onBlur={release}
     >
@@ -149,7 +183,7 @@ export function RipenessDial({ left = 3, total = 14, renew = 0, className = "" }
           <span className={P + "unit"}>{plural(eff)} left</span>
         </div>
       </div>
-      <p id={hint} className={P + "sr"}>Arrows preview the coming days. Home returns to today.</p>
+      <p id={hint} className={P + "sr"}>Slide sideways or tap a tick to preview the coming days. Arrows do the same, Home returns to today.</p>
       <p className={P + "sr"} aria-live="assertive">{alert}</p>
     </div>
   );

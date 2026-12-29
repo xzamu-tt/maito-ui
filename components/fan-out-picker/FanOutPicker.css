@@ -100,8 +100,10 @@
   height: 44px;
   transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1);
 }
-.maito-fan-out-picker-tile:hover .maito-fan-out-picker-disc {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-fan-out-picker-tile:hover .maito-fan-out-picker-disc {
+    transform: translateY(-1px);
+  }
 }
 .maito-fan-out-picker-tile:active .maito-fan-out-picker-disc {
   transform: scale(.97);
@@ -159,7 +161,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.2;
   color: var(--fop-ink-2);
 }

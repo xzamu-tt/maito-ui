@@ -27,6 +27,8 @@ const SCALE = [0.7, 0.8, 0.9, 1];
 const RIDGES = [8, 15, 22, 29, 36, 43];
 const HEAT_S = 2;
 const COOL_S = 0.9;
+/** A press on a printed pad shorter than this, in ms, is a tap: it steps the level. */
+const TAP_MS = 250;
 
 const levelFor = (t: number): Level => (t < 0.6 ? 1 : t < 1.4 ? 2 : 3);
 
@@ -121,7 +123,14 @@ export function ThermalPrint({ ridges = true, reset = 0, words = DEFAULT_WORDS }
     cancelAnimationFrame(rafRef.current);
     holdRef.current = null;
     setMode(null);
-    if (h.mode !== "heat") return;
+    if (h.mode !== "heat") {
+      if (h.pointer === null || performance.now() - h.start >= TAP_MS) return;
+      const next = ((level + 1) % 4) as Level;
+      setLevelState(next);
+      if (next > 0) setStamp((n) => n + 1);
+      setMsg(next > 0 ? `Your print: ${wordsRef.current[next]}` : "Print removed");
+      return;
+    }
     setLevelState(h.level);
     setStamp((n) => n + 1);
     setMsg(`Your print: ${wordsRef.current[h.level]}`);
@@ -190,7 +199,8 @@ export function ThermalPrint({ ridges = true, reset = 0, words = DEFAULT_WORDS }
         data-heating={heating ? "" : undefined}
         onPointerDown={onPointerDown}
         onPointerUp={release}
-        onPointerCancel={release}
+        onPointerCancel={cancel}
+        onContextMenu={(e) => e.preventDefault()}
         onKeyDown={onKeyDown}
         onKeyUp={onKeyUp}
         onBlur={cancel}

@@ -15,7 +15,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
   width: 100%;
   max-width: 520px;
   padding: 44px 44px 12px;
@@ -29,8 +29,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -54,8 +54,10 @@
   transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.maito-signal-pane-light:hover .maito-signal-pane-lift {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .maito-signal-pane-light:hover .maito-signal-pane-lift {
+    transform: translateY(-2px);
+  }
 }
 
 .maito-signal-pane-light:active .maito-signal-pane-lift {
@@ -117,11 +119,18 @@
   color: var(--sp-ink-2);
 }
 
-.maito-signal-pane-light:hover .maito-signal-pane-tip,
+.maito-signal-pane-open .maito-signal-pane-tip,
 .maito-signal-pane-light:focus-visible .maito-signal-pane-tip {
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@media (hover: hover) {
+  .maito-signal-pane-light:hover .maito-signal-pane-tip {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
 }
 
 .maito-signal-pane-sr {
@@ -135,15 +144,24 @@
 
 @media (prefers-reduced-motion: reduce) {
   .maito-signal-pane-lift,
-  .maito-signal-pane-tip,
-  .maito-signal-pane-light:hover .maito-signal-pane-tip,
-  .maito-signal-pane-light:focus-visible .maito-signal-pane-tip,
-  .maito-signal-pane-light:active .maito-signal-pane-lift {
+.maito-signal-pane-tip,
+.maito-signal-pane-open .maito-signal-pane-tip,
+.maito-signal-pane-light:focus-visible .maito-signal-pane-tip,
+.maito-signal-pane-light:active .maito-signal-pane-lift {
     transition: none;
   }
+@media (hover: hover) {
+  .maito-signal-pane-light:hover .maito-signal-pane-tip {
+    transition: none;
+  }
+}
 
-  .maito-signal-pane-light:hover .maito-signal-pane-lift,
   .maito-signal-pane-light:active .maito-signal-pane-lift {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-signal-pane-light:hover .maito-signal-pane-lift {
+    transform: none;
+  }
+}
 }

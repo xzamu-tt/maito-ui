@@ -29,11 +29,10 @@
 .maito-watcher-creatures-nest {
   display: flex;
   align-items: center;
-  gap: calc(var(--wc-size) * 0.15);
   box-sizing: border-box;
   min-width: calc(var(--wc-size) * 1.6);
   min-height: calc(var(--wc-size) * 1.5);
-  padding: calc(var(--wc-size) * 0.25) calc(var(--wc-size) * 0.4);
+  padding: calc(var(--wc-size) * 0.175) calc(var(--wc-size) * 0.325);
   background: var(--wc-bg);
   border: 1px solid var(--wc-line);
   border-radius: 999px;
@@ -43,10 +42,11 @@
 .maito-watcher-creatures-one {
   appearance: none;
   display: block;
-  width: var(--wc-size);
-  height: var(--wc-size);
+  box-sizing: border-box;
+  width: calc(var(--wc-size) * 1.15);
+  height: calc(var(--wc-size) * 1.15);
   margin: 0;
-  padding: 0;
+  padding: calc(var(--wc-size) * 0.075);
   border: 0;
   border-radius: 999px;
   background: none;

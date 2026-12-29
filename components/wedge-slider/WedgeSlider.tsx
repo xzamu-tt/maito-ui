@@ -45,6 +45,8 @@ export function WedgeSlider({ value: valueProp = 42, mode = "free", onChange }: 
   const leanRef = useRef<HTMLSpanElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
   const first = useRef(value / MAX);
+  /* a touch beside the wedge waits: sideways drags, a tap jumps, a scroll does nothing */
+  const wait = useRef<{ id: number; x: number; y: number } | null>(null);
   const sim = useRef({
     p: value / MAX, target: value / MAX, v: 0, lean: 0,
     drag: false, keep: false, px: 0, off: 0, left: 0, travel: 1, raf: 0, last: 0,
@@ -130,20 +132,39 @@ export function WedgeSlider({ value: valueProp = 42, mode = "free", onChange }: 
     s.px = e.clientX;
     s.off = e.clientX - (s.left + s.p * s.travel);
     s.keep = !!thumbRef.current?.contains(e.target as Node);
+    if (e.pointerType === "mouse") thumbRef.current?.focus({ preventScroll: true });
+    if (e.pointerType !== "mouse" && !s.keep) { wait.current = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
+    start();
+  };
+  const start = () => {
+    const s = sim.current;
+    wait.current = null;
     s.drag = true;
     setDrag(true);
-    thumbRef.current?.focus({ preventScroll: true });
     kick();
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
+    const w = wait.current;
+    if (w && w.id === e.pointerId) {
+      const dx = Math.abs(e.clientX - w.x);
+      if (dx < 6 || dx < Math.abs(e.clientY - w.y)) return;
+      start();
+    }
     if (!s.drag) return;
     s.px = e.clientX;
     commit(snap(clamp(rawOf(), 0, 1) * MAX, mode));
     kick();
   };
-  const release = () => {
+  const release = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
+    const w = wait.current;
+    if (w && w.id === e.pointerId) {
+      wait.current = null;
+      if (e.type !== "pointerup" || Math.abs(e.clientY - w.y) > 10) return;
+      start();
+      s.off = 0; // a tap lands the needle under the finger
+    }
     if (!s.drag) return;
     s.drag = false;
     setDrag(false);

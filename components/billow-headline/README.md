@@ -1,6 +1,6 @@
 # Billow Headline
 
-A hero headline for React where a short word is cut out of a near-black wedge; a click swaps in the next word on a spring with an accent flash.
+A hero headline for React where a short word is cut out of a near-black wedge; a tap swaps in the next word on a spring with an accent flash.
 
 [Live demo](https://maito.dev/components/billow-headline) · Press interaction
 

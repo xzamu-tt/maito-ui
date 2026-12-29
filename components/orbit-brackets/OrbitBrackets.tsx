@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import "./OrbitBrackets.css";
 import "../../tokens.css";
 
@@ -80,8 +80,8 @@ export function OrbitBrackets({ progress = 64, className = "" }: OrbitBracketsPr
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
-  /* the brackets turn to face the pointer */
-  const aim = (e: PointerEvent<HTMLDivElement>) => {
+  /* the brackets turn to face the pointer, or the spot that was tapped */
+  const aim = (e: { clientX: number; clientY: number }) => {
     if (done || !root.current) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = root.current.getBoundingClientRect();
@@ -106,7 +106,8 @@ export function OrbitBrackets({ progress = 64, className = "" }: OrbitBracketsPr
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={p}
-      onPointerMove={aim}
+      onPointerMove={(e) => e.pointerType === "mouse" && aim(e)}
+      onClick={aim}
     >
       <div className="maito-orbit-brackets-disc" aria-hidden="true">
         <span className="maito-orbit-brackets-num">{Math.round(view.n)}</span>

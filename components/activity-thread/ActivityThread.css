@@ -191,6 +191,32 @@
   transition-timing-function: var(--at-snap);
 }
 
+/* touch only: appears after a tap, left of the thread so the time stays in view */
+.maito-activity-thread-grip {
+  position: absolute;
+  z-index: 3;
+  top: -32px;
+  left: calc(50% - 68px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 64px;
+  transform: translateY(var(--py));
+  touch-action: none;
+  cursor: grab;
+}
+
+.maito-activity-thread-knob {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 56px;
+  border: 1px solid var(--at-line);
+  border-radius: 999px;
+  background: var(--at-bg);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 8px 10px -4px color-mix(in oklch, #000 16%, transparent);
+}
+
 .maito-activity-thread-time {
   display: block;
 }

@@ -16,7 +16,7 @@
   font:inherit;font-weight:500;font-size:13px;line-height:1;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;
   -webkit-font-smoothing:antialiased;
 }
-.maito-basket-chart-chart{position:relative;border-radius:16px;outline:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.maito-basket-chart-chart{position:relative;border-radius:16px;outline:none;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .maito-basket-chart-chart:focus-visible{outline:2px solid var(--bc-accent);outline-offset:4px}
 .maito-basket-chart-chart svg{display:block;width:100%;height:auto;overflow:visible}
 .maito-basket-chart-base{stroke:var(--bc-line);stroke-width:1}

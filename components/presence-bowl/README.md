@@ -1,8 +1,8 @@
 # Presence Bowl
 
-A presence indicator for React that shows the people online as avatars floating in a bowl; hovering one holds it still and shows its name.
+A presence indicator for React that shows the people online as avatars floating in a bowl; tap or hover one to hold it and read its name.
 
-[Live demo](https://maito.dev/components/presence-bowl) · Hover interaction
+[Live demo](https://maito.dev/components/presence-bowl) · Slide interaction
 
 ## Usage
 

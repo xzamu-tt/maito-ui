@@ -34,7 +34,7 @@
   box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:opacity 440ms ease-in-out;
 }
-.maito-wind-up-ring-ring:hover{transform:translateY(-1px)}
+@media (hover: hover) { .maito-wind-up-ring-ring:hover{transform:translateY(-1px)} }
 .maito-wind-up-ring-ring:active{transform:scale(.97);transition:transform 140ms var(--wur-feedback)}
 .maito-wind-up-ring-ring:active::before{opacity:.35;transition:opacity 140ms var(--wur-feedback)}
 .maito-wind-up-ring-ring:focus-visible{outline:2px solid var(--wur-accent);outline-offset:3px}
@@ -79,5 +79,8 @@
   .maito-wind-up-ring-guide,.maito-wind-up-ring-turn,.maito-wind-up-ring-ink,
   .maito-wind-up-ring-aurora,.maito-wind-up-ring[data-complete] .maito-wind-up-ring-aurora,
   .maito-wind-up-ring-roll{transition:none}
-  .maito-wind-up-ring-ring:hover,.maito-wind-up-ring-ring:active{transform:none}
+  .maito-wind-up-ring-ring:active {transform:none}
+@media (hover: hover) {
+  .maito-wind-up-ring-ring:hover {transform:none}
+}
 }

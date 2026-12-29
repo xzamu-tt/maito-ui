@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import "./TrainTrackChart.css";
 import "../../tokens.css";
 
@@ -170,6 +170,20 @@ export function TrainTrackChart({ period = "month", selected = 0, categories: CA
     }
   }, [period, selected]);
 
+  /* one tap target: the nearest piece of the track wins, and the open middle steps forward */
+  const onTap = (e: MouseEvent<SVGSVGElement>) => {
+    const own = hitRefs.current.indexOf(e.target as SVGPathElement);
+    if (e.detail === 0 && own >= 0) return choose(own); // assistive tech activates a piece without a point
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 360, y = ((e.clientY - r.top) / r.height) * 240;
+    let best = 0, near = Infinity;
+    TABLE.pts.forEach(([px, py], k) => { const d = Math.hypot(px - x, py - y); if (d < near) { near = d; best = k; } });
+    if (near <= 34) {
+      const i = bounds(anim.current.values).findIndex(([, b]) => best / M <= b);
+      choose(i < 0 ? n - 1 : i);
+    } else if (((x - CX) / RX) ** 2 + ((y - CY) / RY) ** 2 < 1) choose(anim.current.sel + 1, 1);
+  };
+
   const onKey = (e: KeyboardEvent) => {
     const s = anim.current.sel;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") choose(s + 1, 1);
@@ -188,7 +202,7 @@ export function TrainTrackChart({ period = "month", selected = 0, categories: CA
 
   return (
     <div className={P + "root"}>
-      <svg className={P + "track"} viewBox="0 0 360 240" role="radiogroup" aria-label="Spending by category" onKeyDown={onKey}>
+      <svg className={P + "track"} viewBox="0 0 360 240" role="radiogroup" aria-label="Spending by category" onKeyDown={onKey} onClick={onTap}>
         <defs>
           <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" className={P + "stop-a"} />
@@ -210,7 +224,6 @@ export function TrainTrackChart({ period = "month", selected = 0, categories: CA
                 tabIndex={i === sel ? 0 : -1}
                 aria-checked={i === sel}
                 aria-label={`${name}: ${money(vals[i])}, ${Math.round((vals[i] / total) * 100)}%`}
-                onClick={() => choose(i)}
               />
               <g className={P + "body"} aria-hidden="true">
                 <path d={d} className={P + "ring"} />

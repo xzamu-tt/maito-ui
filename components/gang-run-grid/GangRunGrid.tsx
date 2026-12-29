@@ -4,7 +4,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent } from "react";
 import "./GangRunGrid.css";
 import "../../tokens.css";
 
@@ -38,9 +38,12 @@ const s = {
   fill: "maito-gang-run-grid-fill",
   aurora: "maito-gang-run-grid-aurora",
   sr: "maito-gang-run-grid-sr",
+  tip: "maito-gang-run-grid-tip",
 };
 
 const SIZE_PX = { small: 28, medium: 34, large: 40 };
+/* bigger blobs when the pointer is a finger */
+const TOUCH_PX = { small: 44, medium: 46, large: 52 };
 const STEP_X = 0.86;
 
 const ROUND = "M20 3C31 3 38 10 38 21C38 32 31 38 20 38C9 38 2 32 2 21C2 10 9 3 20 3Z";
@@ -73,7 +76,8 @@ export function GangRunGrid({
 }: GangRunGridProps) {
   const fallback = useMemo(makeDemoRuns, []);
   const list = runs ?? fallback;
-  const px = SIZE_PX[size];
+  const [coarse, setCoarse] = useState(false);
+  const px = (coarse ? TOUCH_PX : SIZE_PX)[size];
   const gradId = `maito-grg-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
 
   const gridRef = useRef<HTMLDivElement>(null);
@@ -84,6 +88,14 @@ export function GangRunGrid({
   const [focus, setFocus] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [alert, setAlert] = useState("");
+
+  useEffect(() => {
+    const q = window.matchMedia("(pointer: coarse)");
+    const read = () => setCoarse(q.matches);
+    read();
+    q.addEventListener("change", read);
+    return () => q.removeEventListener("change", read);
+  }, []);
 
   useLayoutEffect(() => {
     const el = gridRef.current;
@@ -143,6 +155,76 @@ export function GangRunGrid({
     }
   };
 
+  /* the whole grid is one target: a tap or a drag picks the closest blob */
+  const nearest = (x: number, y: number) => {
+    let best = -1;
+    let dist = px * 1.1;
+    for (let i = 0; i < list.length; i++) {
+      const r = cellRefs.current[i]?.getBoundingClientRect();
+      if (!r) continue;
+      const d = Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2);
+      if (d < dist) { dist = d; best = i; }
+    }
+    return best;
+  };
+
+  const drag = useRef({ x: 0, y: 0, down: false, on: false, hit: -1, swallow: false });
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    drag.current = { x: e.clientX, y: e.clientY, down: e.pointerType !== "mouse", on: false, hit: -1, swallow: false };
+  };
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const g = drag.current;
+    if (!g.down) return;
+    if (!g.on) {
+      const dx = Math.abs(e.clientX - g.x);
+      if (dx < 8 || dx < Math.abs(e.clientY - g.y)) return;
+      g.on = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    const i = nearest(e.clientX, e.clientY);
+    if (i < 0 || i === g.hit) return;
+    g.hit = i;
+    setFocus(i);
+    setSelected(list[i].id);
+  };
+  const onUp = () => {
+    const g = drag.current;
+    g.down = false;
+    if (!g.on) return;
+    g.on = false;
+    g.swallow = true;
+    if (list[g.hit]) onOpen?.(list[g.hit]);
+  };
+  const onClick = (e: MouseEvent<HTMLDivElement>) => {
+    if (drag.current.swallow) { drag.current.swallow = false; return; }
+    const cell = (e.target as Element).closest("[data-i]");
+    const i = e.detail ? nearest(e.clientX, e.clientY) : cell ? Number(cell.getAttribute("data-i")) : -1;
+    if (i < 0) setSelected(null);
+    else toggle(i);
+  };
+
+  const open = selIndex >= 0;
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => {
+      if (!gridRef.current?.contains(e.target as Node)) setSelected(null);
+    };
+    document.addEventListener("click", away);
+    return () => document.removeEventListener("click", away);
+  }, [open]);
+
+  /* the name of the chosen run sits above it, clear of the finger */
+  const tipRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const tip = tipRef.current;
+    const cell = cellRefs.current[selIndex];
+    const grid = gridRef.current;
+    if (!tip || !cell || !grid) return;
+    const mid = cell.offsetLeft + cell.offsetWidth / 2;
+    const left = Math.max(0, Math.min(grid.offsetWidth - tip.offsetWidth, mid - tip.offsetWidth / 2));
+    tip.style.transform = `translate(${left}px, ${cell.offsetTop - tip.offsetHeight - 8}px)`;
+  });
+
   const move = (to: number) => {
     const n = Math.max(0, Math.min(list.length - 1, to));
     setFocus(n);
@@ -191,7 +273,9 @@ export function GangRunGrid({
         </defs>
       </svg>
 
-      <div ref={gridRef} className={s.grid} role="grid" aria-label={ariaLabel} aria-rowcount={rows.length} onKeyDown={onKey}>
+      <div ref={gridRef} className={s.grid} role="grid" aria-label={ariaLabel} aria-rowcount={rows.length} onKeyDown={onKey}
+        onClick={onClick} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
+        onPointerCancel={() => { drag.current.down = drag.current.on = false; }}>
         {rows.map((row, r) => (
           <div key={r} className={s.row} role="row" data-odd={r % 2 ? "" : undefined}>
             {row.map((run, c) => {
@@ -204,13 +288,13 @@ export function GangRunGrid({
                   className={s.cell}
                   role="gridcell"
                   tabIndex={i === safeFocus ? 0 : -1}
+                  data-i={i}
                   data-status={run.status}
                   data-selected={on || undefined}
                   aria-selected={on}
                   aria-label={`${run.label ?? run.id}, ${run.status}`}
                   style={{ "--grg-rot": `${tilt(i)}deg` } as CSSProperties}
                   onFocus={() => setFocus(i)}
-                  onClick={() => toggle(i)}
                 >
                   <div className={s.nudge} style={part(i)}>
                     <div className={s.body}>
@@ -226,6 +310,8 @@ export function GangRunGrid({
           </div>
         ))}
       </div>
+
+      {open && <div ref={tipRef} className={s.tip} aria-hidden="true">{list[selIndex].label ?? list[selIndex].id}</div>}
 
       <div className={s.sr} aria-live="assertive">{alert}</div>
       <div className={s.sr} aria-live="polite">{summary}</div>

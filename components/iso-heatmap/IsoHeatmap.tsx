@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useId, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import "./IsoHeatmap.css";
 import "../../tokens.css";
 
@@ -82,6 +82,10 @@ export function IsoHeatmap({
   const days = makeDays(weeks, endDate, seed);
   const [sel, setSel] = useState(-1);
   const [tipOn, setTipOn] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  /* a finger: where it landed, and whether it has become a sideways scrub */
+  const finger = useRef<{ x: number; y: number; drag: boolean; was: number } | null>(null);
   const cur = sel >= 0 && sel < days.length ? sel : days.length - 1;
   const day = days[cur];
 
@@ -117,7 +121,59 @@ export function IsoHeatmap({
       if (j >= 0) setSel(j);
     } else if (e.key === "Escape") setTipOn(false);
   };
+  /* cubes are far smaller than a fingertip: the finger picks the closest column top */
+  const nearest = (e: PointerEvent) => {
+    const svg = e.currentTarget as SVGSVGElement;
+    const r = svg.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * WIDTH, py = ((e.clientY - r.top) / r.height) * HEIGHT;
+    let best = -1, min = Infinity;
+    days.forEach((d, i) => {
+      const [x, y] = P(d.x + 0.5, d.y + 0.5, d.level + 1);
+      const q = (x - px) ** 2 + (y - py) ** 2;
+      if (q < min) { min = q; best = i; }
+    });
+    return best;
+  };
+  const pick = (i: number) => {
+    if (i < 0) return;
+    setTouched(true);
+    setTipOn(true);
+    setSel(i);
+  };
+  const onDown = (e: PointerEvent) => {
+    if (e.pointerType === "touch") finger.current = { x: e.clientX, y: e.clientY, drag: false, was: tipOn ? cur : -1 };
+    else setTouched(false);
+  };
+  const onMove = (e: PointerEvent) => {
+    const f = finger.current;
+    if (!f) return;
+    if (!f.drag) {
+      const dx = Math.abs(e.clientX - f.x);
+      if (dx < 8 || dx < Math.abs(e.clientY - f.y)) return;
+      f.drag = true;
+    }
+    pick(nearest(e));
+  };
+  const onUp = (e: PointerEvent) => {
+    const f = finger.current;
+    finger.current = null;
+    if (!f || f.drag || Math.hypot(e.clientX - f.x, e.clientY - f.y) > 8) return;
+    const i = nearest(e);
+    if (i === f.was) setTipOn(false);
+    else pick(i);
+  };
+
+  useEffect(() => {
+    if (!tipOn) return;
+    const outside = (e: globalThis.PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setTipOn(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [tipOn]);
+
   const onOver = (e: PointerEvent) => {
+    if (e.pointerType === "touch") return;
     const g = (e.target as Element).closest<SVGGElement>("[data-i]");
     if (!g) return;
     setTipOn(true);
@@ -126,6 +182,7 @@ export function IsoHeatmap({
 
   return (
     <div
+      ref={rootRef}
       className={s.root}
       tabIndex={0}
       role="group"
@@ -134,10 +191,11 @@ export function IsoHeatmap({
       onKeyDown={onKey}
       onFocus={() => setTipOn(true)}
       onBlur={() => setTipOn(false)}
-      onPointerLeave={() => setTipOn(false)}
+      onPointerLeave={(e) => e.pointerType !== "touch" && setTipOn(false)}
     >
       <div className={s.stage}>
-        <svg className={s.svg} viewBox={`0 0 ${WIDTH.toFixed(1)} ${HEIGHT.toFixed(1)}`} aria-hidden="true" onPointerOver={onOver}>
+        <svg className={s.svg} viewBox={`0 0 ${WIDTH.toFixed(1)} ${HEIGHT.toFixed(1)}`} aria-hidden="true" onPointerOver={onOver}
+          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => (finger.current = null)}>
           <defs>
             <linearGradient id={`${gid}t`} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" style={{ stopColor: "var(--ih-bg)" }} />
@@ -162,7 +220,7 @@ export function IsoHeatmap({
             );
           })}
         </svg>
-        <div className={`${s.tip}${tipOn && day ? " " + s.on : ""}`} aria-hidden="true" style={{ transform: `translate(${tipX.toFixed(2)}%, ${tipY.toFixed(2)}%)` }}>
+        <div className={`${s.tip}${tipOn && day ? " " + s.on : ""}`} aria-hidden="true" style={{ transform: touched ? "translate(50%, 0)" : `translate(${tipX.toFixed(2)}%, ${tipY.toFixed(2)}%)` }}>
           <div className={s.pill}>
             <span className={s.dot} />
             <span className={s.count}>

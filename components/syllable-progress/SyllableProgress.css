@@ -23,7 +23,7 @@
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);transition:opacity 160ms var(--sp-feedback);
 }
-.maito-syllable-progress-button:hover{transform:translateY(-1px)}
+@media (hover: hover) { .maito-syllable-progress-button:hover{transform:translateY(-1px)} }
 .maito-syllable-progress-button:active{transform:scale(.97);transition:transform 140ms var(--sp-feedback)}
 .maito-syllable-progress-button:active::before{opacity:.35}
 .maito-syllable-progress-button:focus-visible{outline:2px solid var(--sp-accent);outline-offset:3px}
@@ -84,8 +84,10 @@
   .maito-syllable-progress-root .maito-syllable-progress-clip,
   .maito-syllable-progress-root .maito-syllable-progress-ink,
   .maito-syllable-progress-root .maito-syllable-progress-past{transition:none;animation:none}
-  .maito-syllable-progress-root .maito-syllable-progress-button:hover,
-  .maito-syllable-progress-root .maito-syllable-progress-button:active{transform:none}
+  .maito-syllable-progress-root .maito-syllable-progress-button:active {transform:none}
+@media (hover: hover) {
+  .maito-syllable-progress-root .maito-syllable-progress-button:hover {transform:none}
+}
   .maito-syllable-progress-root .maito-syllable-progress-syl[data-state="now"] .maito-syllable-progress-clip{transform:translateX(-101%)}
   .maito-syllable-progress-root .maito-syllable-progress-syl[data-state="now"] .maito-syllable-progress-ink{transform:translateX(101%)}
   .maito-syllable-progress-root[data-phase="done"] .maito-syllable-progress-tail .maito-syllable-progress-syl{filter:none}

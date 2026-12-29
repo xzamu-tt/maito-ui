@@ -89,5 +89,7 @@
 @media (prefers-reduced-motion:reduce){
   .maito-wake-track-bar,.maito-wake-track-bar::before,.maito-wake-track-fill,.maito-wake-track-fill::after,
   .maito-wake-track-tip,.maito-wake-track-tip-body{transition:none !important}
-  .maito-wake-track-cell:hover .maito-wake-track-bar{transform:none}
+  @media (hover: hover) {
+  .maito-wake-track-cell:hover .maito-wake-track-bar {transform:none}
+}
 }

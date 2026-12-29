@@ -154,7 +154,9 @@
 @keyframes maito-warm-up-frame-pop {
   from { opacity: 0; transform: scale(0.8); }
 }
-.maito-warm-up-frame-retry:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-warm-up-frame-retry:hover { transform: translateY(-1px); }
+}
 .maito-warm-up-frame-retry:active {
   transform: scale(0.97);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 12%, transparent);

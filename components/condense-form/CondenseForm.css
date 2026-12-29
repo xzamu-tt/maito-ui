@@ -39,11 +39,13 @@
   transition:opacity 520ms ease-in-out;
 }
 .maito-condense-form-step svg{position:relative;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.maito-condense-form-step:hover{transform:translateY(-1px)}
+@media (hover:hover){.maito-condense-form-step:hover{transform:translateY(-1px)}}
+/* finger target: compact buttons are 36px, their touch area is 44px */
+.maito-condense-form-compact .maito-condense-form-step::after{content:"";position:absolute;inset:-5px}
 .maito-condense-form-step:active{transform:scale(.94);transition-duration:140ms;transition-timing-function:var(--cf-feedback)}
 .maito-condense-form-step:active::before{opacity:1;transition:opacity 140ms var(--cf-feedback)}
 .maito-condense-form-end{opacity:.4}
-.maito-condense-form-end:hover{transform:none}
+@media (hover:hover){.maito-condense-form-end:hover{transform:none}}
 .maito-condense-form-end:active::before{opacity:0}
 
 /* the number: a window where one digit leaves and the next arrives */
@@ -62,5 +64,8 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-condense-form-step,.maito-condense-form-step::before{transition:none}
-  .maito-condense-form-step:hover,.maito-condense-form-step:active{transform:none}
+  .maito-condense-form-step:active {transform:none}
+@media (hover: hover) {
+  .maito-condense-form-step:hover {transform:none}
+}
 }

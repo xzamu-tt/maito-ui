@@ -31,7 +31,9 @@
   position:absolute;inset:0;perspective:420px;
   transition:transform 440ms cubic-bezier(.34,1.56,.64,1),filter 440ms cubic-bezier(.34,1.56,.64,1);
 }
-.maito-coin-flip-toggle-btn:hover .maito-coin-flip-toggle-press{transform:translateY(-1px)}
+@media (hover: hover) {
+  .maito-coin-flip-toggle-btn:hover .maito-coin-flip-toggle-press {transform:translateY(-1px)}
+}
 .maito-coin-flip-toggle-btn:active .maito-coin-flip-toggle-press{
   transform:scale(.97);filter:brightness(.98);
   transition:transform 140ms cubic-bezier(.22,1,.36,1),filter 140ms cubic-bezier(.22,1,.36,1);

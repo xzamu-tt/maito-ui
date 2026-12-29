@@ -33,6 +33,7 @@
   border:0;padding:0;border-radius:999px;background:transparent;cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
+.maito-voxel-seek-lens::before{content:"";position:absolute;inset:min(0px,calc((var(--vs-h) - 44px) / 2))}
 .maito-voxel-seek-lens:focus-visible{outline:2px solid var(--vs-accent);outline-offset:3px}
 .maito-voxel-seek[data-open] .maito-voxel-seek-lens{pointer-events:none}
 
@@ -60,8 +61,10 @@
 .maito-voxel-seek[data-open] .maito-voxel-seek-mid{transform:none;transition-delay:0ms}
 
 /* hover whispers, press commits, release springs back */
-.maito-voxel-seek-lens:hover~.maito-voxel-seek-pill,
-.maito-voxel-seek-lens:hover~.maito-voxel-seek-layer{translate:0 -1px}
+@media (hover: hover) { @media (hover: hover) {
+  .maito-voxel-seek-lens:hover~.maito-voxel-seek-pill,
+  .maito-voxel-seek-lens:hover~.maito-voxel-seek-layer {translate:0 -1px}
+} }
 .maito-voxel-seek-lens:active~.maito-voxel-seek-pill,
 .maito-voxel-seek-lens:active~.maito-voxel-seek-layer{
   translate:0 0;scale:.97;
@@ -95,10 +98,10 @@
 .maito-voxel-seek[data-open] .maito-voxel-seek-cube-lit{opacity:1}
 
 .maito-voxel-seek-input{
-  position:absolute;z-index:1;inset:0;width:100%;height:100%;
+  position:absolute;z-index:1;inset:0;top:min(0px,calc((var(--vs-h) - 44px) / 2));width:100%;height:max(100%,44px);
   padding:0 var(--vs-pad);border:0;border-radius:999px;outline:0;background:transparent;
   color:var(--vs-ink);caret-color:var(--vs-accent);
-  font:inherit;letter-spacing:inherit;
+  font:inherit;font-size:16px;letter-spacing:inherit;
   opacity:0;pointer-events:none;transition:opacity 120ms var(--vs-feedback);
 }
 .maito-voxel-seek-input::placeholder{color:var(--vs-ink-2);opacity:1}

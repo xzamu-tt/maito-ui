@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import "./BellBloom.css";
 import "../../tokens.css";
 
@@ -54,6 +54,8 @@ export function BellBloom({ kind = "info", send = 0, notices = DEFAULT_NOTICES, 
   const timers = useRef<number[]>([]);
   const frames = useRef<number[]>([]);
   const reduce = useRef(false);
+  const root = useRef<HTMLElement>(null);
+  const touch = useRef({ finger: false, on: false, wasOpen: false, x: 0, dx: 0, swiped: false });
   const kindRef = useRef(kind);
   kindRef.current = kind;
 
@@ -100,6 +102,49 @@ export function BellBloom({ kind = "info", send = 0, notices = DEFAULT_NOTICES, 
     return () => { t.forEach(x => window.clearTimeout(x)); f.forEach(x => cancelAnimationFrame(x)); };
   }, []);
 
+  /* a tap outside closes the fan, also where buttons do not take focus */
+  useEffect(() => {
+    if (!expanded) return;
+    const away = (e: globalThis.PointerEvent) => {
+      if (e.pointerType === "mouse" || root.current?.contains(e.target as Node)) return;
+      (document.activeElement as HTMLElement | null)?.blur();
+      setFocusI(0);
+      setExpanded(false);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [expanded]);
+
+  /* on a phone: the first tap fans the pile out; then a tap or a sideways swipe dismisses */
+  const down = (e: PointerEvent<HTMLButtonElement>) => {
+    const finger = e.pointerType !== "mouse";
+    touch.current = { finger, on: finger, wasOpen: expanded, x: e.clientX, dx: 0, swiped: false };
+  };
+  const move = (e: PointerEvent<HTMLButtonElement>) => {
+    const t = touch.current;
+    if (!t.on) return;
+    t.dx = e.clientX - t.x;
+    if (!t.swiped && Math.abs(t.dx) < 10) return;
+    if (!t.swiped) e.currentTarget.setPointerCapture(e.pointerId);
+    t.swiped = true;
+    e.currentTarget.style.transition = "none";
+    e.currentTarget.style.transform = `translateX(${t.dx}px)`;
+  };
+  const end = (id: number) => (e: PointerEvent<HTMLButtonElement>) => {
+    const t = touch.current;
+    t.on = false;
+    if (!t.swiped) return;
+    e.currentTarget.style.transition = "";
+    if (e.type === "pointerup" && Math.abs(t.dx) > 80) dismiss(id);
+    else e.currentTarget.style.transform = "";
+  };
+  const press = (id: number, detail: number) => {
+    const t = touch.current;
+    if (detail && t.swiped) return;
+    if (detail && t.finger && !t.wasOpen && live.length > 1) { t.wasOpen = true; setExpanded(true); return; }
+    dismiss(id);
+  };
+
   const first = useRef(true);
   useEffect(() => {
     if (first.current) { first.current = false; return; }
@@ -135,6 +180,7 @@ export function BellBloom({ kind = "info", send = 0, notices = DEFAULT_NOTICES, 
 
   return (
     <section
+      ref={root}
       className={[p, className].filter(Boolean).join(" ")}
       aria-label="Notifications"
       onFocus={() => setExpanded(true)}
@@ -161,7 +207,11 @@ export function BellBloom({ kind = "info", send = 0, notices = DEFAULT_NOTICES, 
                 className={`${p}-card`}
                 tabIndex={shown && i === Math.min(focusI, n - 1) ? 0 : -1}
                 aria-label={`Dismiss ${note.title}`}
-                onClick={() => dismiss(note.id)}
+                onClick={e => press(note.id, e.detail)}
+                onPointerDown={down}
+                onPointerMove={move}
+                onPointerUp={end(note.id)}
+                onPointerCancel={end(note.id)}
                 onKeyDown={onKey(note.id)}
               >
                 <i className={`${p}-dot`} /><span className={`${p}-label`}>{note.title}</span>

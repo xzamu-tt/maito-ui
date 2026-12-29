@@ -82,6 +82,7 @@ export function BrowVerdict({ value = 62, label = "Rate this answer", moods = DE
     const cols = Array.from(el.querySelectorAll<HTMLSpanElement>(`.${P}-col`));
     const rolls = Array.from(el.querySelectorAll<HTMLSpanElement>(`.${P}-reel`));
     const parts = { shift: $("shift"), browL: $("brow-l"), browR: $("brow-r"), dotL: $("dot-l"), dotR: $("dot-r"), arcL: $("arc-l"), arcR: $("arc-r"), mouth: $("mouth") };
+    const picks = Array.from(el.querySelectorAll<HTMLButtonElement>(`.${P}-mood`));
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const shown = spring(init / 100, 170, 26, 0.0004); // the number, eyes and mouth: no overshoot
@@ -133,18 +134,19 @@ export function BrowVerdict({ value = 62, label = "Rate this answer", moods = DE
       shown.t = brow.t = trail.t = next / 100;
       face.setAttribute("aria-valuenow", String(next));
       face.setAttribute("aria-valuetext", names.current[moodIndex(next)] ?? MOODS[moodIndex(next)].label);
+      picks.forEach((b, i) => b.setAttribute("aria-pressed", String(i === moodIndex(next))));
       if (moved && tell) change.current?.(next);
       wake();
     };
     setter.current = (v) => go(v, false);
 
-    let drag: { id: number; y: number; from: number; trace: { t: number; raw: number }[] } | null = null;
+    let drag: { id: number; x: number; y: number; touch: boolean; from: number; trace: { t: number; raw: number }[] } | null = null;
     const end = (snap: boolean) => {
       if (!drag) return;
       const d = drag;
       drag = null;
       face.removeAttribute("data-held");
-      if (face.hasPointerCapture(d.id)) face.releasePointerCapture(d.id);
+      if (el.hasPointerCapture(d.id)) el.releasePointerCapture(d.id);
       over.t = 0;
       if (!snap) { go(d.from, true); return; }
       const b = d.trace[d.trace.length - 1], a = d.trace.find((s) => b.t - s.t < 90) ?? b;
@@ -155,14 +157,18 @@ export function BrowVerdict({ value = 62, label = "Rate this answer", moods = DE
       go(MOODS[clamp(there, here - 1, here + 1)].c, true, true);
     };
     const onDown = (e: PointerEvent) => {
-      if (e.button !== 0) return;
-      face.setPointerCapture(e.pointerId);
+      /* a finger may swipe anywhere on the piece, so it need not cover the face */
+      if (e.button !== 0 || (e.target as Element).closest("button")) return;
+      if (e.pointerType !== "touch" && !face.contains(e.target as Node)) return;
+      el.setPointerCapture(e.pointerId);
       face.setAttribute("data-held", "");
-      drag = { id: e.pointerId, y: e.clientY, from: target, trace: [{ t: performance.now(), raw: target }] };
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType === "touch", from: target, trace: [{ t: performance.now(), raw: target }] };
     };
     const onMove = (e: PointerEvent) => {
       if (!drag || e.pointerId !== drag.id) return;
-      const raw = drag.from - ((e.clientY - drag.y) * 100) / SIZE;
+      const travel = drag.touch ? e.clientX - drag.x : drag.y - e.clientY;
+      if (drag.touch && Math.abs(travel) < 6 && drag.trace.length < 2) return;
+      const raw = drag.from + (travel * 100) / SIZE;
       drag.trace.push({ t: performance.now(), raw });
       if (drag.trace.length > 8) drag.trace.shift();
       const v = clamp(raw, 0, 100);
@@ -185,18 +191,24 @@ export function BrowVerdict({ value = 62, label = "Rate this answer", moods = DE
       e.preventDefault();
       go(next[e.key], true, true);
     };
-    face.addEventListener("pointerdown", onDown);
-    face.addEventListener("pointermove", onMove);
-    face.addEventListener("pointerup", onUp);
-    face.addEventListener("pointercancel", onCancel);
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onCancel);
     face.addEventListener("keydown", onKey);
+    const onPick = (e: Event) => {
+      const i = picks.indexOf((e.target as Element).closest("button") as HTMLButtonElement);
+      if (i >= 0) go(MOODS[i].c, true, true);
+    };
+    el.addEventListener("click", onPick);
     return () => {
       cancelAnimationFrame(raf);
+      el.removeEventListener("click", onPick);
       setter.current = null;
-      face.removeEventListener("pointerdown", onDown);
-      face.removeEventListener("pointermove", onMove);
-      face.removeEventListener("pointerup", onUp);
-      face.removeEventListener("pointercancel", onCancel);
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onCancel);
       face.removeEventListener("keydown", onKey);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -245,6 +257,11 @@ export function BrowVerdict({ value = 62, label = "Rate this answer", moods = DE
             </span>
           ))}
         </span>
+      </div>
+      <div className={`${P}-moods`}>
+        {MOODS.map((m, i) => (
+          <button key={m.c} type="button" className={`${P}-mood`} aria-pressed={i === moodIndex(init)}>{moods[i] ?? m.label}</button>
+        ))}
       </div>
     </div>
   );

@@ -193,3 +193,5 @@
     animation: none !important;
   }
 }
+
+.maito-cloud-search .maito-cloud-search-input { min-height: 44px; }

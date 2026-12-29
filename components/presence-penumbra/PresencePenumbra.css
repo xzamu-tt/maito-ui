@@ -43,7 +43,9 @@
   opacity:1;transform:scale(1);
   transition:opacity 160ms cubic-bezier(.22,1,.36,1),transform 460ms cubic-bezier(.34,1.56,.64,1);
 }
-.maito-presence-penumbra-pp:hover .maito-presence-penumbra-disc{transform:translateY(-1px)}
+@media (hover: hover) {
+  .maito-presence-penumbra-pp:hover .maito-presence-penumbra-disc {transform:translateY(-1px)}
+}
 .maito-presence-penumbra-pp:active .maito-presence-penumbra-disc{transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1)}
 .maito-presence-penumbra-pp:active .maito-presence-penumbra-face{box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 4px 10px -6px color-mix(in oklch, #000 22%, transparent)}
 .maito-presence-penumbra-pp:focus{outline:none}
@@ -51,5 +53,8 @@
 .maito-presence-penumbra-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 @media (prefers-reduced-motion:reduce){
   .maito-presence-penumbra-disc,.maito-presence-penumbra-ring,.maito-presence-penumbra-on .maito-presence-penumbra-ring,.maito-presence-penumbra-pp:active .maito-presence-penumbra-disc{transition:none}
-  .maito-presence-penumbra-pp:hover .maito-presence-penumbra-disc,.maito-presence-penumbra-pp:active .maito-presence-penumbra-disc{transform:none}
+  .maito-presence-penumbra-pp:active .maito-presence-penumbra-disc {transform:none}
+@media (hover: hover) {
+  .maito-presence-penumbra-pp:hover .maito-presence-penumbra-disc {transform:none}
+}
 }

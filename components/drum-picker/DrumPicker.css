@@ -47,7 +47,9 @@
   pointer-events: none;
   transition: opacity 460ms var(--dp-spring);
 }
-.maito-drum-picker-roll:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-drum-picker-roll:hover { transform: translateY(-1px); }
+}
 .maito-drum-picker-roll:active {
   cursor: grabbing;
   transform: scale(.97);
@@ -100,7 +102,9 @@
   .maito-drum-picker-roll,
   .maito-drum-picker-roll::before,
   .maito-drum-picker-mark { transition: none; }
-  .maito-drum-picker-roll:hover,
   .maito-drum-picker-roll:active { transform: none; }
+@media (hover: hover) {
+  .maito-drum-picker-roll:hover { transform: none; }
+}
   .maito-drum-picker-roll[data-spin] .maito-drum-picker-mark { transform: none; opacity: 1; }
 }

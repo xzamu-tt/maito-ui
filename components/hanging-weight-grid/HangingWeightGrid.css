@@ -21,6 +21,25 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* the value up in the corner while a finger covers the card */
+.maito-hanging-weight-grid-readout {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .maito-hanging-weight-grid-readout.maito-hanging-weight-grid-held {
+    opacity: 1;
+  }
+}
+
 /* the rail the thread is tied to */
 .maito-hanging-weight-grid-rail {
   position: absolute;
@@ -167,11 +186,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .maito-hanging-weight-grid-glow,
-  .maito-hanging-weight-grid-card::before,
-  .maito-hanging-weight-grid-sheet,
-  .maito-hanging-weight-grid-sheet::after,
-  .maito-hanging-weight-grid-card:hover .maito-hanging-weight-grid-sheet,
-  .maito-hanging-weight-grid-card.maito-hanging-weight-grid-held .maito-hanging-weight-grid-sheet {
+.maito-hanging-weight-grid-card::before,
+.maito-hanging-weight-grid-sheet,
+.maito-hanging-weight-grid-sheet::after,
+.maito-hanging-weight-grid-card.maito-hanging-weight-grid-held .maito-hanging-weight-grid-sheet {
     transition: none;
   }
+@media (hover: hover) {
+  .maito-hanging-weight-grid-card:hover .maito-hanging-weight-grid-sheet {
+    transition: none;
+  }
+}
 }

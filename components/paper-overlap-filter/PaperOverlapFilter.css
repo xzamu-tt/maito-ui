@@ -45,7 +45,7 @@
   color: inherit;
   cursor: grab;
   outline: none;
-  touch-action: none;
+  touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
 }
 

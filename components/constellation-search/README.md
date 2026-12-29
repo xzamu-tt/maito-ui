@@ -2,7 +2,7 @@
 
 A document search for React where each document is a dot and typing ignites the matching dots and draws the lines between them.
 
-[Live demo](https://maito.dev/components/constellation-search) · Press interaction
+[Live demo](https://maito.dev/components/constellation-search) · Slide interaction
 
 ## Usage
 

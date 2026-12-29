@@ -60,6 +60,7 @@ export function SectionRail({ mode = "read", position = 7, sets = DEFAULT_SETS, 
   const last = useRef(0);
   const sample = useRef({ t: 0, at: 0 });
   const prevIdx = useRef(-1);
+  const before = useRef(t);
 
   const setTime = useCallback((v: number) => { tRef.current = v; setT(v); }, []);
 
@@ -115,6 +116,7 @@ export function SectionRail({ mode = "read", position = 7, sets = DEFAULT_SETS, 
     e.preventDefault();
     railRef.current?.focus({ preventScroll: true });
     railRef.current?.setPointerCapture(e.pointerId);
+    before.current = goalRef.current;
     stop();
     const v = timeAt(e.clientX);
     sample.current = { t: v, at: e.timeStamp };
@@ -140,6 +142,14 @@ export function SectionRail({ mode = "read", position = 7, sets = DEFAULT_SETS, 
     if (e.timeStamp - sample.current.at > 90) velRef.current = 0; /* held still before letting go */
     velRef.current = clamp(velRef.current, -total * 4, total * 4);
     seek(tRef.current + velRef.current * 0.14); /* coast a little, then settle */
+  };
+
+  /* the finger turned out to be scrolling the page: go back to where it was */
+  const onCancel = () => {
+    if (!drag) return;
+    setDrag(false);
+    velRef.current = 0;
+    seek(before.current);
   };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -173,7 +183,7 @@ export function SectionRail({ mode = "read", position = 7, sets = DEFAULT_SETS, 
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={onCancel}
         onKeyDown={onKey}
       >
         <span className="maito-section-rail-segs" aria-hidden="true">

@@ -56,7 +56,7 @@
   border-radius: 16px;
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   outline: none;
   will-change: transform;
 }
@@ -87,9 +87,10 @@
   pointer-events: none;
   transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);
 }
-.maito-gel-window-lens-lens:hover::after { opacity: .45; }
-.maito-gel-window-lens-held::after,
-.maito-gel-window-lens-held:hover::after,
+@media (hover: hover) {
+  .maito-gel-window-lens-lens:hover::after { opacity: .45; }
+}
+.maito-gel-window-lens-lens.maito-gel-window-lens-held::after,
 .maito-gel-window-lens-lens:focus-visible::after { opacity: 1; }
 
 .maito-gel-window-lens-pane {
@@ -105,6 +106,30 @@
 .maito-gel-window-lens-copy .maito-gel-window-lens-hit { opacity: 1; font-weight: 600; }
 .maito-gel-window-lens-copy .maito-gel-window-lens-hit .maito-gel-window-lens-dot { background: var(--gwl-accent); }
 .maito-gel-window-lens-copy .maito-gel-window-lens-hit .maito-gel-window-lens-value { color: var(--gwl-accent); }
+
+.maito-gel-window-lens-grip { display: none; }
+@media (pointer: coarse) {
+  .maito-gel-window-lens-grip {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 64px;
+    height: 44px;
+    margin-left: -32px;
+    touch-action: none;
+  }
+  .maito-gel-window-lens-grip::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 16px;
+    width: 32px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--gwl-ink-2);
+  }
+}
 
 .maito-gel-window-lens-count {
   position: absolute;

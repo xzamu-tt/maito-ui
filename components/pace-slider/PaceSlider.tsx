@@ -250,26 +250,51 @@ export function PaceSlider({ scenario = "course", pace: paceProp = 30, className
   useEffect(() => { prevPace.current = pace; });
 
   /* ---------- input ---------- */
-  const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || !railRef.current) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
+  /* a finger that may still be scrolling the page: nothing moves until it taps or slides sideways */
+  const wait = useRef<{ id: number; x: number; y: number } | null>(null);
+
+  const start = (clientX: number) => {
     const st = sim.current;
-    st.left = railRef.current.getBoundingClientRect().left;
-    st.px = e.clientX - st.left - THUMB / 2;
+    st.left = railRef.current!.getBoundingClientRect().left;
+    st.px = clientX - st.left - THUMB / 2;
     st.off = st.px - st.x;
     st.grab = Math.abs(st.off) <= THUMB / 2 + 6;
     st.drag = true;
     setDrag(true);
     kick();
   };
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || !railRef.current) return;
+    if (e.pointerType === "touch") {
+      wait.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      return;
+    }
+    e.currentTarget.setPointerCapture(e.pointerId);
+    start(e.clientX);
+  };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const st = sim.current;
+    const w = wait.current;
+    if (w && w.id === e.pointerId) {
+      const dx = Math.abs(e.clientX - w.x);
+      if (dx <= 6 || dx <= Math.abs(e.clientY - w.y)) return;
+      wait.current = null;
+      start(w.x);
+    }
     if (!st.drag) return;
     st.px = e.clientX - st.left - THUMB / 2;
     kick();
   };
-  const release = () => {
+  const release = (e: PointerEvent<HTMLDivElement>) => {
     const st = sim.current;
+    const w = wait.current;
+    if (w && w.id === e.pointerId) {
+      wait.current = null;
+      if (e.type !== "pointerup" || !railRef.current) return; /* the page scrolled */
+      const x = w.x - railRef.current.getBoundingClientRect().left - THUMB / 2;
+      if (Math.abs(x - st.x) > THUMB / 2 + 6) setPace(snap(ds, ds.min + clamp(x / span(), 0, 1) * (ds.max - ds.min)));
+      return;
+    }
     if (!st.drag) return;
     st.drag = false;
     st.v = clamp(st.v, -2400, 2400);

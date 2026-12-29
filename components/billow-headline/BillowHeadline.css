@@ -25,7 +25,7 @@
   filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 10px 14px color-mix(in oklch, #000 22%, transparent));
   transition:transform .44s var(--bh-spring), filter .44s var(--bh-feedback);
 }
-.maito-billow-headline-button:hover .maito-billow-headline-wedge{transform:translateY(-2px)}
+@media (hover: hover){.maito-billow-headline-button:hover .maito-billow-headline-wedge{transform:translateY(-2px)}}
 .maito-billow-headline-button:active .maito-billow-headline-wedge{
   transform:scale(.97) rotate(-.6deg);
   filter:drop-shadow(0 1px 2px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 3px 5px color-mix(in oklch, #000 22%, transparent));

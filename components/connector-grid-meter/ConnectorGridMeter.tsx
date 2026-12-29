@@ -36,6 +36,8 @@ export function ConnectorGridMeter({
   const [{ v, from }, setS] = useState(() => ({ v: clamp(value), from: clamp(value) }));
   const [said, setSaid] = useState("");
   const dragAt = useRef(-1);
+  const wait = useRef<{ x: number; y: number } | null>(null);
+  const [finger, setFinger] = useState(false);
 
   useEffect(() => {
     setS((s) => ({ v: clamp(value), from: s.v }));
@@ -60,19 +62,40 @@ export function ConnectorGridMeter({
 
   const onDown = (e: PointerEvent<SVGSVGElement>) => {
     if (e.button !== 0) return;
+    /* a finger may be on its way to scroll the page: wait for a tap or a sideways move */
+    if (e.pointerType === "touch") { wait.current = { x: e.clientX, y: e.clientY }; return; }
     e.currentTarget.setPointerCapture(e.pointerId);
+    press(e);
+  };
+  const press = (e: PointerEvent<SVGSVGElement>) => {
     const i = indexAt(e);
     dragAt.current = i;
     set(v === i + 1 ? i : i + 1);
   };
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
+    const w = wait.current;
+    if (w) {
+      const dx = Math.abs(e.clientX - w.x), dy = Math.abs(e.clientY - w.y);
+      if (dx < 8 || dx < dy) return;
+      wait.current = null;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setFinger(true);
+      dragAt.current = indexAt(e);
+      set(dragAt.current + 1);
+      return;
+    }
     if (dragAt.current < 0) return;
     const i = indexAt(e);
     if (i === dragAt.current) return;
     dragAt.current = i;
     set(i + 1);
   };
-  const onUp = () => { dragAt.current = -1; };
+  const onUp = (e: PointerEvent<SVGSVGElement>) => {
+    if (wait.current && e.type === "pointerup") press(e);
+    wait.current = null;
+    dragAt.current = -1;
+    setFinger(false);
+  };
 
   const onKey = (e: KeyboardEvent<SVGSVGElement>) => {
     const step = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[e.key];
@@ -111,7 +134,7 @@ export function ConnectorGridMeter({
         </defs>
         {Array.from({ length: capacity }, (_, i) => {
           const on = i < v;
-          const wait = Math.max(0, on ? i - from : from - 1 - i) * STAGGER;
+          const delay = Math.max(0, on ? i - from : from - 1 - i) * STAGGER;
           return (
             <g key={i} transform={`translate(${(i % cols) * CELL} ${Math.floor(i / cols) * CELL})`}>
               <rect className="maito-connector-grid-meter-hit" width="100" height="100" />
@@ -119,7 +142,7 @@ export function ConnectorGridMeter({
                 <g
                   className="maito-connector-grid-meter-turn"
                   data-on={on ? "1" : "0"}
-                  style={{ "--cgm-wait": `${wait}ms` } as CSSProperties}
+                  style={{ "--cgm-wait": `${delay}ms` } as CSSProperties}
                 >
                   <path className="maito-connector-grid-meter-off" d={ARMS} />
                   <g className="maito-connector-grid-meter-on">
@@ -132,6 +155,7 @@ export function ConnectorGridMeter({
           );
         })}
       </svg>
+      {finger && <span className="maito-connector-grid-meter-count" aria-hidden="true">{v} / {capacity}</span>}
       <span className="maito-connector-grid-meter-sr" aria-live="polite">{said}</span>
     </div>
   );

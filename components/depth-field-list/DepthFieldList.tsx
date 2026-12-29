@@ -72,6 +72,8 @@ export function DepthFieldList({ items = DEFAULT_ITEMS, count = 6, reset = 0, on
   const [settle, setSettle] = useState<string | null>(null);
   const [landed, setLanded] = useState<{ id: string; n: number } | null>(null);
   const [said, setSaid] = useState("");
+  const [picked, setPicked] = useState<string | null>(null);
+  const dragDone = useRef(false);
   const press = useRef<{ id: string; startY: number; rowY: number; moved: boolean } | null>(null);
   const rows = useRef(new Map<string, HTMLDivElement | null>());
   const pos = useRef(0);
@@ -89,11 +91,22 @@ export function DepthFieldList({ items = DEFAULT_ITEMS, count = 6, reset = 0, on
     setDrag(null);
     setSettle(null);
     setLanded(null);
+    setPicked(null);
     // items is usually a literal; count and reset carry the change
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count, reset]);
 
   useEffect(() => stopSpring, []);
+
+  // the arrows close on a tap outside their row
+  useEffect(() => {
+    if (!picked) return;
+    const away = (e: PointerEvent) => {
+      if (!rows.current.get(picked)?.contains(e.target as Node)) setPicked(null);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [picked]);
 
   const commit = (next: DepthItem[], moved: DepthItem, from: number) => {
     const sorted = sortByLayer(next);
@@ -175,7 +188,10 @@ export function DepthFieldList({ items = DEFAULT_ITEMS, count = 6, reset = 0, on
   };
 
   const onDown = (e: ReactPointerEvent<HTMLDivElement>, id: string) => {
+    dragDone.current = false;
     if (e.button !== 0) return;
+    // a finger drags only from the grip, so the rest of the row scrolls the page
+    if (e.pointerType !== "mouse" && !(e.target as Element).closest(".maito-depth-field-list-grip")) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     const it = list.find((x) => x.id === id);
     if (!it) return;
@@ -200,6 +216,7 @@ export function DepthFieldList({ items = DEFAULT_ITEMS, count = 6, reset = 0, on
     const dy = e.clientY - p.startY;
     if (!p.moved && Math.abs(dy) < 5) return;
     p.moved = true;
+    dragDone.current = true;
     const it = list.find((x) => x.id === p.id)!;
     const max = view.height - H[it.layer];
     let y = p.rowY + dy;
@@ -228,6 +245,12 @@ export function DepthFieldList({ items = DEFAULT_ITEMS, count = 6, reset = 0, on
   };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>, id: string) => {
+    if (e.key === "Enter" || e.key === " ") {
+      if (e.target !== e.currentTarget) return;
+      e.preventDefault();
+      setPicked((x) => (x === id ? null : id));
+      return;
+    }
     const i = list.findIndex((x) => x.id === id);
     if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault();
@@ -240,6 +263,7 @@ export function DepthFieldList({ items = DEFAULT_ITEMS, count = 6, reset = 0, on
       e.preventDefault();
       rows.current.get(list[e.key === "Home" ? 0 : list.length - 1].id)?.focus();
     } else if (e.key === "Escape") {
+      setPicked(null);
       (e.currentTarget as HTMLElement).blur();
     }
   };
@@ -266,13 +290,17 @@ export function DepthFieldList({ items = DEFAULT_ITEMS, count = 6, reset = 0, on
               role="listitem"
               tabIndex={it.id === tab ? 0 : -1}
               aria-label={`${it.label}, ${LAYER_NAMES[it.layer]}`}
-              className={`maito-depth-field-list-row maito-depth-field-list-l${layer}${free ? " maito-depth-field-list-free" : ""}${live ? " maito-depth-field-list-live" : ""}`}
+              className={`maito-depth-field-list-row maito-depth-field-list-l${layer}${free ? " maito-depth-field-list-free" : ""}${live ? " maito-depth-field-list-live" : ""}${picked === it.id ? " maito-depth-field-list-picked" : ""}`}
               style={{ transform: `translateY(${y}px)`, height: H[layer], zIndex: z }}
               onPointerDown={(e) => onDown(e, it.id)}
               onPointerMove={onMove}
               onPointerUp={onUp}
               onPointerCancel={onUp}
               onFocus={() => setFocusId(it.id)}
+              onClick={() => {
+                if (!dragDone.current) setPicked((x) => (x === it.id ? null : it.id));
+                dragDone.current = false;
+              }}
               onKeyDown={(e) => onKey(e, it.id)}
             >
               <span className="maito-depth-field-list-card">
@@ -285,6 +313,28 @@ export function DepthFieldList({ items = DEFAULT_ITEMS, count = 6, reset = 0, on
                   <span className="maito-depth-field-list-label">{it.label}</span>
                 </span>
               </span>
+              {picked === it.id && (
+                <span className="maito-depth-field-list-moves">
+                  {([-1, 1] as const).map((dir) => (
+                    <button
+                      key={dir}
+                      type="button"
+                      tabIndex={-1}
+                      className="maito-depth-field-list-move"
+                      aria-label={dir < 0 ? "Bring nearer" : "Push farther"}
+                      aria-disabled={it.layer === (dir < 0 ? 0 : 2)}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        shift(it.id, dir);
+                      }}
+                    >
+                      {dir < 0 ? "↑" : "↓"}
+                    </button>
+                  ))}
+                </span>
+              )}
+              <span className="maito-depth-field-list-grip" aria-hidden="true" />
             </div>
           );
         })}

@@ -25,7 +25,10 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  touch-action: none;
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   filter: drop-shadow(0 1px 1px color-mix(in oklch, #000 8%, transparent)) drop-shadow(0 8px 10px color-mix(in oklch, #000 16%, transparent));
 }
 
@@ -56,6 +59,8 @@
   max-width: 22.5%;
   margin: 0;
   padding: 4px 8px;
+  min-width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 999px;
   background: none;
@@ -74,7 +79,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .maito-silk-merge-low { top: 73.5%; }
-.maito-silk-merge-side:hover { transform: translateY(calc(-50% - 1px)); }
+@media (hover: hover) { .maito-silk-merge-side:hover { transform: translateY(calc(-50% - 1px)); } }
 .maito-silk-merge-side:active { transform: translateY(-50%) scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
 .maito-silk-merge-side:focus-visible { outline: 2px solid var(--sm-accent); outline-offset: 1px; }
 .maito-silk-merge-on { color: var(--sm-ink); font-weight: 600; }

@@ -148,6 +148,8 @@
   .maito-pace-streaks::before,
   .maito-pace-streaks-streak::after,
   .maito-pace-streaks-head::after { transition: none; }
-  .maito-pace-streaks:hover,
   .maito-pace-streaks:active { transform: none; }
+@media (hover: hover) {
+  .maito-pace-streaks:hover { transform: none; }
+}
 }

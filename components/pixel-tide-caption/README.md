@@ -2,7 +2,7 @@
 
 A photo caption for React that rises on a tide of pixels instead of a blur or a gradient.
 
-[Live demo](https://maito.dev/components/pixel-tide-caption) · Hover interaction
+[Live demo](https://maito.dev/components/pixel-tide-caption) · Press interaction
 
 ## Usage
 

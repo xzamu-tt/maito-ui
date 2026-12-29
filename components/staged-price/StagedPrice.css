@@ -83,6 +83,9 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-staged-price-pill,.maito-staged-price-pill::after,.maito-staged-price-reel{transition:none}
-  .maito-staged-price-pill:hover:not(:active),.maito-staged-price-pill:active{transform:none}
+  .maito-staged-price-pill:active {transform:none}
+@media (hover: hover) {
+  .maito-staged-price-pill:hover:not(:active) {transform:none}
+}
   .maito-staged-price-glow{animation:none}
 }

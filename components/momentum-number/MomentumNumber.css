@@ -54,7 +54,9 @@
   pointer-events: none;
   transition: opacity 160ms var(--mn-feedback);
 }
-.maito-momentum-number-button:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-momentum-number-button:hover { transform: translateY(-1px); }
+}
 .maito-momentum-number-button:active {
   transform: scale(0.97);
   transition-duration: 140ms;
@@ -123,7 +125,9 @@
   .maito-momentum-number-strip,
   .maito-momentum-number-glow,
   .maito-momentum-number-is-live .maito-momentum-number-glow { transition: none; }
-  .maito-momentum-number-button:hover,
   .maito-momentum-number-button:active { transform: none; }
+@media (hover: hover) {
+  .maito-momentum-number-button:hover { transform: none; }
+}
   .maito-momentum-number-is-live .maito-momentum-number-glow { opacity: 0; }
 }

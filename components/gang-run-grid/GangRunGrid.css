@@ -22,6 +22,16 @@
 .maito-gang-run-grid-grid{
   box-sizing:border-box;width:100%;
   padding:calc(var(--grg-cell) * .3) 0;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+@media (pointer:coarse){
+  .maito-gang-run-grid-grid{padding-top:40px}
+}
+.maito-gang-run-grid-tip{
+  position:absolute;left:0;top:0;z-index:4;pointer-events:none;
+  max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:6px 10px;border-radius:999px;
+  background:var(--grg-ink);color:var(--grg-bg);font-size:13px;font-weight:600;line-height:16px;
 }
 .maito-gang-run-grid-row{
   display:flex;
@@ -37,7 +47,7 @@
   width:var(--grg-cell);height:var(--grg-cell);
   margin-right:calc(var(--grg-cell) * -.14);
   border-radius:999px;outline:none;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;touch-action:pan-y;
 }
 .maito-gang-run-grid-cell[data-status="running"]{--grg-fill:var(--grg-accent)}
 .maito-gang-run-grid-cell[data-status="waiting"]{--grg-fill:var(--grg-orchid)}

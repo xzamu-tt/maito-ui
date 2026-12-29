@@ -13,6 +13,7 @@ const s = {
   svg: "maito-baseline-line-svg",
   dot: "maito-baseline-line-dot",
   halo: "maito-baseline-line-halo",
+  layer: "maito-baseline-line-layer",
   anchor: "maito-baseline-line-anchor",
   pill: "maito-baseline-line-pill",
   neg: "maito-baseline-line-neg",
@@ -93,7 +94,7 @@ export function BaselineLine({
   const base = yOf(baseline);
 
   /* the marker lives outside React state: one spring, painted straight to the DOM */
-  const m = useRef({ pos: start, vel: 0, target: start, drag: false, locked: false, lastP: 0, lastT: 0, raf: 0, sel: start });
+  const m = useRef({ pos: start, vel: 0, target: start, drag: false, finger: false, wait: null as null | { x: number; y: number }, locked: false, lastP: 0, lastT: 0, raf: 0, sel: start });
   const live = useRef({ geo, base });
   live.current = { geo, base };
   const markRef = useRef<SVGGElement>(null);
@@ -104,8 +105,9 @@ export function BaselineLine({
     const k = m.current, { geo: g, base: b } = live.current;
     const { x, y } = g.at(k.pos);
     markRef.current?.setAttribute("transform", markT(x, y));
+    guideRef.current?.setAttribute("y1", String(k.finger ? -y : 0));
     guideRef.current?.setAttribute("y2", String(b - y));
-    if (anchorRef.current) anchorRef.current.style.transform = pillT(x, y);
+    if (anchorRef.current) anchorRef.current.style.transform = pillT(x, k.finger ? 0 : y);
     const i = clamp(Math.round(k.drag ? k.pos : k.target), 0, g.n - 1);
     if (i !== k.sel) { k.sel = i; setSel(i); }
   };
@@ -156,14 +158,26 @@ export function BaselineLine({
 
   const down = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
+    const k = m.current;
+    /* a finger may be on its way to scroll the page: wait for a tap or a sideways move */
+    if (e.pointerType === "touch") { k.wait = { x: e.clientX, y: e.clientY }; return; }
+    grab(e);
+  };
+  const grab = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     const k = m.current, p = read(e);
+    k.finger = e.pointerType === "touch";
     k.drag = true; k.locked = false; k.target = p; k.lastP = p; k.lastT = e.timeStamp;
     setHeld(true);
     run();
   };
   const move = (e: PointerEvent<HTMLDivElement>) => {
     const k = m.current;
+    if (k.wait) {
+      const dx = Math.abs(e.clientX - k.wait.x), dy = Math.abs(e.clientY - k.wait.y);
+      if (dx > 6 && dx > dy) { k.wait = null; grab(e); }
+      return;
+    }
     if (!k.drag) return;
     const p = read(e), dt = (e.timeStamp - k.lastT) / 1000;
     k.target = p;
@@ -176,9 +190,17 @@ export function BaselineLine({
   };
   const up = (e: PointerEvent<HTMLDivElement>) => {
     const k = m.current;
+    if (k.wait) {
+      k.wait = null;
+      if (e.type === "pointerup") {
+        k.target = clamp(Math.round(read(e)), 0, live.current.geo.n - 1);
+        run();
+      }
+      return;
+    }
     if (!k.drag) return;
     if (e.timeStamp - k.lastT > 80) k.vel = 0;
-    k.drag = false; k.locked = false;
+    k.drag = false; k.finger = false; k.locked = false;
     /* a flick carries to the next point */
     k.target = clamp(Math.round(k.pos + k.vel * .06), 0, live.current.geo.n - 1);
     setHeld(false);
@@ -245,18 +267,20 @@ export function BaselineLine({
           <circle className={s.dot} r="6.5" fill={`url(#au${id})`} style={{ stroke: "var(--bl-bg)" }} strokeWidth="2.5" />
         </g>
       </svg>
-      <div className={s.anchor} ref={anchorRef} style={{ transform: pillT(x, y) }} aria-hidden="true">
-        <span className={`${s.pill}${value < baseline ? " " + s.neg : ""}`}>
-          {[...text].map((c, j) => /\d/.test(c)
-            ? (
-              <span key={`${text.length}-${j}`} className={s.digit}>
-                <span className={s.strip} style={{ transform: `translateY(${-Number(c) * 10}%)`, transitionDelay: `${j * 30}ms` }}>
-                  {Array.from({ length: 10 }, (_, d) => <span key={d} className={s.cell}>{d}</span>)}
+      <div className={s.layer}>
+        <div className={s.anchor} ref={anchorRef} style={{ transform: pillT(x, y) }} aria-hidden="true">
+          <span className={`${s.pill}${value < baseline ? " " + s.neg : ""}`}>
+            {[...text].map((c, j) => /\d/.test(c)
+              ? (
+                <span key={`${text.length}-${j}`} className={s.digit}>
+                  <span className={s.strip} style={{ transform: `translateY(${-Number(c) * 10}%)`, transitionDelay: `${j * 30}ms` }}>
+                    {Array.from({ length: 10 }, (_, d) => <span key={d} className={s.cell}>{d}</span>)}
+                  </span>
                 </span>
-              </span>
-            )
-            : <span key={`${text.length}-${j}`}>{c}</span>)}
-        </span>
+              )
+              : <span key={`${text.length}-${j}`}>{c}</span>)}
+          </span>
+        </div>
       </div>
     </div>
   );

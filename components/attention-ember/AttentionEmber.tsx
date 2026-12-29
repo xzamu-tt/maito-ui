@@ -250,6 +250,7 @@ export function AttentionEmber({
               aria-label={gone ? undefined : `${it.title}, waiting ${waited(it.minutes)}`}
               style={{ transform: `translate(${gone ? -10 : 0}px,${i * ROW}px)`, transitionDelay: gone ? "0ms" : `${i * 30}ms` } as CSSProperties}
               onFocus={() => !gone && setRoving(it.id)}
+              onClick={() => { if (!gone) moveHot(it.id); }}
             >
               <span className="maito-attention-ember-seat" aria-hidden="true" />
               <span className="maito-attention-ember-title" aria-hidden="true">{it.title}</span>

@@ -240,11 +240,21 @@ export function LenticularCompare({
     S.px = x;
     wake();
   };
+  const tap = useRef<{ x: number; y: number } | null>(null);
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    tap.current = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY };
     at(e);
     rootRef.current?.classList.add(`${P}press`);
   };
   const onUp = () => rootRef.current?.classList.remove(`${P}press`);
+  // a tap with a finger flips every pleat, rippling out from the tap; a sweep turns only what it passes
+  const onTap = (e: PointerEvent<HTMLDivElement>) => {
+    const d = tap.current;
+    tap.current = null;
+    onUp();
+    if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10)
+      wave(frac() >= 0.5 ? 0 : 180, st.current.mx, Math.min(40, 600 / Math.max(1, st.current.strips.length)));
+  };
   const onLeave = (e: PointerEvent<HTMLDivElement>) => {
     onUp();
     st.current.px = null;
@@ -302,7 +312,7 @@ export function LenticularCompare({
       aria-valuetext={`${pct}% ${afterLabel}`}
       onPointerMove={onMove}
       onPointerDown={onDown}
-      onPointerUp={onUp}
+      onPointerUp={onTap}
       onPointerCancel={onUp}
       onPointerLeave={onLeave}
       onKeyDown={onKey}

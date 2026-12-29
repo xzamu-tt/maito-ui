@@ -1,8 +1,8 @@
 # Catalog Slip Pile
 
-A pile of tag pills for React that drops in, can be shoved with the pointer, then springs into tidy columns with the featured tag tilted.
+A pile of tag pills for React that drops in, can be shoved by pointer or finger, then springs into columns with one tag tilted.
 
-[Live demo](https://maito.dev/components/catalog-slip-pile) · Hover interaction
+[Live demo](https://maito.dev/components/catalog-slip-pile) · Press interaction
 
 ## Usage
 

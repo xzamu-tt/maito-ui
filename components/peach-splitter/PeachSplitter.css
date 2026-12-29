@@ -31,7 +31,8 @@
   border-radius: 999px;
   cursor: pointer;
   outline: none;
-  touch-action: none;
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -172,7 +173,9 @@
   .maito-peach-splitter-pill[data-open="true"] .maito-peach-splitter-char {
     transition: none;
   }
+  @media (hover: hover) {
   .maito-peach-splitter-pill:hover {
     transform: none;
   }
+}
 }

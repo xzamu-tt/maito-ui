@@ -1,8 +1,8 @@
 # Status Face
 
-A health slider for React drawn as a face: drag it up or down and its gesture changes as the percentage crosses each state.
+A health slider for React with a face: tap or slide the track under it and its gesture changes as the percentage crosses each state.
 
-[Live demo](https://maito.dev/components/status-face) · Drag interaction
+[Live demo](https://maito.dev/components/status-face) · Slide interaction
 
 ## Usage
 

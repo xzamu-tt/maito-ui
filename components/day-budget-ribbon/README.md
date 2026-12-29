@@ -2,7 +2,7 @@
 
 A day drawn for React as one ribbon of 96 quarter-hour cells, where the logged run under the pointer springs up and shows its times.
 
-[Live demo](https://maito.dev/components/day-budget-ribbon) · Hover interaction
+[Live demo](https://maito.dev/components/day-budget-ribbon) · Slide interaction
 
 ## Usage
 

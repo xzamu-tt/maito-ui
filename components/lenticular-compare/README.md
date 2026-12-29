@@ -1,8 +1,8 @@
 # Lenticular Compare
 
-A before and after compare for React cut into pleats that turn like a lenticular print as the pointer sweeps past.
+A before and after compare for React cut into pleats that turn like a lenticular print as you sweep across or tap.
 
-[Live demo](https://maito.dev/components/lenticular-compare) · Hover interaction
+[Live demo](https://maito.dev/components/lenticular-compare) · Slide interaction
 
 ## Usage
 

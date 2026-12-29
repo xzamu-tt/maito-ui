@@ -174,9 +174,18 @@ export function DrumPicker({
     pos.current = p < 0 ? p * 0.3 : p > n - 1 ? n - 1 + (p - (n - 1)) * 0.3 : p;
     paint();
   };
-  const up = () => {
-    const d = drag.current;
-    if (!d) return;
+  const up = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current, el = drum.current;
+    if (!d || !el) return;
+    /* a tap picks the value under the finger */
+    if (e.type === "pointerup" && Math.abs(e.clientX - d.x) < 6) {
+      const r = el.getBoundingClientRect();
+      const s = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width * 0.44)));
+      drag.current = null;
+      vel.current = 0;
+      go(Math.round(d.pos + Math.asin(s) / STEP));
+      return;
+    }
     vel.current = d.v;
     drag.current = null;
     go(Math.round(pos.current + d.v * 6));

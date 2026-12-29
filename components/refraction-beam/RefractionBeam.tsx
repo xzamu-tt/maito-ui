@@ -53,6 +53,16 @@ export function RefractionBeam({ preset = "inbox", items, unit, spread = 62, ope
 
   useEffect(() => setPinned(open), [open]);
 
+  /* a tap outside closes a fan that was opened by tapping */
+  useEffect(() => {
+    if (!pinned || open) return;
+    const away = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" && !rootRef.current?.contains(e.target as Node)) setPinned(false);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [pinned, open]);
+
   /* the number rolls from wherever it is to the new target, then the loop stops */
   const [shown, setShown] = useState(target);
   const cur = useRef(target);
@@ -157,6 +167,15 @@ export function RefractionBeam({ preset = "inbox", items, unit, spread = 62, ope
           </g>
         ))}
       </svg>
+      {/* finger: the bands sit closer than a fingertip, so a tap anywhere on the fan picks the nearest one */}
+      <div
+        className={P + "catch"}
+        aria-hidden="true"
+        onClick={(e) => {
+          const y = e.clientY - rootRef.current!.getBoundingClientRect().top;
+          pick(bands.reduce((a, b) => (Math.abs(Number(b.y) - y) < Math.abs(Number(a.y) - y) ? b : a)).i);
+        }}
+      />
       <button
         ref={pillRef}
         type="button"

@@ -31,7 +31,7 @@ export function ExhaleProgress({ done = 18, total = 24, label = "Lessons", class
   const [seen, setSeen] = useState(seed);
   const [say, setSay] = useState("");
   const trackRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
+  const press = useRef<{ x: number; y: number; on: boolean } | null>(null);
 
   /* a new prop value moves the bar from where it is now */
   if (seen !== seed) {
@@ -114,10 +114,29 @@ export function ExhaleProgress({ done = 18, total = 24, label = "Lessons", class
         aria-valuenow={D}
         aria-valuetext={`${D} of ${N}`}
         onKeyDown={onKey}
-        onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); dragging.current = true; fromPointer(e); }}
-        onPointerMove={e => { if (dragging.current) fromPointer(e); }}
-        onPointerUp={() => { dragging.current = false; }}
-        onPointerCancel={() => { dragging.current = false; }}
+        onPointerDown={e => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          const mouse = e.pointerType === "mouse";
+          press.current = { x: e.clientX, y: e.clientY, on: mouse };
+          if (mouse) fromPointer(e);
+        }}
+        onPointerMove={e => {
+          const s = press.current;
+          if (!s) return;
+          if (!s.on) {
+            /* a finger commits only once it moves sideways, so scrolling past never changes the count */
+            const dx = Math.abs(e.clientX - s.x);
+            if (dx < 6 || dx < Math.abs(e.clientY - s.y)) return;
+            s.on = true;
+          }
+          fromPointer(e);
+        }}
+        onPointerUp={e => {
+          const s = press.current;
+          press.current = null;
+          if (s && !s.on && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 10) fromPointer(e);
+        }}
+        onPointerCancel={() => { press.current = null; }}
       >
         {Array.from({ length: N }, (_, k) => (
           <span

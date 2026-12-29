@@ -118,6 +118,12 @@
   transition:transform 140ms cubic-bezier(.22,1,.36,1);
 }
 .maito-circuit-filter__chip:active::before{opacity:.45}
+/* finger: full chips grow to 44px; compact keeps its size and takes a 44px touch area */
+@media (pointer:coarse){
+  .maito-circuit-filter{--cf-h:44px}
+  .maito-circuit-filter--compact{--cf-h:32px}
+  .maito-circuit-filter--compact .maito-circuit-filter__chip::after{content:"";position:absolute;inset:-7px 0}
+}
 .maito-circuit-filter__chip:focus-visible{
   outline:2px solid var(--cf-accent);
   outline-offset:3px;

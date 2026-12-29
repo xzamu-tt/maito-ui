@@ -86,7 +86,9 @@
   transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
   pointer-events: none;
 }
-.maito-scissor-cutout-tour-button:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-scissor-cutout-tour-button:hover { transform: translateY(-1px); }
+}
 .maito-scissor-cutout-tour-button:active {
   transform: scale(.97);
   transition: transform 120ms cubic-bezier(.22, 1, .36, 1);
@@ -136,6 +138,8 @@
 @media (prefers-reduced-motion: reduce) {
   .maito-scissor-cutout-tour-button,
   .maito-scissor-cutout-tour-button::after { transition: none; }
-  .maito-scissor-cutout-tour-button:hover,
   .maito-scissor-cutout-tour-button:active { transform: none; }
+@media (hover: hover) {
+  .maito-scissor-cutout-tour-button:hover { transform: none; }
+}
 }

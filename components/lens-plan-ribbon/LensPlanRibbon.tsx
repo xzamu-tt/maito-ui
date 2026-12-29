@@ -201,7 +201,18 @@ export const LensPlanRibbon = forwardRef<LensPlanRibbonHandle, LensPlanRibbonPro
     const m = sim.current;
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;
-    if (!d.moved) return;
+    if (!d.moved) {
+      /* a finger tap anywhere on the card picks the closest name */
+      if (e.type !== "pointerup" || e.pointerType === "mouse" || (e.target as Element).closest("button")) return;
+      const box = e.currentTarget.getBoundingClientRect();
+      const x = m.x + e.clientX - box.left - box.width / 2;
+      let near = 0;
+      offsets.current.forEach((o, i) => {
+        if (Math.abs(o - x) < Math.abs(offsets.current[near] - x)) near = i;
+      });
+      select(near);
+      return;
+    }
     skipClick.current = true;
     m.dragging = false;
     rootRef.current?.removeAttribute("data-dragging");

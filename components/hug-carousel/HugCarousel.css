@@ -82,5 +82,8 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-hug-carousel-card{transition:none}
-  .maito-hug-carousel-card:hover,.maito-hug-carousel-card:active{transform:none}
+  .maito-hug-carousel-card:active {transform:none}
+@media (hover: hover) {
+  .maito-hug-carousel-card:hover {transform:none}
+}
 }

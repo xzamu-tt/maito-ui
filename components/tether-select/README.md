@@ -2,7 +2,7 @@
 
 A multi-select for React where every selected item is tied by a thread to one knot that counts the selection.
 
-[Live demo](https://maito.dev/components/tether-select) · Drag interaction
+[Live demo](https://maito.dev/components/tether-select) · Press interaction
 
 ## Usage
 

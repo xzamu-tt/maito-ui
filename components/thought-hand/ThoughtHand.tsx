@@ -4,7 +4,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import "./ThoughtHand.css";
 import "../../tokens.css";
 
@@ -111,6 +111,15 @@ export function ThoughtHand({
 
   const current = Math.min(active, n - 1);
 
+  /* a finger sliding sideways over the fan lifts the card nearest to it */
+  const onScrub = (e: PointerEvent<HTMLOListElement>) => {
+    if (!open || e.pointerType === "mouse") return;
+    const x = e.clientX - e.currentTarget.getBoundingClientRect().left;
+    let best = 0;
+    for (let i = 1; i < n; i++) if (Math.abs(fan(i, n, w).x - x) < Math.abs(fan(best, n, w).x - x)) best = i;
+    setActive(best);
+  };
+
   const onItemKey = (e: KeyboardEvent<HTMLLIElement>, i: number) => {
     let next = i;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") next = Math.min(n - 1, i + 1);
@@ -137,7 +146,7 @@ export function ThoughtHand({
       role="group"
       aria-label={ariaLabel}
     >
-      <ol id={listId} className={s.list} aria-label="Steps" aria-hidden={!open || undefined}>
+      <ol id={listId} onPointerMove={onScrub} className={s.list} aria-label="Steps" aria-hidden={!open || undefined}>
         {steps.map((st, i) => {
           const p = fan(i, n, w);
           const x = open ? p.x : w / 2;
@@ -154,7 +163,7 @@ export function ThoughtHand({
               tabIndex={open ? (i === current ? 0 : -1) : undefined}
               onPointerMove={
                 open && i !== current
-                  ? () => performance.now() - fanSince.current > 600 && setActive(i)
+                  ? (e) => e.pointerType === "mouse" && performance.now() - fanSince.current > 600 && setActive(i)
                   : undefined
               }
               onFocus={open ? () => setActive(i) : undefined}

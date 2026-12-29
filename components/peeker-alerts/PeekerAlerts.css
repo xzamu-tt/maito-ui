@@ -16,7 +16,7 @@
   position: relative;
   width: 100%;
   max-width: 420px;
-  height: 220px;
+  height: 260px;
   margin: 0 auto;
   overflow: hidden;
   font-weight: 500;
@@ -27,12 +27,13 @@
 
 .maito-peeker-alerts[data-size="compact"] {
   --pa-s: 36px;
-  height: 190px;
+  height: 230px;
 }
 
 .maito-peeker-alerts-den {
   position: absolute;
-  inset: 0 0 32px 0;
+  inset: 0 0 72px 0;
+  touch-action: pan-y;
   clip-path: inset(-40px -40px 0 -40px);
 }
 
@@ -74,7 +75,7 @@
   font: inherit;
   color: inherit;
   cursor: pointer;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   transform-origin: 50% 0;
@@ -220,7 +221,7 @@
   position: absolute;
   left: 16px;
   right: 16px;
-  bottom: 24px;
+  bottom: 64px;
   height: 16px;
   box-sizing: border-box;
   border: 1px solid var(--pa-line);
@@ -266,6 +267,45 @@
   62% {
     transform: translateY(-1px);
   }
+}
+
+.maito-peeker-alerts-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.maito-peeker-alerts-action {
+  min-width: 112px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--pa-line);
+  border-radius: 999px;
+  background: var(--pa-bg);
+  color: var(--pa-ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.maito-peeker-alerts-action[data-main] {
+  border-color: var(--pa-accent);
+  background: var(--pa-accent);
+  color: var(--pa-bg);
+}
+
+.maito-peeker-alerts-action:active {
+  transform: scale(0.96);
+}
+
+.maito-peeker-alerts-action:focus-visible {
+  outline: 2px solid var(--pa-accent);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

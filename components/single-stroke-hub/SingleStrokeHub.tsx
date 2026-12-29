@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import "./SingleStrokeHub.css";
 import "../../tokens.css";
 
@@ -153,6 +153,26 @@ export function SingleStrokeHub({ links = LINKS, shape = "square", tiers = TIERS
     return () => cancelAnimationFrame(raf.current);
   }, [selected, nodes, unit]);
 
+  /* a tap on a petal or a name picks the closest node; a tap away from all of them clears */
+  const onTap = (e: MouseEvent<HTMLDivElement>) => {
+    if ((e.target as Element).closest("button")) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * W, y = ((e.clientY - r.top) / r.height) * H;
+    let best = -1, gap = Infinity, turn = Math.PI, petalAt = -1;
+    nodes.forEach((n, i) => {
+      const d = Math.hypot(n.x - x, n.y - y);
+      if (d < gap) { gap = d; best = i; }
+      const a = Math.atan2(y - cy, x - cx) - Math.atan2(n.y - cy, n.x - cx);
+      const off = Math.abs(Math.atan2(Math.sin(a), Math.cos(a)));
+      const far = Math.hypot(x - cx, y - cy);
+      if (off < turn && far > CORE && far < Math.hypot(n.x - cx, n.y - cy)) { turn = off; petalAt = i; }
+    });
+    const hit = gap < 56 ? best : petalAt;
+    if (hit < 0) return select(null);
+    setFocusIndex(hit);
+    select(selected === nodes[hit].id ? null : nodes[hit].id);
+  };
+
   const onKey = (e: KeyboardEvent, i: number) => {
     const n = nodes.length;
     let to = -1;
@@ -168,7 +188,7 @@ export function SingleStrokeHub({ links = LINKS, shape = "square", tiers = TIERS
   };
 
   return (
-    <div className={p} data-shape={shape} data-selected={current ? "" : undefined} style={{ aspectRatio: `${W} / ${H}` }}>
+    <div className={p} data-shape={shape} data-selected={current ? "" : undefined} onClick={onTap} style={{ aspectRatio: `${W} / ${H}` }}>
       <svg className={`${p}-art`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         <defs>
           {nodes.map((n, i) => (

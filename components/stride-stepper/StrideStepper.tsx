@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import "./StrideStepper.css";
 import "../../tokens.css";
 
@@ -20,10 +20,13 @@ export type StrideStepperProps = {
 export const DEFAULT_STEPS = ["Cart", "Account", "Shipping", "Delivery", "Payment", "Review"];
 
 /* layout, px */
-const DOT = 30;
-const PILL = 116;
-const GAP = 8;
-const PITCH = DOT + GAP;
+const PILL = 108;
+/* distance between steps: follows the width, 44 before it is measured */
+const PITCH = 44;
+const PITCH_MIN = 32;
+const PITCH_MAX = 52;
+/* finger travel before a press becomes a slide */
+const SLOP = 8;
 
 /* spring for the pill */
 const STIFF = 260;
@@ -38,11 +41,29 @@ export function StrideStepper({ step = 4, steps = DEFAULT_STEPS, onStepChange, c
   const clamp = (v: number) => Math.max(0, Math.min(n - 1, Math.round(v) - 1));
   const [current, setCurrent] = useState(() => clamp(step));
   const [startX] = useState(() => clamp(step) * PITCH);
+  const [pitch, setPitch] = useState(PITCH);
+  const [ready, setReady] = useState(false);
+  const [tipX, setTipX] = useState<number | null>(null);
   const [live, setLive] = useState("");
 
   const pillRef = useRef<HTMLDivElement>(null);
   const sim = useRef({ x: startX, v: 0, target: startX, dir: 1, raf: 0, last: 0 });
   const mounted = useRef(false);
+  const rootRef = useRef<HTMLElement>(null);
+  const press = useRef<{ id: number; x: number; y: number; from: number; to: number; slid: boolean } | null>(null);
+  const slid = useRef(false);
+
+  /* spread the steps over the width, so each one gets a thumb-sized target */
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const fit = () => setPitch(Math.max(PITCH_MIN, Math.min(PITCH_MAX, Math.floor((el.clientWidth - PILL) / (n - 1)))));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => { ro.disconnect(); cancelAnimationFrame(frame); };
+  }, [n]);
 
   /* follow the step prop */
   useEffect(() => {
@@ -51,11 +72,20 @@ export function StrideStepper({ step = 4, steps = DEFAULT_STEPS, onStepChange, c
   }, [step]);
   useEffect(() => { setCurrent(c => Math.min(c, n - 1)); }, [n]);
 
+  /* a new width moves the pill without a hop */
+  useEffect(() => {
+    const m = sim.current;
+    cancelAnimationFrame(m.raf);
+    m.raf = 0; m.v = 0; m.x = m.target = current * pitch;
+    if (pillRef.current) pillRef.current.style.transform = `translate3d(${m.x}px,0,0)`;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pitch]);
+
   /* the pill: crouch back, hop to the new slot, land and settle */
   useEffect(() => {
     const el = pillRef.current;
     const m = sim.current;
-    const target = current * PITCH;
+    const target = current * pitch;
     if (!mounted.current) { mounted.current = true; return; }
     if (target === m.target) return;
     setLive(`Step ${current + 1} of ${n}: ${list[current]}`);
@@ -107,6 +137,44 @@ export function StrideStepper({ step = 4, steps = DEFAULT_STEPS, onStepChange, c
     onStepChange?.(next + 1);
   };
 
+  const onTap = (j: number) => (e: MouseEvent) => {
+    if (e.detail && slid.current) return;
+    goTo(j);
+  };
+
+  const onDown = (e: PointerEvent<HTMLOListElement>) => {
+    slid.current = false;
+    if (!e.isPrimary || e.button !== 0) return;
+    press.current = { id: e.pointerId, x: e.clientX, y: e.clientY, from: current, to: current, slid: false };
+  };
+
+  const onMove = (e: PointerEvent<HTMLOListElement>) => {
+    const p = press.current;
+    if (!p || p.id !== e.pointerId) return;
+    if (!p.slid) {
+      const dx = Math.abs(e.clientX - p.x);
+      if (dx < SLOP || dx < Math.abs(e.clientY - p.y)) return;
+      p.slid = slid.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(r.width - 1, e.clientX - r.left));
+    p.to = Math.floor((x / r.width) * n);
+    setTipX(Math.max(40, Math.min(r.width - 40, x)));
+    setCurrent(p.to);
+  };
+
+  /* release keeps the step under the finger; a cancel goes back */
+  const onEnd = (keep: boolean) => (e: PointerEvent<HTMLOListElement>) => {
+    const p = press.current;
+    if (!p || p.id !== e.pointerId) return;
+    press.current = null;
+    setTipX(null);
+    if (!p.slid) return;
+    if (!keep) setCurrent(p.from);
+    else if (p.to !== p.from) onStepChange?.(p.to + 1);
+  };
+
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); goTo(current + 1); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); goTo(current - 1); }
@@ -114,15 +182,23 @@ export function StrideStepper({ step = 4, steps = DEFAULT_STEPS, onStepChange, c
     else if (e.key === "End") { e.preventDefault(); goTo(n - 1); }
   };
 
-  const width = (n - 1) * PITCH + PILL;
+  const width = (n - 1) * pitch + PILL;
 
   return (
-    <nav className={cx("maito-stride-stepper-root", className)} aria-label="Progress" onKeyDown={onKey}>
-      <ol className="maito-stride-stepper-track" style={{ width }}>
+    <nav ref={rootRef} className={cx("maito-stride-stepper-root", ready && "maito-stride-stepper-ready", className)} aria-label="Progress" onKeyDown={onKey}>
+      <ol
+        className="maito-stride-stepper-track"
+        style={{ width }}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onEnd(true)}
+        onPointerCancel={onEnd(false)}
+      >
         {list.map((name, j) => {
           const here = j === current;
           const slot: CSSProperties = {
-            transform: `translate3d(${j * PITCH + (j > current ? PILL - DOT : 0)}px,0,0)`,
+            transform: `translate3d(${j * pitch + (j > current ? PILL - pitch : 0)}px,0,0)`,
+            width: here ? PILL : pitch,
             transitionDelay: `${Math.min(4, Math.abs(j - current)) * 30}ms`,
           };
           return (
@@ -132,9 +208,9 @@ export function StrideStepper({ step = 4, steps = DEFAULT_STEPS, onStepChange, c
                 className={cx("maito-stride-stepper-dot", here && "maito-stride-stepper-here", j < current && "maito-stride-stepper-done")}
                 aria-label={`Step ${j + 1}: ${name}`}
                 aria-current={here ? "step" : undefined}
-                onClick={() => goTo(j)}
+                onClick={onTap(j)}
               >
-                <span aria-hidden="true">{j + 1}</span>
+                <span className="maito-stride-stepper-face" aria-hidden="true">{j + 1}</span>
               </button>
             </li>
           );
@@ -147,6 +223,11 @@ export function StrideStepper({ step = 4, steps = DEFAULT_STEPS, onStepChange, c
           </div>
         </li>
       </ol>
+      {tipX !== null && (
+        <span className="maito-stride-stepper-tip" style={{ left: `calc(50% - ${width / 2 - tipX}px)` }} aria-hidden="true">
+          {list[current]}
+        </span>
+      )}
       <p className="maito-stride-stepper-sr" aria-live="polite">{live}</p>
     </nav>
   );

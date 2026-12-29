@@ -129,10 +129,14 @@
     transition: none;
   }
 
-  .maito-tile-avatar-button:hover,
   .maito-tile-avatar-button:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-tile-avatar-button:hover {
+    transform: none;
+  }
+}
 
   .maito-tile-avatar-lit::before {
     opacity: 0;

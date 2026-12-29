@@ -4,7 +4,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import "./PrismLens.css";
 import "../../tokens.css";
 
@@ -40,6 +40,8 @@ export function PrismLens({ open = true, total = DEFAULT_TOTAL, parts = DEFAULT_
   const [sel, setSel] = useState(-1);
   const [shown, setShown] = useState(TOTAL.v);
   const [live, setLive] = useState("");
+  const [hot, setHot] = useState(-1);
+  const drag = useRef<{ id: number; x: number; swept: boolean } | null>(null);
   const totalRef = useRef<HTMLButtonElement>(null);
   const ribRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const roll = useRef({ v: TOTAL.v, raf: 0 });
@@ -88,6 +90,35 @@ export function PrismLens({ open = true, total = DEFAULT_TOTAL, parts = DEFAULT_
 
   useEffect(() => () => cancelAnimationFrame(roll.current.raf), []);
 
+  /* the rays are thin, so the whole fan is one target: the closest angle wins */
+  const rayAt = (e: PointerEvent<HTMLSpanElement>) => {
+    const o = e.currentTarget.parentElement!.getBoundingClientRect();
+    const a = (Math.atan2(Math.max(0, e.clientY - o.top), e.clientX - o.left) * 180) / Math.PI;
+    return PARTS.reduce((best, p, i) => (Math.abs(p.a - a) < Math.abs(PARTS[best].a - a) ? i : best), 0);
+  };
+  const onDown = (e: PointerEvent<HTMLSpanElement>) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    drag.current = { id: e.pointerId, x: e.clientX, swept: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onMove = (e: PointerEvent<HTMLSpanElement>) => {
+    const d = drag.current;
+    if (e.pointerType === "mouse") setHot(rayAt(e));
+    if (!d || d.id !== e.pointerId) return;
+    if (!d.swept && Math.abs(e.clientX - d.x) < 8) return;
+    d.swept = true;
+    const i = rayAt(e);
+    if (i !== sel) select(i);
+  };
+  const onUp = (e: PointerEvent<HTMLSpanElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    if (d.swept) return;
+    const i = rayAt(e);
+    select(sel === i ? -1 : i);
+  };
+
   const onRibKey = (e: KeyboardEvent, i: number) => {
     const n = PARTS.length;
     if (e.key === "ArrowRight" || e.key === "ArrowUp") {
@@ -113,11 +144,23 @@ export function PrismLens({ open = true, total = DEFAULT_TOTAL, parts = DEFAULT_
           <span className="maito-prism-lens-value">{fmt(shown)}</span>
         </button>
         <div className="maito-prism-lens-fan" role="group" aria-label="Revenue parts">
+          {isOpen && PARTS.length > 0 && (
+            <span
+              className="maito-prism-lens-pad"
+              aria-hidden="true"
+              onPointerDown={onDown}
+              onPointerMove={onMove}
+              onPointerUp={onUp}
+              onPointerCancel={() => { drag.current = null; }}
+              onPointerLeave={() => setHot(-1)}
+            />
+          )}
           {PARTS.map((p, i) => (
             <span
               key={p.name}
               className="maito-prism-lens-ray"
               data-on={sel === i ? "" : undefined}
+              data-hot={hot === i ? "" : undefined}
               style={{ "--a": `${p.a}deg`, "--len": `${Math.round(34 + (98 * p.v) / MAX)}px`, "--d": `${60 + i * 40}ms`, "--r": `${(PARTS.length - 1 - i) * 25}ms` } as CSSProperties}
             >
               <button
@@ -129,7 +172,8 @@ export function PrismLens({ open = true, total = DEFAULT_TOTAL, parts = DEFAULT_
                 tabIndex={isOpen ? 0 : -1}
                 aria-pressed={sel === i}
                 aria-label={`${p.name} ${fmt(p.v)}, ${pct(p.v)} percent`}
-                onClick={() => select(sel === i ? -1 : i)}
+                /* pointers are handled by the pad; this is for the keyboard */
+                onClick={(e) => { if (e.detail === 0) select(sel === i ? -1 : i); }}
                 onKeyDown={(e) => onRibKey(e, i)}
               >
                 <span className="maito-prism-lens-bar" />

@@ -156,7 +156,7 @@ export function DiagonalCompare({ split = 50, angle = 45, className }: DiagonalC
     };
 
     /* pointer: the cut moves by the pointer's own travel, 1:1 */
-    type Drag = { id: number; back: { v: number; g: number }; off: { x: number; y: number }; t: number; vv: number; vg: number };
+    type Drag = { id: number; at: { x: number; y: number }; onKnob: boolean; moved: boolean; back: { v: number; g: number }; off: { x: number; y: number }; t: number; vv: number; vg: number };
     let drag: Drag | null = null;
     const pointer = (e: PointerEvent) => {
       const r = frame.getBoundingClientRect();
@@ -168,6 +168,7 @@ export function DiagonalCompare({ split = 50, angle = 45, className }: DiagonalC
       const H = handleAt(geom(ch.v.x, ch.a.x), ch.g.x);
       drag = {
         id: e.pointerId,
+        at: q, onKnob: knob.contains(e.target as Node), moved: false,
         back: { v: ch.v.to, g: ch.g.to },
         off: { x: q.x - H.x - ch.ox.x, y: q.y - H.y - ch.oy.x },
         t: e.timeStamp, vv: 0, vg: 0,
@@ -182,6 +183,8 @@ export function DiagonalCompare({ split = 50, angle = 45, className }: DiagonalC
     const onMove = (e: PointerEvent) => {
       if (!drag || e.pointerId !== drag.id) return;
       const q = pointer(e);
+      if (Math.hypot(q.x - drag.at.x, q.y - drag.at.y) > 6) drag.moved = true;
+      if (!drag.moved) return;
       const P = { x: q.x - drag.off.x, y: q.y - drag.off.y };
       const a = ch.a.x, Gm = geom(50, a);
       const v = clamp(100 * ((P.x * Gm.cs + P.y * Gm.sn) / Gm.L + 0.5), 0, 100);
@@ -206,11 +209,18 @@ export function DiagonalCompare({ split = 50, angle = 45, className }: DiagonalC
       const vv = still ? 0 : clamp(d.vv, -600, 600), vg = still ? 0 : clamp(d.vg, -2400, 2400);
       /* keep the release velocity and let it carry the cut a little further */
       let target = cancel ? d.back.v : clamp(ch.v.x + vv * 0.14, 0, 100);
+      /* a tap on the frame sends the cut to that point */
+      const tapped = !cancel && !d.moved && !d.onKnob;
+      if (tapped) {
+        const Gm = geom(50, ch.a.x);
+        target = clamp(100 * ((d.at.x * Gm.cs + d.at.y * Gm.sn) / Gm.L + 0.5), 0, 100);
+      }
       const caught = !cancel && target !== 50 && Math.abs(target - 50) < SNAP_BAND;
       if (caught) target = 50;
       ch.v.to = target;
       ch.v.vel = vv;
-      ch.g.to = handleAt(geom(target, ch.a.to), cancel ? d.back.g : ch.g.x + vg * 0.14).k;
+      const Gt = geom(target, ch.a.to);
+      ch.g.to = handleAt(Gt, cancel ? d.back.g : tapped ? d.at.x * Gt.dx + d.at.y * Gt.dy : ch.g.x + vg * 0.14).k;
       ch.g.vel = vg;
       ch.ox.to = ch.oy.to = 0;
       pulseAtRest = caught;

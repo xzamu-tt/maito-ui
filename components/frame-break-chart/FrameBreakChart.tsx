@@ -49,6 +49,9 @@ export function FrameBreakChart({ goal = 100, replay = 0, className, data: DATA 
   const lineRef = useRef<SVGGElement>(null);
   const joltRef = useRef<SVGGElement>(null);
   const numRef = useRef<SVGTextElement>(null);
+  const liveRef = useRef<SVGTextElement>(null);
+  const handleRef = useRef<HTMLSpanElement>(null);
+  const touch = useRef(false);
   const bars = useRef<Bar[]>(DATA.map(() => ({ y: FLOOR, v: 0, phase: 0, at: 0, broke: false })));
   while (bars.current.length < N) bars.current.push({ y: FLOOR, v: 0, phase: 0, at: 0, broke: false });
   bars.current.length = N;
@@ -73,6 +76,8 @@ export function FrameBreakChart({ goal = 100, replay = 0, className, data: DATA 
     clipUnder.current?.setAttribute("height", String(Math.max(0, FLOOR - ly)));
     const n = String(clamp(Math.round((FLOOR - ly) / UNIT), GOAL_MIN, GOAL_MAX));
     if (numRef.current && numRef.current.textContent !== n) numRef.current.textContent = n;
+    if (liveRef.current && liveRef.current.textContent !== n) liveRef.current.textContent = n;
+    if (handleRef.current) handleRef.current.style.top = `${(ly / 3).toFixed(2)}%`;
   };
   const jolt = () => joltRef.current?.animate(
     [{ transform: "translateY(0)" }, { transform: "translateY(-5px)" }, { transform: "translateY(2px)" }, { transform: "translateY(0)" }],
@@ -146,6 +151,9 @@ export function FrameBreakChart({ goal = 100, replay = 0, className, data: DATA 
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
+    touch.current = e.pointerType !== "mouse";
+    /* a finger drags only from the goal handle, so the rest of the chart scrolls the page */
+    if (touch.current && e.target !== handleRef.current) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { y0: e.clientY, ly0: line.current.y, t: e.timeStamp };
     line.current.v = 0;
@@ -172,6 +180,14 @@ export function FrameBreakChart({ goal = 100, replay = 0, className, data: DATA 
     setDragging(false);
     if (reduced()) rest(); else kick();
   };
+  /* one tap near the goal range moves the line there */
+  const onTap = (e: { clientY: number; target: EventTarget }) => {
+    const box = svgRef.current?.getBoundingClientRect();
+    if (!touch.current || !box?.height || e.target === handleRef.current) return;
+    const y = ((e.clientY - box.top) * 300) / box.height;
+    if (y < Y_MIN - 24 || y > Y_MAX + 24) return;
+    setGoalNow(snap(y));
+  };
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowUp" || e.key === "ArrowRight") setGoalNow(v => Math.min(GOAL_MAX, v + STEP));
     else if (e.key === "ArrowDown" || e.key === "ArrowLeft") setGoalNow(v => Math.max(GOAL_MIN, v - STEP));
@@ -188,7 +204,7 @@ export function FrameBreakChart({ goal = 100, replay = 0, className, data: DATA 
       <div
         className={[`${P}-stage`, dragging && `${P}-drag`].filter(Boolean).join(" ")} tabIndex={0} role="slider" aria-label="Goal" aria-orientation="vertical"
         aria-valuemin={GOAL_MIN} aria-valuemax={GOAL_MAX} aria-valuenow={goalNow} aria-valuetext={`goal ${goalNow}, ${n} of ${N} above`}
-        onKeyDown={onKey} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+        onKeyDown={onKey} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onClick={onTap}
       >
         <svg ref={svgRef} className={`${P}-svg`} viewBox="0 0 400 300" aria-hidden="true">
           <defs>
@@ -210,14 +226,16 @@ export function FrameBreakChart({ goal = 100, replay = 0, className, data: DATA 
           <g ref={lineRef} className={`${P}-goal`} style={{ transform: `translateY(${y0}px)` }}>
             <g ref={joltRef}>
               <line x1="8" y1="0" x2={LINE_END} y2="0" className={`${P}-line`} />
+              <text ref={liveRef} x="10" y="-8" className={`${P}-live`}>{g}</text>
               <g className={`${P}-pill`}>
                 <rect x={LINE_END} y="-15" width="82" height="30" rx="15" className={`${P}-pill-bg`} />
-                <text x={LINE_END + 14} y="4.5" className={`${P}-label`}>Goal</text>
-                <text ref={numRef} x={LINE_END + 68} y="4.5" textAnchor="end" className={`${P}-num`}>{g}</text>
+                <text x={LINE_END + 10} y="5" className={`${P}-label`}>Goal</text>
+                <text ref={numRef} x={LINE_END + 74} y="5" textAnchor="end" className={`${P}-num`}>{g}</text>
               </g>
             </g>
           </g>
         </svg>
+        <span ref={handleRef} className={`${P}-handle`} style={{ top: `${y0 / 3}%` }} />
       </div>
       <p className={`${P}-sr`} aria-live="polite">{`${n} of ${N} above goal ${goalNow}`}</p>
       <table className={`${P}-sr`}>

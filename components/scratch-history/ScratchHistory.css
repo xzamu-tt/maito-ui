@@ -31,7 +31,7 @@
   background: var(--sh-bg);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -51,8 +51,10 @@
   pointer-events: none;
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.maito-scratch-history-stage:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-scratch-history-stage:hover {
+    transform: translateY(-1px);
+  }
 }
 .maito-scratch-history-stage.maito-scratch-history-dragging {
   cursor: grabbing;
@@ -130,6 +132,42 @@
   text-anchor: middle;
 }
 
+/* the version above the disc while a finger is on it */
+.maito-scratch-history-readout {
+  position: absolute;
+  top: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+}
+.maito-scratch-history-stage.maito-scratch-history-touching ~ .maito-scratch-history-readout {
+  opacity: 1;
+}
+
+.maito-scratch-history-steps {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+}
+.maito-scratch-history-steps > button {
+  width: 56px;
+  height: 44px;
+  border: 1px solid var(--sh-line);
+  border-radius: 999px;
+  background: var(--sh-bg);
+  color: var(--sh-ink);
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.maito-scratch-history-steps > button:focus-visible {
+  outline: 2px solid var(--sh-accent);
+  outline-offset: 2px;
+}
+
 .maito-scratch-history-sr {
   position: absolute;
   width: 1px;
@@ -145,10 +183,14 @@
   .maito-scratch-history-groove {
     transition: none;
   }
-  .maito-scratch-history-stage:hover,
   .maito-scratch-history-stage.maito-scratch-history-dragging {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-scratch-history-stage:hover {
+    transform: none;
+  }
+}
   .maito-scratch-history-pulse.maito-scratch-history-confirm {
     animation: none;
   }

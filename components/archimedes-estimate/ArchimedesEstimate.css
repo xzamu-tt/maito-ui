@@ -29,8 +29,10 @@
   transition: transform 160ms var(--ae-feedback);
 }
 
-.maito-archimedes-estimate:hover {
+@media (hover: hover) {
+  .maito-archimedes-estimate:hover {
   transform: translateY(-1px);
+}
 }
 
 .maito-archimedes-estimate:focus-visible {
@@ -222,9 +224,11 @@
     transition: none;
   }
 
+  @media (hover: hover) {
   .maito-archimedes-estimate:hover {
     transform: none;
   }
+}
 
   .maito-archimedes-estimate-bit {
     display: none;

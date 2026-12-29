@@ -4,7 +4,7 @@
 .maito-mode-dock-root{
   --md-bg:var(--maito-bg, #ffffff);--md-ink-2:var(--maito-muted, #6b6b6b);--md-line:var(--maito-border, rgba(17,17,17,.1));
   --md-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));--md-accent:var(--maito-accent, #111111);--md-indigo:var(--maito-accent-2, var(--maito-accent, #111111));--md-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
-  --md-size:38px;--md-ext:58px;--md-gap:6px;--md-pad:8px;
+  --md-size:44px;--md-ext:58px;--md-gap:6px;--md-pad:8px;
   --md-spring:cubic-bezier(.34,1.56,.64,1);--md-quick:cubic-bezier(.22,1,.36,1);
   box-sizing:border-box;position:relative;display:flex;justify-content:center;max-width:100%;
   font-weight:600;font-size:13px;line-height:1;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;

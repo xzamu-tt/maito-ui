@@ -40,8 +40,10 @@
   transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.maito-chalk-roll-call-field:hover {
+@media (hover: hover) {
+  .maito-chalk-roll-call-field:hover {
   transform: translateY(-1px);
+}
 }
 
 .maito-chalk-roll-call-field:has(.maito-chalk-roll-call-input:focus-visible) {
@@ -168,9 +170,11 @@
   .maito-chalk-roll-call-strip {
     transition: none;
   }
+  @media (hover: hover) {
   .maito-chalk-roll-call-field:hover {
     transform: none;
   }
+}
   .maito-chalk-roll-call-aurora {
     animation: none;
   }

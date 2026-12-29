@@ -53,8 +53,10 @@
   pointer-events: none;
   transition: opacity 160ms var(--mp-snap);
 }
-.maito-margin-proof-card:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-margin-proof-card:hover {
+    transform: translateY(-1px);
+  }
 }
 .maito-margin-proof-card:active {
   transform: scale(0.97);
@@ -163,7 +165,7 @@
   font-variant-numeric: tabular-nums;
 }
 .maito-margin-proof-name {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 16px;
   color: var(--mp-ink-2);

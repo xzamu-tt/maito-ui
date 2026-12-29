@@ -97,7 +97,14 @@
   -webkit-tap-highlight-color: transparent;
   transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.maito-eclipse-tour-step:hover { transform: translateY(-1px); }
+.maito-eclipse-tour-step::before {
+  content: "";
+  position: absolute;
+  inset: -12px; /* 56px to touch: the whole pitch */
+}
+@media (hover: hover) {
+  .maito-eclipse-tour-step:hover { transform: translateY(-1px); }
+}
 .maito-eclipse-tour-step:active {
   transform: scale(0.97);
   transition-duration: 120ms;
@@ -126,6 +133,8 @@
   .maito-eclipse-tour-halo,
   .maito-eclipse-tour-root[data-open] .maito-eclipse-tour-halo,
   .maito-eclipse-tour-step { transition: none; }
-  .maito-eclipse-tour-step:hover,
   .maito-eclipse-tour-step:active { transform: none; }
+@media (hover: hover) {
+  .maito-eclipse-tour-step:hover { transform: none; }
+}
 }

@@ -22,7 +22,9 @@
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:transform 160ms cubic-bezier(.22,1,.36,1);
 }
-.maito-mascot-stage-m:hover{transform:translateY(-1px)}
+@media (hover: hover) {
+  .maito-mascot-stage-m:hover {transform:translateY(-1px)}
+}
 .maito-mascot-stage-m:focus-visible{outline:2px solid var(--ms-accent);outline-offset:6px}
 
 .maito-mascot-stage-shadow{
@@ -58,5 +60,7 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-mascot-stage-m,.maito-mascot-stage-eye{transition:none}
-  .maito-mascot-stage-m:hover{transform:none}
+  @media (hover: hover) {
+  .maito-mascot-stage-m:hover {transform:none}
+}
 }

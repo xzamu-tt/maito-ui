@@ -1,6 +1,6 @@
 # Cloud Veil Stack
 
-A stacked card carousel for React: tap, fling or use the arrow keys and the front card winds up, flies off and the rest spring forward one by one.
+A stacked card carousel for React: tap or swipe left for the next card, swipe right to bring the last one back.
 
 [Live demo](https://maito.dev/components/cloud-veil-stack) · Drag interaction
 

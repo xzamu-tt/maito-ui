@@ -75,7 +75,9 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.maito-confidence-halo-meter:hover .maito-confidence-halo-pill { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-confidence-halo-meter:hover .maito-confidence-halo-pill { transform: translateY(-1px); }
+}
 .maito-confidence-halo-meter:active .maito-confidence-halo-pill { transform: scale(.97); transition: transform 140ms var(--ch-ease); }
 .maito-confidence-halo-meter:active .maito-confidence-halo-pill::after { opacity: .35; }
 .maito-confidence-halo-meter:focus-visible .maito-confidence-halo-pill { outline: 2px solid var(--ch-accent); outline-offset: 3px; }

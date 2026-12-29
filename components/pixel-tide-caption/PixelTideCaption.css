@@ -29,7 +29,7 @@
   -webkit-font-smoothing:antialiased;
   transition:transform 440ms var(--ptc-spring);
 }
-.maito-pixel-tide-caption:hover{transform:translateY(-1px)}
+@media (hover:hover){.maito-pixel-tide-caption:hover{transform:translateY(-1px)}}
 .maito-pixel-tide-caption:active{transform:scale(.98);transition:transform 140ms var(--ptc-quick)}
 .maito-pixel-tide-caption:has(.maito-pixel-tide-caption-tide:focus-visible){
   outline:2px solid var(--ptc-accent);outline-offset:3px;
@@ -113,8 +113,10 @@
   .maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-band,
   .maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-crest,
   .maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-label{transition:none}
-  .maito-pixel-tide-caption:hover,
   .maito-pixel-tide-caption:active,
-  .maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-img,
-  .maito-pixel-tide-caption-label{transform:none}
+.maito-pixel-tide-caption[data-open] .maito-pixel-tide-caption-img,
+.maito-pixel-tide-caption-label {transform:none}
+@media (hover: hover) {
+  .maito-pixel-tide-caption:hover {transform:none}
+}
 }

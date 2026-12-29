@@ -76,8 +76,10 @@
   -webkit-tap-highlight-color: transparent;
   transition: transform 420ms var(--ti-spring);
 }
-.maito-tide-inbox-core:hover {
+@media (hover: hover) {
+  .maito-tide-inbox-core:hover {
   transform: translateY(-1px);
+}
 }
 .maito-tide-inbox-core:active {
   transform: scale(.97);

@@ -79,9 +79,9 @@
   transition: opacity 200ms cubic-bezier(.22, 1, .36, 1) 500ms, transform 440ms cubic-bezier(.34, 1.56, .64, 1) 500ms;
 }
 
-.maito-vogue-frame-tour-target:hover {
+@media (hover: hover) { .maito-vogue-frame-tour-target:hover {
   transform: translateY(-1px);
-}
+} }
 
 .maito-vogue-frame-tour-target:active {
   transform: scale(.97);

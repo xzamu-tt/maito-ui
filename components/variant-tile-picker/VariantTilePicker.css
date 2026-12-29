@@ -147,6 +147,8 @@
   .maito-variant-tile-picker-on { transition: none; }
   .maito-variant-tile-picker-land { animation: none; }
   .maito-variant-tile-picker-brace,
-  .maito-variant-tile-picker-tile:active,
+.maito-variant-tile-picker-tile:active { transform: none; }
+@media (hover: hover) {
   .maito-variant-tile-picker-tile[aria-checked="false"]:hover { transform: none; }
+}
 }

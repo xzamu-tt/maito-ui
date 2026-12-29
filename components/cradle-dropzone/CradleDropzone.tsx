@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type DragEvent, type PointerEvent } from "react";
 import "./CradleDropzone.css";
 import "../../tokens.css";
 
@@ -175,12 +175,23 @@ export function CradleDropzone({
     take(list);
   };
 
+  /* a finger has no drag: the core leans toward where the thumb presses */
+  const onPress = (e: PointerEvent<HTMLButtonElement>) => {
+    const el = coreRef.current;
+    if (e.pointerType !== "touch" || !el) return;
+    const s = spring.current;
+    const r = el.getBoundingClientRect();
+    kick(band(e.clientX - (r.left + r.width / 2 - s.x)), band(e.clientY - (r.top + r.height / 2 - s.y)));
+  };
+  const onLift = (e: PointerEvent<HTMLButtonElement>) => { if (e.pointerType === "touch") kick(0, 0); };
+
   const shown = Math.min(count, 9);
   return (
     <div className="maito-cradle-dropzone" data-size={size} data-phase={phase}>
       <button
         type="button" className="maito-cradle-dropzone-zone" aria-label="Upload a file"
-        onClick={() => pickerRef.current?.click()} onDragEnter={onDragOver} onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}
+        onClick={() => pickerRef.current?.click()}
+        onPointerDown={onPress} onPointerUp={onLift} onPointerCancel={onLift} onDragEnter={onDragOver} onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}
       >
         <span className="maito-cradle-dropzone-core" ref={coreRef}>
           <span className="maito-cradle-dropzone-fill" ref={fillRef} />
@@ -188,7 +199,14 @@ export function CradleDropzone({
           <svg className="maito-cradle-dropzone-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V6M6.5 11.5 12 6l5.5 5.5" /></svg>
           <svg className="maito-cradle-dropzone-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4.2 4.2L18 8.5" /></svg>
         </span>
-        <span className="maito-cradle-dropzone-label" key={label}>{label}</span>
+        <span className="maito-cradle-dropzone-label" key={label}>
+          {label === "Drop a file" ? (
+            <>
+              <span className="maito-cradle-dropzone-fine">{label}</span>
+              <span className="maito-cradle-dropzone-coarse">Tap to add</span>
+            </>
+          ) : label}
+        </span>
         <span className="maito-cradle-dropzone-count">
           <span className="maito-cradle-dropzone-window">
             <span className="maito-cradle-dropzone-strip" style={{ transform: `translateY(${-shown * 10}%)` }}>

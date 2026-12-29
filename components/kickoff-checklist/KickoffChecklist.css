@@ -74,7 +74,9 @@
   color: var(--kc-bg);
   transition: transform 460ms var(--kc-spring);
 }
-.maito-kickoff-checklist-step:hover .maito-kickoff-checklist-circ { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-kickoff-checklist-step:hover .maito-kickoff-checklist-circ { transform: translateY(-1px); }
+}
 /* anticipation: the ring dips in before the fill blooms */
 .maito-kickoff-checklist-step:active .maito-kickoff-checklist-circ { transform: scale(.84); transition: transform 140ms var(--kc-feedback); }
 
@@ -161,6 +163,8 @@
   .maito-kickoff-checklist-txt,
   .maito-kickoff-checklist-txt::after { transition: none !important; animation: none !important; }
   .maito-kickoff-checklist-step:active,
-  .maito-kickoff-checklist-step:active .maito-kickoff-checklist-circ,
+.maito-kickoff-checklist-step:active .maito-kickoff-checklist-circ { transform: none; }
+@media (hover: hover) {
   .maito-kickoff-checklist-step:hover .maito-kickoff-checklist-circ { transform: none; }
+}
 }

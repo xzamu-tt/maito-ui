@@ -24,6 +24,7 @@ const s = {
   ring: "maito-load-bearing-tide-ring",
   face: "maito-load-bearing-tide-face",
   unit: "maito-load-bearing-tide-unit",
+  readout: "maito-load-bearing-tide-readout",
 };
 
 /* range inset inside the tank, px (matches the CSS) */
@@ -47,6 +48,7 @@ export function LoadBearingTide({ tide = 55 }: LoadBearingTideProps) {
   const riderRef = useRef<HTMLDivElement>(null);
   const waveRef = useRef<SVGSVGElement>(null);
   const discRef = useRef<HTMLDivElement>(null);
+  const tapRef = useRef<{ id: number; x: number; y: number } | null>(null);
   const sim = useRef({ pos: init, vel: 0, target: init, ptr: init, off: 0, amp: 0, phase: 0, side: 0, shown: Math.round(init * 100), drag: false, raf: 0, last: 0 });
 
   const tick = (now: number) => {
@@ -133,6 +135,11 @@ export function LoadBearingTide({ tide = 55 }: LoadBearingTideProps) {
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
+    /* a finger drags only from the disc; anywhere else it taps a level, so the page can still scroll */
+    if (e.pointerType === "touch" && !(e.target as Element).closest(`.${s.disc}`)) {
+      tapRef.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      return;
+    }
     e.currentTarget.setPointerCapture(e.pointerId);
     discRef.current?.focus({ preventScroll: true });
     const m = sim.current;
@@ -148,8 +155,11 @@ export function LoadBearingTide({ tide = 55 }: LoadBearingTideProps) {
     m.ptr = fromY(e.clientY);
     kick();
   };
-  const onUp = () => {
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
     const m = sim.current;
+    const tap = tapRef.current;
+    tapRef.current = null;
+    if (tap && tap.id === e.pointerId && e.type === "pointerup" && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10) goTo(fromY(e.clientY));
     if (!m.drag) return;
     m.drag = false;
     setActive(false);
@@ -180,6 +190,7 @@ export function LoadBearingTide({ tide = 55 }: LoadBearingTideProps) {
           </div>
         </div>
         <div ref={riderRef} className={s.rider} style={{ transform: shift(init) }}>
+          <span className={s.readout} aria-hidden="true">{shown}%</span>
           <div
             ref={discRef}
             className={s.disc}

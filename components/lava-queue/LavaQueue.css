@@ -32,8 +32,10 @@
   transition: transform 420ms var(--lq-spring), box-shadow 420ms var(--lq-quick);
 }
 
-.maito-lava-queue:hover {
+@media (hover: hover) {
+  .maito-lava-queue:hover {
   transform: translateY(-1px);
+}
 }
 
 .maito-lava-queue:active {
@@ -181,10 +183,14 @@
     transition: none;
   }
 
-  .maito-lava-queue:hover,
   .maito-lava-queue:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-lava-queue:hover {
+    transform: none;
+  }
+}
 
   .maito-lava-queue-gulp,
   .maito-lava-queue-in,

@@ -21,6 +21,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.maito-brow-verdict-moods { display: none; }
+/* touch: score on top, face in the middle, one-tap moods by the thumb */
+@media (hover: none) {
+  .maito-brow-verdict { width: 100%; max-width: 400px; box-sizing: border-box; padding-inline: 8px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .maito-brow-verdict-num { order: -1; }
+  .maito-brow-verdict-moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; margin-top: 10px; }
+  .maito-brow-verdict-mood { min-height: 44px; padding: 0 4px; border: 1px solid var(--bv-line); border-radius: 999px; background: var(--bv-bg); color: var(--bv-ink); font: inherit; font-size: 13px; cursor: pointer; touch-action: manipulation; }
+  .maito-brow-verdict-mood[aria-pressed="true"] { background: var(--bv-accent); border-color: var(--bv-accent); color: var(--bv-bg); }
+}
+
 .maito-brow-verdict-pull { will-change: transform; }
 
 /* The slider: hover whispers, press commits, release springs back. */
@@ -30,7 +40,7 @@
   height: 168px;
   border-radius: 999px;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   outline: none;

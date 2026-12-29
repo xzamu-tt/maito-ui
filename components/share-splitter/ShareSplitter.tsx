@@ -22,6 +22,7 @@ export type ShareSplitterProps = {
 const INIT = [35, 25, 25, 15];
 const N = INIT.length;
 const MIN = 2;
+const TAP_STEP = 5;
 const TAU = Math.PI * 2;
 const C = 150, R = 116, GAP = 5, LIFT = 2;
 const K_POS = 220, D_POS = 18, K_ROT = 160, D_ROT = 14;
@@ -246,6 +247,20 @@ export function ShareSplitter({ total = 1250, equalize = 0, className }: ShareSp
     say(k, sh);
   };
 
+  /* one-tap alternative to dragging: the selected share trades points with its neighbour */
+  const nudge = (dir: 1 | -1) => {
+    if (sim.current.drag) return;
+    const cur = sharesRef.current, cum = cumOf(cur);
+    const k = Math.min(sel, N - 2);
+    const [lo, hi] = limits(cum, k);
+    const d = clamp(cum[k] + (sel === k ? dir : -dir) * TAP_STEP, lo, hi) - cum[k];
+    if (!d) return;
+    const sh = cur.slice();
+    sh[k] += d; sh[k + 1] -= d;
+    apply(sh);
+    say(k, sh);
+  };
+
   const hover = (i: number) => {
     const s = sim.current;
     if (s.hot === i) return;
@@ -255,6 +270,17 @@ export function ShareSplitter({ total = 1250, equalize = 0, className }: ShareSp
 
   const text = money(amounts[sel]);
   const chars = text.split("");
+
+  /* SVG groups ignore touch-action: cancel the page scroll by hand, only on a handle */
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const hold = (e: TouchEvent) => {
+      if ((e.target as Element).closest(`.${c("handle")}`)) e.preventDefault();
+    };
+    svg.addEventListener("touchstart", hold, { passive: false });
+    return () => svg.removeEventListener("touchstart", hold);
+  }, []);
 
   return (
     <div className={[c("root"), className].filter(Boolean).join(" ")}>
@@ -311,6 +337,10 @@ export function ShareSplitter({ total = 1250, equalize = 0, className }: ShareSp
           );
         })}
       </svg>
+      <div className={c("steps")}>
+        <button type="button" className={c("step")} aria-label={`Lower share ${sel + 1}`} onClick={() => nudge(-1)}>−</button>
+        <button type="button" className={c("step")} aria-label={`Raise share ${sel + 1}`} onClick={() => nudge(1)}>+</button>
+      </div>
       <div className={c("num")} role="img" aria-label={`${text}, ${shares[sel]}%`}>
         {chars.map((ch, i) => {
           const key = chars.length - i;

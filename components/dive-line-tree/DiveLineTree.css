@@ -55,8 +55,12 @@
   position: absolute;
   left: 0;
   top: 0;
+  display: flex;
+  align-items: center;
+  height: 44px;
   outline: none;
   user-select: none;
+  touch-action: manipulation;
 }
 .maito-dive-line-tree-node[data-kids] {
   cursor: pointer;
@@ -70,7 +74,8 @@
 .maito-dive-line-tree[data-ready] .maito-dive-line-tree-rope {
   transition:
     transform 460ms var(--dlt-spring) calc(var(--dlt-i, 0) * 35ms),
-    opacity 200ms var(--dlt-snap) calc(var(--dlt-i, 0) * 35ms);
+    opacity 200ms var(--dlt-snap) calc(var(--dlt-i, 0) * 35ms),
+    d 460ms var(--dlt-snap);
 }
 .maito-dive-line-tree[data-ready] .maito-dive-line-tree-node[data-gone],
 .maito-dive-line-tree[data-ready] .maito-dive-line-tree-rope[data-gone] {
@@ -80,6 +85,7 @@
 }
 
 .maito-dive-line-tree-body {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -166,7 +172,7 @@
 /* Aurora only on the folded count. */
 .maito-dive-line-tree-more {
   position: absolute;
-  top: -8px;
+  top: -3px;
   right: -10px;
   min-width: 20px;
   height: 20px;
@@ -177,7 +183,7 @@
   border-radius: 999px;
   background: linear-gradient(135deg, var(--dlt-bg) -40%, var(--dlt-haze) -5%, var(--dlt-orchid) 45%, var(--dlt-indigo) 100%);
   color: var(--dlt-bg);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1;

@@ -4,13 +4,14 @@
 "use client";
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useReducer, useRef } from "react";
-import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import "./InkWeightCalendar.css";
 import "../../tokens.css";
 
 const s = {
   root: "maito-ink-weight-calendar",
   title: "maito-ink-weight-calendar-title",
+  value: "maito-ink-weight-calendar-value",
   grid: "maito-ink-weight-calendar-grid",
   head: "maito-ink-weight-calendar-head",
   days: "maito-ink-weight-calendar-days",
@@ -236,6 +237,23 @@ export const InkWeightCalendar = forwardRef<InkWeightCalendarHandle, InkWeightCa
     }
   };
 
+  /* A sideways flick changes the month; up and down stays with the page. */
+  const swipe = useRef<{ id: number; x: number; y: number } | null>(null);
+  const onDown = (e: ReactPointerEvent) => {
+    swipe.current = e.pointerType === "mouse" || !e.isPrimary ? null : { id: e.pointerId, x: e.clientX, y: e.clientY };
+  };
+  const onUp = (e: ReactPointerEvent) => {
+    const from = swipe.current;
+    swipe.current = null;
+    if (!from || from.id !== e.pointerId) return;
+    const dx = e.clientX - from.x;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(e.clientY - from.y) * 1.5) dispatch({ type: "shift", by: dx < 0 ? 1 : -1 });
+  };
+  // The finger covers the picked day, so its date and busy time also show up top.
+  const picked = pick
+    ? `${dateOf(pick).toLocaleDateString(locale, { month: "short", day: "numeric" })} · ${byDay.get(pick) ? duration(byDay.get(pick)!) : "free"}`
+    : "";
+
   const at = pick ? days.indexOf(pick) : -1;
   const weeks = Array.from({ length: 6 }, (_, w) => days.slice(w * 7, w * 7 + 7));
 
@@ -243,8 +261,13 @@ export const InkWeightCalendar = forwardRef<InkWeightCalendarHandle, InkWeightCa
     <div className={className ? `${s.root} ${className}` : s.root} style={style}>
       <div className={s.title} aria-hidden="true">
         {title}
+        <span className={s.value}>{picked}</span>
       </div>
-      <div ref={gridRef} className={s.grid} role="grid" aria-label={`${ariaLabel}, ${title}`} onKeyDown={onKey}>
+      <div ref={gridRef} className={s.grid} role="grid" aria-label={`${ariaLabel}, ${title}`} onKeyDown={onKey}
+        onPointerDown={onDown}
+        onPointerUp={onUp}
+        onPointerCancel={() => (swipe.current = null)}
+      >
         <div className={s.head} role="row">
           {weekdays.map((w, i) => (
             <span key={i} role="columnheader" aria-label={w.long}>

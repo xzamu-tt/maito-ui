@@ -4,7 +4,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { KeyboardEvent, PointerEvent } from "react";
+import type { KeyboardEvent, MouseEvent, PointerEvent } from "react";
 import "./HangingWeightGrid.css";
 import "../../tokens.css";
 
@@ -19,6 +19,7 @@ const s = {
   sheet: "maito-hanging-weight-grid-sheet",
   value: "maito-hanging-weight-grid-value",
   held: "maito-hanging-weight-grid-held",
+  readout: "maito-hanging-weight-grid-readout",
 };
 
 const MIN = 28; // thread length at value 0, px
@@ -222,8 +223,18 @@ export function HangingWeightGrid({ value = 40, swing = true, replay = 0, onValu
     run();
   };
 
+  /* one tap anywhere under the rail hangs the weight there, no drag needed */
+  const onTap = (e: MouseEvent<HTMLDivElement>) => {
+    if ((e.target as Element).closest(`.${s.card}`)) return;
+    const box = pivotRef.current?.getBoundingClientRect();
+    if (!box || e.clientY < box.top) return;
+    commit(toValue(e.clientY - box.top - 32)); /* 32: half the card */
+    run();
+  };
+
   return (
-    <div className={s.root}>
+    <div className={s.root} onClick={onTap}>
+      <span className={`${s.readout}${held ? ` ${s.held}` : ""}`} aria-hidden="true">{shown}</span>
       <div className={s.rail} aria-hidden="true" />
       <div ref={pivotRef} className={s.pivot}>
         <div ref={threadRef} className={s.thread} aria-hidden="true">

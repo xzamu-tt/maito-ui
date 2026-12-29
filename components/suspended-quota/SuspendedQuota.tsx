@@ -49,6 +49,17 @@ export function SuspendedQuota({ capacity = 10, add = 0, remove = 0, files = DEF
   const [held, setHeld] = useState(-1);
   const [note, setNote] = useState("");
 
+  /* touch: the bar is one surface, the nearest file is picked and removed with a button */
+  const [picked, setPicked] = useState(-1);
+  const scrub = useRef<null | { was: number }>(null);
+  const finger = useRef(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const out = (e: globalThis.PointerEvent) => { if (!rootRef.current?.contains(e.target as Node)) setPicked(-1); };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, []);
+
   const trackRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const numRef = useRef<HTMLSpanElement>(null);
@@ -194,8 +205,26 @@ export function SuspendedQuota({ capacity = 10, add = 0, remove = 0, files = DEF
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remove]);
 
+  const pickAt = (x: number) => {
+    let best = -1, min = Infinity;
+    for (const it of latest.current.items) {
+      const r = it.out ? null : els.current.get(it.id)?.getBoundingClientRect();
+      if (!r) continue;
+      const d = Math.max(r.left - x, 0, x - r.right);
+      if (d < min) { min = d; best = it.id; }
+    }
+    setPicked(best);
+    if (best >= 0) setActive(best);
+  };
+  const trackDown = (e: RPointerEvent<HTMLDivElement>) => {
+    finger.current = e.pointerType !== "mouse";
+    if (!finger.current) { setPicked(-1); return; }
+    scrub.current = { was: picked };
+    pickAt(e.clientX);
+  };
+
   const onDown = (e: RPointerEvent<HTMLButtonElement>, it: Item) => {
-    if (e.button !== 0 || it.out || drag.current) return;
+    if (e.pointerType !== "mouse" || e.button !== 0 || it.out || drag.current) return;
     const b = bodies.current.get(it.id);
     if (!b) return;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -258,16 +287,23 @@ export function SuspendedQuota({ capacity = 10, add = 0, remove = 0, files = DEF
     els.current.get(live[to].id)?.focus({ preventScroll: true });
   };
 
+  const chosen = items.find(i => !i.out && i.id === picked);
   const tabStop = items.some(i => !i.out && i.id === active) ? active : items.find(i => !i.out)?.id;
   let cum = 0;
 
   return (
-    <div className={className ? `${P} ${className}` : P}>
+    <div className={className ? `${P} ${className}` : P} ref={rootRef}>
       <div className={`${P}-read`} role="meter" aria-label="Storage used" aria-valuemin={0} aria-valuemax={cap} aria-valuenow={total} aria-valuetext={`${total.toFixed(1)} of ${cap} GB`}>
         <span className={`${P}-num`} ref={numRef}>{used(SEED).toFixed(1)}</span>
         <span className={`${P}-of`}>/ {cap} GB</span>
+        {chosen && <span className={`${P}-picked`}>{chosen.name} · {chosen.size.toFixed(1)}</span>}
       </div>
-      <div className={`${P}-track`} ref={trackRef} role="group" aria-label="Stored files" onAnimationEnd={e => e.currentTarget.classList.remove(`${P}-full`)}>
+      <div className={`${P}-track`} ref={trackRef} role="group" aria-label="Stored files" onAnimationEnd={e => e.currentTarget.classList.remove(`${P}-full`)}
+        onPointerDown={trackDown}
+        onPointerMove={e => { if (scrub.current) pickAt(e.clientX); }}
+        onPointerUp={() => { scrub.current = null; }}
+        onPointerCancel={() => { if (scrub.current) setPicked(scrub.current.was); scrub.current = null; }}
+      >
         <div className={`${P}-rail`} ref={railRef}>
           {items.map(it => {
             const f = it.out ? it.at : cum / span;
@@ -280,6 +316,7 @@ export function SuspendedQuota({ capacity = 10, add = 0, remove = 0, files = DEF
                 className={`${P}-seg`}
                 style={{ left: `${(f * 100).toFixed(3)}%`, width: `${((it.size / span) * 100).toFixed(3)}%` }}
                 data-out={it.out ? "" : undefined}
+                data-picked={picked === it.id && !it.out ? "" : undefined}
                 data-held={held === it.id ? "" : undefined}
                 tabIndex={it.id === tabStop ? 0 : -1}
                 aria-hidden={it.out && held !== it.id ? true : undefined}
@@ -287,6 +324,7 @@ export function SuspendedQuota({ capacity = 10, add = 0, remove = 0, files = DEF
                 aria-keyshortcuts="Delete"
                 onFocus={() => { if (!it.out) setActive(it.id); }}
                 onKeyDown={e => onKey(e, it)}
+                onClick={e => { if (e.detail === 0) setPicked(it.id); }}
                 onPointerDown={e => onDown(e, it)}
                 onPointerMove={e => onMove(e, it)}
                 onPointerUp={e => onUp(e, it, false)}
@@ -297,6 +335,13 @@ export function SuspendedQuota({ capacity = 10, add = 0, remove = 0, files = DEF
             );
           })}
         </div>
+      </div>
+      <div className={`${P}-actions`}>
+        {chosen && (
+          <button type="button" className={`${P}-remove`} aria-label={`Remove ${chosen.name}`} onClick={() => { release(chosen.id, 0, -520); setPicked(-1); }}>
+            Remove
+          </button>
+        )}
       </div>
       <div className={`${P}-sr`} aria-live="polite">{note}</div>
     </div>

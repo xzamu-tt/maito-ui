@@ -140,6 +140,10 @@ export function ActivityThread({ groups: count = 6, seed = 3, lens = true, ping 
   const pending = useRef(0);
   const say = useRef<ReturnType<typeof setTimeout> | null>(null);
   const prevIdx = useRef(0);
+  /* touch: a tap opens the lens and a grip beside it walks the events */
+  const finger = useRef(false);
+  const scrub = useRef<{ y: number; from: number; moved: boolean } | null>(null);
+  const [open, setOpen] = useState(false);
 
   const groups = useMemo(() => {
     if (!extra.length || !base.length) return base;
@@ -177,12 +181,34 @@ export function ActivityThread({ groups: count = 6, seed = 3, lens = true, ping 
   const relax = () => {
     if (arrive.current) clearTimeout(arrive.current);
     mode.current = null;
+    setOpen(false);
     paint(null);
   };
 
+  useEffect(() => {
+    if (!open) return;
+    const out = (e: Event) => {
+      if (!treeRef.current?.contains(e.target as Node)) relax();
+    };
+    document.addEventListener("click", out, true);
+    return () => document.removeEventListener("click", out, true);
+  }, [open]);
+
+  const select = (next: number) => {
+    const s = flat[Math.max(0, Math.min(flat.length - 1, next))];
+    if (!s) return;
+    mode.current = "kbd";
+    setOpen(true);
+    setSel(s.id);
+    paint(s.y);
+  };
+
   const onPoint = (e: PointerEvent<HTMLDivElement>) => {
+    finger.current = e.pointerType !== "mouse";
     const tree = treeRef.current;
-    if (!tree || !flat.length) return;
+    /* a finger landing may be the start of a page scroll: wait for the tap */
+    if (finger.current || !tree || !flat.length) return;
+    setOpen(false);
     const y = e.clientY - tree.getBoundingClientRect().top;
     ptrY.current = y;
     if (mode.current !== "in" && mode.current !== "ptr") {
@@ -304,9 +330,17 @@ export function ActivityThread({ groups: count = 6, seed = 3, lens = true, ping 
         onKeyDown={onKey}
         onPointerDown={onPoint}
         onPointerMove={onPoint}
-        onPointerLeave={relax}
-        onPointerCancel={relax}
-        onPointerUp={(e) => e.pointerType !== "mouse" && relax()}
+        onPointerLeave={(e) => e.pointerType === "mouse" && relax()}
+        onPointerCancel={(e) => e.pointerType === "mouse" && relax()}
+        onClick={(e) => {
+          if (!finger.current) return;
+          const y = e.clientY - e.currentTarget.getBoundingClientRect().top;
+          let near = 0;
+          flat.forEach((s, i) => {
+            if (Math.abs(s.y - y) < Math.abs(flat[near].y - y)) near = i;
+          });
+          select(near);
+        }}
         onBlur={() => mode.current === "kbd" && relax()}
       >
         <span className={c("line")} aria-hidden="true" />
@@ -322,6 +356,43 @@ export function ActivityThread({ groups: count = 6, seed = 3, lens = true, ping 
             <i className={c("mark") + (s.id === fresh ? " " + c("drop") : "")} />
           </span>
         ))}
+        {cur && open && (
+          <span
+            className={c("grip")}
+            style={{ "--py": `${cur.y}px` } as CSSProperties}
+            aria-hidden="true"
+            onClick={(e) => e.stopPropagation()}
+            onPointerDown={(e) => {
+              e.stopPropagation();
+              e.currentTarget.setPointerCapture(e.pointerId);
+              scrub.current = { y: e.clientY, from: idx, moved: false };
+            }}
+            onPointerMove={(e) => {
+              e.stopPropagation();
+              const g = scrub.current;
+              if (!g) return;
+              const steps = Math.round((e.clientY - g.y) / 10);
+              if (steps) g.moved = true;
+              if (g.moved) select(g.from + steps);
+            }}
+            onPointerUp={(e) => {
+              e.stopPropagation();
+              const g = scrub.current;
+              scrub.current = null;
+              /* a tap steps once: upper half to the previous event, lower half to the next */
+              if (!g || g.moved) return;
+              const r = e.currentTarget.getBoundingClientRect();
+              select(idx + (e.clientY < r.top + r.height / 2 ? -1 : 1));
+            }}
+            onPointerCancel={() => (scrub.current = null)}
+          >
+            <span className={c("knob")}>
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M8 9.5 12 5.5l4 4M8 14.5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </span>
+        )}
         {cur && (
           <span
             ref={pillRef}

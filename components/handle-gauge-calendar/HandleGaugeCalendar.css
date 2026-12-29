@@ -201,3 +201,41 @@
     transition: none !important;
   }
 }
+
+/* mouse and keyboard keep the plain line under the grid; a finger gets it above, between two day steps */
+.maito-handle-gauge-calendar-bar {
+  display: contents;
+}
+.maito-handle-gauge-calendar-step {
+  display: none;
+}
+@media (hover: none) {
+  .maito-handle-gauge-calendar-bar {
+    display: flex;
+    order: -1;
+    align-items: center;
+    gap: 8px;
+  }
+  .maito-handle-gauge-calendar-bar > .maito-handle-gauge-calendar-readout {
+    flex: 1;
+    justify-content: center;
+    gap: 12px;
+  }
+  .maito-handle-gauge-calendar-step {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--hgc-line);
+    border-radius: 999px;
+    background: var(--hgc-bg);
+    color: var(--hgc-ink);
+    font: inherit;
+    font-size: 20px;
+    touch-action: manipulation;
+  }
+  .maito-handle-gauge-calendar-step:disabled {
+    opacity: 0.35;
+  }
+}

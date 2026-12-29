@@ -1,8 +1,8 @@
 # Stride Stepper
 
-A step indicator for React where the current step is a labeled pill that crouches, hops to the step you press and lands with a spring.
+A step indicator for React where the current step is a labeled pill that hops to the step you tap or slide to, and lands with a spring.
 
-[Live demo](https://maito.dev/components/stride-stepper) · Press interaction
+[Live demo](https://maito.dev/components/stride-stepper) · Slide interaction
 
 ## Usage
 

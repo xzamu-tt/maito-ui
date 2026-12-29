@@ -2,7 +2,7 @@
 
 A confidence meter for React: a suggestion pill ringed by a tilted arc that springs to the percent while the number rolls beside it.
 
-[Live demo](https://maito.dev/components/confidence-halo) · Hover interaction
+[Live demo](https://maito.dev/components/confidence-halo) · Press interaction
 
 ## Usage
 

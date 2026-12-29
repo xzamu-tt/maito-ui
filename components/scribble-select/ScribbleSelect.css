@@ -45,9 +45,11 @@
   transition: transform 440ms cubic-bezier(.34, 1.56, .64, 1), color 160ms cubic-bezier(.22, 1, .36, 1);
 }
 
+@media (hover: hover) {
 .maito-scribble-select-radio:hover {
   transform: translateY(-1px);
   color: var(--ss-ink);
+}
 }
 
 .maito-scribble-select-radio:active {
@@ -111,9 +113,16 @@
   .maito-scribble-select-radio { padding: 10px 9px; }
 }
 
+/* taller finger target without changing the pen's box */
+@media (pointer: coarse) {
+  .maito-scribble-select-radio::after { content: ""; position: absolute; inset: -5px 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .maito-scribble-select-radio { transition: none; }
   .maito-scribble-select-radio[aria-checked="true"] { animation: none; }
-  .maito-scribble-select-radio:hover,
-  .maito-scribble-select-radio:active { transform: none; }
+.maito-scribble-select-radio:active { transform: none; }
+@media (hover: hover) {
+  .maito-scribble-select-radio:hover { transform: none; }
+}
 }

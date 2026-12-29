@@ -87,6 +87,7 @@ export function BacktrackBoard({
   const slotRef = useRef(at);
   const rafRef = useRef(0);
   const skipHop = useRef(false);
+  const press = useRef<{ id: number; x: number } | null>(null);
   const drag = useRef<{ id: number; x: number; from: number; pitch: number; slot: number; v: number; t: number } | null>(null);
   const latest = useRef({ at, n, steps, onIndexChange });
   latest.current = { at, n, steps, onIndexChange };
@@ -205,18 +206,25 @@ export function BacktrackBoard({
     travel(to);
   };
 
+  /* the whole pill is the handle: slide anywhere to scrub, tap a stop to jump */
   const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || !pawnRef.current) return;
-    cancelAnimationFrame(rafRef.current);
-    e.currentTarget.setPointerCapture(e.pointerId);
-    const pitch = pawnRef.current.getBoundingClientRect().width || 1;
-    drag.current = { id: e.pointerId, x: e.clientX, from: slotRef.current, pitch, slot: slotRef.current, v: 0, t: e.timeStamp };
-    pawnRef.current.dataset.drag = "";
-    set(slotRef.current, 0, 1);
+    if (e.button !== 0) return;
+    press.current = { id: e.pointerId, x: e.clientX };
   };
   const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    if (!d || d.id !== e.pointerId) return;
+    let d = drag.current;
+    if (!d) {
+      const g = press.current;
+      if (!g || g.id !== e.pointerId || Math.abs(e.clientX - g.x) < 6 || !pawnRef.current) return;
+      cancelAnimationFrame(rafRef.current);
+      e.currentTarget.setPointerCapture(e.pointerId);
+      const pitch = pawnRef.current.getBoundingClientRect().width || 1;
+      d = drag.current = { id: e.pointerId, x: e.clientX, from: slotRef.current, pitch, slot: slotRef.current, v: 0, t: e.timeStamp };
+      pawnRef.current.dataset.drag = "";
+      set(slotRef.current, 0, 1);
+      return;
+    }
+    if (d.id !== e.pointerId) return;
     const raw = d.from + (e.clientX - d.x) / d.pitch;
     const slot = raw < 0 ? -band(-raw) : raw > n ? n + band(raw - n) : raw;
     const dt = e.timeStamp - d.t;
@@ -228,7 +236,16 @@ export function BacktrackBoard({
   };
   const onUp = (e: ReactPointerEvent<HTMLDivElement>) => {
     const d = drag.current;
-    if (!d || d.id !== e.pointerId) return;
+    const g = press.current;
+    press.current = null;
+    if (!d) {
+      if (e.type !== "pointerup" || !g || !pawnRef.current) return;
+      const pawn = pawnRef.current.parentElement!.getBoundingClientRect();
+      const pitch = pawnRef.current.getBoundingClientRect().width || 1;
+      travel(Math.max(0, Math.min(n, Math.floor((e.clientX - pawn.left - 6) / pitch))));
+      return;
+    }
+    if (d.id !== e.pointerId) return;
     drag.current = null;
     if (pawnRef.current) delete pawnRef.current.dataset.drag;
     const v = e.timeStamp - d.t > 80 ? 0 : Math.max(-30, Math.min(30, d.v));
@@ -258,6 +275,10 @@ export function BacktrackBoard({
         aria-valuenow={at}
         aria-valuetext={text}
         onKeyDown={onKeyDown}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
       >
         {stops.map((k) => (
           <div
@@ -265,7 +286,6 @@ export function BacktrackBoard({
             className={s.stop}
             aria-hidden="true"
             data-done={k <= shown ? "" : undefined}
-            onClick={() => travel(k)}
           >
             <span
               className={s.dot}
@@ -278,10 +298,6 @@ export function BacktrackBoard({
           <div
             ref={bodyRef}
             className={s.body}
-            onPointerDown={onDown}
-            onPointerMove={onMove}
-            onPointerUp={onUp}
-            onPointerCancel={onUp}
           >
             <span className={s.knob} />
           </div>

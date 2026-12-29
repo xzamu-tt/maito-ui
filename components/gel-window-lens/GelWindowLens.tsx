@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import "./GelWindowLens.css";
 import "../../tokens.css";
 
@@ -52,6 +52,7 @@ export function GelWindowLens({ rows = DEFAULT_ROWS, size = "l", className }: Ge
   const rootRef = useRef<HTMLDivElement>(null);
   const lensRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
   const total = rows.filter(r => r.match).length;
 
   const eng = useRef({
@@ -106,9 +107,13 @@ export function GelWindowLens({ rows = DEFAULT_ROWS, size = "l", className }: Ge
   const kick = () => { const e = eng.current; if (!e.raf) e.raf = requestAnimationFrame(frame); };
 
   const onDown = (ev: ReactPointerEvent<HTMLDivElement>) => {
+    moved.current = false;
     if (ev.button) return;
     const e = eng.current, el = ev.currentTarget;
-    const gx = ev.clientX - e.x, gy = ev.clientY - e.y;
+    const gx = ev.clientX - e.x, gy = ev.clientY - e.y, y0 = e.y;
+    // a finger on the glass slides sideways and leaves vertical swipes to the page; the grip moves both ways
+    const free = ev.pointerType === "mouse" || !!(ev.target as Element).closest(".maito-gel-window-lens-grip");
+    const sx = ev.clientX, sy = ev.clientY;
     let lt = ev.timeStamp, lx = ev.clientX, ly = ev.clientY;
     el.setPointerCapture(ev.pointerId);
     e.held = true; e.vx = e.vy = 0; setHeld(true);
@@ -116,17 +121,28 @@ export function GelWindowLens({ rows = DEFAULT_ROWS, size = "l", className }: Ge
       const dt = Math.max(1, m.timeStamp - lt) / 1000;
       e.vx = e.vx * .4 + ((m.clientX - lx) / dt) * .6; e.vy = e.vy * .4 + ((m.clientY - ly) / dt) * .6;
       lt = m.timeStamp; lx = m.clientX; ly = m.clientY;
-      e.x = band(m.clientX - gx, maxX()); e.y = band(m.clientY - gy, maxY());
+      if (Math.hypot(m.clientX - sx, m.clientY - sy) > 6) moved.current = true;
+      e.x = band(m.clientX - gx, maxX());
+      if (free) e.y = band(m.clientY - gy, maxY());
+      else e.vy = 0;
       kick();
     };
     const up = (u: PointerEvent) => {
       el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
       e.held = false; setHeld(false);
-      if (u.timeStamp - lt > 80) e.vx = e.vy = 0;
+      if (!free) e.y = y0;
+      if (u.type === "pointercancel" || u.timeStamp - lt > 80) e.vx = e.vy = 0;
       e.tx = clamp(e.x + e.vx * .16, maxX()); e.ty = clamp(e.y + e.vy * .16, maxY());
       kick();
     };
     el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    kick();
+  };
+
+  const onTap = (ev: MouseEvent<HTMLDivElement>) => {
+    if (moved.current) { moved.current = false; return; }
+    const e = eng.current;
+    e.ty = clamp(ev.clientY - ev.currentTarget.getBoundingClientRect().top - e.h / 2, maxY());
     kick();
   };
 
@@ -162,7 +178,7 @@ export function GelWindowLens({ rows = DEFAULT_ROWS, size = "l", className }: Ge
   const nums = Array.from({ length: total + 1 }, (_, i) => i);
 
   return (
-    <div ref={rootRef} className={cls}>
+    <div ref={rootRef} className={cls} onClick={onTap}>
       <List rows={rows} />
       <div
         ref={lensRef}
@@ -179,6 +195,7 @@ export function GelWindowLens({ rows = DEFAULT_ROWS, size = "l", className }: Ge
             <List rows={rows} />
           </div>
         </div>
+        <span className="maito-gel-window-lens-grip" aria-hidden="true" />
         <span className="maito-gel-window-lens-count" aria-hidden="true">
           <span className="maito-gel-window-lens-roll" style={{ transform: `translateY(${-count * DIGIT}px)` }}>
             {nums.map(n => <span key={n}>{n}</span>)}

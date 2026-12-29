@@ -68,7 +68,7 @@ export function TubeRewind({ steps = DEMO_STEPS, onRestore, className, style }: 
   const headRef = useRef<HTMLDivElement>(null);
 
   // Imperative motion state: the playhead x is written straight to the DOM.
-  const m = useRef({ x: 0, v: 0, target: 0, width: 0, raf: 0, last: 0, drag: false, px: 0, pt: 0, offset: 0, decay: false, startAt: n });
+  const m = useRef({ x: 0, v: 0, target: 0, width: 0, raf: 0, last: 0, drag: false, px: 0, pt: 0, offset: 0, decay: false, startAt: n, p0: 0 });
   const atRef = useRef(n);
 
   const tubeWidth = () => (n > 0 ? (m.current.width - (n - 1) * GAP) / n : 0);
@@ -192,6 +192,7 @@ export function TubeRewind({ steps = DEMO_STEPS, onRestore, className, style }: 
     st.decay = !onHead;
     st.v = 0;
     st.startAt = atRef.current;
+    st.p0 = st.px;
     setDragging(true);
     if (st.decay) run();
   };
@@ -218,7 +219,9 @@ export function TubeRewind({ steps = DEMO_STEPS, onRestore, className, style }: 
     setDragging(false);
     // Keep the throw: a quiet pointer lands on the nearest step, a flick carries further.
     if (e.timeStamp - st.pt > 80) st.v = 0;
-    const at = atOf(st.x + st.v * 0.14);
+    // A tap away from the playhead rewinds straight to the tapped step.
+    const tapped = st.decay && e.type === "pointerup" && Math.abs(localX(e.clientX) - st.p0) < 8;
+    const at = atOf(tapped ? st.p0 : st.x + st.v * 0.14);
     springTo(at);
     if (at !== st.startAt) {
       setMessage(`Rewound to step ${at} of ${n}, ${steps[at - 1]?.label ?? ""}`);

@@ -35,7 +35,21 @@ export function ChrysalisBeacon({
   const [open, setOpen] = useState(false);
   const [seen, setSeen] = useState(false);
 
+  /* Slide the card sideways when the dot sits near a screen edge. */
+  const fit = () => {
+    const root = rootRef.current;
+    const card = root?.querySelector<HTMLElement>(`.${p}-card`);
+    if (!root || !card) return;
+    const dot = root.getBoundingClientRect();
+    const half = card.offsetWidth / 2;
+    const mid = dot.left + dot.width / 2;
+    const max = document.documentElement.clientWidth - 12 - half;
+    const shift = Math.max(12 + half, Math.min(max, mid)) - mid;
+    root.style.setProperty("--cb-shift", `${Math.round(shift)}px`);
+  };
+
   const toggle = () => {
+    if (!open) fit();
     if (!open && !seen) {
       setSeen(true);
       onSeen?.();

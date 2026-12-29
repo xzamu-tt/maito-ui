@@ -58,7 +58,7 @@
 }
 .maito-listen-tile-on .maito-listen-tile-play { color: var(--lt-bg); }
 .maito-listen-tile-on .maito-listen-tile-play::before { opacity: 1; }
-.maito-listen-tile-play:hover { transform: translateY(-1px); }
+@media (hover: hover) { .maito-listen-tile-play:hover { transform: translateY(-1px); } }
 .maito-listen-tile-play:active {
   transform: scale(0.97);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 12%, transparent);
@@ -88,7 +88,10 @@
   gap: 2px;
   border-radius: 8px;
   cursor: pointer;
-  touch-action: none;
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 .maito-listen-tile-wave i {
@@ -123,6 +126,22 @@
   transition: opacity 180ms var(--lt-feedback);
 }
 .maito-listen-tile-wave i.maito-listen-tile-fill::after { opacity: 1; }
+
+/* time under the finger, shown above it while scrubbing */
+.maito-listen-tile-tip {
+  position: absolute;
+  bottom: calc(100% + 24px);
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border: 1px solid var(--lt-line);
+  border-radius: 999px;
+  background: var(--lt-bg);
+  box-shadow: 0 6px 14px -8px color-mix(in oklch, #000 22%, transparent);
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
 
 /* time: each digit rolls */
 .maito-listen-tile-time {
@@ -173,6 +192,8 @@
   }
   .maito-listen-tile-wave i,
   .maito-listen-tile-root:has(.maito-listen-tile-play:active) .maito-listen-tile-wave i { transform: none; }
-  .maito-listen-tile-play:hover,
   .maito-listen-tile-play:active { transform: none; }
+@media (hover: hover) {
+  .maito-listen-tile-play:hover { transform: none; }
+}
 }

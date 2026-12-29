@@ -199,8 +199,10 @@
   transition: transform 420ms var(--mbp-spring);
 }
 
-.maito-mirrorball-picker-pull:hover .maito-mirrorball-picker-knob {
+@media (hover: hover) {
+  .maito-mirrorball-picker-pull:hover .maito-mirrorball-picker-knob {
   transform: translateY(-1px);
+}
 }
 
 .maito-mirrorball-picker-pull.maito-mirrorball-picker-is-held .maito-mirrorball-picker-knob,

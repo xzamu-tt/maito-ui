@@ -266,7 +266,7 @@ export function HeatRingPhoneField({
 
   return (
     <div className={[s.root, className].filter(Boolean).join(" ")} data-size={size} data-phase={phase} data-live={live || undefined} data-disabled={disabled || undefined} style={style}>
-      <div ref={boxRef} className={s.box} style={{ "--hrp-scale": 0.45 + 0.55 * progress } as CSSProperties}>
+      <div ref={boxRef} className={s.box} onClick={() => inputRef.current?.focus()} style={{ "--hrp-scale": 0.45 + 0.55 * progress } as CSSProperties}>
         <svg className={s.ring} width={box.w} height={box.h} viewBox={`0 0 ${box.w || 1} ${box.h || 1}`} aria-hidden="true">
           <g className={s.off}>{dots.map((d, k) => <circle key={k} cx={d.x} cy={d.y} r={1} />)}</g>
           <g className={s.lit}>

@@ -1,8 +1,8 @@
 # Facet Heatmap
 
-An activity heatmap for React made of faceted pyramid tiles, where the tile you point at dips and springs out of the wall.
+An activity heatmap for React made of faceted pyramid tiles, where the tile you point at or slide a finger over springs out of the wall.
 
-[Live demo](https://maito.dev/components/facet-heatmap) · Hover interaction
+[Live demo](https://maito.dev/components/facet-heatmap) · Slide interaction
 
 ## Usage
 

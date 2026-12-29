@@ -34,7 +34,9 @@
 .maito-light-drift-inbox-fresh{transition:none}
 .maito-light-drift-inbox-held{transition:none}
 .maito-light-drift-inbox-leaving{transition:transform var(--ldi-ms) var(--ldi-snap),opacity var(--ldi-ms) ease-in;pointer-events:none}
-.maito-light-drift-inbox-top:hover{--ldi-lift:-1px}
+@media (hover: hover) {
+  .maito-light-drift-inbox-top:hover {--ldi-lift:-1px}
+}
 .maito-light-drift-inbox-top:active{--ldi-lift:0px;--ldi-press:.97;transition-duration:160ms,220ms;transition-timing-function:var(--ldi-snap);transition-delay:0ms}
 .maito-light-drift-inbox-held.maito-light-drift-inbox-top{--ldi-lift:0px;--ldi-press:1;transition:none}
 

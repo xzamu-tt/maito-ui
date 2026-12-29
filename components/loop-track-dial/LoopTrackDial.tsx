@@ -87,6 +87,20 @@ export function LoopTrackDial({
   const run = useRef({ pos: init.f, vel: 0, to: init.f, raf: 0, last: 0, drag: false, catching: false, u: 0 });
   const [held, setHeld] = useState(false);
   const [announce, setAnnounce] = useState("");
+  const swipe = useRef<{ x: number; y: number; f: number; tap: number | null; on: boolean } | null>(null);
+
+  /* touch: within 28px of the thumb is its handle */
+  const onThumb = (x: number, y: number) => {
+    const b = thumbRef.current?.getBoundingClientRect();
+    return !!b && Math.hypot(x - b.left - b.width / 2, y - b.top - b.height / 2) <= 28;
+  };
+  /* only the handle holds the page; everywhere else a vertical swipe scrolls */
+  useEffect(() => {
+    const svg = svgRef.current;
+    const hold = (e: TouchEvent) => { if (onThumb(e.touches[0].clientX, e.touches[0].clientY)) e.preventDefault(); };
+    svg?.addEventListener("touchstart", hold, { passive: false });
+    return () => svg?.removeEventListener("touchstart", hold);
+  }, []);
 
   const paint = () => {
     const r = run.current;
@@ -180,7 +194,12 @@ export function LoopTrackDial({
   };
 
   const onDown = (e: PointerEvent<SVGSVGElement>) => {
-    const u = pick(e, true);
+    const handle = e.pointerType === "touch" && onThumb(e.clientX, e.clientY);
+    if (e.pointerType === "touch" && !handle) {
+      swipe.current = { x: e.clientX, y: e.clientY, f: toF(current), tap: pick(e, true), on: false };
+      return;
+    }
+    const u = pick(e, !handle);
     if (u === null) return;
     e.preventDefault();
     const r = run.current;
@@ -194,13 +213,34 @@ export function LoopTrackDial({
   };
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
     const r = run.current;
+    const s = swipe.current;
+    if (s) {
+      const dx = e.clientX - s.x;
+      if (!s.on) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - s.y)) return;
+        s.on = true;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        r.drag = true;
+        r.catching = false;
+        r.vel = 0;
+        setHeld(true);
+      }
+      follow(Math.min(1, Math.max(0, s.f + dx / 220)));
+      return;
+    }
     if (!r.drag) return;
     const u = pick(e, false);
     if (u === null || Math.abs(u - r.u) > 0.5) return;
     follow(u);
   };
-  const onUp = () => {
+  const onUp = (e: PointerEvent<SVGSVGElement>) => {
     const r = run.current;
+    const s = swipe.current;
+    swipe.current = null;
+    /* a tap on the track sends the thumb there */
+    if (s && !s.on && s.tap !== null && e.type === "pointerup" && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 10) {
+      set(min + Math.min(1, Math.max(0, s.tap)) * range);
+    }
     if (!r.drag) return;
     r.drag = false;
     r.catching = false;
@@ -287,6 +327,14 @@ export function LoopTrackDial({
           </span>
           <span className={`${p}-label`}>{label}</span>
         </div>
+      </div>
+      <div className={`${p}-nudge`}>
+        {([["Decrease", -1, "M5 12h14"], ["Increase", 1, "M5 12h14M12 5v14"]] as const).map(([name, dir, d]) => (
+          <button key={name} type="button" aria-label={name} disabled={dir < 0 ? current <= min : current >= max}
+            onClick={() => { set(current + dir * step); setAnnounce(`${fmt(snap(current + dir * step), step)} ${unit}`); }}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d={d} /></svg>
+          </button>
+        ))}
       </div>
       <div className={`${p}-sr`} aria-live="polite">{announce}</div>
     </div>

@@ -43,8 +43,9 @@ const FACES = [
 ];
 export const DEFAULT_NAMES = FACES.map((f) => f.name);
 const expr = (h: number) => (h >= 85 ? 0 : h >= 65 ? 1 : h >= 45 ? 2 : h >= 20 ? 3 : 4);
+/* half the thumb: the rail starts and ends this far inside the touch area */
+const INSET = 14;
 const clampH = (h: number) => Math.min(100, Math.max(0, Math.round(h)));
-const SPRING = "cubic-bezier(.34,1.56,.64,1)";
 
 export function StatusFace({ health = 72, names = DEFAULT_NAMES, className }: StatusFaceProps) {
   const [h, setH] = useState(() => clampH(health));
@@ -53,7 +54,7 @@ export function StatusFace({ health = 72, names = DEFAULT_NAMES, className }: St
 
   const pullRef = useRef<HTMLSpanElement>(null);
   const bodyRef = useRef<HTMLSpanElement>(null);
-  const drag = useRef<{ y: number; h: number } | null>(null);
+  const drag = useRef<{ x: number; on: boolean } | null>(null);
 
   useEffect(() => { setH(clampH(health)); }, [health]);
 
@@ -80,28 +81,43 @@ export function StatusFace({ health = 72, names = DEFAULT_NAMES, className }: St
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [e]);
 
-  /* drag: 1px is 1 percent; past 0 or 100 the tile rubber-bands and springs back on release */
+  /* the track under the face: tap a point or slide sideways; past either end the face stretches.
+     A tap lands on release, so a page scroll that starts here changes nothing. */
+  const valueAt = (ev: PointerEvent<HTMLButtonElement>) => {
+    const r = ev.currentTarget.getBoundingClientRect();
+    const raw = ((ev.clientX - r.left - INSET) / Math.max(1, r.width - INSET * 2)) * 100;
+    return { next: clampH(raw), over: raw - clampH(raw) };
+  };
+  const stretch = (over: number) => {
+    const pull = pullRef.current;
+    if (!pull) return;
+    pull.style.transition = over ? "none" : "";
+    pull.style.transform = over ? `translateX(${(over * 0.35) / (1 + Math.abs(over) / 60)}px)` : "";
+  };
   const onDown = (ev: PointerEvent<HTMLButtonElement>) => {
     if (ev.button !== 0) return;
-    ev.currentTarget.setPointerCapture(ev.pointerId);
-    drag.current = { y: ev.clientY, h };
+    drag.current = { x: ev.clientX, on: false };
   };
   const onMove = (ev: PointerEvent<HTMLButtonElement>) => {
-    const d = drag.current, pull = pullRef.current;
-    if (!d || !pull) return;
-    const raw = d.h + (d.y - ev.clientY);
-    const next = clampH(raw);
-    const over = raw - next;
-    pull.style.transition = "none";
-    pull.style.transform = `translateY(${(-over * 0.35) / (1 + Math.abs(over) / 60)}px)`;
+    const d = drag.current;
+    if (!d) return;
+    if (!d.on) {
+      if (Math.abs(ev.clientX - d.x) < 6) return;
+      d.on = true;
+      ev.currentTarget.setPointerCapture(ev.pointerId);
+    }
+    const { next, over } = valueAt(ev);
+    stretch(over);
     setH(next);
   };
-  const onUp = () => {
-    const pull = pullRef.current;
-    if (!drag.current || !pull) return;
+  const onUp = (ev: PointerEvent<HTMLButtonElement>) => {
+    if (!drag.current) return;
+    if (!drag.current.on) setH(valueAt(ev).next);
+    onCancel();
+  };
+  const onCancel = () => {
     drag.current = null;
-    pull.style.transition = "";
-    pull.style.transform = "";
+    stretch(0);
   };
 
   const onKey = (ev: KeyboardEvent<HTMLButtonElement>) => {
@@ -118,22 +134,7 @@ export function StatusFace({ health = 72, names = DEFAULT_NAMES, className }: St
 
   return (
     <div className={[c("root"), className].filter(Boolean).join(" ")}>
-      <button
-        className={c("tile")}
-        type="button"
-        role="slider"
-        aria-label="Service health"
-        aria-orientation="vertical"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={h}
-        aria-valuetext={`${names[e] ?? FACES[e].name}, ${h} percent`}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        onKeyDown={onKey}
-      >
+      <span className={c("tile")} aria-hidden="true">
         <span className={c("pull")} ref={pullRef}>
           <span className={c("body")} ref={bodyRef}>
             <svg className={c("svg")} viewBox="0 0 48 48" aria-hidden="true">
@@ -154,7 +155,7 @@ export function StatusFace({ health = 72, names = DEFAULT_NAMES, className }: St
             </svg>
           </span>
         </span>
-      </button>
+      </span>
 
       <span className={c("num")} aria-hidden="true">
         {digits.map((d, k) => (
@@ -166,6 +167,32 @@ export function StatusFace({ health = 72, names = DEFAULT_NAMES, className }: St
         ))}
         <span className={c("unit")}>%</span>
       </span>
+
+      <button
+        className={c("track")}
+        type="button"
+        role="slider"
+        aria-label="Service health"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={h}
+        aria-valuetext={`${names[e] ?? FACES[e].name}, ${h} percent`}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onCancel}
+        onKeyDown={onKey}
+      >
+        <span className={c("rail")} aria-hidden="true">
+          <span className={c("fill")} style={{ transform: `scaleX(${h / 100})` }} />
+          {[20, 45, 65, 85].map((t) => <span key={t} className={c("tick")} style={{ left: `${t}%` }} />)}
+          <span className={c("lane")}>
+            <span className={c("slide")} style={{ transform: `translateX(${h}%)` }}>
+              <span className={c("thumb")} />
+            </span>
+          </span>
+        </span>
+      </button>
 
       <span className={c("sr")} aria-live="polite">{said}</span>
     </div>

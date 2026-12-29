@@ -22,12 +22,13 @@
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
   transform-style:preserve-3d;
   transform:rotateX(52deg) rotateZ(var(--tcw-rz));
+  pointer-events:none; /* the plane shares the cells' depth and would swallow taps on some of them */
 }
 
 /* the cell is the still hit area; the card inside it moves */
 .maito-tilted-card-wall-cell{
   all:unset;box-sizing:border-box;display:block;position:relative;
-  aspect-ratio:4/3;cursor:pointer;
+  aspect-ratio:4/3;cursor:pointer;pointer-events:auto;
   transform-style:preserve-3d;-webkit-tap-highlight-color:transparent;
   animation:maito-tilted-card-wall-arrive 460ms var(--tcw-spring) backwards;
   animation-delay:var(--tcw-d,0ms);
@@ -57,7 +58,7 @@
 }
 .maito-tilted-card-wall-num{
   position:absolute;left:12%;top:12%;z-index:1;
-  font-size:clamp(10px,2.6vw,13px);line-height:1;font-weight:600;
+  font-size:clamp(12px,2.6vw,13px);line-height:1;font-weight:600;
   font-variant-numeric:tabular-nums;color:var(--tcw-ink-2);
 }
 
@@ -95,6 +96,7 @@
 
 @media (max-width:560px){
   .maito-tilted-card-wall-plane{gap:8px}
+  .maito-tilted-card-wall-cell{aspect-ratio:9/10} /* taller cards: each one stays a full thumb target on the tilted plane */
   .maito-tilted-card-wall-card{border-radius:12px}
 }
 @media (prefers-reduced-motion:reduce){

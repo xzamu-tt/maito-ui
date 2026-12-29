@@ -36,7 +36,7 @@ export function RotatingTriptychStepper({ size = "full", step = 1, next = 0 }: R
   const S = useRef({
     a: startAngle, v: 0, target: startAngle, i: clamp(step),
     raf: 0, last: 0, wait: 0, reduce: false,
-    drag: null as null | { ang: number; raw: number; t: number; moved: boolean },
+    drag: null as null | { ang: number; x: number; from: number; touch: boolean; raw: number; t: number; moved: boolean },
   });
 
   const paint = () => { if (turnRef.current) turnRef.current.style.transform = `rotate(${S.current.a.toFixed(2)}deg)`; };
@@ -87,16 +87,18 @@ export function RotatingTriptychStepper({ size = "full", step = 1, next = 0 }: R
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    S.current.drag = { ang: ang(e), raw: S.current.a, t: e.timeStamp, moved: false };
+    S.current.drag = { ang: ang(e), x: e.clientX, from: S.current.i, touch: e.pointerType !== "mouse", raw: S.current.a, t: e.timeStamp, moved: false };
     setHeld(true);
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const s = S.current, d = s.drag;
     if (!d) return;
+    /* a finger swipes sideways (48px a step) so the page keeps its vertical scroll; a mouse turns */
     const now = ang(e);
-    let da = now - d.ang;
-    da -= Math.round(da / 360) * 360;
+    let da = d.touch ? (e.clientX - d.x) * (GAP / 48) : now - d.ang;
+    if (!d.touch) da -= Math.round(da / 360) * 360;
     d.ang = now;
+    d.x = e.clientX;
     if (!d.moved) {
       d.raw += da;
       if (Math.abs(d.raw - s.a) < 4) return;
@@ -126,6 +128,13 @@ export function RotatingTriptychStepper({ size = "full", step = 1, next = 0 }: R
     s.target = angleOf(j);
     show(j); run();
     setSaid(`Step ${j + 1} of ${COUNT}`);
+  };
+  const onCancel = () => {
+    const d = S.current.drag;
+    if (!d) return;
+    S.current.drag = null;
+    setHeld(false);
+    if (d.moved) go(d.from, false);
   };
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const map: Record<string, number> = { ArrowDown: -1, ArrowLeft: -1, ArrowUp: 1, ArrowRight: 1, Enter: 1, " ": 1 };
@@ -159,7 +168,7 @@ export function RotatingTriptychStepper({ size = "full", step = 1, next = 0 }: R
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
-          onPointerCancel={onUp}
+          onPointerCancel={onCancel}
         >
           <span className={`${p}face`} aria-hidden="true">
             <span ref={turnRef} className={`${p}turn`} style={{ transform: `rotate(${startAngle.toFixed(2)}deg)` }}>
@@ -175,6 +184,18 @@ export function RotatingTriptychStepper({ size = "full", step = 1, next = 0 }: R
             </span>
           </span>
         </div>
+        {STEPS.map((n) => (
+          <button
+            key={n}
+            type="button"
+            tabIndex={-1}
+            className={`${p}hit`}
+            aria-label={`Step ${n + 1}`}
+            style={{ transform: `rotate(${angleOf(n)}deg) translateY(calc(var(--rts-f) / -2 + 3px))` }}
+            onClick={() => { if (n !== S.current.i) go(n); }}
+          />
+        ))}
+        {held && <span className={`${p}peek`} aria-hidden="true">{i + 1}</span>}
       </div>
       <p className={`${p}sr`} aria-live="polite">{said}</p>
     </div>

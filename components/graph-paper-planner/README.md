@@ -1,6 +1,6 @@
 # Graph Paper Planner
 
-A React block on a cell grid that you stretch to set an estimate: its area is the value, and it springs onto whole cells on release.
+A React block on a cell grid that sets an estimate by area: tap a cell or drag its corner, and it snaps to whole cells.
 
 [Live demo](https://maito.dev/components/graph-paper-planner) · Drag interaction
 

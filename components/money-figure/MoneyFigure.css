@@ -62,8 +62,10 @@
   pointer-events: none;
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.maito-money-figure-figure:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-money-figure-figure:hover {
+    transform: translateY(-1px);
+  }
 }
 .maito-money-figure-figure:active {
   transform: scale(0.97);
@@ -146,10 +148,14 @@
   .maito-money-figure-strip {
     transition: none;
   }
-  .maito-money-figure-figure:hover,
   .maito-money-figure-figure:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-money-figure-figure:hover {
+    transform: none;
+  }
+}
   .maito-money-figure-aurora {
     display: none;
   }

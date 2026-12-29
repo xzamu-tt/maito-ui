@@ -194,6 +194,8 @@ export function WireframeLanes({
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
+    /* a finger can tap or swipe anywhere on the joint; a mouse uses the knob */
+    if (e.pointerType === "mouse" && !(e.target as Element).closest(`.${s.handle}`)) return;
     const m = sim.current;
     e.currentTarget.setPointerCapture(e.pointerId);
     m.dragging = true;
@@ -224,6 +226,7 @@ export function WireframeLanes({
     m.dragging = false;
     setDragging(false);
     if (!g.moved && e.type === "pointerup") return toggle();
+    if (!g.moved) return goTo(m.target); // a scroll took the finger
     m.vel = e.timeStamp - g.lastT > 80 ? 0 : clamp(g.vel, -8, 8);
     goTo(m.pos + m.vel * 0.12 >= 0.5 ? 1 : 0);
   };
@@ -239,7 +242,15 @@ export function WireframeLanes({
   };
 
   return (
-    <div className={[s.root, className].filter(Boolean).join(" ")} style={style} data-density={density}>
+    <div
+      className={[s.root, className].filter(Boolean).join(" ")}
+      style={style}
+      data-density={density}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onUp}
+      onPointerCancel={onUp}
+    >
       <svg ref={svgRef} className={s.svg} width="100%" height={height} aria-hidden="true">
         {width > 0 && (
           <>
@@ -274,10 +285,6 @@ export function WireframeLanes({
           data-dragging={dragging || undefined}
           data-merged={merged || undefined}
           onKeyDown={onKey}
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerCancel={onUp}
         >
           <span className={s.knob}>
             <span className={s.pulse} />

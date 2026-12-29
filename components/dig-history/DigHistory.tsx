@@ -24,8 +24,8 @@ export type DigHistoryProps = {
 };
 
 const TODAY = 8;
-const ROW = 40;
-const PITCH = 46;
+const ROW = 44;
+const PITCH = 50;
 
 export const DEFAULT_VERSIONS: DigVersion[] = [
   { id: 0, day: 8, min: 712, who: "You" },
@@ -201,6 +201,7 @@ export function DigHistory({ layers = 5, dig = 0, onRestore, versions = DEFAULT_
                 <span className={`${p}-dot`} />
                 <span className={`${p}-time`}>{short(v)}</span>
                 <span className={`${p}-who`}>{v.who}</span>
+                {i === depth && i > 0 && <span className={`${p}-go`}>Restore</span>}
               </div>
             </div>
           );

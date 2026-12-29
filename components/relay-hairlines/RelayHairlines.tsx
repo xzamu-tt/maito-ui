@@ -13,6 +13,7 @@ const s = {
   list: "maito-relay-hairlines-list",
   lane: "maito-relay-hairlines-lane",
   name: "maito-relay-hairlines-name",
+  label: "maito-relay-hairlines-label",
   track: "maito-relay-hairlines-track",
   trail: "maito-relay-hairlines-trail",
   layer: "maito-relay-hairlines-layer",
@@ -183,7 +184,7 @@ export function RelayHairlines({
                   onOpen?.(i);
                 }}
               >
-                {lane.name}
+                <span className={s.label}>{lane.name}</span>
               </button>
               <span className={s.track} aria-hidden="true">
                 <i

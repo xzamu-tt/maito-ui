@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import "./SignalTabCarousel.css";
 import "../../tokens.css";
 
@@ -215,6 +215,39 @@ export function SignalTabCarousel({
     first.current = false;
   }, [index]);
 
+  /* The bar is one touch strip: a tap or a sideways slide picks the nearest segment.
+     Touch acts on release or after sideways travel, so a page scroll never moves the cards. */
+  const scrub = useRef<{ x: number; sliding: boolean; at: number } | null>(null);
+  const pick = (x: number) => {
+    let best = 0;
+    let dist = Infinity;
+    segRefs.current.slice(0, items.length).forEach((seg, i) => {
+      if (!seg) return;
+      const r = seg.getBoundingClientRect();
+      const d = Math.abs(x - (r.left + r.width / 2));
+      if (d < dist) { dist = d; best = i; }
+    });
+    if (scrub.current && scrub.current.at !== best) {
+      scrub.current.at = best;
+      go(best, false);
+    }
+  };
+  const onBarDown = (e: PointerEvent<HTMLOListElement>) => {
+    if (e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    scrub.current = { x: e.clientX, sliding: false, at: -1 };
+  };
+  const onBarMove = (e: PointerEvent) => {
+    const s = scrub.current;
+    if (!s || (!s.sliding && Math.abs(e.clientX - s.x) < 8)) return;
+    s.sliding = true;
+    pick(e.clientX);
+  };
+  const onBarUp = (e: PointerEvent) => {
+    pick(e.clientX);
+    scrub.current = null;
+  };
+
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const keys: Record<string, number> = { ArrowRight: focus + 1, ArrowLeft: focus - 1, Home: 0, End: items.length - 1 };
     if (!(e.key in keys)) return;
@@ -230,7 +263,14 @@ export function SignalTabCarousel({
       aria-roledescription="carousel"
       aria-label={label}
     >
-      <ol className={`${p}-bar`} aria-label={`${label} signals`}>
+      <ol
+        className={`${p}-bar`}
+        aria-label={`${label} signals`}
+        onPointerDown={onBarDown}
+        onPointerMove={onBarMove}
+        onPointerUp={onBarUp}
+        onPointerCancel={() => { scrub.current = null; }}
+      >
         {items.map((it, i) => (
           <li key={it.id} className={`${p}-cell`}>
             <button

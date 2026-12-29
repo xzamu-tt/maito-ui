@@ -115,8 +115,8 @@
 
 .maito-tip-deck-ok {
   align-self: flex-end;
-  height: 36px;
-  padding: 0 16px;
+  height: 44px;
+  padding: 0 18px;
   border: 0;
   border-radius: 999px;
   background: var(--td-ink);
@@ -181,6 +181,8 @@
   .maito-tip-deck-fling .maito-tip-deck-card,
   .maito-tip-deck-throw .maito-tip-deck-card,
   .maito-tip-deck-gone { opacity: 0 !important; }
+  @media (hover: hover) {
   .maito-tip-deck-front .maito-tip-deck-card:hover,
   .maito-tip-deck-ok:hover { transform: none; }
+}
 }

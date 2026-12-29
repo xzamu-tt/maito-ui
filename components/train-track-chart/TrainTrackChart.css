@@ -18,12 +18,16 @@
   font-weight: 500;
   letter-spacing: -0.01em;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .maito-train-track-chart-track {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
+  cursor: pointer;
 }
 .maito-train-track-chart-stop-a { stop-color: var(--ttc-bg); stop-opacity: 0; }
 .maito-train-track-chart-stop-b { stop-color: var(--ttc-haze); }
@@ -37,7 +41,7 @@
 }
 .maito-train-track-chart-hit {
   stroke: transparent;
-  stroke-width: 34;
+  stroke-width: 44;
   pointer-events: stroke;
   cursor: pointer;
   outline: none;
@@ -72,8 +76,10 @@
   opacity: 1;
   transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1) 110ms;
 }
-.maito-train-track-chart-hit:hover + .maito-train-track-chart-body {
-  transform: translateY(-1.5px);
+@media (hover: hover) {
+  .maito-train-track-chart-hit:hover + .maito-train-track-chart-body {
+    transform: translateY(-1.5px);
+  }
 }
 .maito-train-track-chart-hit:active + .maito-train-track-chart-body {
   transform: scale(0.97);
@@ -120,8 +126,12 @@
   .maito-train-track-chart-sel .maito-train-track-chart-aurora {
     transition: none;
   }
-  .maito-train-track-chart-hit:hover + .maito-train-track-chart-body,
   .maito-train-track-chart-hit:active + .maito-train-track-chart-body {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-train-track-chart-hit:hover + .maito-train-track-chart-body {
+    transform: none;
+  }
+}
 }

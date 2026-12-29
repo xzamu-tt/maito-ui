@@ -36,7 +36,7 @@
   display: grid;
   grid-template-columns: repeat(var(--wsp-cols), minmax(0, 1fr));
   align-items: center;
-  height: 40px;
+  height: 44px;
   cursor: pointer;
   border-radius: 999px;
   outline: none;
@@ -194,10 +194,14 @@
   .maito-word-search-picker-w::after {
     transition: none;
   }
-  .maito-word-search-picker-row:hover,
   .maito-word-search-picker-row:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-word-search-picker-row:hover {
+    transform: none;
+  }
+}
   .maito-word-search-picker-taken .maito-word-search-picker-w {
     animation: none;
   }

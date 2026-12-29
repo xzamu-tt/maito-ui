@@ -24,7 +24,7 @@
   background: none;
   font: inherit;
   color: inherit;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;

@@ -72,7 +72,7 @@
   align-items: center;
   padding: 0 12px;
   cursor: pointer;
-  touch-action: none;
+  touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
 }
 .maito-range-capsule-track {
@@ -132,7 +132,7 @@
   place-items: center;
   cursor: grab;
   pointer-events: auto;
-  touch-action: none;
+  touch-action: pan-y;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }

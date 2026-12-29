@@ -128,29 +128,47 @@ export function RangeCapsule({ currency = "$" }: RangeCapsuleProps) {
     return r && r.width ? ((clientX - r.left) / r.width) * MAX : 0;
   };
 
-  const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.button > 0) return;
+  /* a finger that may still be scrolling the page: nothing moves until it taps or slides sideways */
+  const wait = useRef<{ id: number; x: number; y: number; val: number; i: number; grip: boolean } | null>(null);
+
+  const start = (i: number, val: number, grip: boolean, time: number) => {
     const m = sim.current;
-    const g = (e.target as HTMLElement).closest<HTMLElement>("[data-i]");
-    const val = valueAt(e.clientX);
-    const i = g ? Number(g.dataset.i) : Math.abs(val - m.x[0]) <= Math.abs(val - m.x[1]) ? 0 : 1;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    e.preventDefault();
     m.drag = i;
     m.px = val;
     m.off = m.x[i] - val;
-    m.chase = !g && !reduced();
-    if (!g && !m.chase) m.off = 0;
+    m.chase = !grip && !reduced();
+    if (!grip && !m.chase) m.off = 0;
     m.v[i] = 0;
-    m.moved = e.timeStamp;
+    m.moved = time;
     setHeld(i);
     gripRefs[i].current?.focus({ preventScroll: true });
     follow();
     paint();
     if (m.chase) run();
   };
+  const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button > 0) return;
+    const m = sim.current;
+    const g = (e.target as HTMLElement).closest<HTMLElement>("[data-i]");
+    const val = valueAt(e.clientX);
+    const i = g ? Number(g.dataset.i) : Math.abs(val - m.x[0]) <= Math.abs(val - m.x[1]) ? 0 : 1;
+    if (e.pointerType === "touch") {
+      wait.current = { id: e.pointerId, x: e.clientX, y: e.clientY, val, i, grip: !!g };
+      return;
+    }
+    e.currentTarget.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    start(i, val, !!g, e.timeStamp);
+  };
   const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const m = sim.current;
+    const w = wait.current;
+    if (w && w.id === e.pointerId) {
+      const dx = Math.abs(e.clientX - w.x);
+      if (dx <= 6 || dx <= Math.abs(e.clientY - w.y)) return;
+      wait.current = null;
+      start(w.i, w.val, w.grip, e.timeStamp);
+    }
     if (m.drag < 0) return;
     const i = m.drag;
     const before = m.x[i];
@@ -163,6 +181,19 @@ export function RangeCapsule({ currency = "$" }: RangeCapsuleProps) {
   };
   const onUp = (e: ReactPointerEvent<HTMLDivElement>) => {
     const m = sim.current;
+    const w = wait.current;
+    if (w && w.id === e.pointerId) {
+      wait.current = null;
+      if (e.type !== "pointerup") return; /* the page scrolled */
+      gripRefs[w.i].current?.focus({ preventScroll: true });
+      /* a tap on the thumb itself keeps its value; by distance, since touch can retarget to a nearby button */
+      const px = (Math.abs(w.val - m.x[w.i]) / MAX) * (trackRef.current?.offsetWidth ?? 0);
+      if (px <= 12) return;
+      const [a, b] = limits(w.i);
+      commit(w.i, clamp(Math.round(w.val / STEP) * STEP, a, b));
+      settle(w.i);
+      return;
+    }
     if (m.drag < 0) return;
     const i = m.drag;
     const [a, b] = limits(i);

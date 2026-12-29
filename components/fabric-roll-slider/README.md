@@ -1,6 +1,6 @@
 # Fabric Roll Slider
 
-A React amount slider whose value tag leans against the drag and swings to rest when the thumb lands on a step.
+A React amount slider you tap or swipe: its value tag leans against the drag and swings to rest when the thumb lands on a step.
 
 [Live demo](https://maito.dev/components/fabric-roll-slider) · Slide interaction
 

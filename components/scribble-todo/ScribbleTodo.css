@@ -24,7 +24,7 @@
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;
   transition:transform .44s var(--st-spring),filter .18s var(--st-soft);
 }
-.maito-scribble-todo-task:hover{transform:translateY(-1px)}
+@media (hover:hover){.maito-scribble-todo-task:hover{transform:translateY(-1px)}}
 .maito-scribble-todo-task:active{transform:scale(.97);filter:brightness(.985);transition-duration:.14s,.14s;transition-timing-function:var(--st-soft)}
 .maito-scribble-todo-task:focus-visible{outline:2px solid var(--st-accent);outline-offset:3px}
 
@@ -62,5 +62,9 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-scribble-todo-task,.maito-scribble-todo-box,.maito-scribble-todo-tick,.maito-scribble-todo-wipe,.maito-scribble-todo-wipe-in,.maito-scribble-todo-label{transition:none!important}
-  .maito-scribble-todo-task:hover,.maito-scribble-todo-task:active,.maito-scribble-todo-task:active .maito-scribble-todo-box{transform:none}
+  .maito-scribble-todo-task:active,
+.maito-scribble-todo-task:active .maito-scribble-todo-box {transform:none}
+@media (hover: hover) {
+  .maito-scribble-todo-task:hover {transform:none}
+}
 }

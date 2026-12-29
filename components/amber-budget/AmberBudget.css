@@ -72,12 +72,16 @@
   transition: opacity 160ms var(--ab-feedback);
 }
 
-.maito-amber-budget-row:hover::before {
-  opacity: 1;
+@media (hover: hover) {
+  .maito-amber-budget-row:hover::before {
+    opacity: 1;
+  }
 }
 
-.maito-amber-budget-row:hover .maito-amber-budget-label {
+@media (hover: hover) {
+  .maito-amber-budget-row:hover .maito-amber-budget-label {
   transform: translate3d(0, -1px, 0);
+}
 }
 
 .maito-amber-budget-row:active {
@@ -180,8 +184,12 @@
     transition: none;
   }
 
-  .maito-amber-budget-row:active,
+  .maito-amber-budget-row:active {
+    transform: none;
+  }
+@media (hover: hover) {
   .maito-amber-budget-row:hover .maito-amber-budget-label {
     transform: none;
   }
+}
 }

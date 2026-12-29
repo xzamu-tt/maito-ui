@@ -47,7 +47,7 @@
   pointer-events: none;
   transition: opacity .16s var(--bc-feedback);
 }
-.maito-burst-check:hover { transform: translateY(-1px); }
+@media (hover: hover) { .maito-burst-check:hover { transform: translateY(-1px); } }
 .maito-burst-check:active { transform: scale(.97); transition: transform .14s var(--bc-feedback); }
 .maito-burst-check:active::before { opacity: .35; }
 .maito-burst-check:focus-visible { outline: 2px solid var(--bc-accent); outline-offset: 3px; }
@@ -141,6 +141,9 @@
   .maito-burst-check-fill,
   .maito-burst-check-wipe,
   .maito-burst-check-wipe > span { transition: none !important; }
-  .maito-burst-check:hover, .maito-burst-check:active { transform: none; }
+  .maito-burst-check:active { transform: none; }
+@media (hover: hover) {
+  .maito-burst-check:hover { transform: none; }
+}
   .maito-burst-check:active .maito-burst-check-box { transform: none; }
 }

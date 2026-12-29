@@ -189,7 +189,12 @@ export function FlashcardDeck({
     if (!p || e.pointerId !== p.id) return;
     ptr.current = null;
     setPressed(false);
-    if (!p.moved) { flip(); return; }
+    if (!p.moved) {
+      // pointercancel means the page is scrolling: no flip
+      if (e.type === "pointerup") flip();
+      else if (s.x) run();
+      return;
+    }
     if (e.timeStamp - p.pt > 80) s.v = 0;
     const dir = Math.sign(s.x) || Math.sign(s.v);
     const thrown = Math.abs(s.v) > 650 && Math.sign(s.v) === dir && Math.abs(s.x) > 24;
@@ -238,6 +243,10 @@ export function FlashcardDeck({
           <span className="maito-flashcard-deck-tag maito-flashcard-deck-tag-known" aria-hidden="true">Known</span>
           <span className="maito-flashcard-deck-tag maito-flashcard-deck-tag-again" aria-hidden="true">Again</span>
         </div>
+      </div>
+      <div className="maito-flashcard-deck-answers">
+        <button type="button" className="maito-flashcard-deck-answer" onClick={() => answer(false)}>Again</button>
+        <button type="button" className="maito-flashcard-deck-answer maito-flashcard-deck-answer-known" onClick={() => answer(true)}>Known</button>
       </div>
       <p className="maito-flashcard-deck-sr" aria-live="polite">{live}</p>
     </div>

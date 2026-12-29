@@ -1,6 +1,6 @@
 # Drift Countdown
 
-A countdown number for React: drag it or use the arrow keys and the digits roll to the new value.
+A countdown number for React: swipe it sideways or tap minus and plus, and the digits roll into place at the new value.
 
 [Live demo](https://maito.dev/components/drift-countdown) · Drag interaction
 

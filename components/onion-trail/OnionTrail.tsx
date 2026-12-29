@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import "./OnionTrail.css";
 import "../../tokens.css";
 
@@ -34,6 +34,8 @@ export function OnionTrail({ edit = 0, undo = 0 }: OnionTrailProps) {
   const [enter, setEnter] = useState<null | { n: number; from: string }>(null);
   const [landed, setLanded] = useState<null | { n: number; wind: boolean }>(null);
   const [said, setSaid] = useState("");
+  const [aim, setAim] = useState<number | null>(null);
+  const down = useRef<number | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const optRefs = useRef(new Map<number, HTMLDivElement>());
   const focusN = useRef<number | null>(null);
@@ -44,7 +46,7 @@ export function OnionTrail({ edit = 0, undo = 0 }: OnionTrailProps) {
     let right = (W + TRAIL_W * s) / 2, sc = 1;
     for (let j = 0; j < i; j++) { right -= w0 * sc + GAP * s; sc *= SHRINK; }
     /* the card scales around its centre, so shift it to keep its right edge on the trail */
-    return { x: right - w0 * sc - (w0 - w0 * sc) / 2, y: 24, sc, o: FADE[i] ?? 0 };
+    return { x: right - w0 * sc - (w0 - w0 * sc) / 2, y: 32, sc, o: FADE[i] ?? 0 };
   };
   const count = Math.min(SLOTS, last);
   const rendered = Array.from({ length: Math.min(SLOTS + 1, last) }, (_, i) => last - i);
@@ -100,6 +102,35 @@ export function OnionTrail({ edit = 0, undo = 0 }: OnionTrailProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [edit, undo]);
 
+  /* the small cards are not targets of their own: the finger picks the closest one */
+  const nearest = (clientX: number) => {
+    const x = clientX - (stageRef.current?.getBoundingClientRect().left ?? 0);
+    let best = 0, d = Infinity;
+    for (let i = 0; i < count; i++) {
+      const gap = Math.abs(x - (slotOf(i).x + w0 / 2));
+      if (gap < d) { d = gap; best = i; }
+    }
+    return best;
+  };
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    down.current = e.pointerId;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setAim(nearest(e.clientX));
+  };
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (down.current === e.pointerId) setAim(nearest(e.clientX));
+  };
+  const onCancel = () => { down.current = null; setAim(null); };
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (down.current !== e.pointerId) return;
+    onCancel();
+    /* letting go well above or below the trail cancels */
+    const r = e.currentTarget.getBoundingClientRect();
+    if (e.clientY < r.top - 40 || e.clientY > r.bottom + 40) return;
+    restore(last - nearest(e.clientX), true);
+  };
+
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const max = count - 1;
     let f = focus;
@@ -124,16 +155,26 @@ export function OnionTrail({ edit = 0, undo = 0 }: OnionTrailProps) {
         role="listbox"
         aria-orientation="horizontal"
         aria-label="Version history"
-        style={{ height: h0 + 48 }}
+        style={{ height: h0 + 56 }}
         onKeyDown={onKey}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onCancel}
       >
+        {aim != null && (
+          <span className={`${p}aim`} style={{ left: Math.min(W - 24, Math.max(24, slotOf(aim).x + w0 / 2)) }} aria-hidden="true">
+            v{last - aim}
+          </span>
+        )}
         {rendered.map((n, i) => {
           const gone = i >= SLOTS;
           const sl = slotOf(Math.min(i, SLOTS - 1));
           const entering = enter?.n === n;
           const wind = i === 0 && landed?.n === n && landed.wind;
           const transform = entering ? enter.from : gone ? tf({ ...sl, x: sl.x - w0 * 0.5, sc: sl.sc * SHRINK }) : tf(sl);
-          const opacity = entering ? (wind ? slotOf(1).o : 0) : gone ? 0 : sl.o;
+          const aimed = aim === i && !gone;
+          const opacity = aimed ? 1 : entering ? (wind ? slotOf(1).o : 0) : gone ? 0 : sl.o;
           return (
             <div
               key={n}
@@ -142,7 +183,7 @@ export function OnionTrail({ edit = 0, undo = 0 }: OnionTrailProps) {
               aria-selected={i === 0}
               aria-label={i === 0 ? `Version ${n}, current` : `Version ${n}`}
               tabIndex={gone ? -1 : i === focus ? 0 : -1}
-              className={`${p}ver${i === 0 ? ` ${p}current` : ""}${gone ? ` ${p}gone` : ""}${entering ? ` ${p}still` : ""}`}
+              className={`${p}ver${i === 0 ? ` ${p}current` : ""}${gone ? ` ${p}gone` : ""}${entering ? ` ${p}still` : ""}${aimed ? ` ${p}aimed` : ""}`}
               style={{
                 width: w0,
                 height: h0,
@@ -153,7 +194,8 @@ export function OnionTrail({ edit = 0, undo = 0 }: OnionTrailProps) {
                 /* the restored card waits out its wind-up; the ghosts shift one after another */
                 transitionDelay: `${i === 0 ? (wind ? 100 : 0) : i * 35}ms`,
               }}
-              onClick={() => restore(n, true)}
+              /* pointers are handled by the stage; this is for assistive tech */
+              onClick={(e) => { if (e.detail === 0) restore(n, true); }}
               onFocus={() => { if (!gone) setFocus(i); }}
             >
               <span className={`${p}card${wind ? ` ${p}wind` : ""}`}>

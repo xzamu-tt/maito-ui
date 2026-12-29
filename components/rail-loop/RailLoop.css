@@ -25,7 +25,11 @@
   height: auto;
   overflow: visible;
   -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 /* press commits the whole ring; release springs back */

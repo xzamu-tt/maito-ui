@@ -41,7 +41,9 @@
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 460ms var(--mbf-spring);
 }
-.maito-breathing-folder-folder:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-breathing-folder-folder:hover { transform: translateY(-1px); }
+}
 .maito-breathing-folder-folder:active {
   transform: scale(0.97);
   transition: transform 140ms var(--mbf-feedback);
@@ -119,15 +121,23 @@
 }
 
 /* hover: the folder breathes in — the mouth opens a little and the photos rise */
-.maito-breathing-folder[data-breathe="true"] .maito-breathing-folder-folder:hover .maito-breathing-folder-front {
-  transform: rotateX(-12deg);
-  transition: transform 700ms ease-in-out;
+@media (hover: hover) {
+  @media (hover: hover) {
+  .maito-breathing-folder[data-breathe="true"] .maito-breathing-folder-folder:hover .maito-breathing-folder-front {
+    transform: rotateX(-12deg);
+    transition: transform 700ms ease-in-out;
+  }
 }
-.maito-breathing-folder[data-breathe="true"] .maito-breathing-folder-folder:hover .maito-breathing-folder-peek {
-  transform: translateY(-3px) rotate(-8deg);
 }
-.maito-breathing-folder[data-breathe="true"] .maito-breathing-folder-folder:hover .maito-breathing-folder-peek + .maito-breathing-folder-peek {
-  transform: translateY(-3px) rotate(7deg);
+@media (hover: hover) {
+  .maito-breathing-folder[data-breathe="true"] .maito-breathing-folder-folder:hover .maito-breathing-folder-peek {
+    transform: translateY(-3px) rotate(-8deg);
+  }
+}
+@media (hover: hover) {
+  .maito-breathing-folder[data-breathe="true"] .maito-breathing-folder-folder:hover .maito-breathing-folder-peek + .maito-breathing-folder-peek {
+    transform: translateY(-3px) rotate(7deg);
+  }
 }
 
 /* signature: mouth opens, a photo drops in, the folder gulps and springs back */

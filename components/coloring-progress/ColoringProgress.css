@@ -54,8 +54,10 @@
   transition: transform 380ms var(--cp-spring);
 }
 
-.maito-coloring-progress-seg:hover {
+@media (hover: hover) {
+  .maito-coloring-progress-seg:hover {
   transform: translateY(-1px);
+}
 }
 
 .maito-coloring-progress-seg:active {
@@ -263,10 +265,14 @@
     transition: none;
   }
 
-  .maito-coloring-progress-seg:hover,
   .maito-coloring-progress-seg:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-coloring-progress-seg:hover {
+    transform: none;
+  }
+}
 
   .maito-coloring-progress-bar[data-pop],
   .maito-coloring-progress-bob[data-wave] {

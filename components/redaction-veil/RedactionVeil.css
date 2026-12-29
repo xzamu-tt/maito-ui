@@ -29,7 +29,9 @@
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);transition:opacity 160ms var(--rv-snap)
 }
-.maito-redaction-veil-field:hover{transform:translateY(-1px)}
+@media (hover: hover) {
+  .maito-redaction-veil-field:hover{transform:translateY(-1px)}
+}
 .maito-redaction-veil-field:active{transform:scale(.97);transition:transform 140ms var(--rv-snap)}
 .maito-redaction-veil-field:active::before{opacity:.35}
 .maito-redaction-veil-field:focus-visible{outline:2px solid var(--rv-accent);outline-offset:3px}
@@ -79,5 +81,8 @@
   .maito-redaction-veil-open .maito-redaction-veil-aura,.maito-redaction-veil-glyph,
   .maito-redaction-veil-glyph.maito-redaction-veil-peek,.maito-redaction-veil-blk,
   .maito-redaction-veil-blk.maito-redaction-veil-gone{transition:none}
-  .maito-redaction-veil-field:hover,.maito-redaction-veil-field:active{transform:none}
+  .maito-redaction-veil-field:active {transform:none}
+@media (hover: hover) {
+  .maito-redaction-veil-field:hover {transform:none}
+}
 }

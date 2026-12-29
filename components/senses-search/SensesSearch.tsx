@@ -462,7 +462,7 @@ export function SensesSearch({ size = "large", placeholder = "search", sample = 
   return (
     <div ref={rootRef} className={`${p}root${className ? ` ${className}` : ""}`}>
       <canvas className={`${p}lemma`} data-r="lemma" aria-hidden="true" />
-      <input className={`${p}input`} data-r="q" type="text" aria-label="Search" aria-describedby={liveId} autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={22} />
+      <input className={`${p}input`} data-r="q" type="text" enterKeyHint="search" aria-label="Search" aria-describedby={liveId} autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={22} />
       <p className={`${p}sr`} data-r="live" id={liveId} aria-live="polite" />
     </div>
   );

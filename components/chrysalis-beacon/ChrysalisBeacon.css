@@ -51,7 +51,16 @@
   pointer-events: none;
   transition: opacity 160ms var(--cb-out), transform 160ms var(--cb-out);
 }
-.maito-chrysalis-beacon-dot:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-chrysalis-beacon-dot:hover { transform: translateY(-1px); }
+}
+/* finger target: never under 44px, whatever the size of the dot */
+.maito-chrysalis-beacon-dot::after {
+  content: "";
+  position: absolute;
+  inset: min(-1px, calc((var(--cb-d) - 46px) / 2));
+  border-radius: inherit;
+}
 .maito-chrysalis-beacon-dot:active {
   transform: scale(.97);
   transition: transform 140ms var(--cb-out);
@@ -108,7 +117,7 @@
   gap: 4px;
   box-sizing: border-box;
   width: min(var(--cb-w), calc(100vw - 32px));
-  margin-left: calc(min(var(--cb-w), calc(100vw - 32px)) / -2);
+  margin-left: calc(min(var(--cb-w), calc(100vw - 32px)) / -2 + var(--cb-shift, 0px));
   padding: 14px 16px;
   border: 1px solid var(--cb-line);
   border-radius: 16px;
@@ -117,7 +126,7 @@
   text-align: left;
   pointer-events: none;
   opacity: 0;
-  transform-origin: 50% calc(var(--cb-d) / -2 - 12px);
+  transform-origin: calc(50% - var(--cb-shift, 0px)) calc(var(--cb-d) / -2 - 12px);
   transform: translateY(-6px) scale(.2);
   transition: transform 180ms var(--cb-out), opacity 140ms var(--cb-out);
 }
@@ -176,6 +185,8 @@
   .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-card,
   .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-title,
   .maito-chrysalis-beacon-root[data-open] .maito-chrysalis-beacon-body { transition: none; }
-  .maito-chrysalis-beacon-dot:hover,
   .maito-chrysalis-beacon-dot:active { transform: none; }
+@media (hover: hover) {
+  .maito-chrysalis-beacon-dot:hover { transform: none; }
+}
 }

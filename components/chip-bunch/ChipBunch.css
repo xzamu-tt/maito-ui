@@ -55,8 +55,16 @@
   transition: transform 440ms var(--cb-spring), filter 160ms var(--cb-snap);
   touch-action: manipulation;
 }
-.maito-chip-bunch-stem:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-chip-bunch-stem:hover {
+    transform: translateY(-1px);
+  }
+}
+/* finger target: 44px tall around the 36px pill */
+.maito-chip-bunch-stem::after {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
 }
 .maito-chip-bunch-stem:active,
 .maito-chip-bunch[data-wind] .maito-chip-bunch-stem {
@@ -181,8 +189,12 @@
   .maito-chip-bunch-label {
     transition: none;
   }
-  .maito-chip-bunch-stem:hover,
   .maito-chip-bunch-stem:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-chip-bunch-stem:hover {
+    transform: none;
+  }
+}
 }

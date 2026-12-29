@@ -1,6 +1,6 @@
 # Flashcard Deck
 
-A single flashcard for React that flips on tap and is thrown right for known or left for again, with real release velocity.
+A flashcard deck for React: tap to flip, then swipe or tap Known or Again, with the card flying off at your release speed.
 
 [Live demo](https://maito.dev/components/flashcard-deck) · Drag interaction
 

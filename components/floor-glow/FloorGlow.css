@@ -84,10 +84,12 @@
     box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.maito-floor-glow-card:hover {
+@media (hover: hover) {
+  .maito-floor-glow-card:hover {
   transform: translateY(-1px);
   transition-duration: 160ms, 200ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
 }
 
 .maito-floor-glow-card:active,

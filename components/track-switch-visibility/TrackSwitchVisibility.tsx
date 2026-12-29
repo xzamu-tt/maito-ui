@@ -163,12 +163,14 @@ export function TrackSwitchVisibility({
     return { x: ((e.clientX - rect.left) / (rect.width || 1)) * last, grab: (24 / (rect.width || 1)) * last };
   };
 
+  const tap = useRef<number | null>(null);
+
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     const { x, grab } = toUnits(e);
     const s = sim.current;
     if (Math.abs(x - s.x) > grab) {
-      setLevel(Math.round(x));
+      tap.current = Math.round(x);
       return;
     }
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -196,7 +198,12 @@ export function TrackSwitchVisibility({
     setLevel(Math.round(x));
   };
 
-  const onUp = () => {
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (tap.current !== null) {
+      if (e.type === "pointerup") setLevel(tap.current);
+      tap.current = null;
+      return;
+    }
     const d = drag.current;
     if (!d.on) return;
     d.on = false;
@@ -261,8 +268,10 @@ export function TrackSwitchVisibility({
               style={{ left: `${(i / last) * 100}%` }}
             />
           ))}
-          <div ref={runnerRef} className={`${p}-runner`} style={{ transform: `translateX(${(start.current / last) * 100}%)` }}>
-            <span className={`${p}-thumb`} />
+          <div className={`${p}-lane`}>
+            <div ref={runnerRef} className={`${p}-runner`} style={{ transform: `translateX(${(start.current / last) * 100}%)` }}>
+              <span className={`${p}-thumb`} />
+            </div>
           </div>
         </div>
       </div>

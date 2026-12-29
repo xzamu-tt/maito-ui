@@ -35,7 +35,7 @@
   outline-offset: 2px;
 }
 
-/* the number: hover whispers, press commits, release springs back */
+/* the number: press commits, release springs back */
 .maito-time-scrub-headline-num {
   display: block;
   font-size: clamp(52px, 15vw, 88px);
@@ -45,8 +45,10 @@
   white-space: nowrap;
   transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1);
 }
-.maito-time-scrub-headline-root:hover .maito-time-scrub-headline-num {
+@media (hover: hover) {
+  .maito-time-scrub-headline-root:hover .maito-time-scrub-headline-num {
   transform: translateY(-1px);
+}
 }
 .maito-time-scrub-headline-root.maito-time-scrub-headline-dragging .maito-time-scrub-headline-num {
   transform: scale(.97);
@@ -126,7 +128,6 @@
   .maito-time-scrub-headline-pill {
     transition: none;
   }
-  .maito-time-scrub-headline-root:hover .maito-time-scrub-headline-num,
   .maito-time-scrub-headline-root.maito-time-scrub-headline-dragging .maito-time-scrub-headline-num,
   .maito-time-scrub-headline-dragging .maito-time-scrub-headline-pill {
     transform: none;

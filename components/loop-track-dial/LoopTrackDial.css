@@ -24,7 +24,7 @@
   -webkit-tap-highlight-color:transparent;
 }
 .maito-loop-track-dial-stage:focus-visible{outline:2px solid var(--ltd-accent);outline-offset:4px}
-.maito-loop-track-dial-svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
+.maito-loop-track-dial-svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 
 .maito-loop-track-dial-track,.maito-loop-track-dial-fill{fill:none;stroke-width:10;stroke-linecap:round;cursor:pointer}
 .maito-loop-track-dial-track{stroke:var(--ltd-line)}
@@ -66,6 +66,19 @@
 .maito-loop-track-dial-num{display:flex;align-items:baseline;gap:3px;font-size:44px;font-weight:600;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .maito-loop-track-dial-unit{font-size:16px;font-weight:500;color:var(--ltd-ink-2)}
 .maito-loop-track-dial-label{font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--ltd-ink-2)}
+
+/* one-step buttons for thumbs, in the open bottom of the arc */
+.maito-loop-track-dial-nudge{position:absolute;left:0;right:0;bottom:0;display:none;justify-content:center;gap:8px;pointer-events:none}
+.maito-loop-track-dial-nudge button{
+  display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:999px;
+  border:1px solid var(--ltd-line);background:var(--ltd-bg);color:var(--ltd-ink);
+  pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;
+}
+.maito-loop-track-dial-nudge button:active:not(:disabled){transform:scale(.94)}
+.maito-loop-track-dial-nudge button:disabled{opacity:.4}
+.maito-loop-track-dial-nudge button:focus-visible{outline:2px solid var(--ltd-accent);outline-offset:3px}
+.maito-loop-track-dial-nudge svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (pointer:coarse){.maito-loop-track-dial-nudge{display:flex}}
 
 .maito-loop-track-dial-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 

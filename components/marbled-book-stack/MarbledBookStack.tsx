@@ -31,7 +31,8 @@ export const DEFAULT_BOOKS: StackBook[] = [
   { title: "Fog and Copper", pages: 306 },
   { title: "Margin Notes", pages: 158 },
 ];
-const thick = (p: number) => Math.round(18 + p / 30);
+/* every spine stays at least a thumb tall */
+const thick = (p: number) => Math.round(44 + p / 40);
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 export function MarbledBookStack({

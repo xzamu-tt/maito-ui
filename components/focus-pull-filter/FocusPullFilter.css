@@ -39,7 +39,7 @@
   background: var(--fpf-bg);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: inherit;
   color: var(--fpf-ink);
   outline: none;
@@ -61,12 +61,13 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 0 8px;
 }
 
 /* Out of focus: the item stays in its place, small and soft. */
 .maito-focus-pull-filter-item {
   position: relative;
+  padding: 5px 0;
   border-radius: 999px;
   cursor: pointer;
   user-select: none;
@@ -128,7 +129,7 @@
 .maito-focus-pull-filter-item::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: 3px -2px;
   padding: 2px;
   border-radius: 999px;
   pointer-events: none;

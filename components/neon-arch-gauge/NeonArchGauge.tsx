@@ -67,6 +67,10 @@ export function NeonArchGauge({
   const coverUp = useRef<SVGRectElement>(null);
   const coverTurn = useRef<SVGPathElement>(null);
   const coverDown = useRef<SVGRectElement>(null);
+  const grip = useRef<HTMLDivElement>(null);
+  /* a finger on the arch: a tap or a sideways slide; vertical movement belongs to the page */
+  const wait = useRef<{ id: number; x: number; y: number } | null>(null);
+  const slide = useRef<{ x: number; from: number } | null>(null);
   /* one spring drives light, knob and number; it keeps position and velocity between targets */
   const sim = useRef({ pos: 0, vel: 0, target: 0, dip: 0, dipUntil: 0, drag: false, last: 0, raf: 0, lastPct: 0 });
 
@@ -78,6 +82,10 @@ export function NeonArchGauge({
     coverDown.current?.setAttribute("transform", c[2]);
     fill.current?.setAttribute("opacity", s.pos > 0.4 ? "1" : "0");
     knob.current?.setAttribute("transform", `translate(${p[0].toFixed(2)} ${p[1].toFixed(2)})`);
+    if (grip.current) {
+      grip.current.style.left = `${(p[0] / 3).toFixed(2)}%`;
+      grip.current.style.top = `${(p[1] / 3.72).toFixed(2)}%`;
+    }
     setNum(clamp(s.pos));
   };
 
@@ -138,26 +146,55 @@ export function NeonArchGauge({
     const b = art.current!.getBoundingClientRect(), k = 300 / (b.width || 300);
     return pctAt((e.clientX - b.left) * k, (e.clientY - b.top) * k);
   };
-  const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+  const begin = (e: PointerEvent<HTMLDivElement>, pct: number) => {
     e.currentTarget.setPointerCapture(e.pointerId);
-    const s = sim.current, pct = read(e);
+    const s = sim.current;
     s.drag = true; s.lastPct = pct;
     setHeld(true);
     setLevel(clamp(pct));
     go(band(pct), false);
   };
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    slide.current = null;
+    /* the knob is the one handle that drags in any direction; it starts where it is */
+    if (e.currentTarget === grip.current) begin(e, level);
+    else if (e.pointerType === "touch") wait.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    else begin(e, read(e));
+  };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    const s = sim.current;
+    const s = sim.current, w = wait.current;
+    if (w && w.id === e.pointerId) {
+      const dx = Math.abs(e.clientX - w.x);
+      if (dx <= 6 || dx <= Math.abs(e.clientY - w.y)) return;
+      wait.current = null;
+      slide.current = { x: e.clientX, from: level };
+      begin(e, level);
+    }
     if (!s.drag) return;
-    const pct = read(e);
-    if (Math.abs(pct - s.lastPct) > 50) return; /* never jump across the open bottom of the arch */
+    let pct: number;
+    if (slide.current) {
+      const width = art.current!.getBoundingClientRect().width || 220;
+      pct = slide.current.from + ((e.clientX - slide.current.x) / width) * 100;
+    } else {
+      pct = read(e);
+      if (Math.abs(pct - s.lastPct) > 50) return; /* never jump across the open bottom of the arch */
+    }
     s.lastPct = pct;
     setLevel(clamp(pct));
     go(band(pct), false);
   };
-  const onUp = () => {
-    const s = sim.current;
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    const s = sim.current, w = wait.current;
+    if (w && w.id === e.pointerId) {
+      wait.current = null;
+      if (e.type !== "pointerup") return; /* the page scrolled */
+      /* a tap counts only near the line, so a touch on the number changes nothing */
+      const b = art.current!.getBoundingClientRect(), k = 300 / (b.width || 300);
+      const v = clamp(read(e)), at = pointAt(v);
+      if (Math.hypot((e.clientX - b.left) * k - at[0], (e.clientY - b.top) * k - at[1]) <= 56) commit(v, true);
+      return;
+    }
     if (!s.drag) return;
     s.drag = false;
     setHeld(false);
@@ -193,6 +230,16 @@ export function NeonArchGauge({
         onPointerUp={onUp}
         onPointerCancel={onUp}
         onKeyDown={onKey}
+      />
+      <div
+        ref={grip}
+        className="maito-neon-arch-gauge-grip"
+        style={{ left: `${(p[0] / 3).toFixed(2)}%`, top: `${(p[1] / 3.72).toFixed(2)}%` }}
+        aria-hidden="true"
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
       />
       <svg ref={art} className="maito-neon-arch-gauge-art" viewBox="0 0 300 372" aria-hidden="true">
         <defs>

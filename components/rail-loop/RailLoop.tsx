@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import "./RailLoop.css";
 import "../../tokens.css";
 
@@ -84,6 +84,9 @@ const shortest = (d: number) => ((((d + 0.5) % 1) + 1) % 1) - 0.5;
 const clampIndex = (i: number, n: number) => Math.max(0, Math.min(n - 1, Math.round(i) || 0));
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
+
+/* finger travel that moves the selection one segment */
+const SWIPE = 44;
 
 /* bead spring: slightly underdamped, so it overshoots once and rests */
 const STIFF = 130, DAMP = 16, KICK = 0.3;
@@ -217,6 +220,43 @@ export function RailLoop({
     return next;
   };
 
+  /* the whole square is the target: a tap picks by angle, the middle steps on, a sideways swipe runs the ring */
+  const drag = useRef<{ x: number; y: number; from: number; on: boolean } | null>(null);
+  const swiped = useRef(false);
+
+  const onDown = (e: PointerEvent<SVGSVGElement>) => {
+    swiped.current = false;
+    if (e.isPrimary && e.button === 0) drag.current = { x: e.clientX, y: e.clientY, from: selRef.current, on: false };
+  };
+  const onMove = (e: PointerEvent<SVGSVGElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!d.on) {
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return;
+      d.on = swiped.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    choose(d.from + Math.trunc(dx / SWIPE));
+  };
+  const onUp = () => { drag.current = null; };
+
+  const onClick = (e: MouseEvent<SVGSVGElement>) => {
+    if (swiped.current) { swiped.current = false; return; }
+    /* assistive tech clicks a segment without a position */
+    if (e.detail === 0) {
+      const i = (e.target as Element).getAttribute("data-i");
+      if (i !== null) choose(Number(i));
+      return;
+    }
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - box.left - box.width / 2, y = e.clientY - box.top - box.height / 2;
+    if (Math.hypot(x, y) < box.width * 0.25) { choose(selRef.current + 1); return; }
+    const f = (Math.atan2(y, x) / (Math.PI * 2) + 1.25) % 1;
+    const hit = limitsOf(valsRef.current).findIndex(([a, b]) => f >= a && f < b);
+    if (hit >= 0) choose(hit);
+  };
+
   const onKey = (e: KeyboardEvent<SVGSVGElement>) => {
     const i = selRef.current;
     let next: number;
@@ -237,7 +277,8 @@ export function RailLoop({
 
   return (
     <div className={[s.root, className].filter(Boolean).join(" ")}>
-      <svg ref={svgRef} className={s.svg} viewBox="0 0 240 240" role="radiogroup" aria-label="Share by category" onKeyDown={onKey}>
+      <svg ref={svgRef} className={s.svg} viewBox="0 0 240 240" role="radiogroup" aria-label="Share by category" onKeyDown={onKey}
+        onClick={onClick} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <defs>
           <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" className={s.stopA} />
@@ -258,7 +299,7 @@ export function RailLoop({
                   aria-checked={on}
                   aria-label={`${c.name}: ${fmt(vals[i] ?? 0)}, ${pct(i)}%`}
                   tabIndex={on ? 0 : -1}
-                  onClick={() => choose(i)}
+                  data-i={i}
                 />
                 <path d={d} className={s.focus} />
                 <g className={s.body}>

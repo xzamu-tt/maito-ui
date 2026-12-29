@@ -59,7 +59,9 @@
   transition: opacity 160ms var(--qc-feedback);
   pointer-events: none;
 }
-.maito-quest-card-q:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-quest-card-q:hover { transform: translateY(-1px); }
+}
 .maito-quest-card-q:active {
   transform: scale(.97);
   transition-duration: 140ms;

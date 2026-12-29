@@ -92,7 +92,9 @@
   height: 100%;
   transition: transform 460ms var(--ws-spring);
 }
-.maito-week-strip-day:hover .maito-week-strip-face { transform: translateY(-1px); transition: transform 160ms var(--ws-feedback); }
+@media (hover: hover) {
+  .maito-week-strip-day:hover .maito-week-strip-face { transform: translateY(-1px); transition: transform 160ms var(--ws-feedback); }
+}
 .maito-week-strip-day:active .maito-week-strip-face { transform: scale(.97); transition: transform 120ms var(--ws-feedback); }
 .maito-week-strip-letter { font-size: 12px; line-height: 14px; color: var(--ws-ink-2); }
 .maito-week-strip-nums { position: relative; display: block; min-width: 24px; height: 22px; font-size: 17px; line-height: 22px; font-weight: 600; text-align: center; }
@@ -117,9 +119,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .maito-week-strip-skin,
-  .maito-week-strip-skin::after,
-  .maito-week-strip-face,
-  .maito-week-strip-day:hover .maito-week-strip-face,
-  .maito-week-strip-day:active .maito-week-strip-face,
-  .maito-week-strip-press .maito-week-strip-skin { transition: none; transform: none; }
+.maito-week-strip-skin::after,
+.maito-week-strip-face,
+.maito-week-strip-day:active .maito-week-strip-face,
+.maito-week-strip-press .maito-week-strip-skin { transition: none; transform: none; }
+@media (hover: hover) {
+  .maito-week-strip-day:hover .maito-week-strip-face { transition: none; transform: none; }
+}
 }

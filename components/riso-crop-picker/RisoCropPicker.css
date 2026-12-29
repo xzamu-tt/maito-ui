@@ -28,7 +28,7 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   cursor: crosshair;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -128,8 +128,47 @@
 .maito-riso-crop-picker-handle[data-corner="se"]::after { transition-delay: 70ms; }
 .maito-riso-crop-picker-handle[data-corner="sw"]::after { transition-delay: 105ms; }
 
-.maito-riso-crop-picker-handle:hover::after {
-  transform: scale(1.15);
+@media (hover: hover) {
+  .maito-riso-crop-picker-handle:hover::after {
+    transform: scale(1.15);
+  }
+}
+
+/* finger: bigger corners, and a short grip to move the region up and down */
+.maito-riso-crop-picker-grip {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .maito-riso-crop-picker-handle {
+    width: 44px;
+    height: 44px;
+    margin: -22px;
+    touch-action: none;
+  }
+
+  .maito-riso-crop-picker-handle::after {
+    inset: 16px;
+  }
+
+  .maito-riso-crop-picker-grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin: -22px;
+    touch-action: none;
+  }
+
+  .maito-riso-crop-picker-grip::after {
+    content: "";
+    position: absolute;
+    inset: 20px 10px;
+    border-radius: 999px;
+    background: var(--rcp-ink-2);
+  }
 }
 
 .maito-riso-crop-picker-frame[data-held] .maito-riso-crop-picker-handle::after {

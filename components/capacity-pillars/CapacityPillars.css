@@ -37,17 +37,41 @@
   background: var(--cp-bg);
   border: 1px solid var(--cp-line);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
-  cursor: ns-resize;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  outline: none;
   transition: transform 460ms var(--cp-spring), filter 460ms var(--cp-spring);
 }
-.maito-capacity-pillars-pillar:hover { transform: translateY(-1px); }
-.maito-capacity-pillars-pillar:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 3px; }
-/* press commits: the pillar gathers itself before the tiles spring */
+@media (hover: hover) {
+  .maito-capacity-pillars-pillar:hover { transform: translateY(-1px); }
+}
+.maito-capacity-pillars-seats {
+  padding: 0 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: pan-y;
+  outline: none;
+}
+.maito-capacity-pillars-seats:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 3px; }
+.maito-capacity-pillars-steps { display: flex; gap: 24px; }
+.maito-capacity-pillars-step {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--cp-line);
+  background: var(--cp-mist);
+  color: var(--cp-ink);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.maito-capacity-pillars-step:active { transform: scale(.94); }
+.maito-capacity-pillars-step[aria-disabled="true"] { opacity: .35; }
+.maito-capacity-pillars-step:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 2px; }
+/* a sideways scrub commits: the pillar gathers itself while the seats spring */
 .maito-capacity-pillars-pillar.maito-capacity-pillars-dragging {
   transform: scale(.97);
   filter: drop-shadow(0 2px 3px color-mix(in oklch, #000 10%, transparent));
@@ -129,14 +153,19 @@
 
 @media (prefers-reduced-motion: reduce) {
   .maito-capacity-pillars-pillar,
-  .maito-capacity-pillars-pillar:hover,
-  .maito-capacity-pillars-pillar.maito-capacity-pillars-dragging,
-  .maito-capacity-pillars-grid,
-  .maito-capacity-pillars-dig > span,
-  .maito-capacity-pillars-seat,
-  .maito-capacity-pillars-seat::after {
+.maito-capacity-pillars-pillar.maito-capacity-pillars-dragging,
+.maito-capacity-pillars-grid,
+.maito-capacity-pillars-dig > span,
+.maito-capacity-pillars-seat,
+.maito-capacity-pillars-seat::after {
     transition: none !important;
     transform: none;
   }
+@media (hover: hover) {
+  .maito-capacity-pillars-pillar:hover {
+    transition: none !important;
+    transform: none;
+  }
+}
   .maito-capacity-pillars-seat:not(.maito-capacity-pillars-on) { opacity: 0; }
 }

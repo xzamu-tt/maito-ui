@@ -120,10 +120,12 @@ export function AnsweringWall({ items = DEFAULT_ITEMS, query = "", onPick, class
       const next = at < 0 ? matches[step > 0 ? 0 : matches.length - 1] : matches[(at + step + matches.length) % matches.length];
       setActive(next);
       setLive(names[next]);
-    } else if (e.key === "Enter" && active >= 0) {
+    } else if (e.key === "Enter" && (active >= 0 || term)) {
       e.preventDefault();
-      if (picked === active) release();
-      else pick(active);
+      if (active >= 0 && picked === active) release();
+      else pick(active >= 0 ? active : matches[0]);
+      /* on a phone the keyboard hides the wall: close it so the answer shows */
+      if (window.matchMedia("(pointer: coarse)").matches) e.currentTarget.blur();
     }
   };
 
@@ -134,6 +136,7 @@ export function AnsweringWall({ items = DEFAULT_ITEMS, query = "", onPick, class
       <input
         className={`${P}input`}
         type="text"
+        enterKeyHint="search"
         role="combobox"
         aria-controls={listId}
         aria-expanded={!!term}

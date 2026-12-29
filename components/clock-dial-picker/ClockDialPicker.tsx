@@ -155,12 +155,18 @@ export function ClockDialPicker({ time = 630, onChange, className }: ClockDialPi
   };
   const nearTo = (raw: number, ref: number) => raw + 360 * Math.round((ref - raw) / 360);
 
+  /* a finger on the face is a tap or a page scroll; only the knob drags */
+  const tap = useRef<{ x: number; y: number } | null>(null);
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     const s = sim.current;
+    const onKnob = !!(e.target as Element).closest(".maito-clock-dial-picker-knob");
+    if (e.pointerType === "touch" && !onKnob) {
+      tap.current = { x: e.clientX, y: e.clientY };
+      return;
+    }
     e.currentTarget.setPointerCapture(e.pointerId);
     knobRef.current?.focus({ preventScroll: true });
-    const onKnob = !!(e.target as Element).closest(".maito-clock-dial-picker-knob");
     s.ptr = nearTo(angleAt(e), s.a);
     s.offset = onKnob ? s.a - s.ptr : 0;
     s.pos = s.ptr + s.offset;
@@ -201,8 +207,17 @@ export function ClockDialPicker({ time = 630, onChange, className }: ClockDialPi
     }
   };
 
-  const onUp = () => {
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
+    const t = tap.current;
+    tap.current = null;
+    if (t && e.type === "pointerup" && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 10) {
+      const r = dialRef.current!.getBoundingClientRect();
+      // the hub only shows the time
+      if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) > 42) {
+        go(snapDeg(nearTo(angleAt(e), s.target)), true);
+      }
+    }
     if (!s.drag) return;
     s.drag = false;
     setActive(false);
@@ -224,6 +239,14 @@ export function ClockDialPicker({ time = 630, onChange, className }: ClockDialPi
     if (t === null) return;
     e.preventDefault();
     go(snapDeg(t), true);
+  };
+
+  const nudge = (deg: number) => go(snapDeg(sim.current.target + deg), true);
+  /* half a day looks the same on the face, so the hands stay put */
+  const swapHalf = () => {
+    const s = sim.current;
+    s.a += 360;
+    go(s.target + 360, true);
   };
 
   const h = Math.floor(shown / 60) % 12 || 12;
@@ -293,6 +316,11 @@ export function ClockDialPicker({ time = 630, onChange, className }: ClockDialPi
             </span>
           </span>
         </div>
+      </div>
+      <div className="maito-clock-dial-picker-steps">
+        <button type="button" className="maito-clock-dial-picker-step" aria-label="Five minutes earlier" onClick={() => nudge(-STEP_DEG)}>−5</button>
+        <button type="button" className="maito-clock-dial-picker-step" aria-label="Switch AM or PM" onClick={swapHalf}>{shown < 720 ? "AM" : "PM"}</button>
+        <button type="button" className="maito-clock-dial-picker-step" aria-label="Five minutes later" onClick={() => nudge(STEP_DEG)}>+5</button>
       </div>
       <p className="maito-clock-dial-picker-sr" aria-live="polite">{say}</p>
     </div>

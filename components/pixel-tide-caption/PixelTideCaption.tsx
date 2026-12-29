@@ -78,6 +78,16 @@ export function PixelTideCaption({
   const open = hot || pinned;
   const edges = box.h ? tideEdges(box.h) : [];
 
+  /* a pinned caption closes when a finger taps somewhere else */
+  useEffect(() => {
+    if (!pinned) return;
+    const outside = (e: globalThis.PointerEvent) => {
+      if (e.pointerType !== "mouse" && !figRef.current?.contains(e.target as Node)) setPinned(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [pinned]);
+
   useLayoutEffect(() => {
     const fig = figRef.current;
     if (!fig) return;

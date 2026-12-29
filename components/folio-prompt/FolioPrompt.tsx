@@ -27,6 +27,8 @@ export function FolioPrompt({ effort = 3, onEffortChange = undefined, className 
   const [pressed, setPressed] = useState(false);
   const cols = useRef<HTMLDivElement>(null);
   const previous = useRef(level);
+  /* a finger commits on a tap or a sideways drag, so a vertical scroll never changes the value */
+  const touch = useRef<{ x: number; y: number; drag: boolean } | null>(null);
 
   useEffect(() => setLevel(clampEffort(effort)), [effort]);
   useLayoutEffect(() => {
@@ -55,6 +57,40 @@ export function FolioPrompt({ effort = 3, onEffortChange = undefined, className 
   const release = () => {
     setPressed(false);
     if (cols.current) cols.current.style.transform = "";
+  };
+
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") {
+      touch.current = { x: e.clientX, y: e.clientY, drag: false };
+      return;
+    }
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setPressed(true);
+    follow(e);
+  };
+
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const t = touch.current;
+    if (t && !t.drag) {
+      const dx = Math.abs(e.clientX - t.x);
+      if (dx < 8 || dx < Math.abs(e.clientY - t.y)) return;
+      t.drag = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setPressed(true);
+    }
+    if (t || e.currentTarget.hasPointerCapture(e.pointerId)) follow(e);
+  };
+
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    const t = touch.current;
+    if (t && !t.drag && Math.abs(e.clientY - t.y) < 8) follow(e);
+    touch.current = null;
+    release();
+  };
+
+  const cancel = () => {
+    touch.current = null;
+    release();
   };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -91,14 +127,10 @@ export function FolioPrompt({ effort = 3, onEffortChange = undefined, className 
         aria-valuemax={COLUMNS}
         aria-valuenow={level}
         aria-valuetext={`${LEVEL_NAMES[level - 1]}, ${level} of ${COLUMNS}`}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          setPressed(true);
-          follow(e);
-        }}
-        onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && follow(e)}
-        onPointerUp={release}
-        onPointerCancel={release}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={cancel}
         onLostPointerCapture={release}
         onKeyDown={onKey}
       >

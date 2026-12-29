@@ -48,7 +48,7 @@ export function WaterDropDial({
   const dropRef = useRef<HTMLDivElement>(null);
   const nodes = useRef<(HTMLDivElement | null)[]>([]);
   /* pos and vel belong to the tape (in steps); dx and dv to the drop (in px) */
-  const sim = useRef({ pos: idx, vel: 0, dx: 0, dv: 0, step: 120, raf: 0, last: 0, acc: 0, drag: null as null | { x: number; p: number; t: number } });
+  const sim = useRef({ pos: idx, vel: 0, dx: 0, dv: 0, step: 120, raf: 0, last: 0, acc: 0, drag: null as null | { x: number; p: number; t: number; far: boolean } });
   const idxRef = useRef(idx);
   idxRef.current = idx;
   const byDrag = useRef(false);
@@ -140,7 +140,7 @@ export function WaterDropDial({
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
-    s.drag = { x: e.clientX, p: s.pos, t: e.timeStamp };
+    s.drag = { x: e.clientX, p: s.pos, t: e.timeStamp, far: false };
     s.vel = 0;
     e.currentTarget.setPointerCapture(e.pointerId);
     setDragging(true);
@@ -148,6 +148,7 @@ export function WaterDropDial({
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
     if (!s.drag) return;
+    if (Math.abs(e.clientX - s.drag.x) > 6) s.drag.far = true;
     /* 1:1 with the pointer, with a rubber band past both ends */
     let raw = s.drag.p - (e.clientX - s.drag.x) / s.step;
     if (raw < 0) raw *= 0.35;
@@ -159,15 +160,18 @@ export function WaterDropDial({
     paint();
     run();
   };
-  const release = () => {
+  const release = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
     if (!s.drag) return;
+    /* a tap picks the number under the finger */
+    const box = e.currentTarget.getBoundingClientRect();
+    const tap = e.type === "pointerup" && !s.drag.far ? Math.round((e.clientX - box.left - box.width / 2) / s.step) : 0;
     s.drag = null;
     setDragging(false);
     /* the throw keeps its speed and lands on the value it was heading for */
-    const to = clamp(s.pos + s.vel * 6);
+    const to = tap ? clamp(idxRef.current + tap) : clamp(s.pos + s.vel * 6);
     if (to === idxRef.current) run();
-    else { byDrag.current = true; go(to); }
+    else { byDrag.current = !tap; go(to); }
   };
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const m: Record<string, number> = { ArrowRight: idx + 1, ArrowUp: idx + 1, ArrowLeft: idx - 1, ArrowDown: idx - 1, Home: 0, End: n - 1, PageUp: idx + 3, PageDown: idx - 3 };

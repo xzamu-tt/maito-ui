@@ -179,6 +179,14 @@ export function CloudSearch({
               setValue(next);
             }}
             onKeyDown={onKey}
+            onClick={(ev) => {
+              /* tapping the faded rest of the name completes it */
+              const ghost = lettersRef.current?.querySelector<HTMLElement>("." + P + "ghost");
+              if (!ghost) return;
+              const box = ev.currentTarget.getBoundingClientRect();
+              if (ev.clientX - box.left >= Math.min(ghost.offsetLeft, box.width - 44)) accept();
+            }}
+            enterKeyHint="go"
             aria-label="Search places"
             aria-autocomplete="inline"
             aria-describedby={hintId}
@@ -190,7 +198,7 @@ export function CloudSearch({
         </div>
       </div>
       <p id={hintId} className={P + "sr"}>
-        {rest ? `Enter completes ${match}` : ""}
+        {rest ? `Enter or tap the faded text completes ${match}` : ""}
       </p>
       <p className={P + "sr"} aria-live="polite">
         {said}

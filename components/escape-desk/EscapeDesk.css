@@ -54,7 +54,9 @@
   pointer-events: none;
   transition: opacity 160ms cubic-bezier(.22, 1, .36, 1);
 }
-.maito-escape-desk-pill:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-escape-desk-pill:hover { transform: translateY(-1px); }
+}
 .maito-escape-desk-pill:active {
   transform: scale(.97);
   transition-duration: 140ms;
@@ -159,7 +161,9 @@
   .maito-escape-desk-value,
   .maito-escape-desk-ms,
   .maito-escape-desk-off { transition: none; }
-  .maito-escape-desk-pill:hover,
   .maito-escape-desk-pill:active { transform: none; }
+@media (hover: hover) {
+  .maito-escape-desk-pill:hover { transform: none; }
+}
   .maito-escape-desk-flash { animation: none; }
 }

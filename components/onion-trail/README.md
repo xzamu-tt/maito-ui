@@ -1,8 +1,8 @@
 # Onion Trail
 
-A version trail for React: the current version leads and earlier ones shrink and fade behind it; press one to fly it back to the front.
+A version trail for React: the current version leads and earlier ones fade behind it; tap or slide to one to fly it back to the front.
 
-[Live demo](https://maito.dev/components/onion-trail) · Press interaction
+[Live demo](https://maito.dev/components/onion-trail) · Slide interaction
 
 ## Usage
 

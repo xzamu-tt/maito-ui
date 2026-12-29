@@ -60,7 +60,7 @@ export function SilkMerge({
     fall: [spring(0, 120, 22), spring(0, 120, 22)],
     px: [APEX, APEX],
     kept: null as Side | null,
-    drag: null as null | { side: Side; y0: number; t: number },
+    drag: null as null | { side: Side; x0: number; y0: number; t: number; touch: boolean; moved: boolean },
     raf: 0, last: 0, reduce: false,
   });
 
@@ -160,12 +160,22 @@ export function SilkMerge({
   };
   const onDown = (ev: ReactPointerEvent<SVGSVGElement>) => {
     const p = local(ev), side = ribbonAt(p.x, p.y);
+    const touch = ev.pointerType !== "mouse";
+    /* a finger needs no aim: the upper half pulls one ribbon, the lower half the other */
+    if (touch) {
+      const near: Side = p.y < C ? 0 : 1;
+      startDrag(ev, near, p, true);
+      return;
+    }
     if (side == null) return;
+    startDrag(ev, side, p, false);
+  };
+  const startDrag = (ev: ReactPointerEvent<SVGSVGElement>, side: Side, p: { x: number; y: number }, touch: boolean) => {
     ev.preventDefault();
     ev.currentTarget.setPointerCapture(ev.pointerId);
     const e = eng.current;
     /* continue from the current bend, never snap */
-    e.drag = { side, y0: p.y - e.pull[side].x, t: performance.now() };
+    e.drag = { side, x0: p.x, y0: p.y - e.pull[side].x, t: performance.now(), touch, moved: false };
     e.px[side] = Math.max(X0 + 20, Math.min(W - 20, p.x));
     e.pull[side].v = 0;
     setHot(side);
@@ -173,8 +183,11 @@ export function SilkMerge({
   };
   const onMove = (ev: ReactPointerEvent<SVGSVGElement>) => {
     const e = eng.current, p = local(ev);
-    if (!e.drag) { const side = ribbonAt(p.x, p.y); if (side !== hot || side != null) lift(side, p.x); return; }
-    const sp = e.pull[e.drag.side], raw = p.y - e.drag.y0, over = Math.abs(raw) - LIMIT;
+    if (!e.drag) { if (ev.pointerType !== "mouse") return; const side = ribbonAt(p.x, p.y); if (side !== hot || side != null) lift(side, p.x); return; }
+    const sp = e.pull[e.drag.side];
+    if (Math.abs(p.x - e.drag.x0) > 8) e.drag.moved = true;
+    /* touch pulls sideways, so vertical drags stay with the page; the ribbon bows away from the finger's row */
+    const raw = e.drag.touch ? (e.drag.side ? 1 : -1) * Math.abs(p.x - e.drag.x0) * .6 : p.y - e.drag.y0, over = Math.abs(raw) - LIMIT;
     const next = over <= 0 ? raw : Math.sign(raw) * (LIMIT + 26 * (1 - Math.exp(-over / 70)));
     const now = performance.now(), dt = Math.max(1, now - e.drag.t) / 1000;
     sp.v = sp.v * .5 + ((next - sp.x) / dt) * .5;
@@ -183,11 +196,13 @@ export function SilkMerge({
     e.px[e.drag.side] = Math.max(X0 + 20, Math.min(W - 20, p.x));
     kick();
   };
-  const onUp = () => {
+  const onUp = (ev: ReactPointerEvent<SVGSVGElement>) => {
     const e = eng.current, d = e.drag;
     if (!d) return;
     e.drag = null;
     const sp = e.pull[d.side];
+    if (ev.type === "pointercancel") { sp.t = 0; setHot(null); kick(); return; }
+    if (d.touch && !d.moved) { setHot(null); keep(d.side, true); return; }
     sp.v = Math.max(-1400, Math.min(1400, sp.v));
     sp.t = 0;
     if (Math.abs(sp.x) > 28 || (Math.abs(sp.x) > 10 && Math.abs(sp.v) > 500)) keep(d.side, false);

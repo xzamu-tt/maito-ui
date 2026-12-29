@@ -18,7 +18,7 @@
   width: 100%;
   max-width: 640px;
   height: 300px;
-  padding: 20px 20px 44px;
+  padding: 44px 20px 20px;
   overflow: hidden;
   color: var(--lfl-ink);
   font-family: inherit;
@@ -73,7 +73,7 @@
   background: var(--lfl-bg);
   box-shadow: 0 0 0 1px var(--lfl-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent);
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   transition: transform 460ms var(--lfl-spring);
 }
 
@@ -162,14 +162,17 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 28px;
+  width: 44px;
   cursor: ew-resize;
-  touch-action: none;
+  touch-action: pan-y;
   outline: none;
 }
 
-.maito-light-frame-lens-start { left: -14px; }
-.maito-light-frame-lens-end { right: -14px; }
+/* 20px outside the frame (the root padding), 24px inside; the grip stays on the edge */
+.maito-light-frame-lens-start { left: -20px; }
+.maito-light-frame-lens-end { right: -20px; }
+.maito-light-frame-lens-start::after { margin-left: -5px; }
+.maito-light-frame-lens-end::after { margin-left: -1px; }
 
 .maito-light-frame-lens-thumb::after {
   content: "";
@@ -202,7 +205,7 @@
 
 .maito-light-frame-lens-tag {
   position: absolute;
-  top: calc(100% + 16px);
+  bottom: calc(100% + 18px);
   color: var(--lfl-ink-2);
   font-size: 12px;
   font-weight: 600;
@@ -230,8 +233,12 @@
     transition: none;
   }
 
-  .maito-light-frame-lens-glass:hover,
   .maito-light-frame-lens-dragging .maito-light-frame-lens-glass {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-light-frame-lens-glass:hover {
+    transform: none;
+  }
+}
 }

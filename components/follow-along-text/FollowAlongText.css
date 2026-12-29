@@ -43,5 +43,8 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-follow-along-text-w,.maito-follow-along-text-ready .maito-follow-along-text-marker{transition:none}
-  .maito-follow-along-text-w:hover,.maito-follow-along-text-w:active{transform:none}
+  .maito-follow-along-text-w:active {transform:none}
+@media (hover: hover) {
+  .maito-follow-along-text-w:hover {transform:none}
+}
 }

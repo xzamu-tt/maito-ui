@@ -46,6 +46,7 @@ export function MeltMerge({ join = 0, split = 0 }: MeltMergeProps) {
     press: false,
     hover: null as Side | null,
     drag: null as null | { id: Side; ox: number; oy: number; t: number },
+    start: [0, 0],
     raf: 0,
     last: 0,
     reduced: false,
@@ -187,6 +188,7 @@ export function MeltMerge({ join = 0, split = 0 }: MeltMergeProps) {
       return;
     }
     const [x, y] = svgPt(e);
+    p.start = [e.clientX, e.clientY];
     p.drag = { id, ox: p[id].x - x, oy: p[id].y - y, t: e.timeStamp };
     setDragging(true);
     kick();
@@ -210,7 +212,7 @@ export function MeltMerge({ join = 0, split = 0 }: MeltMergeProps) {
     else if (p.reduced) setFrame((f) => f + 1);
   };
 
-  const onUp = () => {
+  const onUp = (e: PointerEvent) => {
     const p = P.current;
     if (p.press) {
       part();
@@ -219,7 +221,9 @@ export function MeltMerge({ join = 0, split = 0 }: MeltMergeProps) {
     if (!p.drag) return;
     p.drag = null;
     setDragging(false);
-    if (Math.hypot(p.a.x - p.b.x, p.a.y - p.b.y) < 2 * R + 10) melt();
+    /* A tap melts them, so merging never depends on the drag. */
+    const tap = Math.hypot(e.clientX - p.start[0], e.clientY - p.start[1]) < 8;
+    if (tap || Math.hypot(p.a.x - p.b.x, p.a.y - p.b.y) < 2 * R + 10) melt();
     else kick();
   };
 

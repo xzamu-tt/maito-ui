@@ -158,6 +158,17 @@ export function SignalPane({ names = NAMES, count = 9, scene = "calm", ping = 0 
     };
   }, []);
 
+  /* a finger has no hover: the tapped light keeps its name up until a tap elsewhere */
+  const [open, setOpen] = useState(-1);
+  useEffect(() => {
+    if (open < 0) return;
+    const out = (e: globalThis.PointerEvent) => {
+      if (!btns.current[open]?.contains(e.target as Node)) setOpen(-1);
+    };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, [open]);
+
   function onKey(e: KeyboardEvent<HTMLButtonElement>, i: number) {
     const k = order.indexOf(i);
     let next = -1;
@@ -166,6 +177,7 @@ export function SignalPane({ names = NAMES, count = 9, scene = "calm", ping = 0 
     else if (e.key === "Home") next = order[0];
     else if (e.key === "End") next = order[order.length - 1];
     else if (e.key === "Escape") {
+      setOpen(-1);
       btns.current[i]?.blur();
       return;
     }
@@ -187,10 +199,14 @@ export function SignalPane({ names = NAMES, count = 9, scene = "calm", ping = 0 
               btns.current[l.i] = el;
             }}
             type="button"
-            className="maito-signal-pane-light"
+            className={l.i === open ? "maito-signal-pane-light maito-signal-pane-open" : "maito-signal-pane-light"}
             tabIndex={l.i === tabbable ? 0 : -1}
             aria-label={`${l.name}, ${WORD[l.status]}`}
-            onClick={() => nudge(l.i)}
+            onClick={(e) => {
+              nudge(l.i);
+              if (e.detail) setOpen(l.i);
+            }}
+            onBlur={() => setOpen(-1)}
             onFocus={() => setCursor(l.i)}
             onKeyDown={(e) => onKey(e, l.i)}
           >

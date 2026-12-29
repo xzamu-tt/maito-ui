@@ -17,7 +17,7 @@
   background:var(--cw-bg);color:var(--cw-ink);border:1px solid var(--cw-line);border-radius:16px;
   box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   font:inherit;font-weight:600;letter-spacing:-.01em;
-  cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
   outline:none;isolation:isolate;
   transition:transform 440ms var(--cw-spring),filter 440ms var(--cw-spring);
 }
@@ -26,7 +26,9 @@
   box-shadow:inset 0 0 0 1px var(--cw-haze),inset 0 2px 6px color-mix(in oklch, #000 14%, transparent);
   transition:opacity 160ms var(--cw-feedback);
 }
-.maito-chalk-witness-root:hover{transform:translateY(-1px)}
+@media (hover: hover) {
+  .maito-chalk-witness-root:hover {transform:translateY(-1px)}
+}
 .maito-chalk-witness-root.maito-chalk-witness-is-pressed{
   transform:scale(.985);filter:brightness(.992);
   transition:transform 160ms var(--cw-feedback),filter 160ms var(--cw-feedback);
@@ -91,6 +93,9 @@
 @media (prefers-reduced-motion:reduce){
   .maito-chalk-witness-root,.maito-chalk-witness-root::before,.maito-chalk-witness-hole,.maito-chalk-witness-is-healing .maito-chalk-witness-hole,
   .maito-chalk-witness-layer,.maito-chalk-witness-ring,.maito-chalk-witness-ring.maito-chalk-witness-is-on,.maito-chalk-witness-roll{transition:none}
-  .maito-chalk-witness-root:hover,.maito-chalk-witness-root.maito-chalk-witness-is-pressed{transform:none}
+  .maito-chalk-witness-root.maito-chalk-witness-is-pressed {transform:none}
+@media (hover: hover) {
+  .maito-chalk-witness-root:hover {transform:none}
+}
   .maito-chalk-witness-past,.maito-chalk-witness-hole{animation:none}
 }

@@ -28,7 +28,9 @@
   cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:transform 440ms var(--fmw-spring);
 }
-.maito-facet-memory-wall-cell:hover{transform:translateY(-1px)}
+@media (hover: hover) {
+  .maito-facet-memory-wall-cell:hover {transform:translateY(-1px)}
+}
 .maito-facet-memory-wall-cell:active{transform:scale(.95);transition:transform 140ms var(--fmw-feedback)}
 .maito-facet-memory-wall-cell:focus-visible{outline:2px solid var(--fmw-accent);outline-offset:2px}
 
@@ -58,7 +60,11 @@
 .maito-facet-memory-wall-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media (prefers-reduced-motion:reduce){
-  .maito-facet-memory-wall-cell,.maito-facet-memory-wall-cell:hover,.maito-facet-memory-wall-cell:active{transition:none;transform:none}
+  .maito-facet-memory-wall-cell,
+.maito-facet-memory-wall-cell:active {transition:none;transform:none}
+@media (hover: hover) {
+  .maito-facet-memory-wall-cell:hover {transition:none;transform:none}
+}
   .maito-facet-memory-wall-f::before,.maito-facet-memory-wall-f::after,
   .maito-facet-memory-wall-full .maito-facet-memory-wall-f::after{transition:none}
 }

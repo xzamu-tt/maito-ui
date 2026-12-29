@@ -1,8 +1,8 @@
 # Attentive Drop
 
-A white drop for React with one ink pupil that springs toward the pointer or the focused element; press it to close its lid.
+A white drop for React with one ink pupil that springs toward your tap, finger or pointer; press it to close its lid.
 
-[Live demo](https://maito.dev/components/attentive-drop) · Hover interaction
+[Live demo](https://maito.dev/components/attentive-drop) · Slide interaction
 
 ## Usage
 

@@ -95,6 +95,8 @@ export const LightTrailSignature = forwardRef<LightTrailSignatureHandle, LightTr
 ) {
   const [count, setCount] = useState(0);
   const [live, setLive] = useState("");
+  /* on touch the pad lets the page scroll until a tap opens it for signing */
+  const [armed, setArmed] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const inkRef = useRef<HTMLCanvasElement>(null);
   const glowRef = useRef<HTMLCanvasElement>(null);
@@ -273,8 +275,17 @@ export const LightTrailSignature = forwardRef<LightTrailSignatureHandle, LightTr
     window.clearTimeout(holdRef.current);
   }, []);
 
+  useEffect(() => {
+    if (!armed) return;
+    const outside = (e: globalThis.PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setArmed(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [armed]);
+
   const onDown = (e: PointerEvent<HTMLCanvasElement>) => {
-    if (e.button > 0) return;
+    if (e.button > 0 || (e.pointerType === "touch" && !armed)) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     const r = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - r.left, y = e.clientY - r.top;
@@ -344,7 +355,7 @@ export const LightTrailSignature = forwardRef<LightTrailSignatureHandle, LightTr
   const described = count === 0 ? `${label}, empty` : `${label}, ${count} ${count === 1 ? "stroke" : "strokes"}`;
 
   return (
-    <div ref={rootRef} className={p} data-size={size} data-empty={count === 0} onKeyDown={onRootKey}>
+    <div ref={rootRef} className={p} data-armed={armed || undefined} data-size={size} data-empty={count === 0} onKeyDown={onRootKey}>
       <div role="img" aria-label={described} className={`${p}-art`}>
         <canvas ref={glowRef} className={`${p}-glow`} />
         <canvas
@@ -354,9 +365,18 @@ export const LightTrailSignature = forwardRef<LightTrailSignatureHandle, LightTr
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
+          onClick={(e) => (e.nativeEvent as globalThis.PointerEvent).pointerType === "touch" && setArmed(true)}
         />
       </div>
       <span className={`${p}-label`} aria-hidden="true">{label}</span>
+      {!armed && <span className={`${p}-hint`} aria-hidden="true">Tap to sign</span>}
+      {armed && (
+        <button type="button" className={`${p}-done`} aria-label="Finish signing" onClick={() => setArmed(false)}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 12.5 10 17.5 19 7" />
+          </svg>
+        </button>
+      )}
       <input
         ref={inputRef}
         className={`${p}-type`}

@@ -246,9 +246,15 @@ export function ScribbleMeter({ value = 4, shape = "drop", onChange }: ScribbleM
     s.id = -1;
     s.over = 0;
     push(1);
+    /* the page took the swipe: forget the half-drawn stroke */
+    if (e.type === "pointercancel") {
+      s.acc = 0;
+      setPending(0);
+    }
     if (s.moved < 6 && e.type === "pointerup") {
       const now = performance.now();
-      if (now - s.tap < 320) {
+      /* double click erases with a mouse; quick finger taps keep adding */
+      if (e.pointerType === "mouse" && now - s.tap < 320) {
         s.tap = 0;
         erase();
         return;
@@ -334,18 +340,35 @@ export function ScribbleMeter({ value = 4, shape = "drop", onChange }: ScribbleM
           </g>
         </svg>
       </div>
-      <p className={`${P}-num`} aria-hidden="true">
-        <span className={`${P}-window`}>
-          <span className={`${P}-strip`} style={{ transform: `translateY(${-v * 1.25}em)` }}>
-            {NUMS.map((n) => (
-              <span key={n} className={`${P}-digit`}>
-                {n}
-              </span>
-            ))}
+      <div className={`${P}-bar`}>
+        <button
+          type="button"
+          className={`${P}-btn`}
+          aria-label="Remove one"
+          disabled={v === 0}
+          onClick={() => {
+            rub.current.acc = 0;
+            if (commit(vRef.current - 1)) setSaid(`${vRef.current} of 10`);
+          }}
+        >
+          −
+        </button>
+        <p className={`${P}-num`} aria-hidden="true">
+          <span className={`${P}-window`}>
+            <span className={`${P}-strip`} style={{ transform: `translateY(${-v * 1.25}em)` }}>
+              {NUMS.map((n) => (
+                <span key={n} className={`${P}-digit`}>
+                  {n}
+                </span>
+              ))}
+            </span>
           </span>
-        </span>
-        <span className={`${P}-max`}>/10</span>
-      </p>
+          <span className={`${P}-max`}>/10</span>
+        </p>
+        <button type="button" className={`${P}-btn`} aria-label="Erase all" disabled={v === 0} onClick={erase}>
+          Clear
+        </button>
+      </div>
       <span className={`${P}-sr`} aria-live="polite">
         {said}
       </span>

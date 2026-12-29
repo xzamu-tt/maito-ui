@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import "./GraphiteDateSheet.css";
 import "../../tokens.css";
 
@@ -165,6 +165,23 @@ export function GraphiteDateSheet({
 
   useEffect(() => () => cancelAnimationFrame(sp.raf), [sp]);
 
+  /* a sideways swipe on the days turns the month */
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    swiped.current = false;
+    swipe.current = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY };
+  };
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    const from = swipe.current;
+    swipe.current = null;
+    if (!from) return;
+    const dx = e.clientX - from.x;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(e.clientY - from.y)) return;
+    swiped.current = true;
+    shiftMonth(dx < 0 ? 1 : -1);
+  };
+
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const map: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
     if (e.key in map) { e.preventDefault(); keepFocus.current = true; move(map[e.key]); }
@@ -177,9 +194,20 @@ export function GraphiteDateSheet({
   return (
     <div className={className ? `${P}root ${className}` : `${P}root`}>
       <section className={`${P}sheet`} aria-label="Pick a date">
-        <p className={`${P}month${rise}`} key={`${y}-${m}`} aria-hidden="true">{`${MONTHS[m]} ${y}`}</p>
+        <div className={`${P}head`}>
+          <button type="button" className={`${P}nav`} aria-label="Previous month" onClick={() => shiftMonth(-1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" /></svg>
+          </button>
+          <p className={`${P}month${rise}`} key={`${y}-${m}`} aria-hidden="true">
+            {selIdx >= 0 ? `${DAYS[selected.getDay()].slice(0, 3)}, ${MONTHS[m]} ${selected.getDate()}` : `${MONTHS[m]} ${y}`}
+          </p>
+          <button type="button" className={`${P}nav`} aria-label="Next month" onClick={() => shiftMonth(1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" /></svg>
+          </button>
+        </div>
         <div className={`${P}dow`} aria-hidden="true">{INITIALS.map((l, i) => <span key={i}>{l}</span>)}</div>
-        <div className={`${P}days`} role="grid" aria-label={`${MONTHS[m]} ${y}`} onKeyDown={onKey}>
+        <div className={`${P}days`} role="grid" aria-label={`${MONTHS[m]} ${y}`} onKeyDown={onKey}
+          onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => { swipe.current = null; }}>
           <div className={`${P}mark`} ref={markRef} aria-hidden="true"
             style={{ transform: `translate(${first.c * 100}%, ${first.r * 100}%)`, opacity: selIdx >= 0 ? 1 : 0 }}>
             <span className={`${P}disc`} ref={discRef}>
@@ -199,7 +227,7 @@ export function GraphiteDateSheet({
                     className={k === key(TODAY) ? `${P}day ${P}today` : `${P}day`}
                     tabIndex={i === tabIdx ? 0 : -1} aria-selected={k === key(selected)} aria-disabled={!free}
                     aria-label={`${fmtLong(d)}, ${free ? `${slots(d)} slots` : "no slots"}`}
-                    onClick={() => select(d)}>
+                    onClick={() => { if (!swiped.current) select(d); swiped.current = false; }}>
                     <span className={`${P}n${rise}`} style={{ animationDelay: `${r * 35}ms` }}>{d.getDate()}</span>
                   </button>
                 );

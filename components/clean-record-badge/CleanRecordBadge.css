@@ -53,7 +53,9 @@
   pointer-events: none;
   transition: opacity 160ms var(--crb-out);
 }
-.maito-clean-record-badge-pill:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-clean-record-badge-pill:hover { transform: translateY(-1px); }
+}
 .maito-clean-record-badge-pill:active { transform: scale(.97); transition: transform 140ms var(--crb-out); }
 .maito-clean-record-badge-pill:active::before { opacity: .35; }
 .maito-clean-record-badge-pill:focus { outline: none; }
@@ -99,7 +101,9 @@
   .maito-clean-record-badge-pill::before,
   .maito-clean-record-badge-l,
   .maito-clean-record-badge-col { transition: none; }
-  .maito-clean-record-badge-pill:hover,
   .maito-clean-record-badge-pill:active { transform: none; }
+@media (hover: hover) {
+  .maito-clean-record-badge-pill:hover { transform: none; }
+}
   .maito-clean-record-badge-col-in { animation: none; }
 }

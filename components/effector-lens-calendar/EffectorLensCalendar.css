@@ -21,4 +21,11 @@
 .maito-effector-lens-calendar-tip.maito-effector-lens-calendar-on{opacity:1}
 .maito-effector-lens-calendar-value{font-weight:600;color:var(--elc-ink)}
 .maito-effector-lens-calendar-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.maito-effector-lens-calendar-rail{display:none}
+@media (hover:none){
+  .maito-effector-lens-calendar-rail{display:block;position:relative;height:48px}
+  .maito-effector-lens-calendar-rail::before{content:"";position:absolute;left:4px;right:4px;top:23px;height:2px;border-radius:2px;background:var(--elc-line)}
+  .maito-effector-lens-calendar-knob{position:absolute;left:0;top:12px;width:56px;height:24px;border-radius:999px;background:var(--elc-bg);border:1px solid var(--elc-line);box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 6px 14px -6px color-mix(in oklch, #000 30%, transparent)}
+  .maito-effector-lens-calendar-knob::after{content:"";position:absolute;left:18px;top:8px;width:18px;height:2px;border-block:2px solid var(--elc-ink-2)}
+}
 @media (prefers-reduced-motion:reduce){.maito-effector-lens-calendar-tip{transition:none}}

@@ -23,12 +23,44 @@
   font: inherit;
   letter-spacing: -0.01em;
   cursor: ns-resize;
-  touch-action: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
   outline: none;
   -webkit-user-select: none;
   user-select: none;
   /* release springs back */
   transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 420ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* the only spot that takes a vertical drag from a finger; it rides the surface */
+.maito-water-level-meter-grip {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  width: 72px;
+  height: 44px;
+  touch-action: none;
+}
+.maito-water-level-meter-grip::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 48px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--wlm-line);
+  background: var(--wlm-bg);
+  box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 6px 14px -6px color-mix(in oklch, #000 30%, transparent);
+}
+.maito-water-level-meter-grip::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: 19px;
+  width: 20px;
+  height: 2px;
+  border-block: 2px solid var(--wlm-ink-2);
 }
 
 .maito-water-level-meter-short {
@@ -100,9 +132,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .maito-water-level-meter,
-  .maito-water-level-meter:hover,
-  .maito-water-level-meter.maito-water-level-meter-press {
+.maito-water-level-meter.maito-water-level-meter-press {
     transform: none;
     transition: none;
   }
+@media (hover: hover) {
+  .maito-water-level-meter:hover {
+    transform: none;
+    transition: none;
+  }
+}
 }

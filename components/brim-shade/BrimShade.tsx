@@ -33,7 +33,7 @@ export function BrimShade({ balance = 12450, label = "Balance", className = "" }
   const [live, setLive] = useState("");
   const root = useRef<HTMLButtonElement>(null);
   const sim = useRef({ p: 0, v: 0, target: 0, raf: 0, last: 0 });
-  const drag = useRef<{ y: number; p: number; moved: boolean; t: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; p: number; handle: boolean; moved: boolean; t: number } | null>(null);
   const openRef = useRef(false);
   const amount = useRef(balance);
   const text = useRef("");
@@ -128,7 +128,9 @@ export function BrimShade({ balance = 12450, label = "Balance", className = "" }
 
   const down = (e: PointerEvent<HTMLButtonElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { y: e.clientY, p: sim.current.p, moved: false, t: e.timeStamp };
+    /* a finger drags only by the brim, so a swipe on the rest of the card scrolls the page; a mouse drags anywhere */
+    const handle = e.pointerType === "mouse" || !!(e.target as Element).closest(".maito-brim-shade-brim");
+    drag.current = { x: e.clientX, y: e.clientY, p: sim.current.p, handle, moved: false, t: e.timeStamp };
   };
   const move = (e: PointerEvent<HTMLButtonElement>) => {
     const d = drag.current;
@@ -136,6 +138,10 @@ export function BrimShade({ balance = 12450, label = "Balance", className = "" }
     const dy = d.y - e.clientY;
     if (!d.moved && Math.abs(dy) < 4) return;
     const s = sim.current;
+    if (!d.handle) {
+      if (Math.hypot(e.clientX - d.x, dy) > 8) drag.current = null;
+      return;
+    }
     if (!d.moved) {
       d.moved = true;
       cancelAnimationFrame(s.raf);
@@ -158,6 +164,12 @@ export function BrimShade({ balance = 12450, label = "Balance", className = "" }
     s.v = Math.max(-10, Math.min(10, s.v));
     go(s.p + s.v * 0.12 > 0.5, 0);
   };
+  /* the browser took the gesture (a scroll): never count it as a tap */
+  const cancel = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (d?.moved) go(openRef.current, 0);
+  };
   const key = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key === "Escape" && openRef.current) go(false, 2);
   };
@@ -173,7 +185,7 @@ export function BrimShade({ balance = 12450, label = "Balance", className = "" }
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
-        onPointerCancel={up}
+        onPointerCancel={cancel}
         onClick={(e) => e.detail === 0 && toggle()}
         onKeyDown={key}
       >

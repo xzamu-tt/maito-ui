@@ -68,8 +68,10 @@
   transition: opacity 180ms var(--pl-feedback);
 }
 
-.maito-prism-lens-total:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-prism-lens-total:hover {
+    transform: translateY(-1px);
+  }
 }
 
 /* counter-move: the total lifts away as the rays shoot down */
@@ -181,7 +183,22 @@
   transition: opacity 200ms var(--pl-feedback);
 }
 
-.maito-prism-lens-rib:hover .maito-prism-lens-bar {
+/* one touch surface under the pill; it sits over the rays */
+.maito-prism-lens-pad {
+  position: absolute;
+  left: -150px;
+  top: 0;
+  width: 300px;
+  height: 184px;
+  z-index: 1;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maito-prism-lens-ray[data-hot] .maito-prism-lens-bar {
   transform: scaleY(1.25);
 }
 

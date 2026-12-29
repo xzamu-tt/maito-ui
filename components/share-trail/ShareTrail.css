@@ -21,7 +21,7 @@
 .maito-share-trail-list{position:absolute;inset:0;margin:0;padding:0;list-style:none}
 .maito-share-trail-person{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transform:translate(64px,88px) scale(.4);transition:transform 200ms var(--st-snap),opacity 140ms var(--st-snap)}
 .maito-share-trail-open .maito-share-trail-person.maito-share-trail-on{opacity:1;transform:translate(150px,var(--y)) scale(1);transition:transform 480ms var(--st-spring) calc(150ms + var(--i) * 40ms),opacity 160ms var(--st-snap) calc(150ms + var(--i) * 40ms)}
-.maito-share-trail-face{position:absolute;left:-16px;top:-16px;display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--st-bg);border:1px solid var(--st-line);box-shadow:var(--st-shadow);font-size:11px;color:var(--st-ink-2)}
+.maito-share-trail-face{position:absolute;left:-16px;top:-16px;display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--st-bg);border:1px solid var(--st-line);box-shadow:var(--st-shadow);font-size:12px;color:var(--st-ink-2)}
 .maito-share-trail-tail{position:absolute;left:0;top:-1px;width:70px;height:2px;border-radius:2px;background:var(--st-haze);transform-origin:0 50%;transform:scaleX(0);transition:transform 160ms var(--st-snap)}
 .maito-share-trail-open .maito-share-trail-on > .maito-share-trail-tail.maito-share-trail-on{transform:scaleX(1);transition:transform 260ms var(--st-snap) calc(300ms + var(--i) * 40ms)}
 

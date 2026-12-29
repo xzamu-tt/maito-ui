@@ -33,6 +33,8 @@
   -webkit-tap-highlight-color:transparent;
 }
 .maito-tile-fold-accordion-head:focus-visible{outline:2px solid var(--tfa-accent);outline-offset:3px}
+/* compact: the row is 32px tall but takes a 44px touch */
+.maito-tile-fold-accordion[data-size="compact"] .maito-tile-fold-accordion-head{position:relative;z-index:1;margin:-6px 0;padding:6px 0}
 .maito-tile-fold-accordion-title{font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 .maito-tile-fold-accordion[data-size="compact"] .maito-tile-fold-accordion-title{font-size:14px}
 .maito-tile-fold-accordion[data-size="large"] .maito-tile-fold-accordion-title{font-size:17px}
@@ -132,8 +134,10 @@
   .maito-tile-fold-accordion-chevron,
   .maito-tile-fold-accordion-panel .maito-tile-fold-accordion-tile,
   .maito-tile-fold-accordion-panel .maito-tile-fold-accordion-body{transition:none !important}
-  .maito-tile-fold-accordion-head:hover .maito-tile-fold-accordion-key,
-  .maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-key{transform:none}
+  .maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-key {transform:none}
+@media (hover: hover) {
+  .maito-tile-fold-accordion-head:hover .maito-tile-fold-accordion-key {transform:none}
+}
   .maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-chevron{transform:none}
   .maito-tile-fold-accordion-section[data-open] .maito-tile-fold-accordion-head:active .maito-tile-fold-accordion-chevron{transform:rotate(90deg)}
 }

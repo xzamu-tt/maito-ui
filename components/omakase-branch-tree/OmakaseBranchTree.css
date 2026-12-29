@@ -33,6 +33,13 @@
   --obt-w: 272px;
 }
 
+/* compact pieces are 40px tall: the touch area reaches 44px inside the 8px gap */
+.maito-omakase-branch-tree[data-size="compact"] .maito-omakase-branch-tree-piece::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+}
+
 .maito-omakase-branch-tree-tree,
 .maito-omakase-branch-tree-group {
   display: grid;
@@ -200,9 +207,13 @@
     transition: none;
   }
 
-  .maito-omakase-branch-tree-piece:hover,
   .maito-omakase-branch-tree-piece:active,
-  .maito-omakase-branch-tree-item[data-leaving] {
+.maito-omakase-branch-tree-item[data-leaving] {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-omakase-branch-tree-piece:hover {
+    transform: none;
+  }
+}
 }

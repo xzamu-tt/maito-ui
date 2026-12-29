@@ -128,8 +128,10 @@
   white-space: nowrap;
   transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.maito-ridgeline-stepper-btn:not([aria-disabled="true"]):hover .maito-ridgeline-stepper-label {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-ridgeline-stepper-btn:not([aria-disabled="true"]):hover .maito-ridgeline-stepper-label {
+    transform: translateY(-1px);
+  }
 }
 .maito-ridgeline-stepper-btn:not([aria-disabled="true"]):active .maito-ridgeline-stepper-label {
   transform: scale(0.97);
@@ -150,7 +152,18 @@
 
 @media (max-width: 480px) {
   .maito-ridgeline-stepper-btn {
-    font-size: 11px;
+    font-size: 12px;
+  }
+  /* six or seven names do not fit side by side: they alternate on two rows */
+  .maito-ridgeline-stepper-crowded {
+    padding-bottom: 52px;
+  }
+  .maito-ridgeline-stepper-crowded .maito-ridgeline-stepper-item:nth-child(odd) .maito-ridgeline-stepper-btn {
+    padding-bottom: 24px;
+  }
+  .maito-ridgeline-stepper-crowded .maito-ridgeline-stepper-label {
+    flex: none;
+    max-width: 180%;
   }
 }
 

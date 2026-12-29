@@ -17,7 +17,7 @@
   font:inherit;letter-spacing:-.01em;
   -webkit-font-smoothing:antialiased;
 }
-.maito-sticker-reactions-root[data-size="compact"]{--msr-h:40px;--msr-s:22px;--msr-f:15px;--msr-px:14px;--msr-gap:8px}
+.maito-sticker-reactions-root[data-size="compact"]{--msr-h:44px;--msr-s:22px;--msr-f:15px;--msr-px:14px;--msr-gap:8px}
 .maito-sticker-reactions-sprite{position:absolute;width:0;height:0}
 .maito-sticker-reactions-g0{stop-color:var(--msr-bg)}
 .maito-sticker-reactions-g1{stop-color:var(--msr-haze)}

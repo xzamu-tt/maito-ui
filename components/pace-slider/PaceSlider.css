@@ -27,7 +27,7 @@
   position: relative;
   height: 44px;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   outline: none;

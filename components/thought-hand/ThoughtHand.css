@@ -55,8 +55,10 @@
   transition: transform 420ms var(--th-spring), filter 160ms var(--th-ease);
   -webkit-tap-highlight-color: transparent;
 }
-.maito-thought-hand-deck:hover {
-  transform: translateX(-50%) translateY(-1px);
+@media (hover: hover) {
+  .maito-thought-hand-deck:hover {
+    transform: translateX(-50%) translateY(-1px);
+  }
 }
 .maito-thought-hand-deck:active {
   transform: translateX(-50%) scale(0.97);
@@ -154,6 +156,10 @@
   transition: transform 500ms var(--th-spring), opacity 120ms linear;
   pointer-events: auto;
   cursor: default;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .maito-thought-hand-face {
   position: relative;

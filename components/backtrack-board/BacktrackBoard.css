@@ -31,6 +31,8 @@
   border-radius: 999px;
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -77,9 +79,11 @@
   transition-delay: inherit;
 }
 
-.maito-backtrack-board-stop:hover .maito-backtrack-board-dot {
-  transform: translateY(-1px) scale(1.25);
-  transition-delay: 0ms;
+@media (hover: hover) {
+  .maito-backtrack-board-stop:hover .maito-backtrack-board-dot {
+    transform: translateY(-1px) scale(1.25);
+    transition-delay: 0ms;
+  }
 }
 
 .maito-backtrack-board-pawn {
@@ -111,7 +115,7 @@
   transform-origin: 50% 100%;
   pointer-events: auto;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .maito-backtrack-board-knob {
@@ -136,9 +140,11 @@
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.maito-backtrack-board-body:hover .maito-backtrack-board-knob {
-  transform: translateY(-1px);
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+@media (hover: hover) {
+  .maito-backtrack-board-body:hover .maito-backtrack-board-knob {
+    transform: translateY(-1px);
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .maito-backtrack-board-pawn[data-drag] .maito-backtrack-board-body {

@@ -131,16 +131,31 @@ export function GazeCitations({
       target.y = dy * pull * reach.y;
       wake();
     };
-    const onLeave = () => {
+    const rest = () => {
       target.x = target.y = 0;
       wake();
     };
+    /* a finger does not hover: the eye looks at each tap, then goes back to the centre */
+    let back = 0;
+    const onDown = (ev: PointerEvent) => {
+      if (ev.pointerType !== "touch") return;
+      clearTimeout(back);
+      onMove(ev);
+      back = window.setTimeout(rest, 900);
+    };
+    const onLeave = (ev?: Event) => {
+      if ((ev as PointerEvent | undefined)?.pointerType === "touch") return;
+      rest();
+    };
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     window.addEventListener("blur", onLeave);
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(back);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", onLeave);
     };

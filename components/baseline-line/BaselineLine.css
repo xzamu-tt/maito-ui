@@ -35,7 +35,9 @@
 @keyframes maito-baseline-line-halo{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 
 /* the anchor is as large as the chart, so its % translate puts its corner on the marker */
-.maito-baseline-line-anchor{position:absolute;left:0;right:0;bottom:0;aspect-ratio:320/150;pointer-events:none}
+/* clips the anchor, which travels past the right edge and would widen a phone page */
+.maito-baseline-line-layer{position:absolute;inset:-20px -14px 0;overflow:hidden;pointer-events:none}
+.maito-baseline-line-anchor{position:absolute;left:14px;right:14px;bottom:0;aspect-ratio:320/150;pointer-events:none}
 .maito-baseline-line-pill{
   position:absolute;left:0;top:0;display:inline-flex;align-items:center;box-sizing:border-box;
   height:30px;padding:0 12px;border-radius:999px;white-space:nowrap;

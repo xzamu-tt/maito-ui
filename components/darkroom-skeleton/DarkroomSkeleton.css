@@ -37,7 +37,9 @@
   transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-darkroom-skeleton-done { cursor: pointer; }
-.maito-darkroom-skeleton-done:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-darkroom-skeleton-done:hover { transform: translateY(-1px); }
+}
 .maito-darkroom-skeleton-done:active {
   transform: scale(.97);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 20%, transparent);

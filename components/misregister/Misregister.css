@@ -54,5 +54,8 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-misregister-card,.maito-misregister-card::after{transition:none}
-  .maito-misregister-card:hover,.maito-misregister-card.maito-misregister-dragging{transform:none}
+  .maito-misregister-card.maito-misregister-dragging {transform:none}
+@media (hover: hover) {
+  .maito-misregister-card:hover {transform:none}
+}
 }

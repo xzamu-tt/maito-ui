@@ -150,8 +150,12 @@
   .maito-open-chest-kpi-heart[data-beat="true"] .maito-open-chest-kpi-aurora {
     transition: none;
   }
-  .maito-open-chest-kpi-hit:hover,
   .maito-open-chest-kpi-hit:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-open-chest-kpi-hit:hover {
+    transform: none;
+  }
+}
 }

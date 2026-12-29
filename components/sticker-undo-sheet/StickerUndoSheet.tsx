@@ -20,6 +20,7 @@ const s = {
   verb: "maito-sticker-undo-sheet-verb",
   obj: "maito-sticker-undo-sheet-obj",
   live: "maito-sticker-undo-sheet-live",
+  grip: "maito-sticker-undo-sheet-grip",
 };
 
 type Pt = { x: number; y: number };
@@ -341,6 +342,7 @@ export function StickerUndoSheet({ threshold = 45, item = DEFAULT_ITEM }: Sticke
         onPointerLeave={hover(false)}
         onClick={onClick}
       >
+        <span className={s.grip} aria-hidden="true" />
         <span className={s.slot} aria-hidden="true">
           <span className={s.slotLabel}>
             <svg viewBox="0 0 24 24" width="16" height="16">

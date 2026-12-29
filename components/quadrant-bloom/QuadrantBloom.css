@@ -55,11 +55,29 @@
   opacity: 1;
 }
 
+.maito-quadrant-bloom-picked {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  max-width: 48%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--qb-ink);
+  color: var(--qb-bg);
+  font-size: 12px;
+  line-height: 20px;
+  pointer-events: none;
+}
+
 .maito-quadrant-bloom-board {
   position: relative;
   aspect-ratio: 1;
   container-type: inline-size;
-  touch-action: none;
+  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -130,7 +148,7 @@
   display: grid;
   place-items: center;
   cursor: grab;
-  touch-action: none;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transform: translate(calc(var(--qb-x) * .25cqw), calc(var(--qb-y) * .25cqw));
   transition: transform 460ms var(--qb-spring);
@@ -172,8 +190,10 @@
   transition: opacity 700ms ease-in-out;
 }
 
+@media (hover: hover) {
 .maito-quadrant-bloom-dot:hover .maito-quadrant-bloom-face {
   transform: translateY(-1px);
+}
 }
 
 .maito-quadrant-bloom-dot:active .maito-quadrant-bloom-face {

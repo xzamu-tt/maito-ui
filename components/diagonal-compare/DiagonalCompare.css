@@ -94,6 +94,9 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-diagonal-compare-knob,.maito-diagonal-compare-glow{transition:none}
-  .maito-diagonal-compare-knob:hover,.maito-diagonal-compare-drag .maito-diagonal-compare-knob{transform:none}
+  .maito-diagonal-compare-drag .maito-diagonal-compare-knob {transform:none}
+@media (hover: hover) {
+  .maito-diagonal-compare-knob:hover {transform:none}
+}
   .maito-diagonal-compare-halo.maito-diagonal-compare-pulse{animation:none}
 }

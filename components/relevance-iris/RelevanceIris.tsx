@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import "./RelevanceIris.css";
 import "../../tokens.css";
 
@@ -121,6 +121,10 @@ export function RelevanceIris({
   const [ran, setRan] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
   const [say, setSay] = useState("");
+  /* a finger aims first: the dot it is on, named in the pupil */
+  const [aim, setAim] = useState<string | null>(null);
+  const press = useRef<{ x: number; y: number; was: string | null; hit: string | null } | null>(null);
+  const finger = useRef(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const pupilRef = useRef<HTMLDivElement>(null);
@@ -131,7 +135,8 @@ export function RelevanceIris({
   const byId = useMemo(() => Object.fromEntries(commands.map((c, i) => [c.id, { c, i }])), [commands]);
   const orbit = ranked.order.filter((id) => id !== ranked.winner);
   const named = new Set(orbit.slice(0, Math.max(0, labels)));
-  const activeId = ranked.order[Math.min(active, ranked.order.length - 1)] ?? null;
+  const aimId = aim && orbit.includes(aim) ? aim : null;
+  const activeId = aimId ?? ranked.order[Math.min(active, ranked.order.length - 1)] ?? null;
   const winCmd = ranked.winner ? byId[ranked.winner]?.c : null;
   const ranCmd = ran ? byId[ran]?.c : null;
 
@@ -299,7 +304,7 @@ export function RelevanceIris({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ranked, ran]);
 
-  useEffect(() => { setActive(0); }, [q]);
+  useEffect(() => { setActive(0); setAim(null); }, [q]);
 
   /* announce, after typing settles */
   useEffect(() => {
@@ -320,6 +325,7 @@ export function RelevanceIris({
     if (e.ranId) return;
     e.ranId = id;
     e.holeV -= 1.4;
+    setAim(null);
     setRan(id);
     setSay(`Opened ${byId[id].c.name}`);
     onRun?.(id);
@@ -343,14 +349,55 @@ export function RelevanceIris({
     else if (ev.key === "Escape" && q) { ev.preventDefault(); onChange(""); }
   };
 
-  const pick = (id: string) => { run(id); inputRef.current?.focus(); };
+  /* focusing the field with a finger would raise the keyboard over the iris */
+  const pick = (id: string) => { run(id); if (!finger.current) inputRef.current?.focus(); };
+
+  /* the dots are tiny: the finger takes the closest one */
+  const nearest = (x: number, y: number) => {
+    const box = stageRef.current!.getBoundingClientRect();
+    let hit: string | null = null, best = 44;
+    for (const id of orbit) {
+      const it = e.items[id];
+      const d = Math.hypot(x - box.left - box.width / 2 - Math.cos(it.a) * it.r, y - box.top - box.height / 2 - Math.sin(it.a) * it.r);
+      if (d < best) { best = d; hit = id; }
+    }
+    return hit;
+  };
+
+  const onDown = (ev: PointerEvent<HTMLDivElement>) => {
+    finger.current = ev.pointerType !== "mouse";
+    if (!finger.current || e.ranId || pupilRef.current?.contains(ev.target as Node)) return;
+    const hit = nearest(ev.clientX, ev.clientY);
+    press.current = { x: ev.clientX, y: ev.clientY, was: aimId, hit };
+    setAim(hit);
+  };
+  const onMove = (ev: PointerEvent<HTMLDivElement>) => {
+    const p = press.current;
+    if (!p || Math.hypot(ev.clientX - p.x, ev.clientY - p.y) < 8) return;
+    p.hit = null;
+    const hit = nearest(ev.clientX, ev.clientY);
+    if (hit) setAim(hit);
+  };
+  const onUp = () => {
+    const p = press.current;
+    press.current = null;
+    if (!p) return;
+    if (p.hit && p.hit === p.was) run(p.hit);
+  };
+  /* the page took the swipe to scroll */
+  const onCancel = () => {
+    if (press.current) setAim(press.current.was);
+    press.current = null;
+  };
 
   const n = ranked.order.length;
   const listId = `${uid}-list`;
   const optId = (id: string) => `${uid}-o-${id}`;
   const rest = commands.map((c) => c.id).filter((id) => !(id in ranked.rel));
   const domOrder = [...ranked.order, ...rest];
-  const lit = Boolean(ranCmd || winCmd);
+  const shown = aimId ? byId[aimId].c : winCmd;
+  const lit = Boolean(ranCmd || shown);
+  useEffect(() => { if (aimId) setSay(`${byId[aimId].c.name}, tap again to run`); }, [aimId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className={`maito-relevance-iris${className ? ` ${className}` : ""}`} role="search" aria-label={ariaLabel}>
@@ -374,13 +421,20 @@ export function RelevanceIris({
         onBlur={() => setFocused(false)}
       />
 
-      <div ref={stageRef} className="maito-relevance-iris-stage">
+      <div
+        ref={stageRef}
+        className="maito-relevance-iris-stage"
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onCancel}
+      >
         <div
           ref={pupilRef}
           className={`maito-relevance-iris-pupil${lit ? " maito-relevance-iris-is-lit" : ""}`}
           aria-hidden="true"
           onMouseDown={(ev) => ev.preventDefault()}
-          onClick={() => { if (winCmd) pick(winCmd.id); }}
+          onClick={() => { if (shown) pick(shown.id); }}
         >
           <span className="maito-relevance-iris-aura" />
           <span className="maito-relevance-iris-face" />
@@ -388,8 +442,8 @@ export function RelevanceIris({
             <span key={`ran-${ran}`} className="maito-relevance-iris-done maito-relevance-iris-in">
               <svg viewBox="0 0 16 16" className="maito-relevance-iris-check"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
             </span>
-          ) : winCmd ? (
-            <span key={`win-${winCmd.id}`} className="maito-relevance-iris-win maito-relevance-iris-in">{winCmd.name}</span>
+          ) : shown ? (
+            <span key={`win-${shown.id}`} className="maito-relevance-iris-win maito-relevance-iris-in">{shown.name}</span>
           ) : null}
         </div>
         <ul id={listId} className="maito-relevance-iris-list" role="listbox" aria-label="Commands">
@@ -397,7 +451,7 @@ export function RelevanceIris({
             const { c } = byId[id];
             const on = id in ranked.rel;
             const gone = !on || id === ranked.winner || id === ran;
-            const isActive = focused && id === activeId && !gone && !ran;
+            const isActive = (focused || id === aimId) && id === activeId && !gone && !ran;
             return (
               <li
                 key={id}
@@ -412,7 +466,7 @@ export function RelevanceIris({
                   className="maito-relevance-iris-tile"
                   style={{ opacity: 0 }}
                   onMouseDown={(ev) => ev.preventDefault()}
-                  onClick={() => pick(id)}
+                  onClick={() => { if (!finger.current) pick(id); }}
                 >
                   <span className="maito-relevance-iris-dot" />
                 </span>

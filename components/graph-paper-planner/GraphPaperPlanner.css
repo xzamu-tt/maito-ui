@@ -30,6 +30,7 @@
 }
 
 .maito-graph-paper-planner-board {
+  position: relative;
   width: fit-content;
   margin-inline: auto;
   padding: var(--gpp-pad);
@@ -83,7 +84,8 @@
   font: inherit;
   letter-spacing: inherit;
   cursor: nwse-resize;
-  touch-action: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
   transform-origin: 0 0;
   outline: none;
 }
@@ -198,13 +200,56 @@
   transition: opacity 160ms var(--gpp-feedback);
 }
 
-.maito-graph-paper-planner-block:hover .maito-graph-paper-planner-grip,
+@media (hover: hover) {
+  .maito-graph-paper-planner-block:hover .maito-graph-paper-planner-grip {
+    opacity: 1;
+  }
+}
+
 .maito-graph-paper-planner-held .maito-graph-paper-planner-grip {
   opacity: 1;
 }
 
 .maito-graph-paper-planner-held .maito-graph-paper-planner-grip {
   border-color: var(--gpp-bg);
+}
+
+/* the only spot where a finger drag resizes */
+.maito-graph-paper-planner-handle {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  width: 44px;
+  height: 44px;
+  touch-action: none;
+}
+
+/* the total, above the board, where the finger does not cover it */
+.maito-graph-paper-planner-peek {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gpp-accent);
+  color: var(--gpp-bg);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .maito-graph-paper-planner-grip {
+    width: 12px;
+    height: 12px;
+    opacity: 1;
+  }
+}
+
+.maito-graph-paper-planner-grid {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .maito-graph-paper-planner-sr {

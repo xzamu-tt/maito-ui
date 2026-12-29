@@ -14,7 +14,7 @@
   max-width: 680px;
   margin-inline: auto;
 }
-.maito-vein-map-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
+.maito-vein-map-svg { -webkit-tap-highlight-color: transparent; display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
 
 .maito-vein-map-s-white { stop-color: var(--vm-bg); }
 .maito-vein-map-s-haze { stop-color: var(--vm-haze); }
@@ -31,13 +31,14 @@
 .maito-vein-map-avail { cursor: pointer; }
 .maito-vein-map-hit { fill: transparent; }
 .maito-vein-map-focus { fill: none; stroke: var(--vm-accent); stroke-width: 2; opacity: 0; }
-.maito-vein-map-node:focus-visible .maito-vein-map-focus { opacity: 1; }
+.maito-vein-map-node:focus-visible .maito-vein-map-focus, .maito-vein-map-shown .maito-vein-map-focus { opacity: 1; }
+.maito-vein-map-name { height: 20px; margin-bottom: 8px; text-align: center; font-size: 13px; font-weight: 600; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--maito-muted, #6b6b6b); }
 
 /* hover whispers, press commits, release springs back */
 .maito-vein-map-lift, .maito-vein-map-pop, .maito-vein-map-ring, .maito-vein-map-ready, .maito-vein-map-core, .maito-vein-map-burst { transform-origin: 0 0; }
 .maito-vein-map-lift { transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), filter 380ms cubic-bezier(.22, 1, .36, 1); }
 .maito-vein-map-avail .maito-vein-map-lift { filter: drop-shadow(0 3px 5px color-mix(in oklch, #000 22%, transparent)); }
-.maito-vein-map-avail:hover .maito-vein-map-lift { transform: translateY(-1.5px); }
+@media (hover: hover) { .maito-vein-map-avail:hover .maito-vein-map-lift { transform: translateY(-1.5px); } }
 .maito-vein-map-avail:active .maito-vein-map-lift {
   transform: scale(.94);
   filter: drop-shadow(0 1px 2px color-mix(in oklch, #000 22%, transparent));

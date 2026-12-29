@@ -24,15 +24,15 @@
   color:var(--pc-ink);
   -webkit-font-smoothing:antialiased;
 }
-.maito-projection-cursor[data-size="compact"]{--pc-ring:14px;--pc-fs:11px}
+.maito-projection-cursor[data-size="compact"]{--pc-ring:14px}
 
 /* the cursor: a ring with a name plate, and the control that starts the run */
 .maito-projection-cursor-head{
   appearance:none;box-sizing:border-box;margin:0;border:0;background:none;
-  display:inline-flex;align-items:center;gap:8px;padding:10px 12px 10px 10px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:10px 12px 10px 10px;border-radius:999px;
   font:inherit;color:inherit;cursor:pointer;
   z-index:1;
-  -webkit-tap-highlight-color:transparent;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
   transform:translate3d(0,0,0);
   transition:transform .72s ease-in-out;
 }
@@ -59,7 +59,9 @@
   box-shadow:var(--pc-shadow);
   transition:transform .16s var(--pc-snap),opacity .16s var(--pc-snap);
 }
-.maito-projection-cursor-head:hover .maito-projection-cursor-ring{transform:translateY(-1px)}
+@media (hover:hover){
+  .maito-projection-cursor-head:hover .maito-projection-cursor-ring{transform:translateY(-1px)}
+}
 .maito-projection-cursor-head:active .maito-projection-cursor-ring{transform:scale(.9)}
 .maito-projection-cursor[data-paused] .maito-projection-cursor-ring{transform:none;opacity:.45}
 .maito-projection-cursor-core{
@@ -84,7 +86,9 @@
 .maito-projection-cursor[data-phase="click"] .maito-projection-cursor-plate{opacity:0}
 
 /* the target and the outline the cursor projects around it */
-.maito-projection-cursor-target{position:relative;flex:none;display:inline-grid}
+.maito-projection-cursor-target{position:relative;flex:none;display:inline-grid;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.maito-projection-cursor-target::after{content:"";position:absolute;inset:-6px;border-radius:999px}
+.maito-projection-cursor[data-paused] .maito-projection-cursor-target{cursor:default}
 .maito-projection-cursor-outline{
   position:absolute;inset:-6px;border-radius:999px;pointer-events:none;
   border:1.5px solid var(--pc-accent);

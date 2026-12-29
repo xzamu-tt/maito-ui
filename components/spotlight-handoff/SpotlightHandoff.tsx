@@ -156,6 +156,7 @@ export function SpotlightHandoff({
 
   const onPointerDown = (e: PointerEvent<HTMLButtonElement>) => {
     if (e.button !== 0) return;
+    swallowClick.current = false; // a finger drag fires no click to consume it
     drag.current = { x: e.clientX, p: pos.current.p, t: e.timeStamp, moved: false, id: e.pointerId };
     e.currentTarget.setPointerCapture(e.pointerId);
     setPressed(true);

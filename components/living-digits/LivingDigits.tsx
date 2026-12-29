@@ -133,6 +133,28 @@ export function LivingDigits({ variant = "card", value = 1284, className }: Livi
     run();
   };
 
+  /* the whole row is the touch area: the nearest digit answers, and a sideways slide runs a wave */
+  const held = useRef(-1);
+  const nearest = (x: number) => {
+    let best = -1, gap = Infinity;
+    rootRef.current?.querySelectorAll<HTMLElement>("[data-place]").forEach((el) => {
+      const r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - x);
+      if (d < gap) { gap = d; best = Number(el.dataset.place); }
+    });
+    return best;
+  };
+  const touchAt = (x: number) => {
+    const k = nearest(x);
+    if (k === held.current) return;
+    release(held.current, true);
+    held.current = k;
+    press(k);
+  };
+  const lift = (hop: boolean) => {
+    release(held.current, hop);
+    held.current = -1;
+  };
+
   const focusPlace = (k: number) => {
     const to = Math.max(0, Math.min(n - 1, k));
     rootRef.current?.querySelector<HTMLElement>(`[data-place="${to}"]`)?.focus();
@@ -149,7 +171,13 @@ export function LivingDigits({ variant = "card", value = 1284, className }: Livi
   const tab = Math.min(active, n - 1);
 
   return (
-    <div ref={rootRef} className={`${p}root${className ? ` ${className}` : ""}`} data-variant={variant} role="group" aria-label={label}>
+    <div ref={rootRef} className={`${p}root${className ? ` ${className}` : ""}`} data-variant={variant} role="group" aria-label={label}
+      onPointerDown={(e) => { if (e.button === 0) touchAt(e.clientX); }}
+      onPointerMove={(e) => { if (held.current >= 0) touchAt(e.clientX); }}
+      onPointerUp={() => lift(true)}
+      onPointerLeave={() => lift(false)}
+      onPointerCancel={() => lift(false)}
+    >
       {digits.map((d, i) => {
         const k = n - 1 - i;
         const w = wheels.current.get(k);
@@ -164,10 +192,6 @@ export function LivingDigits({ variant = "card", value = 1284, className }: Livi
               tabIndex={k === tab ? 0 : -1}
               aria-label={`${d} × ${(10 ** k).toLocaleString("en-US")}`}
               onFocus={() => setActive(k)}
-              onPointerDown={() => press(k)}
-              onPointerUp={() => release(k, true)}
-              onPointerLeave={() => release(k, false)}
-              onPointerCancel={() => release(k, false)}
               onKeyDown={(e) => onKeyDown(e, k)}
               onKeyUp={(e) => { if (e.key === "Enter" || e.key === " ") release(k, true); }}
               onBlur={() => release(k, false)}

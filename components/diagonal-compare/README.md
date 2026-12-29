@@ -1,6 +1,6 @@
 # Diagonal Compare
 
-A before and after slider for React whose diagonal cut follows the pointer, keeps its speed on release and catches the middle.
+A before and after slider for React with a diagonal cut: tap to send it somewhere or drag it, and it catches the middle.
 
 [Live demo](https://maito.dev/components/diagonal-compare) · Drag interaction
 

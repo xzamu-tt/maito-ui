@@ -50,7 +50,9 @@
   transform-origin: 50% 100%;
   transition: transform .44s var(--lg-spring);
 }
-.maito-landmark-goal:hover .maito-landmark-goal-lift { transform: translateY(-2px); }
+@media (hover: hover) {
+  .maito-landmark-goal:hover .maito-landmark-goal-lift { transform: translateY(-2px); }
+}
 .maito-landmark-goal[data-peek="true"] .maito-landmark-goal-lift {
   transform: scale(.97);
   transition: transform .14s var(--lg-feedback);
@@ -141,6 +143,8 @@
   .maito-landmark-goal[data-peek="true"] .maito-landmark-goal-fog,
   .maito-landmark-goal[data-peek="true"] .maito-landmark-goal-sharp,
   .maito-landmark-goal[data-done="true"] .maito-landmark-goal-aurora { transition: none; }
-  .maito-landmark-goal:hover .maito-landmark-goal-lift,
   .maito-landmark-goal[data-peek="true"] .maito-landmark-goal-lift { transform: none; }
+@media (hover: hover) {
+  .maito-landmark-goal:hover .maito-landmark-goal-lift { transform: none; }
+}
 }

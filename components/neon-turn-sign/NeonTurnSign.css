@@ -33,6 +33,15 @@
   transition-duration:.14s;transition-timing-function:cubic-bezier(.22,1,.36,1);
 }
 
+.maito-neon-turn-sign-wrap{position:relative;width:max-content;max-width:100%;margin:0 auto}
+.maito-neon-turn-sign-prev{
+  position:absolute;top:4px;left:4px;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:none;
+  color:var(--maito-muted, #6b6b6b);font:inherit;font-size:20px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.maito-neon-turn-sign-prev:active{background:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff))}
+.maito-neon-turn-sign-prev:disabled{opacity:.35;cursor:default}
+.maito-neon-turn-sign-prev:focus-visible{outline:2px solid var(--maito-accent, #111111);outline-offset:-2px}
+
 .maito-neon-turn-sign-label{font-size:13px;line-height:1.2;color:var(--nts-ink-2)}
 
 .maito-neon-turn-sign-number{
@@ -91,8 +100,10 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-neon-turn-sign-root,
-  .maito-neon-turn-sign-root:hover,
-  .maito-neon-turn-sign-root:active{transition:none;transform:none}
+.maito-neon-turn-sign-root:active {transition:none;transform:none}
+@media (hover: hover) {
+  .maito-neon-turn-sign-root:hover {transition:none;transform:none}
+}
   .maito-neon-turn-sign-strip{transition:none}
   .maito-neon-turn-sign-nudge-a,.maito-neon-turn-sign-nudge-b,
   .maito-neon-turn-sign-sweep-a,.maito-neon-turn-sign-sweep-b{animation:none}

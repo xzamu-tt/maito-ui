@@ -14,7 +14,7 @@
 
 /* the chip travels on the button; the face carries press, lean and squeeze */
 .maito-hug-filter-chip{
-  position:absolute;left:0;top:0;width:78px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:transparent;
+  position:absolute;left:0;top:-2px;box-sizing:border-box;width:78px;height:44px;margin:0;padding:2px 0;border:0;border-radius:999px;background:transparent;
   color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
   transition:transform 480ms var(--hf-spring);
 }

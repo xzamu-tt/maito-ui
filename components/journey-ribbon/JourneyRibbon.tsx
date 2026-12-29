@@ -57,7 +57,7 @@ const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefe
 
 const CFG = {
   wide: { h: 178, base: 112, r: 8, stroke: 6, arrow: 10, pad: 34, arc: 30, span: 12, lane: 14, down: 16, font: 12 },
-  compact: { h: 118, base: 66, r: 6, stroke: 4, arrow: 8, pad: 30, arc: 18, span: 8, lane: 7, down: 12, font: 11 },
+  compact: { h: 118, base: 66, r: 6, stroke: 4, arrow: 8, pad: 30, arc: 18, span: 8, lane: 7, down: 12, font: 12 },
 };
 type Cfg = (typeof CFG)["wide"];
 const GAP = 3;

@@ -45,7 +45,8 @@ export function ListenTile({ step = 5, className }: ListenTileProps) {
   const [playing, setPlaying] = useState(false);
   const [status, setStatus] = useState("");
   const clock = useRef({ t0: 0, p0: 0 });
-  const drag = useRef(false);
+  const drag = useRef<{ x: number; y: number; touch: boolean; on: boolean } | null>(null);
+  const [scrub, setScrub] = useState(false);
 
   const now = () => Math.min(DUR, clock.current.p0 + (performance.now() - clock.current.t0) / 1000);
 
@@ -119,18 +120,38 @@ export function ListenTile({ step = 5, className }: ListenTileProps) {
         aria-valuenow={sec}
         aria-valuetext={`${sec} of ${DUR} seconds`}
         onPointerDown={e => {
-          drag.current = true;
+          const touch = e.pointerType === "touch";
+          drag.current = { x: e.clientX, y: e.clientY, touch, on: !touch };
+          if (touch) return;
           e.currentTarget.setPointerCapture(e.pointerId);
           seek(at(e));
         }}
-        onPointerMove={e => { if (drag.current) seek(at(e)); }}
-        onPointerUp={() => { drag.current = false; }}
-        onPointerCancel={() => { drag.current = false; }}
+        onPointerMove={e => {
+          const d = drag.current;
+          if (!d) return;
+          if (!d.on) {
+            const dx = Math.abs(e.clientX - d.x);
+            if (dx < 6 || dx < Math.abs(e.clientY - d.y)) return;
+            d.on = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }
+          if (d.touch) setScrub(true);
+          seek(at(e));
+        }}
+        onPointerUp={e => {
+          const d = drag.current;
+          /* a tap seeks on release, so a swipe that scrolls the page never moves the time */
+          if (d && !d.on && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10) seek(at(e));
+          drag.current = null;
+          setScrub(false);
+        }}
+        onPointerCancel={() => { drag.current = null; setScrub(false); }}
         onKeyDown={onKey}
       >
         {PEAKS.map((h, i) => (
           <i key={i} className={i < idx ? c("fill") : undefined} style={{ ["--h" as string]: h, ["--i" as string]: i }} />
         ))}
+        {scrub && <span className={c("tip")} aria-hidden="true" style={{ left: `${(pos / DUR) * 100}%` }}>{fmt(pos)}</span>}
       </div>
       <span className={c("time")} aria-hidden="true">
         {fmt(pos > 0 ? pos : DUR).split("").map((ch, i) =>

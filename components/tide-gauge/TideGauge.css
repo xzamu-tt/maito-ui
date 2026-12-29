@@ -131,6 +131,8 @@
   .maito-tide-gauge-tank,
   .maito-tide-gauge-tank::before,
   .maito-tide-gauge-tank::after { transition: none; }
-  .maito-tide-gauge-tank:hover,
   .maito-tide-gauge-tank.maito-tide-gauge-pressed { transform: none; }
+@media (hover: hover) {
+  .maito-tide-gauge-tank:hover { transform: none; }
+}
 }

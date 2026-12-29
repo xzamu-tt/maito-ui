@@ -74,6 +74,7 @@ export function SpotlightBars({
     return () => cancelAnimationFrame(raf);
   }, [day.value]);
 
+  const before = useRef(sel);
   const select = (i: number) => setSel(Math.min(29, Math.max(first, i)));
   const at = (e: PointerEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -109,10 +110,10 @@ export function SpotlightBars({
         aria-valuenow={k + 1}
         aria-valuetext={text}
         onPointerMove={at}
-        onPointerDown={e => { at(e); setPressed(true); }}
+        onPointerDown={e => { before.current = sel; at(e); setPressed(true); }}
         onPointerUp={() => setPressed(false)}
         onPointerLeave={() => setPressed(false)}
-        onPointerCancel={() => setPressed(false)}
+        onPointerCancel={() => { setSel(before.current); setPressed(false); }}
         onKeyDown={onKey}
       >
         {visible.map((d, i) => (

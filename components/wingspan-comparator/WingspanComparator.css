@@ -74,8 +74,10 @@
 .maito-wingspan-comparator-off .maito-wingspan-comparator-rib{opacity:.4}
 
 @container maito-wingspan-comparator (max-width:479px){
-  .maito-wingspan-comparator-bird{--wc-bw:70px;--wc-fh:22px;--wc-gap:7px}
-  .maito-wingspan-comparator-rib{font-size:11px}
+  .maito-wingspan-comparator-bird{--wc-bw:70px;--wc-fh:22px;--wc-gap:0px}
+  /* the bars stay slim; each row is a full thumb target */
+  .maito-wingspan-comparator-row{height:44px}
+  .maito-wingspan-comparator-wing{height:var(--wc-fh)}
 }
 
 @media (prefers-reduced-motion:reduce){

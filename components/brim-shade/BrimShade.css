@@ -40,7 +40,7 @@
   font: inherit;
   letter-spacing: inherit;
   cursor: grab;
-  touch-action: none;
+  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -57,8 +57,10 @@
   pointer-events: none;
   transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.maito-brim-shade-card:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-brim-shade-card:hover {
+    transform: translateY(-1px);
+  }
 }
 .maito-brim-shade-card:active {
   transform: scale(0.97);
@@ -107,6 +109,7 @@
   transform-origin: 12% 50%;
   transform: translateY(calc(var(--mbs-p) * var(--mbs-lift) * -1)) rotate(calc(var(--mbs-p) * -7deg));
   overflow: hidden;
+  touch-action: none;
 }
 .maito-brim-shade-brim::before {
   content: "";
@@ -142,8 +145,12 @@
   .maito-brim-shade-card::after {
     transition: none;
   }
-  .maito-brim-shade-card:hover,
   .maito-brim-shade-card:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-brim-shade-card:hover {
+    transform: none;
+  }
+}
 }

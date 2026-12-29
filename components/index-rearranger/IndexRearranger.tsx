@@ -8,7 +8,7 @@ import "./IndexRearranger.css";
 import "../../tokens.css";
 
 const p = "maito-index-rearranger-";
-const C = Math.sqrt(3) / 2, PITCH = 66, A = 20, W = C * A, H = A / 2, HMAX = 28, HMIN = 8;
+const C = Math.sqrt(3) / 2, PY = 76, A = 20, W = C * A, H = A / 2, HMAX = 28, HMIN = 8;
 /* simulated data: one label per slot, 16 covers the 4 × 4 grid */
 export const DEFAULT_TASKS = ["Logo", "Pricing", "Onboarding", "Bug triage", "Release notes", "Billing", "Search", "Dark mode", "Invoices", "Analytics", "Mobile nav", "Emails", "Permissions", "API docs", "Caching", "Webhooks"];
 const FEEDBACK = "cubic-bezier(.22,1,.36,1)";
@@ -32,14 +32,24 @@ function createGrid(root: HTMLElement, n: number, uid: string, tasks: string[]):
   const q = <T extends Element>(r: string) => root.querySelector(`[data-r="${r}"]`) as T;
   const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const grid = q<HTMLDivElement>("grid"), live = q<HTMLElement>("live");
-  const count = n * n, MAX = (n - 1) * PITCH;
+  const count = n * n, MY = (n - 1) * PY;
+  const readout = q<HTMLElement>("readout");
+  /* columns spread with the room there is, so labels stay readable under a thumb */
+  let PX = 66, MX = (n - 1) * PX;
+  const size = () => {
+    PX = Math.max(66, Math.min(100, Math.floor((root.clientWidth - 32) / n)));
+    MX = (n - 1) * PX;
+    grid.style.width = `${MX + 56}px`; grid.style.height = `${n * PY}px`;
+    grid.style.setProperty("--ir-lw", `${PX - 4}px`);
+  };
+  const show = (id: number | null) => { readout.textContent = id === null ? "" : `${name(id)} · ${order.indexOf(id) + 1}`; };
   let order = [...Array(count).keys()];
   const say = (t: string) => { live.textContent = t; };
   const idOf = (el: HTMLElement) => +el.dataset.id!;
-  const cellXY = (i: number) => [(i % n) * PITCH, Math.floor(i / n) * PITCH];
+  const cellXY = (i: number) => [(i % n) * PX, Math.floor(i / n) * PY];
   const heightOf = (pr: number) => HMAX - ((HMAX - HMIN) * pr) / (count - 1);
   const band = (v: number): number => (v < 0 ? -band(-v) : v / (1 + v / 90) * 0.6);
-  const rubber = (v: number) => (v < 0 ? band(v) : v > MAX ? MAX + band(v - MAX) : v);
+  const rubber = (v: number, max: number) => (v < 0 ? band(v) : v > max ? max + band(v - max) : v);
   const els = new Map<number, HTMLDivElement>();
   const flights = new Map<number, Flight>();
   let focusIdx = 0, raf = 0, last = 0;
@@ -128,34 +138,65 @@ function createGrid(root: HTMLElement, n: number, uid: string, tasks: string[]):
 
   let drag: { id: number; el: HTMLDivElement; from: number; ox: number; oy: number; x: number; y: number; vx: number; vy: number; t: number; moved: boolean; sx: number; sy: number } | null = null;
   let lifted: { id: number; el: HTMLDivElement; from: number } | null = null;
+  let holding = 0, press: { id: number; x: number; y: number; pointer: number } | null = null;
+  const unpick = () => { if (!lifted) return; lifted.el.classList.remove(`${p}held`); lifted = null; show(null); };
+  /* one tap picks a block up, the next one says where it goes */
+  function tap(el: HTMLDivElement) {
+    const id = idOf(el);
+    if (!lifted) { lifted = { id, el, from: order.indexOf(id) }; el.classList.add(`${p}held`); show(id); say(`${name(id)} lifted`); return; }
+    const l = lifted, to = order.indexOf(id);
+    unpick();
+    if (l.id !== id && move(l.id, to)) say(`${name(l.id)}: priority ${l.from + 1} to ${to + 1}`);
+    show(l.id);
+  }
+  function start(el: HTMLDivElement, pointer: number, cx: number, cy: number, t: number) {
+    const id = idOf(el), r = grid.getBoundingClientRect(), f = flights.get(id);
+    const [x, y] = f ? [f.x, f.y] : cellXY(order.indexOf(id));
+    flights.delete(id);
+    drag = { id, el, from: order.indexOf(id), ox: cx - r.left - x, oy: cy - r.top - y, x, y, vx: 0, vy: 0, t, moved: !!f, sx: cx, sy: cy };
+    el.classList.add(f ? `${p}held` : `${p}press`);
+    el.setPointerCapture(pointer);
+  }
+  const noScroll = (e: TouchEvent) => { if (drag) e.preventDefault(); };
+  grid.addEventListener("touchmove", noScroll, { passive: false });
   function wire(el: HTMLDivElement) {
+    el.addEventListener("contextmenu", (e) => e.preventDefault());
     el.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 || drag) return;
-      const id = idOf(el), r = grid.getBoundingClientRect(), f = flights.get(id);
-      const [x, y] = f ? [f.x, f.y] : cellXY(order.indexOf(id));
-      flights.delete(id);
-      drag = { id, el, from: order.indexOf(id), ox: e.clientX - r.left - x, oy: e.clientY - r.top - y, x, y, vx: 0, vy: 0, t: e.timeStamp, moved: !!f, sx: e.clientX, sy: e.clientY };
-      el.classList.add(f ? `${p}held` : `${p}press`);
-      el.setPointerCapture(e.pointerId);
+      if (e.pointerType !== "touch") { unpick(); start(el, e.pointerId, e.clientX, e.clientY, e.timeStamp); return; }
+      press = { id: idOf(el), x: e.clientX, y: e.clientY, pointer: e.pointerId };
+      clearTimeout(holding);
+      holding = window.setTimeout(() => {
+        if (!press) return;
+        unpick();
+        start(el, press.pointer, press.x, press.y, performance.now());
+        el.classList.add(`${p}held`); show(press.id);
+        press = null;
+      }, 260);
     });
     el.addEventListener("pointermove", (e) => {
+      if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) { press = null; clearTimeout(holding); }
       if (!drag || drag.el !== el) return;
       if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4) return;
       if (!drag.moved) { drag.moved = true; el.classList.remove(`${p}press`); el.classList.add(`${p}held`, `${p}fly`); }
       const r = grid.getBoundingClientRect();
       const rx = e.clientX - r.left - drag.ox, ry = e.clientY - r.top - drag.oy;
-      const x = rubber(rx), y = rubber(ry), dt = Math.max(1, e.timeStamp - drag.t) / 1000;
+      const x = rubber(rx, MX), y = rubber(ry, MY), dt = Math.max(1, e.timeStamp - drag.t) / 1000;
       drag.vx = 0.6 * drag.vx + 0.4 * ((x - drag.x) / dt); drag.vy = 0.6 * drag.vy + 0.4 * ((y - drag.y) / dt);
       drag.x = x; drag.y = y; drag.t = e.timeStamp;
       el.style.transform = `translate(${x}px,${y}px)`;
-      const cx = Math.max(0, Math.min(n - 1, Math.round(rx / PITCH))), cy = Math.max(0, Math.min(n - 1, Math.round(ry / PITCH)));
+      const cx = Math.max(0, Math.min(n - 1, Math.round(rx / PX))), cy = Math.max(0, Math.min(n - 1, Math.round(ry / PY)));
       move(drag.id, cy * n + cx);
+      show(drag.id);
     });
     const end = (e: PointerEvent) => {
+      clearTimeout(holding);
+      if (press) { press = null; if (e.type === "pointerup") tap(el); return; }
       if (!drag || drag.el !== el) return;
       const d = drag; drag = null;
       el.classList.remove(`${p}press`, `${p}held`);
-      if (!d.moved) return;
+      if (!d.moved) { if (e.pointerType === "touch") show(null); return; }
+      show(d.id);
       const [tx, ty] = cellXY(order.indexOf(d.id));
       if (reduce) { el.classList.remove(`${p}fly`); el.style.transform = `translate(${tx}px,${ty}px)`; }
       else {
@@ -199,12 +240,20 @@ function createGrid(root: HTMLElement, n: number, uid: string, tasks: string[]):
     }
   };
   grid.addEventListener("keydown", onKey);
+  size();
   paint();
+  let lastW = root.clientWidth;
+  const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => {
+    if (root.clientWidth === lastW) return;
+    lastW = root.clientWidth; size(); paint();
+  }) : null;
+  ro?.observe(root);
 
   return {
     shuffle,
     destroy() {
-      cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf); clearTimeout(holding); ro?.disconnect();
+      grid.removeEventListener("touchmove", noScroll);
       grid.removeEventListener("keydown", onKey);
       grid.innerHTML = "";
       els.clear(); flights.clear();
@@ -254,7 +303,8 @@ export function IndexRearranger({ size = "3x3", shuffle = 0, tasks = DEFAULT_TAS
           </linearGradient>
         </defs>
       </svg>
-      <div className={`${p}grid`} data-r="grid" role="grid" aria-label="Priority grid" style={{ width: n * PITCH - 10, height: n * PITCH }} />
+      <p className={`${p}readout`} aria-hidden="true" data-r="readout" />
+      <div className={`${p}grid`} data-r="grid" role="grid" aria-label="Priority grid" />
       <p className={`${p}sr-only`} aria-live="polite" data-r="live" />
     </div>
   );

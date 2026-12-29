@@ -118,8 +118,10 @@
   cursor: default;
 }
 
+@media (hover: hover) {
 .maito-rewind-roll-toast-undo:hover:not(:disabled) {
   transform: translateY(-1px);
+}
 }
 
 .maito-rewind-roll-toast-undo:active:not(:disabled) {
@@ -255,6 +257,17 @@
   }
 }
 
+@media (pointer: coarse) {
+  .maito-rewind-roll-toast {
+    padding-block: 5px 8px;
+  }
+
+  .maito-rewind-roll-toast-undo {
+    height: 44px;
+    min-width: 72px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .maito-rewind-roll-toast,
   .maito-rewind-roll-toast[data-state="done"],
@@ -281,8 +294,12 @@
     transform: scaleX(1);
   }
 
-  .maito-rewind-roll-toast-undo:hover:not(:disabled),
-  .maito-rewind-roll-toast-undo:active:not(:disabled) {
+.maito-rewind-roll-toast-undo:active:not(:disabled) {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-rewind-roll-toast-undo:hover:not(:disabled) {
+    transform: none;
+  }
+}
 }

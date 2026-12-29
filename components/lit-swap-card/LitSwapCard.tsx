@@ -77,6 +77,7 @@ export function LitSwapCard({
   const rootRef = useRef<HTMLDivElement>(null);
   const spring = useRef({ x: 0, v: 0, target: 0 });
   const raf = useRef(0);
+  const byTouch = useRef(false);
 
   const cur = (code: string) => currencies.find(c => c.code === code) ?? currencies[0];
   const pay = cur(flipped ? to : from);
@@ -159,7 +160,17 @@ export function LitSwapCard({
   );
 
   return (
-    <div className={p} ref={rootRef} style={{ "--p": 0, "--k": 0 } as CSSProperties}>
+    <div
+      className={p}
+      ref={rootRef}
+      style={{ "--p": 0, "--k": 0 } as CSSProperties}
+      onPointerDown={e => { byTouch.current = e.pointerType === "touch"; }}
+      onClick={e => {
+        /* under a thumb the whole card inverts; the button stays the labelled control */
+        if (byTouch.current && !(e.target as Element).closest("button")) invert();
+        byTouch.current = false;
+      }}
+    >
       {row("You get", get, getValue)}
       {row("You pay", pay, amount)}
       {pill(cur(to), "a")}

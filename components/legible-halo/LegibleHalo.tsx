@@ -79,6 +79,7 @@ export function LegibleHalo({
   const [reading, setReading] = useState<Reading>({ raw: 1, ratio: 1, alpha: 0 });
   const [ready, setReady] = useState(false);
   const [peek, setPeek] = useState(false);
+  const byTouch = useRef(false);
   const [shown, setShown] = useState(1);
   const shownRef = useRef(1);
   const [live, setLive] = useState("");
@@ -267,6 +268,14 @@ export function LegibleHalo({
     return () => clearTimeout(t);
   }, [bare, variant, goal, reading.alpha, reading.raw, reading.ratio]);
 
+  /* a tap elsewhere brings the halo back */
+  useEffect(() => {
+    if (!peek) return;
+    const out = (e: globalThis.PointerEvent) => { if (!stageRef.current?.contains(e.target as Node)) setPeek(false); };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, [peek]);
+
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); setPeek(true); }
     else if (e.key === "Escape") setPeek(false);
@@ -283,11 +292,14 @@ export function LegibleHalo({
         tabIndex={0}
         role="button"
         aria-pressed={peek}
-        aria-label="Hold to hide the halo"
-        onPointerDown={() => setPeek(true)}
-        onPointerUp={() => setPeek(false)}
-        onPointerCancel={() => setPeek(false)}
-        onPointerLeave={() => setPeek(false)}
+        aria-label="Hide the halo"
+        /* mouse: hold. Touch: tap on and off, so the finger is not over the text while comparing */
+        onPointerDown={e => { byTouch.current = e.pointerType === "touch"; if (!byTouch.current) setPeek(true); }}
+        onPointerUp={e => { if (e.pointerType !== "touch") setPeek(false); }}
+        onPointerCancel={e => { if (e.pointerType !== "touch") setPeek(false); }}
+        onPointerLeave={e => { if (e.pointerType !== "touch") setPeek(false); }}
+        onClick={() => { if (byTouch.current) setPeek(v => !v); byTouch.current = false; }}
+        onContextMenu={e => e.preventDefault()}
         onKeyDown={onKey}
         onKeyUp={onKeyUp}
         onBlur={() => setPeek(false)}

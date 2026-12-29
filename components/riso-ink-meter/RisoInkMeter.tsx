@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import "./RisoInkMeter.css";
 import "../../tokens.css";
 
@@ -37,6 +37,8 @@ export function RisoInkMeter({
   const [used, setUsed] = useState(() => clamp(value));
   const [shown, setShown] = useState(() => clamp(value));
   const [held, setHeld] = useState(false);
+  const [touch, setTouch] = useState(false);
+  const finger = useRef(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const cvRef = useRef<HTMLCanvasElement>(null);
   const chipRef = useRef<HTMLDivElement>(null);
@@ -152,7 +154,10 @@ export function RisoInkMeter({
   };
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
-    if (e.button !== 0 || !s.H) return;
+    finger.current = e.pointerType === "touch";
+    setTouch(finger.current);
+    /* a finger drags only from the pill; elsewhere it scrolls the page, and a tap sets the level */
+    if (e.button !== 0 || !s.H || (finger.current && !chipRef.current?.contains(e.target as Node))) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     s.drag = true; s.y0 = e.clientY; s.l0 = s.level; s.py = e.clientY; s.pt = e.timeStamp; s.vel = 0;
     setHeld(true);
@@ -179,10 +184,16 @@ export function RisoInkMeter({
     runRef.current();
   };
 
+  const onTap = (e: MouseEvent<HTMLDivElement>) => {
+    if (!finger.current || e.detail === 0 || chipRef.current?.contains(e.target as Node)) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    commit(Math.round(clamp01((r.bottom - e.clientY) / r.height) * totalRef.current));
+  };
+
   const text = `${used} of ${total} ${unit}`;
 
   return (
-    <div ref={rootRef} className={[`${P}root`, className].filter(Boolean).join(" ")} data-held={held}
+    <div ref={rootRef} className={[`${P}root`, className].filter(Boolean).join(" ")} data-held={held} data-touch={touch} onClick={onTap}
       tabIndex={0} role="slider" aria-label="Amount used" aria-orientation="vertical" aria-valuemin={0} aria-valuemax={total}
       aria-valuenow={used} aria-valuetext={text}
       onKeyDown={onKey} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>

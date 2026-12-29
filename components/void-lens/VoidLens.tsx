@@ -209,14 +209,17 @@ export function VoidLens({
   };
 
   /* drag: 1:1 with the pointer, rubber band at the edges, release keeps the speed */
-  const drag = useRef<null | { ox: number; oy: number; sx: number; sy: number; px: number; py: number; pt: number; moved: boolean; line: number | null; inside: boolean }>(null);
+  const drag = useRef<null | { ox: number; oy: number; sx: number; sy: number; px: number; py: number; pt: number; moved: boolean; line: number | null; inside: boolean; touch: boolean }>(null);
   const local = (ev: ReactPointerEvent) => { const b = fieldRef.current!.getBoundingClientRect(); return [ev.clientX - b.left, ev.clientY - b.top]; };
   const onDown = (ev: ReactPointerEvent<HTMLDivElement>) => {
     if (ev.button > 0) return;
     const e = eng.current, [x, y] = local(ev);
     const inside = Math.hypot(x - e.x, y - e.y) < e.d / 2;
     const lineEl = (ev.target as HTMLElement).closest("[data-i]") as HTMLElement | null;
-    drag.current = { ox: 0, oy: 0, sx: x, sy: y, px: x, py: y, pt: ev.timeStamp, moved: false, line: lineEl ? Number(lineEl.dataset.i) : null, inside };
+    const touch = ev.pointerType !== "mouse";
+    /* a finger picks the closest row, not the 20px line it lands on */
+    const line = touch && inside ? clamp(e.center + Math.round((y - e.y) / ROW), 0, N - 1) : lineEl ? Number(lineEl.dataset.i) : null;
+    drag.current = { ox: 0, oy: 0, sx: x, sy: y, px: x, py: y, pt: ev.timeStamp, moved: false, line, inside, touch };
     if (inside) { e.st = 0.97; setPressed(true); kick(); }
     ev.currentTarget.setPointerCapture(ev.pointerId);
   };
@@ -225,7 +228,9 @@ export function VoidLens({
     if (!d) return;
     const [x, y] = local(ev);
     if (!d.moved) {
-      if (Math.hypot(x - d.sx, y - d.sy) < 4) return;
+      if (Math.hypot(x - d.sx, y - d.sy) < (d.touch ? 8 : 4)) return;
+      /* a vertical swipe belongs to the page */
+      if (d.touch && Math.abs(y - d.sy) > Math.abs(x - d.sx)) return;
       d.moved = true; e.dragging = true; e.vx = e.vy = 0;
       d.ox = e.x - x; d.oy = e.y - y;
       if (!d.inside) { e.st = 0.97; setPressed(true); }
@@ -244,6 +249,7 @@ export function VoidLens({
     if (!d) return;
     drag.current = null;
     e.st = 1; setPressed(false);
+    if (!d.moved && ev.type === "pointercancel") { kick(); return; }
     if (d.moved) {
       e.dragging = false;
       if (ev.timeStamp - d.pt > 80 || ev.type === "pointercancel") e.vx = e.vy = 0;
@@ -267,6 +273,7 @@ export function VoidLens({
 
   return (
     <div ref={rootRef} className={className ? `maito-void-lens-root ${className}` : "maito-void-lens-root"}>
+      <p className="maito-void-lens-now" aria-hidden="true"><b>{recs[center].name}</b><span>{recs[center].city} · {recs[center].orders} {recs[center].orders === 1 ? "order" : "orders"}</span></p>
       <div ref={fieldRef} className="maito-void-lens-f" role="listbox" tabIndex={0} aria-label="Clients" aria-multiselectable="true"
         aria-activedescendant={`${uid}-o${center}`}
         onKeyDown={onKey} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
@@ -289,6 +296,11 @@ export function VoidLens({
             </div>
           </div>
         </div>
+      </div>
+      <div className="maito-void-lens-bar">
+        <button type="button" aria-label="Previous client" onClick={() => go(Math.max(0, center - 1))}>‹</button>
+        <button type="button" aria-pressed={sel.has(center)} onClick={() => toggle(center)}>{sel.has(center) ? "Selected ✓" : "Select"}</button>
+        <button type="button" aria-label="Next client" onClick={() => go(Math.min(N - 1, center + 1))}>›</button>
       </div>
       <p className="maito-void-lens-sr" aria-live="polite">{say}</p>
     </div>

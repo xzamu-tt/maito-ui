@@ -2,7 +2,7 @@
 
 A storage meter for React where every file is a pill in the bar: pull one out and the rest spring together while the number rolls down.
 
-[Live demo](https://maito.dev/components/suspended-quota) · Drag interaction
+[Live demo](https://maito.dev/components/suspended-quota) · Press interaction
 
 ## Usage
 

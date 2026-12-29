@@ -188,7 +188,16 @@ export function HalftoneLedger({
     const r = ev.currentTarget.getBoundingClientRect();
     return clamp((ev.clientX - r.left) / (r.width || 1), 0, 1) * eng.current.n;
   };
-  const release = () => { drag.current = false; setPressed(false); };
+  /* a finger waits: it commits on a tap or once it moves sideways, so a scroll changes nothing */
+  const wait = useRef<{ x: number; y: number } | null>(null);
+  const [flip, setFlip] = useState(false);
+  const touchGo = (ev: ReactPointerEvent<HTMLDivElement>) => {
+    const k = fromX(ev);
+    setFlip(k > eng.current.n * .6); /* the count swaps sides so the finger never covers it */
+    go(k, true);
+  };
+  const release = () => { drag.current = false; wait.current = null; setPressed(false); setFlip(false); };
+  const up = (ev: ReactPointerEvent<HTMLDivElement>) => { if (wait.current) go(fromX(ev), true); release(); };
   const onKey = (ev: KeyboardEvent<HTMLDivElement>) => {
     const map: Record<string, number> = {
       ArrowRight: val + 1, ArrowUp: val + 1, ArrowLeft: val - 1, ArrowDown: val - 1,
@@ -215,7 +224,7 @@ export function HalftoneLedger({
   return (
     <div
       ref={rootRef}
-      className={["maito-halftone-ledger-root", sealed ? "maito-halftone-ledger-sealed" : "", pressed ? "maito-halftone-ledger-pressed" : "", className ?? ""].filter(Boolean).join(" ")}
+      className={["maito-halftone-ledger-root", sealed ? "maito-halftone-ledger-sealed" : "", pressed ? "maito-halftone-ledger-pressed" : "", flip ? "maito-halftone-ledger-flip" : "", className ?? ""].filter(Boolean).join(" ")}
       role="slider"
       tabIndex={0}
       aria-label={title}
@@ -223,9 +232,22 @@ export function HalftoneLedger({
       aria-valuemax={n}
       aria-valuenow={shown}
       aria-valuetext={shown >= n ? "done" : `${shown} of ${n}`}
-      onPointerDown={ev => { drag.current = true; setPressed(true); ev.currentTarget.setPointerCapture(ev.pointerId); go(fromX(ev), true); }}
-      onPointerMove={ev => { if (drag.current) go(fromX(ev), true); }}
-      onPointerUp={release}
+      onPointerDown={ev => {
+        setPressed(true);
+        if (ev.pointerType === "touch") { wait.current = { x: ev.clientX, y: ev.clientY }; return; }
+        drag.current = true; ev.currentTarget.setPointerCapture(ev.pointerId); go(fromX(ev), true);
+      }}
+      onPointerMove={ev => {
+        const w = wait.current;
+        if (w) {
+          const dx = Math.abs(ev.clientX - w.x);
+          if (dx < 8 || dx < Math.abs(ev.clientY - w.y)) return;
+          wait.current = null; drag.current = true; ev.currentTarget.setPointerCapture(ev.pointerId);
+        }
+        if (!drag.current) return;
+        if (ev.pointerType === "touch") touchGo(ev); else go(fromX(ev), true);
+      }}
+      onPointerUp={up}
       onPointerCancel={release}
       onKeyDown={onKey}
     >

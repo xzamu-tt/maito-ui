@@ -22,6 +22,8 @@ const TILES: [number, number, number, number, number][] = [
 ];
 const ORDER = [0, 3, 5, 7, 2, 6, 1, 4];
 const KR = 22;
+/* a touch target is never under 44px, even around a smaller shape */
+const hit = (px: number) => Math.max(44, px);
 const pick = (n: number) => new Set(ORDER.slice(0, Math.max(0, Math.min(TILES.length, Math.round(n) || 0))));
 
 interface Thread { p: number; v: number; wait: number; on: boolean; landed: boolean }
@@ -204,12 +206,12 @@ export function TetherSelect({ selected = 3, className = "" }: TetherSelectProps
           ref={el => { tileEls.current[i] = el; }}
           type="button"
           className={`${P}tile${sel.has(i) ? ` ${P}on` : ""}`}
-          style={{ left: `${x}%`, top: `${y}%`, width: w, height: h, marginLeft: -w / 2, marginTop: -h / 2 }}
+          style={{ left: `${x}%`, top: `${y}%`, width: hit(w), height: hit(h), marginLeft: -hit(w) / 2, marginTop: -hit(h) / 2 }}
           aria-pressed={sel.has(i)}
           aria-label={`Item ${i + 1}`}
           onClick={() => toggle(i)}
         >
-          <span className={`${P}face`} style={{ borderRadius: r }} />
+          <span className={`${P}face`} style={{ borderRadius: r, inset: `${(hit(h) - h) / 2}px ${(hit(w) - w) / 2}px` }} />
         </button>
       ))}
       <button

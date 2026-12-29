@@ -171,8 +171,12 @@
   .maito-journey-ribbon-label {
     transition: none;
   }
-  .maito-journey-ribbon-st:hover,
   .maito-journey-ribbon-st:active .maito-journey-ribbon-dot {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-journey-ribbon-st:hover {
+    transform: none;
+  }
+}
 }

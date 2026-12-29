@@ -188,7 +188,7 @@ export function LiquidMetricMosaic({
             tabIndex={i === sel ? 0 : -1}
             aria-label={`${m.label}: ${text(m)}`}
             className="maito-liquid-metric-mosaic-tile"
-            onClick={() => choose(i)}
+            onClick={() => (i === sel ? adjust(1) : choose(i))}
           >
             <span className="maito-liquid-metric-mosaic-glass" aria-hidden="true">
               <span ref={(el) => { liqs.current[i] = el; }} className="maito-liquid-metric-mosaic-liq">

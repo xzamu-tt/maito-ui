@@ -80,8 +80,10 @@
   transition: transform 420ms var(--vr-spring), box-shadow 160ms var(--vr-snap);
 }
 
-.maito-valve-router-valve:hover .maito-valve-router-knob {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-valve-router-valve:hover .maito-valve-router-knob {
+    transform: translateY(-1px);
+  }
 }
 
 .maito-valve-router-valve:active .maito-valve-router-knob {

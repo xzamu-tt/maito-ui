@@ -2,7 +2,7 @@
 
 A tenure chart for React drawn as tree rings: one ring per year, thickness by activity, and the ring you pick lifts off the trunk.
 
-[Live demo](https://maito.dev/components/tenure-rings) · Hover interaction
+[Live demo](https://maito.dev/components/tenure-rings) · Press interaction
 
 ## Usage
 

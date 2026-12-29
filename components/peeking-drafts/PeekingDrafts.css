@@ -242,6 +242,49 @@
   outline-offset: 1px;
 }
 
+/* finger: thin edges are hard to hit, so every version also gets a full-size button under the card */
+.maito-peeking-drafts-chips {
+  display: none;
+}
+
+.maito-peeking-drafts-chip {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 6px;
+  border: 1px solid var(--pd-line);
+  border-radius: 999px;
+  background: var(--pd-bg);
+  color: var(--pd-ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.maito-peeking-drafts-chip[aria-pressed="true"] {
+  border-color: var(--pd-accent);
+  color: var(--pd-ink);
+}
+
+.maito-peeking-drafts-chip:focus-visible {
+  outline: 2px solid var(--pd-accent);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .maito-peeking-drafts-root {
+    align-content: center;
+    row-gap: 24px;
+  }
+  .maito-peeking-drafts-chips {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+}
+
 .maito-peeking-drafts-sr {
   position: absolute;
   width: 1px;

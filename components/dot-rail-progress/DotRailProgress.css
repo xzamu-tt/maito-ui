@@ -61,8 +61,10 @@
   transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.maito-dot-rail-progress-step:hover {
+@media (hover: hover) {
+  .maito-dot-rail-progress-step:hover {
   transform: translateY(-1px);
+}
 }
 
 /* Press commits: the dot pulls in before it springs out as the new head. */
@@ -181,10 +183,14 @@
     transition: none;
   }
 
-  .maito-dot-rail-progress-step:hover,
   .maito-dot-rail-progress-step:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-dot-rail-progress-step:hover {
+    transform: none;
+  }
+}
 
   .maito-dot-rail-progress-ring {
     display: none;

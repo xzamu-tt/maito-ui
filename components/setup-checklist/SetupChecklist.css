@@ -55,7 +55,7 @@
   touch-action: manipulation;
   transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.maito-setup-checklist-seg:hover { transform: translateY(-1px); }
+@media (hover:hover){.maito-setup-checklist-seg:hover { transform: translateY(-1px); }}
 .maito-setup-checklist-seg:active {
   transform: scale(0.97);
   transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -133,14 +133,19 @@
 
 @media (prefers-reduced-motion: reduce) {
   .maito-setup-checklist-seg,
-  .maito-setup-checklist-seg:hover,
-  .maito-setup-checklist-seg:active,
-  .maito-setup-checklist-bar,
-  .maito-setup-checklist-seg:active .maito-setup-checklist-bar,
-  .maito-setup-checklist-fill,
-  .maito-setup-checklist-done .maito-setup-checklist-fill,
-  .maito-setup-checklist-fill::after {
+.maito-setup-checklist-seg:active,
+.maito-setup-checklist-bar,
+.maito-setup-checklist-seg:active .maito-setup-checklist-bar,
+.maito-setup-checklist-fill,
+.maito-setup-checklist-done .maito-setup-checklist-fill,
+.maito-setup-checklist-fill::after {
     transition: none;
     transform: none;
   }
+@media (hover: hover) {
+  .maito-setup-checklist-seg:hover {
+    transition: none;
+    transform: none;
+  }
+}
 }

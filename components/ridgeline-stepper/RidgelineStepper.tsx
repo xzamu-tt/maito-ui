@@ -157,7 +157,7 @@ export function RidgelineStepper({
   const names = Array.from({ length: n }, (_, i) => labels[i] ?? `Step ${i + 1}`);
 
   return (
-    <div className="maito-ridgeline-stepper-root">
+    <div className={`maito-ridgeline-stepper-root${n > 5 ? " maito-ridgeline-stepper-crowded" : ""}`}>
       <svg className="maito-ridgeline-stepper-svg" viewBox={`0 0 ${W} ${VH}`} aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id={`${uid}-aurora`} x1="0" y1="1" x2="0" y2="0">

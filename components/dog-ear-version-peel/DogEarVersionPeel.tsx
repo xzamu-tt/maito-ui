@@ -253,6 +253,8 @@ export function DogEarVersionPeel({ older = 0, newer = 0, className }: DogEarVer
   /* ---- pointer: the ear leans toward the cursor, sinks on press, then follows the finger ---- */
   const drag = useRef<{ start: Pt; off: Pt; hist: (Pt & { t: number })[]; active: boolean } | null>(null);
   const swallow = useRef(false);
+  /* finger or pen anywhere on the page: swipe left for the older version, right for the newer one */
+  const swipe = useRef<Pt | null>(null);
   const local = (e: PointerEvent) => { const r = sheets.current[S.order[0]]!.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const calm = () => !drag.current && S.phase === "idle" && !reduced();
   const lean = (e: PointerEvent<HTMLButtonElement>) => {
@@ -303,7 +305,18 @@ export function DogEarVersionPeel({ older = 0, newer = 0, className }: DogEarVer
 
   return (
     <section ref={rootRef} className={[P, className].filter(Boolean).join(" ")} aria-label="Version history">
-      <div className={`${P}-stage`}>
+      <div
+        className={`${P}-stage`}
+        onPointerDown={e => { swipe.current = e.pointerType === "mouse" || e.target === cornerRef.current ? null : { x: e.clientX, y: e.clientY }; }}
+        onPointerUp={e => {
+          const a = swipe.current;
+          swipe.current = null;
+          if (!a) return;
+          const dx = e.clientX - a.x;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - a.y) * 1.5) request(dx < 0 ? 1 : -1);
+        }}
+        onPointerCancel={() => { swipe.current = null; }}
+      >
         {VERSIONS.map((_, k) => {
           const d = order.indexOf(k);
           return (

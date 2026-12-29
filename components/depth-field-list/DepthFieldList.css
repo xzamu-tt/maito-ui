@@ -31,7 +31,7 @@
   inset: 0 0 auto 0;
   outline: none;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -85,7 +85,7 @@
   inset: 0;
   display: flex;
   align-items: center;
-  padding: 0 18px;
+  padding: 0 48px 0 18px;
   border-radius: inherit;
   border: 1px solid var(--dfl-line);
   background: var(--dfl-bg);
@@ -103,6 +103,51 @@
 
 .maito-depth-field-list-l1 .maito-depth-field-list-label { opacity: 0.68; }
 .maito-depth-field-list-l2 .maito-depth-field-list-label { opacity: 0.42; }
+
+.maito-depth-field-list-picked .maito-depth-field-list-face { padding-right: 136px; }
+
+.maito-depth-field-list-grip,
+.maito-depth-field-list-moves {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 4px;
+}
+
+.maito-depth-field-list-grip {
+  width: 44px;
+  touch-action: none;
+}
+
+.maito-depth-field-list-grip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 16px;
+  margin: -8px 0 0 -5px;
+  background: radial-gradient(circle, var(--dfl-ink) 1.5px, transparent 2px) 0 0 / 5px 5.33px;
+  opacity: 0.3;
+}
+
+.maito-depth-field-list-moves {
+  right: 48px;
+  display: flex;
+}
+
+.maito-depth-field-list-move {
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dfl-ink);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.maito-depth-field-list-move[aria-disabled="true"] { opacity: 0.2; cursor: default; }
 
 @media (hover: hover) {
   .maito-depth-field-list-row:hover { --dfl-lift: -1px; }

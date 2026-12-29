@@ -70,16 +70,34 @@ export function OddsGrid({ size = "20", count = 7, className = "" }: OddsGridPro
     return { value: row * COLS + col + 1, ox, oy };
   };
 
-  const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-    const { value } = read(e);
-    drag.current = { id: e.pointerId, start: live.current.filled, first: value, moved: false };
+  /* a finger that may still be scrolling the page: nothing changes until it taps or slides sideways */
+  const wait = useRef<{ id: number; x: number; y: number; value: number } | null>(null);
+
+  const start = (id: number, value: number) => {
+    drag.current = { id, start: live.current.filled, first: value, moved: false };
     setPressed(true);
     setFilled(value, true);
   };
 
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const { value } = read(e);
+    if (e.pointerType === "touch") {
+      wait.current = { id: e.pointerId, x: e.clientX, y: e.clientY, value };
+      return;
+    }
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    start(e.pointerId, value);
+  };
+
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const w = wait.current;
+    if (w && w.id === e.pointerId) {
+      const dx = Math.abs(e.clientX - w.x);
+      if (dx <= 6 || dx <= Math.abs(e.clientY - w.y)) return;
+      wait.current = null;
+      start(w.id, w.value);
+    }
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     const { value, ox, oy } = read(e);
@@ -93,6 +111,13 @@ export function OddsGrid({ size = "20", count = 7, className = "" }: OddsGridPro
   };
 
   const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    const w = wait.current;
+    if (w && w.id === e.pointerId) {
+      wait.current = null;
+      if (e.type !== "pointerup") return; /* the page scrolled */
+      setFilled(w.value === live.current.filled ? w.value - 1 : w.value, true);
+      return;
+    }
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;

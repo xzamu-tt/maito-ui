@@ -122,10 +122,14 @@ export function CloudVeilStack({
     drag.current = null;
     const card = e.currentTarget, w = card.offsetWidth;
     card.classList.remove("maito-cloud-veil-stack-dragging");
+    /* the browser took the finger to scroll the page: put the card back */
+    const cancelled = e.type === "pointercancel";
     const tap = Math.abs(d.dx) < 4;
-    if (n > 1 && (tap || Math.abs(d.dx) > w * 0.3 || Math.abs(d.v) > 0.5)) {
+    if (!cancelled && n > 1 && (tap || Math.abs(d.dx) > w * 0.3 || Math.abs(d.v) > 0.5)) {
       /* keep the release velocity: a faster fling lands further out */
       const side = d.dx < 0 ? -1 : 1;
+      /* swipe right brings the previous card back */
+      if (!tap && side > 0) { card.style.opacity = ""; return go(-1); }
       return go(1, tap ? 0 : d.dx + side * Math.max(w * 0.4, Math.abs(d.v) * 220));
     }
     card.style.transform = "";

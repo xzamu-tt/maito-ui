@@ -11,7 +11,7 @@
   --cl-cols:3;
   --cl-d:0ms;
   position:relative;box-sizing:border-box;width:min(100%,420px);padding:20px;
-  touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair
+  touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;cursor:crosshair
 }
 .maito-chalk-lasso-grid{display:grid;grid-template-columns:repeat(var(--cl-cols),minmax(0,1fr));gap:18px}
 .maito-chalk-lasso-tile{position:relative;box-sizing:border-box;aspect-ratio:1;border:1px solid var(--cl-line);border-radius:16px;background:var(--cl-bg);

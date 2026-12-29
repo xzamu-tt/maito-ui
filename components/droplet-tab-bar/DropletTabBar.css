@@ -83,7 +83,9 @@
   height: 20px;
   transition: transform .16s var(--dtb-feedback), color .16s var(--dtb-feedback);
 }
-.maito-droplet-tab-bar-tab:hover .maito-droplet-tab-bar-icon { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-droplet-tab-bar-tab:hover .maito-droplet-tab-bar-icon { transform: translateY(-1px); }
+}
 /* the icon lands after the droplet does */
 .maito-droplet-tab-bar-tab[aria-current="page"] .maito-droplet-tab-bar-icon {
   color: var(--dtb-bg);
@@ -95,7 +97,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 12px;
   color: var(--dtb-ink-2);
   transition: color .18s var(--dtb-feedback);
@@ -116,6 +118,8 @@
   .maito-droplet-tab-bar-icon,
   .maito-droplet-tab-bar-tab[aria-current="page"] .maito-droplet-tab-bar-icon,
   .maito-droplet-tab-bar-name { transition: none; }
-  .maito-droplet-tab-bar-tab:active,
+  .maito-droplet-tab-bar-tab:active { transform: none; }
+@media (hover: hover) {
   .maito-droplet-tab-bar-tab:hover .maito-droplet-tab-bar-icon { transform: none; }
+}
 }

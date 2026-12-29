@@ -1,8 +1,8 @@
 # Gaze Citations
 
-A citation marker for React drawn as an eye: it opens when the source is verified, its numbered pupil follows the pointer and it lights up when selected.
+A citation marker for React drawn as an eye: it opens when the source is verified, looks where you point or tap and lights up when selected.
 
-[Live demo](https://maito.dev/components/gaze-citations) · Hover interaction
+[Live demo](https://maito.dev/components/gaze-citations) · Press interaction
 
 ## Usage
 

@@ -25,7 +25,7 @@
   box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:transform .18s var(--ppi-feedback);
 }
-.maito-press-proof-image-plate:hover{transform:translateY(-1px)}
+@media (hover:hover){.maito-press-proof-image-plate:hover{transform:translateY(-1px)}}
 /* Signature: the plate dips under the last impression, then springs back as the photo lands. */
 .maito-press-proof-image[data-phase="done"] .maito-press-proof-image-plate{animation:maito-press-proof-image-press .62s var(--ppi-feedback) both}
 @keyframes maito-press-proof-image-press{
@@ -73,14 +73,14 @@
 
 .maito-press-proof-image-retry{
   position:absolute;left:50%;bottom:28px;transform:translateX(-50%);
-  appearance:none;margin:0;padding:8px 16px;cursor:pointer;
+  appearance:none;margin:0;min-width:96px;height:44px;padding:0 20px;cursor:pointer;
   border:1px solid var(--ppi-line);border-radius:999px;background:var(--ppi-bg);
   font:inherit;font-size:13px;font-weight:600;letter-spacing:-.01em;line-height:1;color:var(--ppi-ink);
   box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:transform .42s var(--ppi-spring);
   animation:maito-press-proof-image-retry .44s var(--ppi-spring) both;
 }
-.maito-press-proof-image-retry:hover{transform:translateX(-50%) translateY(-1px)}
+@media (hover:hover){.maito-press-proof-image-retry:hover{transform:translateX(-50%) translateY(-1px)}}
 .maito-press-proof-image-retry:active{
   transform:translateX(-50%) scale(.97);
   box-shadow:0 1px 2px color-mix(in oklch, #000 12%, transparent);

@@ -197,6 +197,10 @@ export function RelayRiver({ stages = 5, step = 3, advance = 0, label = "Contrac
     setHeld(false);
     if (!gr) return;
     const st = s.current;
+    if (e.type === "pointercancel") {
+      launch(h, false);
+      return;
+    }
     st.v = gr.moved && e.timeStamp - gr.lt < 80 ? clamp(gr.v, -2400, 2400) : 0;
     const k = clamp(Math.round((st.u + st.v * 0.12 - g.u0) / g.L), 0, n - 1);
     if (k !== h) {
@@ -218,7 +222,16 @@ export function RelayRiver({ stages = 5, step = 3, advance = 0, label = "Contrac
 
   return (
     <div className={P + "root"}>
-      <div ref={wrapRef} className={P + "river"}>
+      <div
+        ref={wrapRef}
+        className={P + "river"}
+        onClick={e => {
+          /* a tap on the river sends the baton to the nearest stop */
+          if ((e.target as Element).closest("button")) return;
+          const x = e.clientX - e.currentTarget.getBoundingClientRect().left;
+          setH(clamp(Math.round((x - g.u0) / g.L), 0, n - 1));
+        }}
+      >
         <svg className={P + "svg"} width={w} height={H} viewBox={`0 0 ${w} ${H}`} aria-hidden="true">
           <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
             <rect ref={clipRef} width={g.u1 + PAD} height={H} transform={`scale(${(u / (g.u1 + PAD)).toFixed(4)} 1)`} />

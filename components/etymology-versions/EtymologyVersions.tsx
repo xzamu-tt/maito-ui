@@ -163,7 +163,7 @@ export function EtymologyVersions({ history = "document", older = 0, newer = 0, 
     const box = (carrier.parentElement as HTMLElement).getBoundingClientRect();
     drag.current = {
       x0: e.clientX, f0: m.current.f, travel: Math.max(1, carrier.offsetWidth), moved: false, lastF: m.current.f, lastT: e.timeStamp,
-      onTrack: !!(e.target as HTMLElement).closest(`.${p}track`), left: box.left + (box.width - carrier.offsetWidth) / 2,
+      onTrack: Math.abs(e.clientY - (carrier.getBoundingClientRect().top + carrier.offsetHeight / 2)) <= 24, left: box.left + (box.width - carrier.offsetWidth) / 2,
     };
     e.currentTarget.setAttribute("data-drag", "");
   };
@@ -186,6 +186,8 @@ export function EtymologyVersions({ history = "document", older = 0, newer = 0, 
     drag.current = null;
     e.currentTarget.removeAttribute("data-drag");
     const n = namesRef.current.length - 1, s = m.current;
+    /* the page took the finger to scroll: settle where it already was */
+    if (e.type === "pointercancel" && !d.moved) { s.v = 0; go(targetIdx(), false); return; }
     if (!d.moved) { s.v = 0; go(d.onTrack ? Math.round(((e.clientX - d.left) / d.travel) * n) : targetIdx(), false); return; }
     if (e.timeStamp - d.lastT > 80) s.v = 0;
     s.v = clamp(s.v, -6, 6);

@@ -24,15 +24,17 @@
   letter-spacing: -0.01em;
   cursor: grab;
   outline: none;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   /* release springs back */
   transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.maito-ripeness-dial:hover {
+@media (hover: hover) {
+  .maito-ripeness-dial:hover {
   transform: translateY(-1px);
+}
 }
 .maito-ripeness-dial[data-press="true"] {
   transform: scale(0.97);
@@ -182,10 +184,14 @@
   .maito-ripeness-dial-lit[data-state="on"] {
     transition: none;
   }
-  .maito-ripeness-dial:hover,
   .maito-ripeness-dial[data-press="true"] {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-ripeness-dial:hover {
+    transform: none;
+  }
+}
   .maito-ripeness-dial[data-wave="true"] .maito-ripeness-dial-face,
   .maito-ripeness-dial[data-wave="true"] .maito-ripeness-dial-aurora,
   .maito-ripeness-dial-enter-up,

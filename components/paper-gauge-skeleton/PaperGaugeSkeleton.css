@@ -40,8 +40,10 @@
   transition: transform 420ms var(--pgs-spring), box-shadow 180ms var(--pgs-quick);
 }
 
-.maito-paper-gauge-skeleton:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-paper-gauge-skeleton:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .maito-paper-gauge-skeleton:active {
@@ -203,10 +205,14 @@
     transition: none;
   }
 
-  .maito-paper-gauge-skeleton:hover,
   .maito-paper-gauge-skeleton:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-paper-gauge-skeleton:hover {
+    transform: none;
+  }
+}
 
   .maito-paper-gauge-skeleton[data-state="loading"] .maito-paper-gauge-skeleton-val {
     filter: none;

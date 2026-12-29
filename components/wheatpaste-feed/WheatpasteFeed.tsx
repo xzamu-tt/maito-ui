@@ -85,7 +85,7 @@ export function WheatpasteFeed({
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
   /* c: corner being peeled, d: how far it is pulled from that corner, v: its velocity (px/s) */
   const peel = useRef({ c: HOME, d: [0, 0] as V, v: [0, 0] as V, wantC: HOME, want: inward(HOME, REST), raf: 0, last: 0, auto: 0 });
-  const drag = useRef<null | { start: V; d0: V; t: number }>(null);
+  const drag = useRef<null | { start: V; d0: V; t: number; finger: boolean; moved: boolean }>(null);
   sizeRef.current = size;
 
   const draw = () => {
@@ -198,14 +198,16 @@ export function WheatpasteFeed({
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     const p = peel.current;
     if (e.button || p.auto) return;
-    const pt = local(e), c = near(pt);
+    const pt = local(e), finger = e.pointerType !== "mouse";
+    /* a finger may start anywhere: the swipe direction picks the corner */
+    const c = near(pt) ?? (finger ? HOME : null);
     if (!c) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     cancelAnimationFrame(p.raf); p.raf = 0;
     if (p.c !== c) { p.c = c; p.d = [0, 0]; }
     p.wantC = c; p.v = [0, 0];
     /* the corner continues from where it is: no jump to the pointer */
-    drag.current = { start: pt, d0: [p.d[0], p.d[1]], t: performance.now() };
+    drag.current = { start: pt, d0: [p.d[0], p.d[1]], t: performance.now(), finger, moved: false };
     hot(true);
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -216,18 +218,27 @@ export function WheatpasteFeed({
       if (c) aim(c, HOVER); else aim(HOME, REST);
       return;
     }
+    const dx = pt[0] - g.start[0], dy = pt[1] - g.start[1];
+    if (g.finger && !g.moved) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      const c = dx < 0 ? HOME : corners[1];
+      if (p.c !== c) { p.c = p.wantC = c; p.d = [0, 0]; g.d0 = [0, 0]; }
+    }
+    g.moved = true;
     const now = performance.now(), dt = Math.max(1, now - g.t) / 1000, old = p.d;
-    p.d = [g.d0[0] + pt[0] - g.start[0], g.d0[1] + pt[1] - g.start[1]];
+    p.d = [g.d0[0] + dx, g.d0[1] + (g.finger ? Math.max(dy, Math.abs(dx) * 0.25) : dy)];
     p.v = [0.6 * p.v[0] + (0.4 * (p.d[0] - old[0])) / dt, 0.6 * p.v[1] + (0.4 * (p.d[1] - old[1])) / dt];
     g.t = now;
     clamp(); draw();
   };
-  const onUp = () => {
-    const p = peel.current;
-    if (!drag.current) return;
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    const p = peel.current, g = drag.current;
+    if (!g) return;
     drag.current = null;
+    /* one tap on the curled corner peels the card */
+    if (g.finger && !g.moved && e.type === "pointerup" && near(g.start) === HOME) { autoTear(); return; }
     const len = Math.hypot(p.d[0], p.d[1]), flick = p.v[0] * p.d[0] + p.v[1] * p.d[1] > 0 && Math.hypot(p.v[0], p.v[1]) > 900;
-    if (len > 0.4 * Math.hypot(size[0], size[1]) || (flick && len > 48)) { tearOff(); return; }
+    if (len > (g.finger ? 0.3 * size[0] : 0.4 * Math.hypot(size[0], size[1])) || (flick && len > 48)) { tearOff(); return; }
     hot(false);
     p.wantC = HOME; p.want = inward(HOME, REST); kick();
   };
@@ -267,7 +278,7 @@ export function WheatpasteFeed({
           );
         })}
       </div>
-      <p id={`${uid}-help`} className={s.sr}>Drag a corner or press Enter to dismiss.</p>
+      <p id={`${uid}-help`} className={s.sr}>Swipe sideways, tap the corner or press Enter to dismiss.</p>
       <p className={s.sr} aria-live="polite">{live}</p>
     </div>
   );

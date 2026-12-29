@@ -177,10 +177,24 @@ export function LightbarDialog({
       return;
     }
     go(want ? 1 : 0);
-    if (want) dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus({ preventScroll: true });
+    if (!want) return;
+    /* on touch, focus the sheet itself so a text field does not raise the keyboard on open */
+    const first = window.matchMedia("(pointer: coarse)").matches ? dialogRef.current : dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE);
+    first?.focus({ preventScroll: true });
   }, [want, mounted]);
 
   useEffect(() => () => cancelAnimationFrame(st.current.raf), []);
+
+  /* keeps the bottom sheet above the on-screen keyboard */
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!mounted || !vv) return;
+    const fit = () => dialogRef.current?.style.setProperty("--ld-kb", `${Math.max(0, window.innerHeight - vv.height - vv.offsetTop)}px`);
+    fit();
+    vv.addEventListener("resize", fit);
+    vv.addEventListener("scroll", fit);
+    return () => { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); };
+  }, [mounted]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Escape") {
@@ -192,7 +206,7 @@ export function LightbarDialog({
     const items = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
     if (!items.length) return;
     const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
       e.preventDefault();
       last.focus();
     } else if (!e.shiftKey && document.activeElement === last) {
@@ -219,7 +233,7 @@ export function LightbarDialog({
       {mounted && (
         <>
           <div ref={roomRef} className={s.room} aria-hidden="true" onClick={() => setOpen(false)} />
-          <div ref={dialogRef} id={dialogId} className={s.dialog} role="dialog" aria-modal="true" aria-labelledby={titleId} onKeyDown={onKeyDown}>
+          <div ref={dialogRef} id={dialogId} className={s.dialog} role="dialog" tabIndex={-1} aria-modal="true" aria-labelledby={titleId} onKeyDown={onKeyDown}>
             <div ref={bodyRef} className={s.body}>
               <div ref={innerRef} className={s.inner}>
                 <h2 id={titleId} className={s.title}>{title}</h2>

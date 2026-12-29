@@ -147,6 +147,7 @@ export function EventHorizonBin({
   const holeRef = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const dragRef = useRef<Drag | null>(null);
+  const tapRef = useRef(false);
   const flipRef = useRef<Map<number, DOMRect> | null>(null);
   const focusRef = useRef<number | "hole" | null>(null);
   const restoreSeen = useRef(restore);
@@ -411,6 +412,7 @@ export function EventHorizonBin({
 
   const onDown = (ev: ReactPointerEvent<HTMLButtonElement>, id: number) => {
     if (ev.button !== 0 || dragRef.current) return;
+    tapRef.current = ev.pointerType !== "mouse";
     ev.currentTarget.setPointerCapture(ev.pointerId);
     dragRef.current = {
       id, pid: ev.pointerId, sx: ev.clientX, sy: ev.clientY, dx: 0, dy: 0,
@@ -429,6 +431,7 @@ export function EventHorizonBin({
       if (Math.hypot(d.dx, d.dy) < 5) return;
       d.on = true;
       eng.current.dragging = true;
+      tapRef.current = false;
       setDragging(d.id);
     }
     d.hist.push({ t: ev.timeStamp, x: ev.clientX, y: ev.clientY });
@@ -487,8 +490,10 @@ export function EventHorizonBin({
   };
 
   const onItemClick = (ev: MouseEvent<HTMLButtonElement>, id: number) => {
-    // Keyboard activation only: a pointer has to drag or throw the item.
+    // Keyboard, or a finger tap that throws the item in; a mouse has to drag or throw it.
     if (ev.detail === 0) drop(ev.currentTarget, id);
+    else if (tapRef.current) archive(id, ev.currentTarget.getBoundingClientRect());
+    tapRef.current = false;
   };
 
   const onItemKey = (ev: KeyboardEvent<HTMLButtonElement>, id: number) => {

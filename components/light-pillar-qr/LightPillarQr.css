@@ -70,7 +70,9 @@
   box-shadow: 0 0 0 1px var(--lpq-line), 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), filter 160ms cubic-bezier(.22, 1, .36, 1);
 }
-.maito-light-pillar-qr-tile:hover .maito-light-pillar-qr-face { transform: translateY(calc(var(--lpq-u) * -1)); }
+@media (hover: hover) {
+  .maito-light-pillar-qr-tile:hover .maito-light-pillar-qr-face { transform: translateY(calc(var(--lpq-u) * -1)); }
+}
 .maito-light-pillar-qr-tile:active .maito-light-pillar-qr-face {
   transform: scale(.97);
   filter: brightness(.985);

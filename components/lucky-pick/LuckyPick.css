@@ -72,8 +72,10 @@
     transform 180ms cubic-bezier(.22, 1, .36, 1),
     opacity 700ms ease-in-out;
 }
-.maito-lucky-pick-board:hover .maito-lucky-pick-tok {
+@media (hover: hover) {
+  .maito-lucky-pick-board:hover .maito-lucky-pick-tok {
   transform: translateY(-1px);
+}
 }
 .maito-lucky-pick-board:active .maito-lucky-pick-tok {
   transform: none;

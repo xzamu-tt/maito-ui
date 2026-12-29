@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import "./VeinMap.css";
 import "../../tokens.css";
 
@@ -108,6 +108,7 @@ export function VeinMap({ layout = "branch", done = 7, tasks = DEFAULT_TASKS }: 
   const [ignite, setIgnite] = useState<Record<string, number>>({});
   const [late, setLate] = useState<string[]>([]);
   const [live, setLive] = useState("");
+  const [shown, setShown] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<string, SVGGElement | null>>({});
 
@@ -120,6 +121,14 @@ export function VeinMap({ layout = "branch", done = 7, tasks = DEFAULT_TASKS }: 
     return () => ro.disconnect();
   }, []);
 
+  /* the name of the last touched task goes away with a tap outside */
+  useEffect(() => {
+    if (!shown) return;
+    const out = (e: PointerEvent) => { if (!rootRef.current?.contains(e.target as Node)) setShown(null); };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, [shown]);
+
   const geo = useMemo(() => geometry(layout, narrow, model), [layout, narrow, model]);
   const status = (id: string): Status => {
     if (doneSet.includes(id)) return "done";
@@ -128,6 +137,7 @@ export function VeinMap({ layout = "branch", done = 7, tasks = DEFAULT_TASKS }: 
   };
 
   function act(id: string) {
+    setShown(id);
     const st = status(id);
     if (st === "avail") {
       const next = [...doneSet, id];
@@ -141,6 +151,22 @@ export function VeinMap({ layout = "branch", done = 7, tasks = DEFAULT_TASKS }: 
       setLive(`${T[id].name} reopened`);
     }
   }
+
+  /* one tap area: the nearest task within a fingertip wins */
+  const onTap = (e: MouseEvent<SVGSVGElement>) => {
+    const box = e.currentTarget.getBoundingClientRect(), k = geo.W / box.width;
+    const x = (e.clientX - box.left) * k, y = (e.clientY - box.top) * k;
+    let best = (e.target as Element).closest("[data-id]")?.getAttribute("data-id") ?? null;
+    if (e.detail) {
+      let min = 30 * k;
+      best = null;
+      for (const id of ORDER) {
+        const d = Math.hypot(geo.pt[id].x - x, geo.pt[id].y - y);
+        if (d < min) { min = d; best = id; }
+      }
+    }
+    if (best) act(best); else setShown(null);
+  };
 
   const onKey = (e: KeyboardEvent<SVGGElement>, id: string) => {
     const sib = kids(T[id].p), i = sib.indexOf(id);
@@ -167,7 +193,8 @@ export function VeinMap({ layout = "branch", done = 7, tasks = DEFAULT_TASKS }: 
   );
   return (
     <div ref={rootRef} className={cls("root")}>
-      <svg className={cls("svg")} viewBox={`0 0 ${geo.W} ${geo.H}`} role="tree" aria-label="Task dependencies">
+      <div className={cls("name")} aria-hidden="true">{shown && T[shown] ? `${T[shown].name} · ${LABEL[status(shown)]}` : ""}</div>
+      <svg onClick={onTap} className={cls("svg")} viewBox={`0 0 ${geo.W} ${geo.H}`} role="tree" aria-label="Task dependencies">
         <defs>
           <radialGradient id={`${uid}-aurora`} cx=".32" cy=".28" r=".9">
             <stop offset="0" className={cls("s-white")} />
@@ -198,9 +225,9 @@ export function VeinMap({ layout = "branch", done = 7, tasks = DEFAULT_TASKS }: 
           const st = status(id), sib = kids(T[id].p), n = ignite[id] ?? 0, p = geo.pt[id], lag = late.indexOf(id);
           return (
             <g key={id} ref={el => { nodeRefs.current[id] = el; }} transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}
-              className={[cls("node"), cls(st)].join(" ")} style={{ "--vm-lag": lag < 0 ? "0ms" : `${480 + lag * 40}ms` } as Vars}
+              data-id={id} className={[cls("node"), cls(st), shown === id && cls("shown")].filter(Boolean).join(" ")} style={{ "--vm-lag": lag < 0 ? "0ms" : `${480 + lag * 40}ms` } as Vars}
               role="treeitem" tabIndex={0} aria-level={DEPTH(id)} aria-setsize={sib.length} aria-posinset={sib.indexOf(id) + 1}
-              aria-label={`${T[id].name}, ${LABEL[st]}`} onClick={() => act(id)} onKeyDown={e => onKey(e, id)}>
+              aria-label={`${T[id].name}, ${LABEL[st]}`} onFocus={() => setShown(id)} onKeyDown={e => onKey(e, id)}>
               <circle className={cls("hit")} r="16" />
               <circle className={cls("focus")} r="12" />
               {n > 0 && <circle key={n} className={cls("burst")} r="7" />}

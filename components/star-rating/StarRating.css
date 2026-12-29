@@ -17,12 +17,12 @@
   cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none;
 }
 .maito-star-rating-root:focus-visible{outline:2px solid var(--sr-accent);outline-offset:3px}
-.maito-star-rating-small{--sr-size:30px;padding:4px 8px}
+.maito-star-rating-small{--sr-size:30px;padding:7px 8px}
 .maito-star-rating-defs{position:absolute;pointer-events:none}
 
 /* hover is a whisper, press commits, release springs back */
 .maito-star-rating-star{display:block;padding:0 3px;transition:transform 180ms var(--sr-feedback)}
-.maito-star-rating-star:hover{transform:translateY(-1.5px)}
+@media (hover: hover){.maito-star-rating-star:hover{transform:translateY(-1.5px)}}
 .maito-star-rating-hop{display:block;transform-origin:50% 90%}
 .maito-star-rating-glyph{display:block;width:var(--sr-size);height:var(--sr-size);overflow:visible;
   filter:drop-shadow(0 1px 1px color-mix(in oklch, #000 0%, transparent));
@@ -50,5 +50,7 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-star-rating-star,.maito-star-rating-glyph,.maito-star-rating-hint,.maito-star-rating-fill{transition:none!important}
-  .maito-star-rating-star:hover{transform:none}
+  @media (hover: hover) {
+  .maito-star-rating-star:hover {transform:none}
+}
 }

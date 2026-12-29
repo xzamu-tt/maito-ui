@@ -46,7 +46,7 @@ export function CycleCoil({ cycles = 12, value = 8, label = "Cycle", className }
   const fillRefs = useRef<(SVGPathElement | null)[]>([]);
   /* spring state, in cycles: position, velocity, target */
   const sim = useRef({ u: start, v: 0, to: start, raf: 0, last: 0, drag: false, landed: true });
-  const press = useRef({ on: false, x: 0, moved: false });
+  const press = useRef({ on: false, x: 0, moved: false, from: 0 });
   const first = useRef(true);
 
   const paint = () => {
@@ -101,7 +101,7 @@ export function CycleCoil({ cycles = 12, value = 8, label = "Cycle", className }
   };
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
-    press.current = { on: true, x: e.clientX, moved: false };
+    press.current = { on: true, x: e.clientX, moved: false, from: sim.current.to };
     e.currentTarget.setPointerCapture(e.pointerId);
     setHeld(true);
   };
@@ -120,6 +120,11 @@ export function CycleCoil({ cycles = 12, value = 8, label = "Cycle", className }
     if (!p.on) return;
     p.on = false;
     setHeld(false);
+    /* the page took the gesture to scroll: keep the cycle it had */
+    if (e.type === "pointercancel") {
+      if (p.moved) go(p.from);
+      return;
+    }
     go(Math.round(p.moved ? sim.current.to : at(e.clientX)));
   };
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -141,6 +146,7 @@ export function CycleCoil({ cycles = 12, value = 8, label = "Cycle", className }
       aria-valuemin={1} aria-valuemax={n} aria-valuenow={sel + 1} aria-valuetext={`${label} ${sel + 1} of ${n}`}
       onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}
     >
+      <span className="maito-cycle-coil-readout" aria-hidden="true">{sel + 1} / {n}</span>
       <svg ref={svgRef} className="maito-cycle-coil-svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         <defs>
           <linearGradient id={gid} x1="0" y1="1" x2="1" y2="0">

@@ -124,6 +124,7 @@ export function EndpaperBalance({
           );
         })}
       </span>
+      {peek && <span className="maito-endpaper-balance-peek" aria-hidden="true">{prefix + body}</span>}
       <span className="maito-endpaper-balance-sr" aria-live="polite">{status}</span>
     </button>
   );

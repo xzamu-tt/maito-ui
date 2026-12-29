@@ -4,7 +4,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { FocusEvent, KeyboardEvent, PointerEvent } from "react";
+import type { FocusEvent, KeyboardEvent, MouseEvent, PointerEvent } from "react";
 import "./SnapFitKanban.css";
 import "../../tokens.css";
 
@@ -42,7 +42,7 @@ const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-
 
 /* A card under direct control: held by the pointer, or flying to its socket on a spring. */
 interface Body { x: number; y: number; vx: number; vy: number; tx: number; ty: number; pointer: boolean; held: boolean; click: boolean }
-interface Drag { id: string; from: number; to: number; key: boolean }
+interface Drag { id: string; from: number; to: number; key: boolean; tap?: boolean }
 interface Press { id: string; pid: number; sx: number; sy: number; bx: number; by: number; lt: number }
 
 export function SnapFitKanban({ density = "comfort", reset = 0, cards = DEFAULT_CARDS, className }: SnapFitKanbanProps) {
@@ -55,7 +55,7 @@ export function SnapFitKanban({ density = "comfort", reset = 0, cards = DEFAULT_
   const liveRef = useRef<HTMLDivElement>(null);
   const m = useRef({
     order: INITIAL, P, reset, raf: 0, last: 0,
-    bodies: new Map<string, Body>(), drag: null as Drag | null, press: null as Press | null, refocus: null as string | null,
+    bodies: new Map<string, Body>(), drag: null as Drag | null, press: null as Press | null, refocus: null as string | null, tappable: false,
   }).current;
   m.P = P;
 
@@ -188,7 +188,13 @@ export function SnapFitKanban({ density = "comfort", reset = 0, cards = DEFAULT_
   };
   const onPointerDown = (e: PointerEvent<HTMLOListElement>) => {
     const n = (e.target as Element).closest<HTMLElement>("[data-id]");
-    if (!n || e.button !== 0 || m.drag || m.press) return;
+    /* only a finger on the card body may tap to move */
+    m.tappable = !!n && e.pointerType !== "mouse" && !(e.target as Element).closest(`.${c("grip")}`);
+    if (!n || e.button !== 0 || m.press) return;
+    /* a finger drags only from the grip; anywhere else it scrolls the page or taps */
+    if (e.pointerType !== "mouse" && !(e.target as Element).closest(`.${c("grip")}`)) return;
+    if (m.drag?.tap) drop(true, false);
+    if (m.drag) return;
     const id = n.dataset.id as string;
     m.press = { id, pid: e.pointerId, sx: e.clientX, sy: e.clientY, bx: 0, by: 0, lt: e.timeStamp };
     n.setPointerCapture(e.pointerId);
@@ -225,6 +231,31 @@ export function SnapFitKanban({ density = "comfort", reset = 0, cards = DEFAULT_
     drop(e.type === "pointercancel");
   };
 
+  /* Touch: tap a card to pick it up, tap another card to put it there. */
+  const onClick = (e: MouseEvent<HTMLOListElement>) => {
+    const n = (e.target as Element).closest<HTMLElement>("[data-id]");
+    if (!n || !m.tappable || !e.detail) return;
+    const id = n.dataset.id as string, d = m.drag;
+    if (!d) {
+      lift(id, true);
+      if (m.drag) (m.drag as Drag).tap = true;
+      say(`Picked up ${CARDS[id].title}. Tap a card to drop it there.`);
+      return;
+    }
+    if (!d.tap) return;
+    if (id === d.id) { drop(true, false); return; }
+    d.to = m.order.indexOf(id);
+    drop(false, false);
+  };
+
+  useEffect(() => {
+    const outside = (e: globalThis.PointerEvent) => {
+      if (m.drag?.tap && !listRef.current?.contains(e.target as Node)) drop(true, false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  });
+
   /* Keyboard: Space picks up and drops, arrows move, Escape cancels. */
   const onKeyDown = (e: KeyboardEvent<HTMLOListElement>) => {
     const n = (e.target as Element).closest<HTMLElement>("[data-id]");
@@ -255,7 +286,7 @@ export function SnapFitKanban({ density = "comfort", reset = 0, cards = DEFAULT_
   };
   const onBlur = (e: FocusEvent<HTMLOListElement>) => {
     const d = m.drag;
-    if (d && d.key && (e.target as HTMLElement).dataset.id === d.id) drop(true, false);
+    if (d && d.key && !d.tap && (e.target as HTMLElement).dataset.id === d.id) drop(true, false);
   };
 
   /* After React commits a new order or density, hand the moving cards back to the spring. */
@@ -295,6 +326,7 @@ export function SnapFitKanban({ density = "comfort", reset = 0, cards = DEFAULT_
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onClick={onClick}
         onKeyDown={onKeyDown}
         onBlur={onBlur}
       >
@@ -304,6 +336,7 @@ export function SnapFitKanban({ density = "comfort", reset = 0, cards = DEFAULT_
               <span className={c("hole")} aria-hidden="true" />
               <span className={c("title")}>{CARDS[id].title}</span>
               {density === "comfort" && <span className={c("meta")}>{CARDS[id].who}</span>}
+              <span className={c("grip")} aria-hidden="true" />
             </div>
           </li>
         ))}

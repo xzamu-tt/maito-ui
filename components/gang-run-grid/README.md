@@ -26,7 +26,7 @@ import { GangRunGrid } from "@/components/maito/gang-run-grid/GangRunGrid";
 
 | Prop | Control | Type | Default | Range or options | Description |
 |---|---|---|---|---|---|
-| `size` | Size | `"large" \| "small" \| "medium"` | `"medium"` | "small", "medium", "large" | Blob size: 28, 34 or 40 px. One of: small, medium, large. |
+| `size` | Size | `"large" \| "small" \| "medium"` | `"medium"` | "small", "medium", "large" | Blob size: 28, 34 or 40 px; 44 to 52 on touch. One of: small, medium, large. |
 | `ariaLabel` | — | `string` | `"Runs"` | — |  |
 | `className` | — | `string` | — | — |  |
 | `onOpen` | — | `(run: GangRun) => void` | — | — |  |

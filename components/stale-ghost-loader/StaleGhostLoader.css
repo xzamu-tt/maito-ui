@@ -45,8 +45,10 @@
     box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.maito-stale-ghost-loader-stat:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-stale-ghost-loader-stat:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .maito-stale-ghost-loader-stat:active {
@@ -240,10 +242,14 @@
     transition: none;
   }
 
-  .maito-stale-ghost-loader-stat:hover,
   .maito-stale-ghost-loader-stat:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-stale-ghost-loader-stat:hover {
+    transform: none;
+  }
+}
 
   .maito-stale-ghost-loader-is-stale .maito-stale-ghost-loader-ink {
     filter: none;

@@ -43,7 +43,7 @@ const KA = 170, CA = 15, KP = 520, CP = 26, KC_X = 16, KC_Y = 30, KO = 420, KW =
 
 type Blob = { name: string; x: number; y: number; vx: number; vy: number; s: number; a: number; va: number; p: number; vp: number; held: boolean };
 type Model = { blobs: Blob[]; key: string };
-type Drag = { i: number; id: number; ax: number; ay: number; d0: number; r0: number; base: number[]; prevA: number };
+type Drag = { touch?: boolean; x0?: number; moved?: boolean; i: number; id: number; ax: number; ay: number; d0: number; r0: number; base: number[]; prevA: number };
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const radius = (share: number) => Math.sqrt((Math.max(share, 0) * AREA) / Math.PI);
@@ -156,6 +156,7 @@ export function BlobMixer({
   const uid = useId().replace(/:/g, "");
   const [, repaint] = useReducer((x: number) => x + 1, 0);
   const [live, setLive] = useState("");
+  const [picked, setPicked] = useState(0);
   const key = `${count}|${items.map(it => `${it.name}:${it.share}`).join(",")}`;
   const model = useRef<Model | null>(null);
   if (!model.current) {
@@ -246,8 +247,46 @@ export function BlobMixer({
     return { x: ((e.clientX - box.left) / box.width) * W, y: ((e.clientY - box.top) / box.height) * H };
   };
 
+  const sel = Math.min(picked, M.blobs.length - 1);
+  const nudge = (by: number) => {
+    const next = spread(M.blobs.map(b => b.s), sel, clamp((split(M.blobs.map(b => b.s))[sel] + by) / 100, MIN, MAX));
+    M.blobs.forEach((x, j) => { x.s = next[j]; });
+    emit(sel);
+    kick();
+    repaint();
+  };
+
+  /* a finger picks a blob with a tap and sizes it by sliding sideways anywhere, so it never hides it */
+  const touchDown = (e: PointerEvent<SVGSVGElement>) => {
+    if (e.pointerType !== "touch" || drag.current) return;
+    const hit = (e.target as Element).closest("[data-i]");
+    const i = hit ? Number(hit.getAttribute("data-i")) : sel;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { touch: true, x0: e.clientX, moved: false, i, id: e.pointerId, ax: 0, ay: 0, d0: 0, r0: 0, base: M.blobs.map(x => x.s), prevA: M.blobs[i].a };
+    setPicked(i);
+  };
+  const touchMove = (e: PointerEvent<SVGSVGElement>) => {
+    const d = drag.current;
+    if (!d?.touch || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x0!;
+    if (!d.moved && Math.abs(dx) < 8) return;
+    d.moved = true;
+    M.blobs[d.i].held = true;
+    const next = spread(d.base, d.i, clamp(d.base[d.i] + dx / 400, MIN, MAX));
+    M.blobs.forEach((x, j) => { x.s = next[j]; });
+    M.blobs[d.i].a = next[d.i];
+    emit(-1);
+    kick();
+    repaint();
+  };
+  const touchEnd = (e: PointerEvent<SVGSVGElement>) => {
+    const d = drag.current;
+    if (!d?.touch || d.id !== e.pointerId) return;
+    release(e.type === "pointercancel");
+  };
+
   const down = (i: number) => (e: PointerEvent<SVGGElement>) => {
-    if (e.button !== 0 || drag.current) return;
+    if (e.pointerType === "touch" || e.button !== 0 || drag.current) return;
     const b = M.blobs[i], pt = point(e);
     e.currentTarget.setPointerCapture(e.pointerId);
     b.held = true;
@@ -258,7 +297,7 @@ export function BlobMixer({
 
   const move = (e: PointerEvent<SVGGElement>) => {
     const d = drag.current;
-    if (!d || d.id !== e.pointerId) return;
+    if (!d || d.touch || d.id !== e.pointerId) return;
     const pt = point(e), b = M.blobs[d.i];
     const lo = radius(MIN), hi = radius(MAX);
     const raw = d.r0 + Math.hypot(pt.x - d.ax, pt.y - d.ay) - d.d0;
@@ -273,7 +312,7 @@ export function BlobMixer({
 
   const up = (cancel: boolean) => (e: PointerEvent<SVGGElement>) => {
     const d = drag.current;
-    if (!d || d.id !== e.pointerId) return;
+    if (!d || d.touch || d.id !== e.pointerId) return;
     release(cancel);
   };
 
@@ -313,7 +352,7 @@ export function BlobMixer({
 
   return (
     <div className={`maito-blob-mixer-root${className ? ` ${className}` : ""}`} role="group" aria-label={ariaLabel}>
-      <svg ref={svgRef} className="maito-blob-mixer-svg" viewBox={`0 0 ${W} ${H}`}>
+      <svg ref={svgRef} className="maito-blob-mixer-svg" viewBox={`0 0 ${W} ${H}`} onPointerDown={touchDown} onPointerMove={touchMove} onPointerUp={touchEnd} onPointerCancel={touchEnd}>
         <defs>
           <linearGradient id={`${uid}-aurora`} x1="0.1" y1="0" x2="0.9" y2="1">
             <stop offset="0" className="maito-blob-mixer-stop-a" />
@@ -332,6 +371,8 @@ export function BlobMixer({
               key={i}
               className="maito-blob-mixer-blob"
               transform={`translate(${b.x.toFixed(2)} ${b.y.toFixed(2)})`}
+              data-i={i}
+              data-picked={i === sel ? "" : undefined}
               role="slider"
               tabIndex={0}
               aria-label={b.name}
@@ -350,7 +391,7 @@ export function BlobMixer({
                 <circle className="maito-blob-mixer-fill" r={r.toFixed(2)} />
                 <circle className="maito-blob-mixer-aurora" r={r.toFixed(2)} fill={`url(#${uid}-aurora)`} />
                 <circle className="maito-blob-mixer-ring" r={(r + 4).toFixed(2)} />
-                <text className="maito-blob-mixer-name" y={(-fs * 0.62).toFixed(2)} fontSize={Math.max(10, fs * 0.42).toFixed(2)} opacity={nameOp.toFixed(2)}>
+                <text className="maito-blob-mixer-name" y={(-fs * 0.62).toFixed(2)} fontSize={Math.max(14, fs * 0.42).toFixed(2)} opacity={nameOp.toFixed(2)}>
                   {b.name}
                 </text>
                 <text className="maito-blob-mixer-value" y={(nameOp * fs * 0.3).toFixed(2)} fontSize={fs.toFixed(2)}>
@@ -361,6 +402,11 @@ export function BlobMixer({
           );
         })}
       </svg>
+      <div className="maito-blob-mixer-step">
+        <button type="button" aria-label="Less" onClick={() => nudge(-5)}>−</button>
+        <span aria-hidden="true">{M.blobs[sel].name} <b>{format(pcts[sel])}</b></span>
+        <button type="button" aria-label="More" onClick={() => nudge(5)}>+</button>
+      </div>
       <span className="maito-blob-mixer-live" aria-live="polite">{live}</span>
     </div>
   );

@@ -114,6 +114,8 @@ export const MuralBrush = forwardRef<MuralBrushHandle, MuralBrushProps>(function
   const coast = useRef<{ x: number; y: number; vx: number; vy: number; t: number } | null>(null);
   const sweepStart = useRef<number | null>(null);
   const visible = useRef(true);
+  const down = useRef<{ x: number; y: number } | null>(null);
+  const [tapped, setTapped] = useState(false);
 
   const [flood, setFlood] = useState(false);
 
@@ -225,7 +227,7 @@ export const MuralBrush = forwardRef<MuralBrushHandle, MuralBrushProps>(function
 
   useImperativeHandle(ref, () => ({ sweep }), [flood]);
 
-  const classes = ["maito-mural-brush", flood ? "maito-mural-brush-flood" : "", className ?? ""].filter(Boolean).join(" ");
+  const classes = ["maito-mural-brush", flood ? "maito-mural-brush-flood" : "", flood && tapped ? "maito-mural-brush-tapped" : "", className ?? ""].filter(Boolean).join(" ");
 
   return (
     <div
@@ -236,6 +238,20 @@ export const MuralBrush = forwardRef<MuralBrushHandle, MuralBrushProps>(function
       role="img"
       aria-label={alt}
       onPointerMove={onPointerMove}
+      onPointerDown={(e) => {
+        down.current = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY };
+      }}
+      onPointerUp={(e) => {
+        const d = down.current;
+        down.current = null;
+        if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) return;
+        if (flood) setTapped((t) => !t);
+        else {
+          dabs.current = [];
+          sweep();
+        }
+      }}
+      onBlur={() => setTapped(false)}
       onPointerLeave={() => {
         const [a, b] = dabs.current;
         const now = performance.now();

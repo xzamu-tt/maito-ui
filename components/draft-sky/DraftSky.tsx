@@ -286,6 +286,14 @@ export function DraftSky({
     inputRef.current?.focus();
   };
 
+  /* a finger has no Delete key: this throws away what is in the field */
+  const clear = () => {
+    stopTyping();
+    write("");
+    say("Draft discarded");
+    inputRef.current?.focus();
+  };
+
   const onFieldKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -351,6 +359,20 @@ export function DraftSky({
               if (!typing.current) condense();
             }}
           />
+          {text && (
+            <button
+              type="button"
+              className={c("clear")}
+              aria-label="Discard draft"
+              onPointerDown={(e) => e.preventDefault()}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={clear}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M7 7l10 10M17 7L7 17" />
+              </svg>
+            </button>
+          )}
           <button
             type="button"
             className={`${c("send")}${text.trim() ? ` ${c("ready")}` : ""}`}

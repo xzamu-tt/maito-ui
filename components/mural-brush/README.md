@@ -1,6 +1,6 @@
 # Mural Brush
 
-A React image hover effect: the pointer leaves a wave trail that repaints the photo in flat accent inks, then dries away.
+A React image effect: drag or hover to leave a wave trail that repaints the photo in flat accent inks, then dries away.
 
 [Live demo](https://maito.dev/components/mural-brush) · Hover interaction
 

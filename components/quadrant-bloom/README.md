@@ -2,7 +2,7 @@
 
 A priority matrix for React drawn as four petals of rings, with a dot per task that you drag or throw between quadrants.
 
-[Live demo](https://maito.dev/components/quadrant-bloom) · Drag interaction
+[Live demo](https://maito.dev/components/quadrant-bloom) · Press interaction
 
 ## Usage
 

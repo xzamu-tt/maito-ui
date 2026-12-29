@@ -117,7 +117,9 @@ export function FabricRollSlider({ value: valueProp = 3750, onChange }: FabricRo
     return r ? band((e.clientX - r.left - THUMB / 2) / Math.max(1, r.width - THUMB)) : 0;
   };
 
-  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+  /* a finger only takes hold after moving sideways, so a page scroll changes nothing */
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const grab = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
     e.currentTarget.setPointerCapture(e.pointerId);
     s.drag = at(e);
@@ -127,8 +129,20 @@ export function FabricRollSlider({ value: valueProp = 3750, onChange }: FabricRo
     set(s.drag * MAX);
     run();
   };
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") touch.current = { x: e.clientX, y: e.clientY };
+    else grab(e);
+  };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
+    const t = touch.current;
+    if (t) {
+      const dx = Math.abs(e.clientX - t.x);
+      if (dx < 6 || dx < Math.abs(e.clientY - t.y)) return;
+      touch.current = null;
+      grab(e);
+      return;
+    }
     if (!s.dragging) return;
     s.drag = at(e);
     set(s.drag * MAX);
@@ -143,6 +157,13 @@ export function FabricRollSlider({ value: valueProp = 3750, onChange }: FabricRo
     s.target = set((s.pos + s.vel * 0.08) * MAX) / MAX;
     run();
   };
+
+  /* a tap without movement jumps to the tapped point */
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (touch.current) { touch.current = null; grab(e); }
+    release();
+  };
+  const onCancel = () => { touch.current = null; release(); };
 
   const onKey = (e: KeyboardEvent) => {
     const map: Record<string, number> = {
@@ -173,9 +194,9 @@ export function FabricRollSlider({ value: valueProp = 3750, onChange }: FabricRo
           aria-valuetext={money(value)}
           onPointerDown={onDown}
           onPointerMove={onMove}
-          onPointerUp={release}
-          onPointerCancel={release}
-          onLostPointerCapture={release}
+          onPointerUp={onUp}
+          onPointerCancel={onCancel}
+          onLostPointerCapture={(e) => { if (e.target === e.currentTarget) release(); }}
           onKeyDown={onKey}
         >
           <div className={P + "groove"}>

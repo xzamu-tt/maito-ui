@@ -52,6 +52,10 @@
 .maito-activity-tunnel-sr span{display:block;width:1px;height:1px;overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){
-  .maito-activity-tunnel-hole,.maito-activity-tunnel-hole:hover,.maito-activity-tunnel-hole:active{transition:none;transform:none}
+  .maito-activity-tunnel-hole,
+.maito-activity-tunnel-hole:active {transition:none;transform:none}
+@media (hover: hover) {
+  .maito-activity-tunnel-hole:hover {transition:none;transform:none}
+}
   .maito-activity-tunnel-bar{transition:none}
 }

@@ -66,14 +66,14 @@
 .maito-corner-door-door {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  margin: 0;
+  width: 44px;
+  height: 44px;
+  margin: -2px;
   padding: 0;
-  border: 1px solid var(--cd-line);
+  border: 0;
   border-radius: 999px;
-  background: var(--cd-bg);
-  box-shadow: 0 0 0 2px var(--cd-bg), var(--cd-shadow);
+  background: none;
+  isolation: isolate;
   color: inherit;
   font: inherit;
   font-size: 15px;
@@ -86,14 +86,50 @@
   position: relative;
 }
 
+/* The button is 44px for the thumb; the drawn disc stays 40px. */
+.maito-corner-door-face::before,
+.maito-corner-door-door::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  box-sizing: border-box;
+  border: 1px solid var(--cd-line);
+  border-radius: 999px;
+  background: var(--cd-bg);
+  box-shadow: 0 0 0 2px var(--cd-bg), var(--cd-shadow);
+}
+
 .maito-corner-door-door {
   z-index: 8;
   color: var(--cd-ink-2);
 }
 
-.maito-corner-door-face:hover,
-.maito-corner-door-door:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-corner-door-face:hover,
+  .maito-corner-door-door:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Touch: the first tap picks a face and names it, the second sends it out. */
+.maito-corner-door-face.maito-corner-door-is-picked {
+  transform: translateY(-4px);
+}
+
+.maito-corner-door-name {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--cd-ink);
+  color: var(--cd-bg);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .maito-corner-door-face:active,

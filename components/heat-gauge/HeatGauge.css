@@ -18,7 +18,9 @@
   font-family:inherit;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;
   transition:transform 440ms cubic-bezier(.34,1.56,.64,1);
 }
-.maito-heat-gauge-gauge:hover{transform:translateY(-1px)}
+@media (hover: hover) {
+  .maito-heat-gauge-gauge:hover {transform:translateY(-1px)}
+}
 .maito-heat-gauge-gauge.maito-heat-gauge-held{transform:scale(.97);transition:transform 160ms cubic-bezier(.22,1,.36,1)}
 .maito-heat-gauge-gauge:focus-visible{outline:2px solid var(--hg-accent);outline-offset:3px}
 .maito-heat-gauge-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}

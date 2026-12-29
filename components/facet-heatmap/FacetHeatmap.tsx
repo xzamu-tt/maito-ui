@@ -68,6 +68,8 @@ export function FacetHeatmap({ weeks = 12, tilt = true, className }: FacetHeatma
   const cells = useRef<(HTMLDivElement | null)[]>([]);
   const tipOpen = useRef(false);
   const lastDay = useRef<Day | null>(null);
+  const finger = useRef<{ x: number; y: number; scrub: boolean } | null>(null);
+  const touched = useRef(false);
   const tiltState = useRef({ target: { ...REST }, cur: { ...REST }, raf: 0 });
 
   /* new range: the tiles flip in again */
@@ -118,11 +120,48 @@ export function FacetHeatmap({ weeks = 12, tilt = true, className }: FacetHeatma
     const box = root.getBoundingClientRect(), r = c.getBoundingClientRect();
     const tw = tip.offsetWidth, th = tip.offsetHeight;
     const x = Math.max(0, Math.min(box.width - tw, r.left - box.left + r.width / 2 - tw / 2));
-    const y = r.top - box.top - th - 12 < 0 ? r.bottom - box.top + 12 : r.top - box.top - th - 12;
+    /* under a finger the pill sits above the whole wall, where the hand does not hide it */
+    const y = touched.current && wallRef.current
+      ? wallRef.current.getBoundingClientRect().top - box.top - th - 8
+      : r.top - box.top - th - 12 < 0 ? r.bottom - box.top + 12 : r.top - box.top - th - 12;
     if (!tipOpen.current) tip.style.transition = "none";
     tip.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     if (!tipOpen.current) { void tip.offsetWidth; tip.style.transition = ""; }
     tipOpen.current = true;
+  }, [active]);
+
+  /* a finger picks the nearest tile: tap one, or slide sideways across the wall */
+  const pick = (x: number, y: number) => {
+    let best = -1, near = Infinity;
+    cells.current.forEach((c, i) => {
+      if (!c || !days[i] || days[i].value === null) return;
+      const r = c.getBoundingClientRect(), d = Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2);
+      if (d < near) { near = d; best = i; }
+    });
+    if (best >= 0) { setActive(best); setFocusIdx(best); }
+  };
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    touched.current = e.pointerType !== "mouse";
+    if (touched.current) finger.current = { x: e.clientX, y: e.clientY, scrub: false };
+  };
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const f = finger.current;
+    if (!f) return;
+    const dx = Math.abs(e.clientX - f.x);
+    if (dx > 6 && dx > Math.abs(e.clientY - f.y)) f.scrub = true;
+    if (f.scrub) pick(e.clientX, e.clientY);
+  };
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (!finger.current) return;
+    finger.current = null;
+    pick(e.clientX, e.clientY);
+  };
+
+  useEffect(() => {
+    if (active < 0) return;
+    const outside = (e: Event) => { if (!rootRef.current?.contains(e.target as Node)) setActive(-1); };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
   }, [active]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -146,7 +185,12 @@ export function FacetHeatmap({ weeks = 12, tilt = true, className }: FacetHeatma
         <div ref={wallRef} className={`${P}wall`} role="grid" aria-label="Activity heatmap"
           style={{ transform: `rotateX(${REST.y}deg) rotateY(${REST.x}deg)` }}
           onKeyDown={onKey}
-          onPointerLeave={() => setActive(-1)}
+          onPointerLeave={(e) => { if (e.pointerType === "mouse") setActive(-1); }}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={() => { finger.current = null; }}
+          onMouseDown={(e) => { if (touched.current) e.preventDefault(); }}
           onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setActive(-1); }}>
           {days.map((d, i) => {
             if (d.value === null) return <div key={`${enter}-${i}`} className={`${P}cell ${P}void`} aria-hidden="true" />;
@@ -156,8 +200,8 @@ export function FacetHeatmap({ weeks = 12, tilt = true, className }: FacetHeatma
                 data-n={level(d.value)} role="gridcell" tabIndex={i === focusIdx ? 0 : -1}
                 aria-label={`${d.label}: ${d.value}`}
                 style={{ "--i": Math.floor(i / 7) + (i % 7) } as CSSProperties}
-                onPointerOver={() => setActive(i)}
-                onFocus={() => { setActive(i); setFocusIdx(i); }} />
+                onPointerOver={(e) => { if (e.pointerType === "mouse") { touched.current = false; setActive(i); } }}
+                onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) touched.current = false; setActive(i); setFocusIdx(i); }} />
             );
           })}
         </div>

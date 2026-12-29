@@ -42,15 +42,26 @@
 .maito-exhale-progress-track {
   display: flex;
   gap: 3px;
-  height: 30px;
+  position: relative;
+  box-sizing: border-box;
+  height: 44px;
+  margin: -7px 0;
+  padding: 7px 0;
   border-radius: 999px;
   transform-origin: 0 50%;
   cursor: pointer;
-  touch-action: none;
+  touch-action: pan-y;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.maito-exhale-progress-track:focus-visible { box-shadow: 0 0 0 4px var(--ep-bg), 0 0 0 6px var(--ep-accent); }
+.maito-exhale-progress-track:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 4px var(--ep-bg), 0 0 0 6px var(--ep-accent);
+  pointer-events: none;
+}
 
 .maito-exhale-progress-step { position: relative; flex: 1 1 0; min-width: 0; border-radius: 999px; background: var(--ep-line); }
 .maito-exhale-progress-fill,

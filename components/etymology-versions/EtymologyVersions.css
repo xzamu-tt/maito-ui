@@ -6,7 +6,7 @@
   --ev-haze:color-mix(in oklch, var(--maito-accent, #111111) 18%, var(--maito-bg, #ffffff));--ev-accent:var(--maito-accent, #111111);--ev-indigo:var(--maito-accent-2, var(--maito-accent, #111111));--ev-orchid:color-mix(in oklch, var(--maito-accent, #111111), var(--maito-accent-2, var(--maito-accent, #111111)));
   --ev-spring:cubic-bezier(.34,1.56,.64,1);--ev-feedback:cubic-bezier(.22,1,.36,1);
   position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:28px;
-  width:100%;max-width:720px;margin:0 auto;padding:24px 16px;border-radius:16px;
+  overflow-x:clip;width:100%;max-width:720px;margin:0 auto;padding:24px 16px;border-radius:16px;
   container-type:inline-size;color:var(--ev-ink);font-family:inherit;font-weight:600;letter-spacing:-.01em;
   cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;-webkit-tap-highlight-color:transparent;
 }

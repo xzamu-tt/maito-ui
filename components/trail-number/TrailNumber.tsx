@@ -20,6 +20,8 @@ export interface TrailNumberProps {
 const MAX_TRAIL = 4;
 /** Pixels between two points on the level scale. */
 const UNIT = 1.8;
+/** Height of one earlier value when they are laid out beside the number. */
+const ROW = 44;
 const FADE = [0.34, 0.2, 0.12, 0.07];
 /** Spring for the level: a little under-damped, so it overshoots once and rests. */
 const STIFF = 170;
@@ -39,6 +41,8 @@ export function TrailNumber({ value = 72, trail = 3, label = "Active users", cla
   const [moving, setMoving] = useState(false);
   const [ghosts, setGhosts] = useState<Ghost[]>([]);
   const [said, setSaid] = useState("");
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
   const el = useRef<HTMLSpanElement>(null);
   const last = useRef(now);
   const serial = useRef(0);
@@ -107,6 +111,15 @@ export function TrailNumber({ value = 72, trail = 3, label = "Active users", cla
   }, [now, label]);
 
   useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+
+  useEffect(() => {
     const s = sim.current;
     return () => {
       cancelAnimationFrame(s.raf);
@@ -115,16 +128,35 @@ export function TrailNumber({ value = 72, trail = 3, label = "Active users", cla
   }, []);
 
   const kept = ghosts.slice(0, clamp(Math.round(trail), 0, MAX_TRAIL));
+  const shownOpen = open && kept.length > 0;
+  /* open: the copies line up beside the number, newest first, one row each */
+  const rowTop = clamp(levelOf(now) - ((kept.length - 1) * ROW) / 2, 0, 244 - kept.length * ROW);
   const cls = ["maito-trail-number", className].filter(Boolean).join(" ");
 
   return (
-    <div className={cls} role="group" tabIndex={0} aria-label={`${label}: ${now}`}>
+    <div
+      ref={root}
+      className={cls}
+      role="button"
+      tabIndex={0}
+      aria-expanded={shownOpen}
+      aria-label={shownOpen ? `${label}: ${now}, earlier ${kept.map((g) => g.v).join(", ")}` : `${label}: ${now}`}
+      data-open={shownOpen || undefined}
+      onClick={() => setOpen((o) => !o)}
+      onBlur={() => setOpen(false)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        setOpen((o) => !o);
+      }}
+    >
       {kept.map((g, i) => (
         <span
           key={g.id}
           className="maito-trail-number-ghost"
           aria-hidden="true"
-          style={{ transform: `translateY(${levelOf(g.v)}px)` }}
+          style={{ transform: shownOpen ? `translate(calc(100% + 16px), ${rowTop + i * ROW}px)` : `translateY(${levelOf(g.v)}px)` }}
         >
           <span className="maito-trail-number-fade" style={{ "--tn-o": FADE[i] } as CSSProperties}>
             {g.v}

@@ -114,7 +114,8 @@ export function ProjectionCursor({ name = "Agent", label = "Send", doneLabel = "
         </span>
       </button>
 
-      <span className={`${p}-target`} ref={targetRef}>
+      {/* the big target is a second way in for a thumb; keyboard and screen readers use the ring */}
+      <span className={`${p}-target`} ref={targetRef} onClick={run}>
         <span className={`${p}-outline`} aria-hidden="true" />
         <span className={`${p}-pill`}>
           <span className={`${p}-aurora`} aria-hidden="true" />

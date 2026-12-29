@@ -16,6 +16,7 @@
   --ad-feedback:cubic-bezier(.22,1,.36,1);
   --ad-shape:52% 48% 56% 44% / 46% 54% 46% 54%;
   position:relative;display:inline-flex;max-width:100%;
+  touch-action:pan-y;
 }
 .maito-attentive-drop *{box-sizing:border-box}
 
@@ -25,10 +26,10 @@
   display:block;width:var(--ad-size);max-width:100%;aspect-ratio:270/285;
   margin:0;padding:0;border:0;background:none;cursor:pointer;
   border-radius:var(--ad-shape);perspective:800px;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;touch-action:pan-y;
   transition:transform 440ms var(--ad-spring);
 }
-.maito-attentive-drop-drop:hover{transform:translateY(-1px)}
+@media (hover:hover){.maito-attentive-drop-drop:hover{transform:translateY(-1px)}}
 .maito-attentive-drop-drop:active{transform:scale(.97);transition:transform 140ms var(--ad-feedback)}
 .maito-attentive-drop-drop:focus-visible{outline:2px solid var(--ad-accent);outline-offset:5px}
 
@@ -90,5 +91,8 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-attentive-drop-drop,.maito-attentive-drop-tilt::before,.maito-attentive-drop-eye,.maito-attentive-drop-lid{transition:none !important}
-  .maito-attentive-drop-drop:hover,.maito-attentive-drop-drop:active{transform:none}
+  .maito-attentive-drop-drop:active {transform:none}
+@media (hover: hover) {
+  .maito-attentive-drop-drop:hover {transform:none}
+}
 }

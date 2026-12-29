@@ -39,8 +39,10 @@
   transition: transform 460ms var(--sct-spring);
 }
 
-.maito-stepped-curtain-timeout-pill:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-stepped-curtain-timeout-pill:hover {
+    transform: translateY(-1px);
+  }
 }
 
 /* press commits: the pill sinks and the curtain pinches in before it lets go */
@@ -207,11 +209,15 @@
     transition: none;
   }
 
-  .maito-stepped-curtain-timeout-pill:hover,
   .maito-stepped-curtain-timeout-pill:active,
-  .maito-stepped-curtain-timeout-pill:active .maito-stepped-curtain-timeout-side {
+.maito-stepped-curtain-timeout-pill:active .maito-stepped-curtain-timeout-side {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-stepped-curtain-timeout-pill:hover {
+    transform: none;
+  }
+}
 
   .maito-stepped-curtain-timeout-flash {
     animation: none;

@@ -18,6 +18,9 @@
   color: var(--bm-ink);
 }
 .maito-blob-mixer-svg {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
   display: block;
   width: 100%;
   height: auto;
@@ -94,13 +97,22 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.maito-blob-mixer-step { display: none; }
+@media (hover: none) {
+  .maito-blob-mixer-step { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 4px; border: 1px solid var(--bm-line); border-radius: 999px; background: var(--bm-bg); font-size: 14px; }
+  .maito-blob-mixer-step b { margin-left: 6px; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .maito-blob-mixer-step button { width: 48px; height: 48px; border: 0; border-radius: 999px; background: var(--bm-haze); color: var(--bm-ink); font: inherit; font-size: 22px; cursor: pointer; touch-action: manipulation; }
+  .maito-blob-mixer-blob[data-picked] .maito-blob-mixer-ring { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .maito-blob-mixer-blob,
   .maito-blob-mixer-body,
   .maito-blob-mixer-aurora {
     transition: none;
   }
+  @media (hover: hover) {
   .maito-blob-mixer-blob:hover .maito-blob-mixer-body {
     transform: none;
   }
+}
 }

@@ -77,8 +77,10 @@
   transform: scaleY(0.8);
   transition: transform 180ms var(--mds-quick);
 }
-.maito-density-switch-option:hover .maito-density-switch-icon {
+@media (hover: hover) {
+  .maito-density-switch-option:hover .maito-density-switch-icon {
   transform: translateY(-1px) scaleY(0.8);
+}
 }
 .maito-density-switch-option:active .maito-density-switch-icon {
   transform: scale(0.97, 0.78);

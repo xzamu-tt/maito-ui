@@ -148,8 +148,8 @@
 .maito-cutout-diff-btn {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -158,6 +158,7 @@
   box-shadow: 0 0 0 1px var(--cd-line), var(--cd-shadow);
   font: inherit;
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition: transform 420ms var(--cd-spring);
 }
@@ -167,8 +168,10 @@
   height: 18px;
 }
 
-.maito-cutout-diff-btn:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-cutout-diff-btn:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .maito-cutout-diff-btn:active {

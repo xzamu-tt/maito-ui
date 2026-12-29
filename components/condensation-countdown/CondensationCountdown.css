@@ -52,8 +52,10 @@
   transition: opacity 440ms var(--cc-spring);
   pointer-events: none;
 }
-.maito-condensation-countdown-tile:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-condensation-countdown-tile:hover {
+    transform: translateY(-1px);
+  }
 }
 .maito-condensation-countdown-tile:active {
   transform: scale(.97);

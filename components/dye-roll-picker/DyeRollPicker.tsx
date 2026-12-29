@@ -65,7 +65,7 @@ export function DyeRollPicker({ value, defaultValue = "#3D7798", label = "Color"
   const emit = useRef(onChange);
   emit.current = onChange;
   // pos is the unwrapped hue; target null = coasting on friction, number = springing into a detent
-  const sim = useRef({ pos: dye.hue, v: 0, target: null as number | null, raf: 0, last: 0, on: false, moved: false, x0: 0, x: 0, t: 0 });
+  const sim = useRef({ pos: dye.hue, v: 0, target: null as number | null, raf: 0, last: 0, on: false, moved: false, x0: 0, x: 0, t: 0, caught: false });
 
   const commit = (pos: number) => {
     const prev = live.current;
@@ -151,6 +151,7 @@ export function DyeRollPicker({ value, defaultValue = "#3D7798", label = "Color"
   const down = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     const s = sim.current;
+    s.caught = s.raf !== 0;
     cancelAnimationFrame(s.raf);
     s.raf = 0;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -174,6 +175,8 @@ export function DyeRollPicker({ value, defaultValue = "#3D7798", label = "Color"
     const s = sim.current;
     if (!s.on) return;
     s.on = false;
+    // the page took the finger to scroll: settle where the roll is, pick nothing
+    if (!s.moved && e.type === "pointercancel") return s.caught ? go(snap(s.pos)) : setPhase("rest");
     if (!s.moved) {
       // a tap brings the tapped hue under the lens
       const r = e.currentTarget.getBoundingClientRect();

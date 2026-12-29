@@ -38,7 +38,7 @@
 }
 .maito-audiobook-player-root[data-held="true"] .maito-audiobook-player-chapter{cursor:grabbing}
 .maito-audiobook-player-chapter:focus-visible{outline:2px solid var(--mab-accent);outline-offset:2px}
-.maito-audiobook-player-chapter:hover{transform:translateY(-1px)}
+@media (hover:hover){.maito-audiobook-player-chapter:hover{transform:translateY(-1px)}}
 .maito-audiobook-player-chapter:active{transform:scale(.97);transition-duration:140ms;transition-timing-function:var(--mab-feedback)}
 
 /* waiting titles lean and sit back; the chosen one stands up with a small overshoot */
@@ -51,7 +51,7 @@
 .maito-audiobook-player-chapter[aria-current="true"] .maito-audiobook-player-title{transform:none;opacity:1}
 
 .maito-audiobook-player-time{
-  padding-top:5px;font-size:11px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums;
+  padding-top:5px;font-size:12px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums;
   color:var(--mab-ink-2);opacity:.6;
   transition:opacity 180ms var(--mab-feedback);
 }
@@ -75,5 +75,8 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-audiobook-player-chapter,.maito-audiobook-player-title,.maito-audiobook-player-time,.maito-audiobook-player-mark{transition:none}
-  .maito-audiobook-player-chapter:hover,.maito-audiobook-player-chapter:active{transform:none}
+  .maito-audiobook-player-chapter:active {transform:none}
+@media (hover: hover) {
+  .maito-audiobook-player-chapter:hover {transform:none}
+}
 }

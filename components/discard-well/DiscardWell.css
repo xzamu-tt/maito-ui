@@ -30,16 +30,16 @@
 }
 .maito-discard-well-inline { --dw-d: 56px; flex-direction: row; justify-content: center; gap: 20px; }
 
-.maito-discard-well-slot { position: relative; z-index: 2; display: flex; justify-content: center; min-width: 40px; height: 40px; }
+.maito-discard-well-slot { position: relative; z-index: 2; display: flex; justify-content: center; min-width: 44px; height: 44px; }
 .maito-discard-well-chip {
   appearance: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit;
-  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  cursor: grab; touch-action: pan-y; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
   outline: none; will-change: transform;
 }
 .maito-discard-well-chip[hidden] { display: none; }
 .maito-discard-well-chip:active { cursor: grabbing; }
 .maito-discard-well-face {
-  display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; box-sizing: border-box;
   max-width: min(300px, calc(100vw - 64px)); white-space: nowrap;
   background: var(--dw-bg); border: 1px solid var(--dw-line); border-radius: 999px;
   box-shadow: 0 1px 2px color-mix(in oklch, #000 8%, transparent), 0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
@@ -47,7 +47,16 @@
 }
 .maito-discard-well-name { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
 .maito-discard-well-size { color: var(--dw-ink-2); font-variant-numeric: tabular-nums; }
-.maito-discard-well-chip:hover .maito-discard-well-face { transform: translateY(-1px); }
+@media (hover: hover) { .maito-discard-well-chip:hover .maito-discard-well-face { transform: translateY(-1px); } }
+.maito-discard-well-grip { display: none; }
+@media (pointer: coarse) {
+  .maito-discard-well-face { padding-left: 0; }
+  .maito-discard-well-grip {
+    display: block; flex: none; width: 44px; height: 42px; touch-action: none;
+    background: radial-gradient(circle, var(--dw-ink-2) 1.5px, transparent 2px) center / 7px 7px;
+    background-clip: content-box; box-sizing: border-box; padding: 10px 15px;
+  }
+}
 .maito-discard-well-chip:active .maito-discard-well-face {
   transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
@@ -62,7 +71,7 @@
   transition: transform 380ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1);
 }
 .maito-discard-well-well[aria-disabled="true"] { cursor: default; }
-.maito-discard-well-well:not([aria-disabled="true"]):hover { transform: translateY(-1px); }
+@media (hover: hover) { .maito-discard-well-well:not([aria-disabled="true"]):hover { transform: translateY(-1px); } }
 .maito-discard-well-well:not([aria-disabled="true"]):active {
   transform: scale(.97); transition-duration: 140ms; transition-timing-function: cubic-bezier(.22, 1, .36, 1);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);

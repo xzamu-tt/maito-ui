@@ -39,6 +39,20 @@ export function CornerDoor({ join = 0, leave = 0, names = DEFAULT_NAMES, classNa
   const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
   const frames = useRef<Set<number>>(new Set());
   const door = useRef<HTMLButtonElement>(null);
+  // Touch only: the face that was tapped once.
+  const [picked, setPicked] = useState<number | null>(null);
+  const pointer = useRef("");
+  const track = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (picked === null) return;
+    const out = (e: PointerEvent) => {
+      const face = (e.target as Element).closest?.(".maito-corner-door-face");
+      if (!face || !track.current?.contains(face)) setPicked(null);
+    };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, [picked]);
 
   useEffect(() => {
     const t = timers.current;
@@ -50,6 +64,7 @@ export function CornerDoor({ join = 0, leave = 0, names = DEFAULT_NAMES, classNa
   }, []);
 
   const add = useCallback(() => {
+    setPicked(null);
     const id = nextId.current++;
     const name = names[id % names.length] ?? "";
     setPeople((list) => [{ id, name, phase: "enter", fresh: true }, ...list]);
@@ -68,6 +83,7 @@ export function CornerDoor({ join = 0, leave = 0, names = DEFAULT_NAMES, classNa
   }, [names]);
 
   const remove = useCallback((id: number, name: string) => {
+    setPicked(null);
     setPeople((list) => list.map((p) => (p.id === id ? { ...p, phase: "leave" } : p)));
     setSaid(`${name} left`);
     const t = setTimeout(() => {
@@ -106,6 +122,7 @@ export function CornerDoor({ join = 0, leave = 0, names = DEFAULT_NAMES, classNa
     <div className={["maito-corner-door", className].filter(Boolean).join(" ")}>
       <div className="maito-corner-door-frame" style={{ width: WIDTH }}>
         <div
+          ref={track}
           className="maito-corner-door-track"
           role="group"
           aria-label="People here"
@@ -142,24 +159,38 @@ export function CornerDoor({ join = 0, leave = 0, names = DEFAULT_NAMES, classNa
                 style={{
                   transform: `translateX(${-x}px) scale(${atDoor ? 0.3 : tucked ? 0.6 : 1})`,
                   opacity: hidden ? 0 : 1,
-                  zIndex: leaving ? 0 : MAX + 1 - i,
+                  zIndex: leaving ? 0 : p.id === picked ? MAX + 3 : MAX + 1 - i,
                   transitionDelay: leaving ? "0ms" : `${p.fresh && i === 0 ? 90 : i * 30}ms`,
                 }}
               >
                 <span className="maito-corner-door-ring" aria-hidden="true" />
                 <button
                   type="button"
-                  className="maito-corner-door-face"
+                  className={`maito-corner-door-face${p.id === picked ? " maito-corner-door-is-picked" : ""}`}
                   aria-label={`Remove ${p.name}`}
                   tabIndex={hidden ? -1 : 0}
                   disabled={leaving}
-                  onClick={() => {
+                  onPointerDown={(e) => {
+                    pointer.current = e.pointerType;
+                  }}
+                  onClick={(e) => {
+                    const touch = e.detail !== 0 && pointer.current !== "" && pointer.current !== "mouse";
+                    if (touch && picked !== p.id) {
+                      setPicked(p.id);
+                      setSaid(`${p.name}, tap again to remove`);
+                      return;
+                    }
                     door.current?.focus();
                     remove(p.id, p.name);
                   }}
                 >
                   {p.name[0]}
                 </button>
+                {p.id === picked && !leaving && (
+                  <span className="maito-corner-door-name" aria-hidden="true">
+                    Remove {p.name}
+                  </span>
+                )}
               </span>
             );
           })}

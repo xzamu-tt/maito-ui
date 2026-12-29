@@ -104,6 +104,9 @@
   .maito-loose-plate-trial-label,
   .maito-loose-plate-trial-label[data-on],
   .maito-loose-plate-trial-plate[aria-pressed="true"] .maito-loose-plate-trial-face::after{transition:none}
-  .maito-loose-plate-trial-plate:hover,.maito-loose-plate-trial-plate:active{--lpt-lift:0px;--lpt-slip:0deg;--lpt-press:1}
+  .maito-loose-plate-trial-plate:active {--lpt-lift:0px;--lpt-slip:0deg;--lpt-press:1}
+@media (hover: hover) {
+  .maito-loose-plate-trial-plate:hover {--lpt-lift:0px;--lpt-slip:0deg;--lpt-press:1}
+}
   .maito-loose-plate-trial-sheen{display:none}
 }

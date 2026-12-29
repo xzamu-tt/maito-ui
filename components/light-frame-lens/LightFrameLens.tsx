@@ -104,6 +104,7 @@ export function LightFrameLens({ series = 3, period = "30", lens = 30, dots = tr
   const goal = useRef<Edges>({ l: range.s, r: range.e + 1 });
   const raf = useRef(0);
   const drag = useRef<Drag | null>(null);
+  const tap = useRef<{ id: number; x: number; y: number } | null>(null);
   const geo = useRef({ cw, w, tagW: 0 });
   geo.current.cw = cw;
   geo.current.w = w;
@@ -214,6 +215,16 @@ export function LightFrameLens({ series = 3, period = "30", lens = 30, dots = tr
     setRange((old) => (old.s === ns && old.e === ne ? old : { s: ns, e: ne }));
   };
 
+  const call = (clientX: number) => {
+    const r = field.current!.getBoundingClientRect();
+    const span = goal.current.r - goal.current.l;
+    const l = clamp(Math.round((clientX - r.left) / cw - span / 2), 0, n - span);
+    const next = { s: l, e: l + span - 1 };
+    setRange(next);
+    setLive(rangeLabel(n, next));
+    settle({ l, r: l + span });
+  };
+
   /* pointer: the frame moves, a side resizes, the field calls the frame over */
   const onDown = (ev: PointerEvent<HTMLDivElement>) => {
     if (ev.pointerType === "mouse" && ev.button !== 0) return;
@@ -222,13 +233,9 @@ export function LightFrameLens({ series = 3, period = "30", lens = 30, dots = tr
     if (!part) return;
     ev.preventDefault();
     if (part === "field") {
-      const r = field.current!.getBoundingClientRect();
-      const span = goal.current.r - goal.current.l;
-      const l = clamp(Math.round((ev.clientX - r.left) / cw - span / 2), 0, n - span);
-      const next = { s: l, e: l + span - 1 };
-      setRange(next);
-      setLive(rangeLabel(n, next));
-      settle({ l, r: l + span });
+      /* a finger calls the frame on release, so a scroll that starts here moves nothing */
+      if (ev.pointerType === "touch") tap.current = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
+      else call(ev.clientX);
       return;
     }
     ev.currentTarget.setPointerCapture(ev.pointerId);
@@ -274,10 +281,18 @@ export function LightFrameLens({ series = 3, period = "30", lens = 30, dots = tr
   };
 
   const onUp = (ev: PointerEvent<HTMLDivElement>) => {
+    const t = tap.current;
+    if (t && t.id === ev.pointerId) {
+      tap.current = null;
+      if (ev.type === "pointerup" && Math.hypot(ev.clientX - t.x, ev.clientY - t.y) < 10) call(t.x);
+      return;
+    }
     const d = drag.current;
     if (!d || ev.pointerId !== d.id) return;
+    /* the browser took the gesture to scroll the page: put the frame back */
+    if (ev.type === "pointercancel") return release({ l: d.orig.s, r: d.orig.e + 1 }, { l: 0, r: 0 });
     /* a still pointer has no speed left; a flick carries the frame on to the day it would reach */
-    const v = ev.type === "pointerup" && ev.timeStamp - d.pt < 80 ? clamp(d.v, -n * 3, n * 3) : 0;
+    const v = ev.timeStamp - d.pt < 80 ? clamp(d.v, -n * 3, n * 3) : 0;
     const p = pos.current, carry = v * 0.14;
     if (d.mode === "move") {
       const span = Math.round(p.r - p.l), l = clamp(Math.round(p.l + carry), 0, n - span);

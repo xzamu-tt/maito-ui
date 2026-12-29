@@ -278,6 +278,7 @@ export function PeelStickerCard({ label = "Peel", curl = 11, className = "" }: P
           toggle();
         }}
       >
+        <span className={`${P}-grip`} />
         <span className={`${P}-slot`} />
         <span ref={body} className={`${P}-body`}>
           <span ref={shadow} className={`${P}-shadow`} style={{ opacity: f.shadow }} />

@@ -7,15 +7,15 @@
 | [Iso Meter](iso-meter/) | `iso-meter/` | Slide | — |
 | [Mascot Stage](mascot-stage/) | `mascot-stage/` | Press | — |
 | [Monogram Tile](monogram-tile/) | `monogram-tile/` | Press | — |
-| [Presence Bowl](presence-bowl/) | `presence-bowl/` | Hover | — |
+| [Presence Bowl](presence-bowl/) | `presence-bowl/` | Slide | — |
 | [Shadowbox Card](shadowbox-card/) | `shadowbox-card/` | Press | — |
-| [Stacked Bars](basket-chart/) | `basket-chart/` | Hover | — |
+| [Stacked Bars](basket-chart/) | `basket-chart/` | Slide | — |
 | [Chapter Strip](audiobook-player/) | `audiobook-player/` | Drag | — |
-| [Iso Heatmap](iso-heatmap/) | `iso-heatmap/` | Hover | — |
+| [Iso Heatmap](iso-heatmap/) | `iso-heatmap/` | Press | — |
 | [Time Scrub Headline](time-scrub-headline/) | `time-scrub-headline/` | Drag | — |
 | [Thermal Map](thermal-map/) | `thermal-map/` | Press | — |
 | [Variant Tile Picker](variant-tile-picker/) | `variant-tile-picker/` | Press | — |
-| [Tether Select](tether-select/) | `tether-select/` | Drag | — |
+| [Tether Select](tether-select/) | `tether-select/` | Press | — |
 | [Archimedes Estimate](archimedes-estimate/) | `archimedes-estimate/` | Hover | — |
 | [Coloring Progress](coloring-progress/) | `coloring-progress/` | Press | — |
 | [Crayon Correction](crayon-correction/) | `crayon-correction/` | Press | — |
@@ -49,14 +49,14 @@
 | [Activity Thread](activity-thread/) | `activity-thread/` | Hover | — |
 | [Activity Tunnel](activity-tunnel/) | `activity-tunnel/` | Drag | — |
 | [Amber Budget](amber-budget/) | `amber-budget/` | Press | — |
-| [Annotated Line Chart](annotated-line-chart/) | `annotated-line-chart/` | Hover | — |
+| [Annotated Line Chart](annotated-line-chart/) | `annotated-line-chart/` | Slide | — |
 | [Answering Wall](answering-wall/) | `answering-wall/` | Press | — |
 | [Arch Gauge](neon-arch-gauge/) | `neon-arch-gauge/` | Drag | — |
 | [Arch Odometer](arch-odometer/) | `arch-odometer/` | Drag | — |
 | [Arrival Headlight](arrival-headlight/) | `arrival-headlight/` | Hover | — |
 | [Asterisk Permissions](asterisk-permissions/) | `asterisk-permissions/` | Press | — |
-| [Attention Ember](attention-ember/) | `attention-ember/` | Drag | — |
-| [Attentive Drop](attentive-drop/) | `attentive-drop/` | Hover | — |
+| [Attention Ember](attention-ember/) | `attention-ember/` | Press | — |
+| [Attentive Drop](attentive-drop/) | `attentive-drop/` | Slide | — |
 | [Backtrack Board](backtrack-board/) | `backtrack-board/` | Drag | — |
 | [Balance Carousel](balance-carousel/) | `balance-carousel/` | Drag | — |
 | [Ball In Court](ball-in-court/) | `ball-in-court/` | Press | — |
@@ -72,9 +72,9 @@
 | [Burst Check](burst-check/) | `burst-check/` | Press | — |
 | [Calm Bubble](calm-bubble/) | `calm-bubble/` | Press | — |
 | [Canopy Focus Text](canopy-focus-text/) | `canopy-focus-text/` | Press | — |
-| [Capacity Pillars](capacity-pillars/) | `capacity-pillars/` | Drag | — |
+| [Capacity Pillars](capacity-pillars/) | `capacity-pillars/` | Slide | — |
 | [Card Toss Toasts](card-toss-toasts/) | `card-toss-toasts/` | Drag | — |
-| [Catalog Slip Pile](catalog-slip-pile/) | `catalog-slip-pile/` | Hover | — |
+| [Catalog Slip Pile](catalog-slip-pile/) | `catalog-slip-pile/` | Press | — |
 | [Chalk Roll Call](chalk-roll-call/) | `chalk-roll-call/` | Press | — |
 | [Chalk Witness](chalk-witness/) | `chalk-witness/` | Drag | — |
 | [Chip Bunch](chip-bunch/) | `chip-bunch/` | Press | — |
@@ -92,19 +92,19 @@
 | [Color Loupe](color-loupe/) | `color-loupe/` | Drag | — |
 | [Condensation Countdown](condensation-countdown/) | `condensation-countdown/` | Press | — |
 | [Condense Stepper](condense-form/) | `condense-form/` | Press | — |
-| [Confidence Halo](confidence-halo/) | `confidence-halo/` | Hover | — |
+| [Confidence Halo](confidence-halo/) | `confidence-halo/` | Press | — |
 | [Connector Grid Meter](connector-grid-meter/) | `connector-grid-meter/` | Slide | — |
-| [Constellation Search](constellation-search/) | `constellation-search/` | Press | — |
+| [Constellation Search](constellation-search/) | `constellation-search/` | Slide | — |
 | [Cooling Embers](cooling-embers/) | `cooling-embers/` | Press | — |
 | [Corner Door](corner-door/) | `corner-door/` | Press | — |
-| [Cradle Dropzone](cradle-dropzone/) | `cradle-dropzone/` | Drag | — |
+| [Cradle Dropzone](cradle-dropzone/) | `cradle-dropzone/` | Press | — |
 | [Credit Tag](credit-tag/) | `credit-tag/` | Press | — |
 | [Crescent Quota Moon](crescent-quota-moon/) | `crescent-quota-moon/` | Drag | — |
 | [Curl Scale](curl-scale/) | `curl-scale/` | Press | — |
 | [Curl Upload](curl-upload-mane/) | `curl-upload-mane/` | Press | — |
 | [Cutout Diff](cutout-diff/) | `cutout-diff/` | Press | — |
 | [Cutout Picker](cutout-picker/) | `cutout-picker/` | Press | — |
-| [Day Budget Ribbon](day-budget-ribbon/) | `day-budget-ribbon/` | Hover | — |
+| [Day Budget Ribbon](day-budget-ribbon/) | `day-budget-ribbon/` | Slide | — |
 | [Deadline Runway](deadline-runway/) | `deadline-runway/` | Press | — |
 | [Density Switch](density-switch/) | `density-switch/` | Press | — |
 | [Depth Skyline](depth-skyline/) | `depth-skyline/` | Drag | — |
@@ -128,10 +128,10 @@
 | [Endpaper Balance](endpaper-balance/) | `endpaper-balance/` | Press | — |
 | [Escape Status Pill](escape-desk/) | `escape-desk/` | Press | — |
 | [Etymology Versions](etymology-versions/) | `etymology-versions/` | Drag | — |
-| [Event Horizon Bin](event-horizon-bin/) | `event-horizon-bin/` | Drag | — |
+| [Event Horizon Bin](event-horizon-bin/) | `event-horizon-bin/` | Press | — |
 | [Exhale Progress](exhale-progress/) | `exhale-progress/` | Drag | — |
 | [Fabric Roll Slider](fabric-roll-slider/) | `fabric-roll-slider/` | Slide | — |
-| [Facet Heatmap](facet-heatmap/) | `facet-heatmap/` | Hover | — |
+| [Facet Heatmap](facet-heatmap/) | `facet-heatmap/` | Slide | — |
 | [Facet Memory Wall](facet-memory-wall/) | `facet-memory-wall/` | Press | — |
 | [Fan Menu](sparkle-fan-menu/) | `sparkle-fan-menu/` | Press | — |
 | [Fan-Out Picker](fan-out-picker/) | `fan-out-picker/` | Press | — |
@@ -145,7 +145,7 @@
 | [Frame Break Chart](frame-break-chart/) | `frame-break-chart/` | Slide | — |
 | [Game Track Format Bar](game-track-format-bar/) | `game-track-format-bar/` | Press | — |
 | [Gang Run Grid](gang-run-grid/) | `gang-run-grid/` | Press | — |
-| [Gaze Citations](gaze-citations/) | `gaze-citations/` | Hover | — |
+| [Gaze Citations](gaze-citations/) | `gaze-citations/` | Press | — |
 | [Gel Window Lens](gel-window-lens/) | `gel-window-lens/` | Drag | — |
 | [Ghost Add Row](ghost-add-row/) | `ghost-add-row/` | Press | — |
 | [Ghost Frame Loader](ghost-frame-loader/) | `ghost-frame-loader/` | Press | — |
@@ -166,7 +166,7 @@
 | [Hoop Filters](hoop-filters/) | `hoop-filters/` | Press | — |
 | [Horizon Progress](grain-horizon-progress/) | `grain-horizon-progress/` | Hover | — |
 | [Hotspot Pin](hotspot-pin/) | `hotspot-pin/` | Press | — |
-| [Huddle Presence](huddle-presence/) | `huddle-presence/` | Hover | — |
+| [Huddle Presence](huddle-presence/) | `huddle-presence/` | Press | — |
 | [Hug Carousel](hug-carousel/) | `hug-carousel/` | Drag | — |
 | [Hug Filter](hug-filter/) | `hug-filter/` | Press | — |
 | [Index Rearranger](index-rearranger/) | `index-rearranger/` | Drag | — |
@@ -185,7 +185,7 @@
 | [Legible Halo](legible-halo/) | `legible-halo/` | Press | — |
 | [Length Whisker](length-whisker/) | `length-whisker/` | Press | — |
 | [Lens Plan Ribbon](lens-plan-ribbon/) | `lens-plan-ribbon/` | Drag | — |
-| [Lenticular Compare](lenticular-compare/) | `lenticular-compare/` | Hover | — |
+| [Lenticular Compare](lenticular-compare/) | `lenticular-compare/` | Slide | — |
 | [Lettered Level Meter](lettered-level-meter/) | `lettered-level-meter/` | Press | — |
 | [Light Pillar QR](light-pillar-qr/) | `light-pillar-qr/` | Press | — |
 | [Light Trail Signature](light-trail-signature/) | `light-trail-signature/` | Drag | — |
@@ -213,9 +213,9 @@
 | [Nigiri Tray](nigiri-tray/) | `nigiri-tray/` | Press | — |
 | [Odds Grid](odds-grid/) | `odds-grid/` | Drag | — |
 | [Omakase Branch Tree](omakase-branch-tree/) | `omakase-branch-tree/` | Press | — |
-| [Onion Trail](onion-trail/) | `onion-trail/` | Press | — |
+| [Onion Trail](onion-trail/) | `onion-trail/` | Slide | — |
 | [Open Chest KPI](open-chest-kpi/) | `open-chest-kpi/` | Press | — |
-| [Orbit Brackets](orbit-brackets/) | `orbit-brackets/` | Hover | — |
+| [Orbit Brackets](orbit-brackets/) | `orbit-brackets/` | Press | — |
 | [Pace Slider](pace-slider/) | `pace-slider/` | Slide | — |
 | [Pace Streaks](pace-streaks/) | `pace-streaks/` | Press | — |
 | [Paper Gauge Skeleton](paper-gauge-skeleton/) | `paper-gauge-skeleton/` | Press | — |
@@ -230,19 +230,19 @@
 | [Perched Permission](perched-permission/) | `perched-permission/` | Press | — |
 | [Pile Counter](pile-counter/) | `pile-counter/` | Press | — |
 | [Pill Splitter](peach-splitter/) | `peach-splitter/` | Press | — |
-| [Pixel Tide Caption](pixel-tide-caption/) | `pixel-tide-caption/` | Hover | — |
+| [Pixel Tide Caption](pixel-tide-caption/) | `pixel-tide-caption/` | Press | — |
 | [Pixel Upload Queue](pixel-upload-queue/) | `pixel-upload-queue/` | Press | — |
-| [Pleat History](pleat-history/) | `pleat-history/` | Drag | — |
+| [Pleat History](pleat-history/) | `pleat-history/` | Slide | — |
 | [Plump Sheet](plump-sheet/) | `plump-sheet/` | Drag | — |
 | [Plush Segmented Control](plush-segmented-control/) | `plush-segmented-control/` | Press | — |
 | [Ponder Button](ponder-button/) | `ponder-button/` | Press | — |
 | [Postmark Progress](postmark-progress/) | `postmark-progress/` | Press | — |
 | [Presence Penumbra](presence-penumbra/) | `presence-penumbra/` | Press | — |
-| [Press Proof Image](press-proof-image/) | `press-proof-image/` | Hover | — |
+| [Press Proof Image](press-proof-image/) | `press-proof-image/` | Press | — |
 | [Print Stack](print-stack/) | `print-stack/` | Drag | — |
-| [Prism Total](prism-lens/) | `prism-lens/` | Press | — |
+| [Prism Total](prism-lens/) | `prism-lens/` | Slide | — |
 | [Projection Cursor](projection-cursor/) | `projection-cursor/` | Press | — |
-| [Quadrant Bloom](quadrant-bloom/) | `quadrant-bloom/` | Drag | — |
+| [Quadrant Bloom](quadrant-bloom/) | `quadrant-bloom/` | Press | — |
 | [Quest Card](quest-card/) | `quest-card/` | Press | — |
 | [Quota Mouth](quota-mouth/) | `quota-mouth/` | Press | — |
 | [Rail Loop](rail-loop/) | `rail-loop/` | Press | — |
@@ -292,17 +292,17 @@
 | [Stamp Streak](stamp-streak/) | `stamp-streak/` | Press | — |
 | [Star Rating](star-rating/) | `star-rating/` | Press | — |
 | [Star Wave Path](star-wave-path/) | `star-wave-path/` | Press | — |
-| [Status Face](status-face/) | `status-face/` | Drag | — |
+| [Status Face](status-face/) | `status-face/` | Slide | — |
 | [Step Ring](wrench-ring/) | `wrench-ring/` | Press | — |
 | [Sticker Reactions](sticker-reactions/) | `sticker-reactions/` | Press | — |
 | [Stilt Chart](stilt-chart/) | `stilt-chart/` | Press | — |
-| [Stride Stepper](stride-stepper/) | `stride-stepper/` | Press | — |
+| [Stride Stepper](stride-stepper/) | `stride-stepper/` | Slide | — |
 | [Sunray Availability](sunray-availability/) | `sunray-availability/` | Drag | — |
-| [Suspended Quota](suspended-quota/) | `suspended-quota/` | Drag | — |
+| [Suspended Quota](suspended-quota/) | `suspended-quota/` | Press | — |
 | [Sustained Note](sustained-note/) | `sustained-note/` | Press | — |
 | [Syllable Progress](syllable-progress/) | `syllable-progress/` | Press | — |
 | [Task Tray](task-tray/) | `task-tray/` | Press | — |
-| [Tenure Rings](tenure-rings/) | `tenure-rings/` | Hover | — |
+| [Tenure Rings](tenure-rings/) | `tenure-rings/` | Press | — |
 | [Thought Hand](thought-hand/) | `thought-hand/` | Press | — |
 | [Thread Connect](thread-connect/) | `thread-connect/` | Press | — |
 | [Tick Outline](tick-outline/) | `tick-outline/` | Press | — |
@@ -316,7 +316,7 @@
 | [Track Switch Visibility](track-switch-visibility/) | `track-switch-visibility/` | Drag | — |
 | [Tractor Beam Select](tractor-beam-select/) | `tractor-beam-select/` | Press | — |
 | [Trail Breadcrumb](ice-core-breadcrumb/) | `ice-core-breadcrumb/` | Press | — |
-| [Trail Number](trail-number/) | `trail-number/` | Hover | — |
+| [Trail Number](trail-number/) | `trail-number/` | Press | — |
 | [Train Track Chart](train-track-chart/) | `train-track-chart/` | Press | — |
 | [Tube Rewind](tube-rewind/) | `tube-rewind/` | Drag | — |
 | [Tunnel Render](tunnel-render/) | `tunnel-render/` | Press | — |
@@ -330,7 +330,7 @@
 | [Vine Thread](vine-thread/) | `vine-thread/` | Press | — |
 | [Voice Iris](voice-iris/) | `voice-iris/` | Press | — |
 | [Voice Ring Recorder](voice-ring-recorder/) | `voice-ring-recorder/` | Press | — |
-| [Void Lens](void-lens/) | `void-lens/` | Drag | — |
+| [Void Lens](void-lens/) | `void-lens/` | Press | — |
 | [Voxel Seek](voxel-seek/) | `voxel-seek/` | Press | — |
 | [Wake Track](wake-track/) | `wake-track/` | Drag | — |
 | [Warm-up Frame](warm-up-frame/) | `warm-up-frame/` | Hover | — |

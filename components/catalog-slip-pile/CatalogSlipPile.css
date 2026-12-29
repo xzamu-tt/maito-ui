@@ -14,6 +14,7 @@
   font-family:inherit;font-size:14px;line-height:1;font-weight:500;letter-spacing:-.01em;
   -webkit-font-smoothing:antialiased;
   touch-action:pan-y;
+  user-select:none;-webkit-user-select:none;
 }
 .maito-catalog-slip-pile-list{position:absolute;inset:0;margin:0;padding:0;list-style:none}
 .maito-catalog-slip-pile-item{position:absolute;left:0;top:0;opacity:0;will-change:transform}
@@ -34,7 +35,7 @@
   -webkit-mask-composite:xor;mask-composite:exclude;
   opacity:0;transition:opacity 180ms cubic-bezier(.22,1,.36,1);
 }
-.maito-catalog-slip-pile-slip:hover{transform:translateY(-1px)}
+@media (hover: hover){.maito-catalog-slip-pile-slip:hover{transform:translateY(-1px)}}
 .maito-catalog-slip-pile-slip:active{
   transform:scale(.97);transition:transform 140ms cubic-bezier(.22,1,.36,1);
   box-shadow:0 1px 2px color-mix(in oklch, #000 12%, transparent),0 4px 10px -6px color-mix(in oklch, #000 22%, transparent);
@@ -43,9 +44,14 @@
 .maito-catalog-slip-pile-featured .maito-catalog-slip-pile-slip{color:var(--csp-ink);font-weight:600}
 .maito-catalog-slip-pile-featured .maito-catalog-slip-pile-slip::before{opacity:1}
 
+@media (pointer:coarse){.maito-catalog-slip-pile-slip{height:44px}}
+
 .maito-catalog-slip-pile-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media (prefers-reduced-motion:reduce){
   .maito-catalog-slip-pile-slip,.maito-catalog-slip-pile-slip::before{transition:none}
-  .maito-catalog-slip-pile-slip:hover,.maito-catalog-slip-pile-slip:active{transform:none}
+  .maito-catalog-slip-pile-slip:active {transform:none}
+@media (hover: hover) {
+  .maito-catalog-slip-pile-slip:hover {transform:none}
+}
 }

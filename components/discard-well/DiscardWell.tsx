@@ -55,7 +55,7 @@ export function DiscardWell({
   const eng = useRef({
     mode: "rest" as Mode, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1,
     p: 0, over: false, raf: 0, last: 0, reduce: false, enter: "drop" as "drop" | "emerge", skipClick: false, refocus: false,
-    ptr: null as null | { id: number; sx: number; sy: number; ox: number; oy: number; moved: boolean; lx: number; ly: number; lt: number; minX: number; maxX: number; minY: number; maxY: number },
+    ptr: null as null | { id: number; sx: number; sy: number; ox: number; oy: number; moved: boolean; lift: number; lx: number; ly: number; lt: number; minX: number; maxX: number; minY: number; maxY: number },
   });
 
   /* centre of the well, measured from the file's resting place */
@@ -173,7 +173,7 @@ export function DiscardWell({
     if (ev.button) return;
     const e = eng.current, r = rootRef.current?.getBoundingClientRect(), a = slotRef.current?.getBoundingClientRect();
     if (!r || !a) return;
-    e.ptr = { id: ev.pointerId, sx: ev.clientX, sy: ev.clientY, ox: e.x, oy: e.y, moved: false, lx: e.x, ly: e.y, lt: ev.timeStamp,
+    e.ptr = { id: ev.pointerId, sx: ev.clientX, sy: ev.clientY, ox: e.x, oy: e.y, moved: false, lift: ev.pointerType === "mouse" ? 0 : 44, lx: e.x, ly: e.y, lt: ev.timeStamp,
       minX: r.left - a.left, maxX: r.right - a.right, minY: r.top - a.top, maxY: r.bottom - a.bottom };
     ev.currentTarget.setPointerCapture(ev.pointerId);
   };
@@ -183,7 +183,8 @@ export function DiscardWell({
     const dx = ev.clientX - p.sx, dy = ev.clientY - p.sy;
     if (!p.moved) { if (Math.hypot(dx, dy) < 4) return; p.moved = true; e.mode = "drag"; }
     e.x = band(p.ox + dx, p.minX, p.maxX);
-    e.y = band(p.oy + dy, p.minY, p.maxY);
+    /* under a finger the file rides above the touch point so its name stays readable */
+    e.y = band(p.oy + dy - p.lift, p.minY, p.maxY);
     const dt = Math.max(1, ev.timeStamp - p.lt) / 1000;
     e.vx = clamp(0.6 * ((e.x - p.lx) / dt) + 0.4 * e.vx, -2400, 2400);
     e.vy = clamp(0.6 * ((e.y - p.ly) / dt) + 0.4 * e.vy, -2400, 2400);
@@ -225,6 +226,7 @@ export function DiscardWell({
           onKeyDown={onKey}
         >
           <span className="maito-discard-well-face">
+            <span className="maito-discard-well-grip" aria-hidden="true" />
             <span className="maito-discard-well-name">{f?.name}</span>
             <span className="maito-discard-well-size">{f?.size}</span>
           </span>

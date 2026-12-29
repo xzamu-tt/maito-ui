@@ -22,7 +22,7 @@
 
 .maito-perched-permission-pill{
   position:relative;display:inline-flex;align-items:center;gap:8px;
-  box-sizing:border-box;height:40px;margin:0;padding:0 16px 0 11px;
+  box-sizing:border-box;height:44px;margin:0;padding:0 16px 0 11px;
   border:1px solid var(--pp-line);border-radius:999px;
   background:var(--pp-bg);color:var(--pp-ink);
   font:inherit;font-weight:600;letter-spacing:inherit;white-space:nowrap;
@@ -76,12 +76,12 @@
   border:1px solid var(--pp-line);border-radius:16px;
   background:var(--pp-bg);box-shadow:var(--pp-shadow);
   transform-origin:50% 0;
-  opacity:0;visibility:hidden;transform:translate(-50%,-22px) scale(.46,.2);
+  opacity:0;visibility:hidden;transform:translate(calc(-50% + var(--pp-shift,0px)),-22px) scale(.46,.2);
   transition:transform .2s var(--pp-feedback),opacity .16s var(--pp-feedback),visibility 0s linear .2s;
 }
 .maito-perched-permission[data-phase="open"] .maito-perched-permission-sheet,
 .maito-perched-permission[data-phase="waiting"] .maito-perched-permission-sheet{
-  opacity:1;visibility:visible;transform:translate(-50%,0);
+  opacity:1;visibility:visible;transform:translate(calc(-50% + var(--pp-shift,0px)),0);
   transition:transform .46s var(--pp-spring),opacity .16s var(--pp-feedback),visibility 0s;
 }
 
@@ -92,7 +92,7 @@
 .maito-perched-permission[data-phase="waiting"] .maito-perched-permission-actions{opacity:.5}
 .maito-perched-permission-allow,
 .maito-perched-permission-dismiss{
-  flex:1;box-sizing:border-box;height:40px;margin:0;padding:0 14px;
+  flex:1;box-sizing:border-box;height:44px;margin:0;padding:0 14px;
   border:1px solid var(--pp-line);border-radius:999px;
   background:var(--pp-bg);color:var(--pp-ink-2);
   font:inherit;font-weight:600;letter-spacing:inherit;white-space:nowrap;
@@ -123,5 +123,5 @@
   .maito-perched-permission[data-phase] .maito-perched-permission-aurora,
   .maito-perched-permission[data-phase] .maito-perched-permission-check,
   .maito-perched-permission[data-phase] .maito-perched-permission-sheet{transition:none}
-  .maito-perched-permission-sheet{transform:translate(-50%,0)}
+  .maito-perched-permission-sheet{transform:translate(calc(-50% + var(--pp-shift,0px)),0)}
 }

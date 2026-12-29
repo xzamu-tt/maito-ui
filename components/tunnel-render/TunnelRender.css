@@ -96,7 +96,10 @@
 
 @media (prefers-reduced-motion:reduce){
   .maito-tunnel-render-window,.maito-tunnel-render-window::before,.maito-tunnel-render-label{transition:none}
-  .maito-tunnel-render-window:hover,.maito-tunnel-render-window:active{transform:none}
+  .maito-tunnel-render-window:active {transform:none}
+@media (hover: hover) {
+  .maito-tunnel-render-window:hover {transform:none}
+}
   .maito-tunnel-render-window::after{transition:none;animation:none;opacity:0}
   .maito-tunnel-render[data-status="running"] .maito-tunnel-render-window::after{opacity:0;transition:none}
   .maito-tunnel-render[data-status="done"] .maito-tunnel-render-window::after{animation:none}

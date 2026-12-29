@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import "./RotationRing.css";
 import "../../tokens.css";
 
@@ -139,6 +139,19 @@ export function RotationRing({ turn: turnProp = 0, pass = 0, people = DEFAULT_PE
     else assign(i, false);
   };
 
+  /* side tiles are drawn edge-on and thin: a tap beside one picks the nearest within a finger's reach */
+  const onNear = (e: MouseEvent<HTMLDivElement>) => {
+    if (sim.current.moved || (e.target as Element).closest("button")) return;
+    let best = -1, min = 32;
+    faceRefs.current.slice(0, N).forEach((el, i) => {
+      const r = el?.getBoundingClientRect();
+      if (!r) return;
+      const d = Math.hypot(e.clientX - r.left - r.width / 2, Math.max(0, Math.abs(e.clientY - r.top - r.height / 2) - r.height / 2));
+      if (d < min) { min = d; best = i; }
+    });
+    if (best >= 0) assign(best, true);
+  };
+
   const onKey = (e: KeyboardEvent) => {
     const dir = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as Record<string, number>)[e.key];
     if (!dir) return;
@@ -155,6 +168,7 @@ export function RotationRing({ turn: turnProp = 0, pass = 0, people = DEFAULT_PE
       ref={rootRef}
       className={P + "root" + (dragging ? " " + P + "drag" : "")}
       style={vars}
+      onClick={onNear}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={release}

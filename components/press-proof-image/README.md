@@ -2,7 +2,7 @@
 
 An image loader for React that prints the picture as halftone dot passes, then presses the full photo into place, instead of a gray skeleton.
 
-[Live demo](https://maito.dev/components/press-proof-image) · Hover interaction
+[Live demo](https://maito.dev/components/press-proof-image) · Press interaction
 
 ## Usage
 

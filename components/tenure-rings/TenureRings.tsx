@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import "./TenureRings.css";
 import "../../tokens.css";
 
@@ -96,20 +96,30 @@ export function TenureRings({ mode = "natural", years = 6, progress = 60, values
     return () => cancelAnimationFrame(raf);
   }, [target]);
 
-  const hit = (ev: PointerEvent) => {
+  const hit = (ev: { clientX: number; clientY: number }, reach: number) => {
     const svg = svgRef.current, g = ringsRef.current;
     if (!svg || !g) return null;
     const rect = svg.getBoundingClientRect(), k = 200 / rect.width;
     const s = new DOMMatrixReadOnly(getComputedStyle(g).transform).a || 1;
     const rho = Math.hypot((ev.clientX - rect.left) * k - 100, (ev.clientY - rect.top) * k - 100) / s;
-    let best: number | null = null, bd = 3;
+    let best: number | null = null, bd = reach;
     for (let i = merged; i < count; i++) {
       const d = Math.abs(rho - RINGS[i].rc) - RINGS[i].t / 2;
       if (d < bd) { bd = d; best = i; }
     }
     return best;
   };
-  const onPoint = (ev: PointerEvent) => setPicked(hit(ev));
+  /* a mouse picks on press or hover; a finger taps (nearest ring) or scrubs sideways, and a vertical swipe scrolls */
+  const onPoint = (ev: PointerEvent) => { if (ev.pointerType === "mouse") setPicked(hit(ev, 3)); };
+  const onMove = (ev: PointerEvent) => setPicked(hit(ev, ev.pointerType === "mouse" ? 3 : Infinity));
+  const onTap = (ev: MouseEvent) => { if (ev.detail) setPicked(hit(ev, Infinity)); };
+
+  useEffect(() => {
+    if (picked === null) return;
+    const outside = (ev: globalThis.PointerEvent) => { if (!embRef.current?.contains(ev.target as Node)) setPicked(null); };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [picked]);
 
   const onKey = (ev: KeyboardEvent) => {
     let next: number | null;
@@ -140,7 +150,8 @@ export function TenureRings({ mode = "natural", years = 6, progress = 60, values
         aria-valuenow={idx}
         aria-valuetext={`${START_YEAR + idx}, ${VALUES[idx]}`}
         onPointerDown={onPoint}
-        onPointerMove={onPoint}
+        onPointerMove={onMove}
+        onClick={onTap}
         onPointerLeave={ev => { if (ev.pointerType === "mouse" && document.activeElement !== embRef.current) setPicked(null); }}
         onBlur={() => setPicked(null)}
         onKeyDown={onKey}

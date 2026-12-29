@@ -166,6 +166,11 @@ export function BalanceCarousel({ page: pageProp = 0, accounts = DEFAULT_ACCOUNT
     s.target = tgt;
     run();
   };
+  /* one-tap alternative to the swipe: left half goes back, right half goes on */
+  const onTap = (e: MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    goTo(m.current.target + (e.clientX < r.left + r.width / 2 ? -1 : 1));
+  };
   const onClickCapture = (e: MouseEvent) => { if (swallow.current) { e.preventDefault(); e.stopPropagation(); } };
 
   return (
@@ -182,6 +187,7 @@ export function BalanceCarousel({ page: pageProp = 0, accounts = DEFAULT_ACCOUNT
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
+        onClick={onTap}
       >
         <div className={P + "clip"} ref={clip}>
           <div className={P + "track"} ref={track} style={{ transform: `translateX(${-first * 100}%)` }}>
@@ -212,7 +218,7 @@ export function BalanceCarousel({ page: pageProp = 0, accounts = DEFAULT_ACCOUNT
         </div>
         <div className={P + "pager"} aria-hidden="true" style={{ width: (N - 1) * STEP + 4 }}>
           {FACES.map((a, i) => (
-            <i key={a.name} className={P + "dot"} style={{ transform: `translateX(${i * STEP}px)` }} onClick={() => goTo(i)} />
+            <i key={a.name} className={P + "dot"} style={{ transform: `translateX(${i * STEP}px)` }} onClick={(e) => { e.stopPropagation(); goTo(i); }} />
           ))}
           <b className={P + "pill"} ref={pill} style={{ transform: `translateX(${first * STEP}px)` }} />
         </div>

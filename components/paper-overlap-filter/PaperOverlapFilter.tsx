@@ -71,7 +71,7 @@ function mount(root: HTMLDivElement, names: { current: string[] }): Engine {
   let counts: Counts = { single: [0, 0, 0], pair: [0, 0, 0], all: 0 };
   let discs: HTMLElement[] = [], tags: HTMLElement[] = [], geos: SVGElement[] = [], pills: HTMLElement[] = [], tagNums: HTMLElement[] = [];
   let live: HTMLElement | null = null;
-  let drag = -1, offX = 0, offY = 0, lastT = 0, raf = 0, last = 0;
+  let drag = -1, downX = 0, downY = 0, fromX = 0, fromY = 0, moved = false, offX = 0, offY = 0, lastT = 0, raf = 0, last = 0;
 
   const roll = (el: Element | null | undefined, to: number) => {
     if (!el) return;
@@ -203,6 +203,7 @@ function mount(root: HTMLDivElement, names: { current: string[] }): Engine {
     if (i < 0 || drag >= 0 || e.button > 0) return;
     const box = root.getBoundingClientRect(), p = d[i];
     drag = i;
+    downX = e.clientX; downY = e.clientY; fromX = p.x; fromY = p.y; moved = false;
     p.tx = null; p.vx = p.vy = 0;
     offX = e.clientX - box.left - W / 2 - p.x;
     offY = e.clientY - box.top - H / 2 - p.y;
@@ -212,6 +213,8 @@ function mount(root: HTMLDivElement, names: { current: string[] }): Engine {
   };
   const move = (e: PointerEvent) => {
     if (drag < 0) return;
+    if (!moved && Math.hypot(e.clientX - downX, e.clientY - downY) < 8) return;
+    moved = true;
     const box = root.getBoundingClientRect(), p = d[drag], [bx, by] = limits();
     const x = band(e.clientX - box.left - W / 2 - offX, bx), y = band(e.clientY - box.top - H / 2 - offY, by);
     const dt = Math.max(1, e.timeStamp - lastT) / 1000;
@@ -228,11 +231,27 @@ function mount(root: HTMLDivElement, names: { current: string[] }): Engine {
     discs[drag].classList.remove(`${P}-is-held`);
     if (reduce() || e.timeStamp - lastT > 90) p.vx = p.vy = 0;
     if (reduce()) { p.x = clamp(p.x, bx); p.y = clamp(p.y, by); }
+    const i = drag;
+    if (e.type === "pointercancel") {
+      /* the page took the gesture to scroll: the disc stays where it was */
+      p.x = fromX; p.y = fromY; p.vx = p.vy = 0;
+    }
     const speed = Math.hypot(p.vx, p.vy);
     if (speed > 2200) { p.vx *= 2200 / speed; p.vy *= 2200 / speed; }
     drag = -1;
+    if (!moved && e.type === "pointerup") toggle(i);
     paint();
     kick();
+  };
+  /* one tap or key: join the other discs, or go back home when already joined */
+  const toggle = (i: number) => {
+    const p = d[i], others = [0, 1, 2].filter((j) => j < n && j !== i);
+    const joined = PAIRS.every(([x, y], k) => (x !== i && y !== i) || y >= n || met[k]);
+    if (joined) { const h = homes(n, r)[i]; send(i, h[0], h[1], 17); return; }
+    const cx = others.reduce((s, j) => s + d[j].x, 0) / others.length, cy = others.reduce((s, j) => s + d[j].y, 0) / others.length;
+    const dx = p.x - cx, dy = p.y - cy, len = Math.hypot(dx, dy);
+    const off = others.length > 1 ? r * 0.3 : r * 0.8;
+    send(i, cx + (len ? dx / len : 1) * off, cy + (len ? dy / len : 0) * off, 17);
   };
   const key = (e: KeyboardEvent) => {
     const i = indexOf(e);
@@ -245,14 +264,7 @@ function mount(root: HTMLDivElement, names: { current: string[] }): Engine {
       send(i, (p.tx ?? p.x) + a[0], (p.tx !== null ? p.ty : p.y) + a[1], 26);
     } else if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
-      /* join the other discs, or go back home when already joined */
-      const others = [0, 1, 2].filter((j) => j < n && j !== i);
-      const joined = PAIRS.every(([x, y], k) => (x !== i && y !== i) || y >= n || met[k]);
-      if (joined) { const h = homes(n, r)[i]; send(i, h[0], h[1], 17); return; }
-      const cx = others.reduce((s, j) => s + d[j].x, 0) / others.length, cy = others.reduce((s, j) => s + d[j].y, 0) / others.length;
-      const dx = p.x - cx, dy = p.y - cy, len = Math.hypot(dx, dy);
-      const off = others.length > 1 ? r * 0.3 : r * 0.8;
-      send(i, cx + (len ? dx / len : 1) * off, cy + (len ? dy / len : 0) * off, 17);
+      toggle(i);
     }
   };
 

@@ -106,8 +106,10 @@
   stroke: var(--wb-bg);
 }
 /* once the ring has landed, hover and press answer at once */
-.maito-warp-breadcrumb-front .maito-warp-breadcrumb-mark:hover .maito-warp-breadcrumb-dot,
 .maito-warp-breadcrumb-front .maito-warp-breadcrumb-mark:focus .maito-warp-breadcrumb-dot { transition-delay: 0ms; }
+@media (hover: hover) {
+  .maito-warp-breadcrumb-front .maito-warp-breadcrumb-mark:hover .maito-warp-breadcrumb-dot { transition-delay: 0ms; }
+}
 .maito-warp-breadcrumb-front .maito-warp-breadcrumb-mark:active .maito-warp-breadcrumb-dot {
   transform: scale(1.3);
   transition: transform 120ms var(--wb-snap);
@@ -136,6 +138,33 @@
 }
 @keyframes maito-warp-breadcrumb-up {
   from { transform: translateY(-10px) scale(1.06); opacity: 0; }
+}
+
+/* the one-tap way out, only where the parent ring is a thin target */
+.maito-warp-breadcrumb-up { display: none; }
+
+@media (max-width: 480px) {
+  .maito-warp-breadcrumb-root { flex-direction: column; gap: 12px; }
+  .maito-warp-breadcrumb-svg { width: min(100%, 320px); }
+  .maito-warp-breadcrumb-label { width: 100%; text-align: center; }
+  .maito-warp-breadcrumb-up {
+    display: block;
+    min-height: 44px;
+    min-width: 120px;
+    max-width: 100%;
+    padding: 0 20px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border: 1px solid var(--wb-line);
+    border-radius: 999px;
+    background: var(--wb-bg);
+    color: var(--wb-ink);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .maito-warp-breadcrumb-up:disabled { visibility: hidden; }
 }
 
 .maito-warp-breadcrumb-sr {

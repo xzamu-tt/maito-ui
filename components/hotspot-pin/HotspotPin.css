@@ -35,7 +35,9 @@
   touch-action: manipulation;
   transition: transform 420ms var(--hp-spring);
 }
-.maito-hotspot-pin-pin:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-hotspot-pin-pin:hover { transform: translateY(-1px); }
+}
 .maito-hotspot-pin-pin:active { transform: scale(.97); transition: transform 140ms var(--hp-feedback); }
 
 .maito-hotspot-pin-dot {

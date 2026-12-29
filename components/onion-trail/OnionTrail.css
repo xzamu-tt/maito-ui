@@ -28,6 +28,10 @@
 .maito-onion-trail-stage {
   position: relative;
   width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* one version: placed by an inline transform, shifted along the trail by a spring */
@@ -37,7 +41,7 @@
   left: 0;
   cursor: pointer;
   outline: none;
-  touch-action: manipulation;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -84,11 +88,15 @@
 }
 
 /* hover whispers, press commits, release springs back */
-.maito-onion-trail-ver:not(.maito-onion-trail-current):hover .maito-onion-trail-card {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  @media (hover: hover) {
+  .maito-onion-trail-ver:not(.maito-onion-trail-current):hover .maito-onion-trail-card {
+    transform: translateY(-2px);
+  }
 }
-.maito-onion-trail-ver:not(.maito-onion-trail-current):hover .maito-onion-trail-card::before {
-  opacity: .7;
+  .maito-onion-trail-ver:not(.maito-onion-trail-current):hover .maito-onion-trail-card::before {
+    opacity: .7;
+  }
 }
 .maito-onion-trail-ver:not(.maito-onion-trail-current):active .maito-onion-trail-card {
   transform: scale(.97);
@@ -101,6 +109,25 @@
   transition-timing-function: var(--ot-spring);
   transition-duration: 380ms;
 }
+/* the card under the finger lifts, and its number shows above it */
+.maito-onion-trail-ver.maito-onion-trail-aimed .maito-onion-trail-card {
+  transform: translateY(-4px) scale(1.12);
+}
+.maito-onion-trail-aim {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border: 1px solid var(--ot-line);
+  border-radius: 999px;
+  background: var(--ot-bg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
 .maito-onion-trail-ver:focus-visible .maito-onion-trail-card {
   outline: 2px solid var(--ot-accent);
   outline-offset: 3px;
@@ -188,8 +215,12 @@
   .maito-onion-trail-wind {
     animation: none;
   }
-  .maito-onion-trail-ver:not(.maito-onion-trail-current):hover .maito-onion-trail-card,
   .maito-onion-trail-ver:not(.maito-onion-trail-current):active .maito-onion-trail-card {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-onion-trail-ver:not(.maito-onion-trail-current):hover .maito-onion-trail-card {
+    transform: none;
+  }
+}
 }

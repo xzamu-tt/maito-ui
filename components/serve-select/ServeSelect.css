@@ -50,8 +50,10 @@
 .maito-serve-select-opt[aria-checked="true"] {
   color: var(--ss-ink);
 }
-.maito-serve-select-opt:hover {
+@media (hover: hover) {
+  .maito-serve-select-opt:hover {
   transform: translateY(-1px);
+}
 }
 .maito-serve-select-opt:active {
   transform: scale(0.97);
@@ -113,8 +115,12 @@
   .maito-serve-select-opt:active {
     transition: none;
   }
-  .maito-serve-select-opt:hover,
   .maito-serve-select-opt:active {
     transform: none;
   }
+@media (hover: hover) {
+  .maito-serve-select-opt:hover {
+    transform: none;
+  }
+}
 }

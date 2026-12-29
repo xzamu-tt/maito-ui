@@ -227,11 +227,42 @@ function createChart(root: HTMLElement, init: { mode: PeakCalloutPeriod; bump: n
     kick();
   }
   const press = (on: boolean) => root.classList.toggle(P + "press", on);
-  el.scrub.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || el.scrub.hasPointerCapture(e.pointerId)) follow(e); });
-  el.scrub.addEventListener("pointerdown", (e) => { el.scrub.setPointerCapture(e.pointerId); press(true); follow(e); });
-  el.scrub.addEventListener("pointerup", (e) => { press(false); if (e.pointerType !== "mouse") rest(); });
-  el.scrub.addEventListener("pointercancel", () => { press(false); rest(); });
-  el.scrub.addEventListener("pointerleave", (e) => { if (!el.scrub.hasPointerCapture(e.pointerId)) rest(); });
+  /* a finger that may still be scrolling the page: nothing moves until it taps or slides sideways */
+  let wait: { id: number; x: number; y: number } | null = null;
+  /* a finger cannot hover, so the callout stays on its day until a touch outside */
+  function hold(e: PointerEvent) {
+    const n = v.xs.length;
+    v.follow = false;
+    v.key = clamp(Math.round((pointerX(e) / v.W) * (n - 1)), 0, n - 1);
+    kick();
+  }
+  el.scrub.addEventListener("pointermove", (e) => {
+    if (wait && wait.id === e.pointerId) {
+      const dx = Math.abs(e.clientX - wait.x);
+      if (dx <= 6 || dx <= Math.abs(e.clientY - wait.y)) return;
+      wait = null;
+      press(true);
+    } else if (e.pointerType !== "mouse" && !root.classList.contains(P + "press")) return;
+    follow(e);
+  });
+  el.scrub.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch") { wait = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
+    el.scrub.setPointerCapture(e.pointerId); press(true); follow(e);
+  });
+  el.scrub.addEventListener("pointerup", (e) => {
+    wait = null;
+    press(false);
+    if (e.pointerType !== "mouse") hold(e);
+  });
+  el.scrub.addEventListener("pointercancel", () => {
+    const scrolled = wait !== null; /* a page scroll leaves the callout where it was */
+    wait = null;
+    press(false);
+    if (!scrolled) rest();
+  });
+  el.scrub.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !el.scrub.hasPointerCapture(e.pointerId)) rest(); });
+  const outside = (e: PointerEvent) => { if (v.key !== null && !el.scrub.contains(e.target as Node)) rest(); };
+  document.addEventListener("pointerdown", outside);
   el.scrub.addEventListener("blur", () => { if (v.key !== null) rest(); });
   el.scrub.addEventListener("keydown", (e) => {
     const n = v.xs.length, cur = v.key ?? v.idx;
@@ -276,7 +307,7 @@ function createChart(root: HTMLElement, init: { mode: PeakCalloutPeriod; bump: n
       kick();
     },
     replay,
-    destroy() { ro.disconnect(); cancelAnimationFrame(raf); },
+    destroy() { document.removeEventListener("pointerdown", outside); ro.disconnect(); cancelAnimationFrame(raf); },
   };
 }
 

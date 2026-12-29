@@ -144,6 +144,7 @@ export function TimeScrubHeadline({
   useEffect(() => { emit(false); }, [index, mode, emit]);
 
   /* the thumb is a spring: position and velocity survive every interruption */
+  const railRef = useRef<HTMLSpanElement>(null);
   const thumbRef = useRef<HTMLSpanElement>(null);
   const pullRef = useRef<HTMLSpanElement>(null);
   const sim = useRef({ x: index * STEP, v: 0, target: index * STEP, raf: 0, last: 0 });
@@ -173,7 +174,7 @@ export function TimeScrubHeadline({
   }, [paint]);
   useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);
 
-  const drag = useRef<{ px: number; from: number; start: number; t: number } | null>(null);
+  const drag = useRef<{ px: number; py: number; from: number; start: number; t: number } | null>(null);
   useEffect(() => { if (!drag.current) springTo(index * STEP); }, [index, springTo]);
 
   /* controls from props; the first run is skipped because state starts from them */
@@ -195,7 +196,7 @@ export function TimeScrubHeadline({
     cancelAnimationFrame(s.raf);
     s.raf = 0;
     s.v = 0;
-    drag.current = { px: e.clientX, from: s.x, start: index, t: e.timeStamp };
+    drag.current = { px: e.clientX, py: e.clientY, from: s.x, start: index, t: e.timeStamp };
     setDragging(true);
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -226,6 +227,20 @@ export function TimeScrubHeadline({
     springTo(to * STEP);
     commit();
   };
+  /* a tap on the rail jumps to the nearest tick; a tap above it steps one period toward that side */
+  const tapTarget = (e: PointerEvent<HTMLDivElement>, from: number) => {
+    const rail = railRef.current!.getBoundingClientRect();
+    if (e.clientY >= rail.top - 16) return clamp(Math.round((e.clientX - rail.left - 2) / STEP), 0, N - 1);
+    return clamp(from + (e.clientX < rail.left + rail.width / 2 ? -1 : 1), 0, N - 1);
+  };
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const tap = Math.hypot(e.clientX - d.px, e.clientY - d.py) < 8;
+    endDrag(e, tap ? tapTarget(e, d.start) : undefined);
+  };
+  /* the page took the gesture to scroll: put the period back */
+  const onCancel = () => { if (drag.current) endDrag(undefined, drag.current.start); };
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const k = e.key;
     let to: number | null = null;
@@ -254,14 +269,14 @@ export function TimeScrubHeadline({
       className={c("root", dragging && "dragging") + (className ? " " + className : "")}
       role="slider" tabIndex={0} aria-label="Period" aria-orientation="horizontal"
       aria-valuemin={0} aria-valuemax={N - 1} aria-valuenow={index} aria-valuetext={label}
-      onPointerDown={onDown} onPointerMove={onMove} onPointerUp={endDrag} onPointerCancel={endDrag} onKeyDown={onKey}
+      onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} onKeyDown={onKey}
     >
       <span className={c("num")}>
         <span ref={pullRef} className={c("pull")}>
           <Roll label={label} dir={dir} roll={moved} />
         </span>
       </span>
-      <span className={c("rail")} aria-hidden="true">
+      <span ref={railRef} className={c("rail")} aria-hidden="true">
         {labels.map((_, i) => <span key={i} className={c("tick")} />)}
         <span ref={thumbRef} className={c("thumb")} style={{ transform: `translateX(${startX}px)` }}>
           <span className={c("pill")} />

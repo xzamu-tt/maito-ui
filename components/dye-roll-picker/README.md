@@ -1,6 +1,6 @@
 # Dye Roll Picker
 
-A hue picker for React: one roll printed with the color wheel that you drag, flick or tap, and it settles under a lens.
+A hue picker for React: one roll printed with the color wheel that you swipe sideways or tap, and it settles under a lens.
 
 [Live demo](https://maito.dev/components/dye-roll-picker) · Drag interaction
 

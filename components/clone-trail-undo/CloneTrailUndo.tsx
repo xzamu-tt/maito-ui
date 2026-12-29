@@ -18,7 +18,7 @@ const SPRING = "cubic-bezier(.34,1.56,.64,1)";
 const OUT = "cubic-bezier(.22,1,.36,1)";
 
 type Trail = { seed: number; len: number; cur: number; tick: number };
-type Grab = { drag: boolean; startX: number; off: number; slot: number; left: number; x: number; t: number; v: number };
+type Grab = { drag: boolean; touch: boolean; startX: number; off: number; slot: number; left: number; x: number; t: number; v: number };
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const init = (seed: number): Trail => ({ seed, len: seed + 1, cur: seed, tick: 0 });
@@ -84,12 +84,16 @@ export function CloneTrailUndo({ steps = 7, add = 0, className }: CloneTrailUndo
     const r = e.currentTarget.getBoundingClientRect(), slot = r.width / CAP, s = stRef.current;
     const onHead = Math.floor((e.clientX - r.left) / slot) === s.cur;
     e.currentTarget.setPointerCapture(e.pointerId);
-    grab.current = { drag: onHead, startX: e.clientX, off: e.clientX - s.cur * slot, slot, left: r.left, x: s.cur * slot, t: e.timeStamp, v: 0 };
+    grab.current = { drag: onHead, touch: e.pointerType !== "mouse", startX: e.clientX, off: e.clientX - s.cur * slot, slot, left: r.left, x: s.cur * slot, t: e.timeStamp, v: 0 };
     if (onHead) setDrag(s.cur * slot);
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const g = grab.current;
-    if (!g || !g.drag) return;
+    if (!g) return;
+    if (!g.drag) {
+      if (!g.touch || Math.abs(e.clientX - g.startX) < 6) return;
+      g.drag = true; g.off = g.left + g.slot / 2; // the cube comes to the finger
+    }
     const s = stRef.current, hi = (s.len - 1) * g.slot, raw = e.clientX - g.off;
     const x = raw < 0 ? raw * 0.3 : raw > hi ? hi + (raw - hi) * 0.3 : raw;
     const dt = Math.max(1, e.timeStamp - g.t);
@@ -123,7 +127,12 @@ export function CloneTrailUndo({ steps = 7, add = 0, className }: CloneTrailUndo
   const text = `Step ${cur} of ${len - 1}`;
   return (
     <div className={`${p}root${className ? ` ${className}` : ""}`}>
-      <div className={`${p}track`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+      <div
+        className={`${p}track`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+        role="slider" tabIndex={0} aria-label="History position" aria-orientation="horizontal"
+        aria-valuemin={0} aria-valuemax={len - 1} aria-valuenow={cur} aria-valuetext={text}
+        onKeyDown={onKey}
+      >
         {Array.from({ length: CAP }, (_, i) => {
           const d = Math.abs(i - cur), on = i < len && i !== cur;
           const style = { "--s": on ? 1 - (0.5 * Math.min(d, 7)) / 7 : 0, "--o": on ? (i < cur ? 1 - 0.09 * Math.min(d, 7) : 0.55) : 0, "--d": `${Math.min(d, 6) * 30}ms` } as CSSProperties;
@@ -140,9 +149,6 @@ export function CloneTrailUndo({ steps = 7, add = 0, className }: CloneTrailUndo
         <div
           className={`${p}head${drag !== null ? ` ${p}drag` : ""}`}
           style={{ transform: drag !== null ? `translateX(${drag.toFixed(1)}px)` : `translateX(${cur * 100}%)` }}
-          role="slider" tabIndex={0} aria-label="History position" aria-orientation="horizontal"
-          aria-valuemin={0} aria-valuemax={len - 1} aria-valuenow={cur} aria-valuetext={text}
-          onKeyDown={onKey}
         >
           <span className={`${p}hop`} ref={hopRef}>
             <svg className={`${p}cube ${p}now`} viewBox="-14 -22 28 32" aria-hidden="true">

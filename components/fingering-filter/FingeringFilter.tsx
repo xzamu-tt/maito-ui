@@ -62,9 +62,10 @@ export function FingeringFilter({
   const raf = useRef(0);
   const shownRef = useRef(shown);
   const onRef = useRef(on);
+  const hold = useRef({ timer: 0, fired: false });
 
   useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  useEffect(() => () => { cancelAnimationFrame(raf.current); window.clearTimeout(hold.current.timer); }, []);
 
   /* the count rolls from wherever it is now, and the loop stops on arrival */
   const rollTo = (n: number) => {
@@ -110,6 +111,14 @@ export function FingeringFilter({
     apply(next);
   };
 
+  /* a thumb has no Shift: holding a key keeps only that one */
+  const holdStart = (i: number) => {
+    window.clearTimeout(hold.current.timer);
+    hold.current.fired = false;
+    hold.current.timer = window.setTimeout(() => { hold.current.fired = true; toggle(i, true); }, 450);
+  };
+  const holdEnd = () => window.clearTimeout(hold.current.timer);
+
   const onKey = (i: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
     const n = KEYS.length;
     if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); btns.current[(i + 1) % n]?.focus(); }
@@ -132,7 +141,15 @@ export function FingeringFilter({
             aria-checked={on[i]}
             className={pop === i ? `${p}-key ${p}-pop` : `${p}-key`}
             style={{ "--ff-i": i } as CSSProperties}
-            onClick={e => toggle(i, e.shiftKey)}
+            onClick={e => {
+              if (hold.current.fired && e.detail) { hold.current.fired = false; return; }
+              toggle(i, e.shiftKey);
+            }}
+            onPointerDown={e => { if (!e.button) holdStart(i); }}
+            onPointerUp={holdEnd}
+            onPointerCancel={holdEnd}
+            onPointerLeave={holdEnd}
+            onContextMenu={e => e.preventDefault()}
             onKeyDown={onKey(i)}
           >
             <span className={`${p}-cap`} aria-hidden="true">

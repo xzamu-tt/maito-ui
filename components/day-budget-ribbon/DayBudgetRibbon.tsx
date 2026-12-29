@@ -133,7 +133,14 @@ export function DayBudgetRibbon({ goal = 8, now = 14.5, add = 0, remove = 0, log
   const cellAt = (e: PointerEvent) => {
     const r = cellsRef.current?.getBoundingClientRect();
     if (!r) return 0;
-    return Math.max(0, Math.min(N - 1, Math.floor(((e.clientX - r.left) / r.width) * N)));
+    const i = Math.max(0, Math.min(N - 1, Math.floor(((e.clientX - r.left) / r.width) * N)));
+    if (e.pointerType === "mouse" || used[i]) return i;
+    /* a cell is a few px wide: a finger that lands just beside a run picks the run */
+    for (let k = 1; k <= 3; k++) {
+      if (used[i - k]) return i - k;
+      if (used[i + k]) return i + k;
+    }
+    return i;
   };
 
   const onKey = (e: KeyboardEvent) => {
@@ -188,6 +195,7 @@ export function DayBudgetRibbon({ goal = 8, now = 14.5, add = 0, remove = 0, log
         onPointerDown={(e) => setCursor(cellAt(e))}
         onPointerLeave={(e) => { if (e.pointerType === "mouse") setCursor(null); }}
         onFocus={(e) => { if (e.currentTarget.matches(":focus-visible") && cursor === null) setCursor(nowIdx); }}
+        onPointerCancel={() => setCursor(null)}
         onBlur={() => setCursor(null)}
         onKeyDown={onKey}
       >

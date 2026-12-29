@@ -2,7 +2,7 @@
 
 A file dropzone for React whose round core leans toward the dragged file, dips when it catches it, fills while it uploads and confirms with a check.
 
-[Live demo](https://maito.dev/components/cradle-dropzone) · Drag interaction
+[Live demo](https://maito.dev/components/cradle-dropzone) · Press interaction
 
 ## Usage
 

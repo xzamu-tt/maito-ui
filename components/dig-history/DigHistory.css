@@ -43,7 +43,7 @@
   top: 0;
   left: 0;
   right: 48px;
-  height: 40px;
+  height: 44px;
   transition: transform 480ms var(--dh-spring);
 }
 
@@ -77,8 +77,10 @@
   transition: opacity 180ms var(--dh-quick);
 }
 
-.maito-dig-history-card:hover {
-  --dh-y: -1px;
+@media (hover: hover) {
+  .maito-dig-history-card:hover {
+    --dh-y: -1px;
+  }
 }
 
 .maito-dig-history-card[data-on] {
@@ -136,10 +138,20 @@
   color: var(--dh-ink-2);
 }
 
+.maito-dig-history-go {
+  position: relative;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--dh-accent);
+  color: var(--dh-bg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .maito-dig-history-rail {
   position: absolute;
-  top: 20px;
-  bottom: 20px;
+  top: 22px;
+  bottom: 22px;
   right: 21px;
   width: 2px;
   border-radius: 999px;
@@ -163,7 +175,7 @@
   display: grid;
   place-items: center;
   width: 44px;
-  height: 40px;
+  height: 44px;
   cursor: grab;
   touch-action: none;
   transition: transform 460ms var(--dh-spring);
@@ -198,8 +210,10 @@
   background: var(--dh-accent);
 }
 
-.maito-dig-history-knob:hover .maito-dig-history-grip {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .maito-dig-history-knob:hover .maito-dig-history-grip {
+    transform: translateY(-1px);
+  }
 }
 
 .maito-dig-history[data-dragging] .maito-dig-history-grip {

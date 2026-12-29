@@ -44,7 +44,7 @@
   box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);
   transition:opacity 420ms var(--sr-feedback);
 }
-.maito-slat-reveal-veil:hover{transform:translateY(-1px)}
+@media (hover:hover){.maito-slat-reveal-veil:hover{transform:translateY(-1px)}}
 .maito-slat-reveal-veil:active{transform:scale(.97);transition-duration:140ms;transition-timing-function:var(--sr-feedback)}
 .maito-slat-reveal-veil:active::before{opacity:.35;transition-duration:140ms}
 .maito-slat-reveal-veil:focus{outline:none}
@@ -129,6 +129,9 @@
   .maito-slat-reveal-slat,.maito-slat-reveal-veil[data-open] .maito-slat-reveal-slat,
   .maito-slat-reveal-slat::before,.maito-slat-reveal-veil[data-open] .maito-slat-reveal-slat::before,
   .maito-slat-reveal-cap,.maito-slat-reveal-veil[data-open] .maito-slat-reveal-cap{transition:none}
-  .maito-slat-reveal-veil:hover,.maito-slat-reveal-veil:active{transform:none}
+  .maito-slat-reveal-veil:active {transform:none}
+@media (hover: hover) {
+  .maito-slat-reveal-veil:hover {transform:none}
+}
   .maito-slat-reveal-veil[data-open] .maito-slat-reveal-slat{transform:none}
 }

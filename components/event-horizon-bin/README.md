@@ -2,7 +2,7 @@
 
 An archive drop well for React: drag or throw an item in and it breaks into tiles that spiral into the hole while the count rolls up.
 
-[Live demo](https://maito.dev/components/event-horizon-bin) · Drag interaction
+[Live demo](https://maito.dev/components/event-horizon-bin) · Press interaction
 
 ## Usage
 

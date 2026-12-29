@@ -36,8 +36,10 @@
   transition: transform 160ms var(--ah-out);
 }
 
-.maito-arrival-headlight:hover {
+@media (hover: hover) {
+  .maito-arrival-headlight:hover {
   transform: translateY(-1px);
+}
 }
 
 .maito-arrival-headlight:focus-visible {
@@ -247,7 +249,9 @@
     animation: none !important;
   }
 
+  @media (hover: hover) {
   .maito-arrival-headlight:hover {
     transform: none;
   }
+}
 }

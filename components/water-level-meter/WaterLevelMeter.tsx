@@ -43,7 +43,8 @@ export function WaterLevelMeter({
   const box = useRef<HTMLDivElement>(null);
   const wave = useRef<SVGPathElement>(null);
   const body = useRef<SVGGElement>(null);
-  const sim = useRef({ seen: clamp(value), vel: 0, goal: clamp(value), slosh: 0, phase: 0, t0: 0, raf: 0, H: 0, drag: false, first: true, top: 0 });
+  const sim = useRef({ seen: clamp(value), vel: 0, goal: clamp(value), slosh: 0, phase: 0, t0: 0, raf: 0, H: 0, drag: false, first: true, top: 0, grab: 0, tap: null as null | { id: number; x: number; y: number } });
+  const grip = useRef<HTMLSpanElement>(null);
 
   useEffect(() => setLevel(clamp(value)), [value]);
 
@@ -54,6 +55,7 @@ export function WaterLevelMeter({
     const amp = (s.H < 220 ? 0.7 : 1) * (0.3 + 0.7 * s.slosh);
     wave.current?.setAttribute("transform", `translate(${(-(s.phase % PERIOD)).toFixed(2)} ${y}) scale(1 ${amp.toFixed(3)})`);
     body.current?.setAttribute("transform", `translate(0 ${y})`);
+    if (grip.current) grip.current.style.transform = `translateY(${Math.max(0, Math.min(s.H - 44, Number(y) - 22)).toFixed(2)}px)`;
     setShown(clamp(s.seen));
   };
 
@@ -119,7 +121,7 @@ export function WaterLevelMeter({
 
   const follow = (clientY: number) => {
     const s = sim.current;
-    const raw = ((s.top + s.H - clientY) / (s.H - HEAD)) * 100;
+    const raw = ((s.top + s.H - (clientY - s.grab)) / (s.H - HEAD)) * 100;
     s.goal = band(raw);
     setLevel(clamp(raw));
     kick();
@@ -128,13 +130,27 @@ export function WaterLevelMeter({
     const s = sim.current;
     const r = e.currentTarget.getBoundingClientRect();
     s.top = r.top + (r.height - s.H) / 2;
+    const held = !!(e.target as Element).closest(".maito-water-level-meter-grip");
+    /* a finger on the card may be starting a scroll: wait for a clean tap */
+    if (e.pointerType === "touch" && !held) { s.tap = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
+    /* the grip is grabbed where it is, so the level never jumps */
+    s.grab = held ? e.clientY - (s.top + s.H - (s.seen / 100) * (s.H - HEAD)) : 0;
     s.drag = true;
     e.currentTarget.setPointerCapture(e.pointerId);
     setPressed(true);
     follow(e.clientY);
   };
-  const onUp = () => {
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
+    const tap = s.tap;
+    s.tap = null;
+    if (tap && tap.id === e.pointerId) {
+      if (e.type === "pointerup" && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10) {
+        s.grab = 0;
+        setLevel(clamp(((s.top + s.H - e.clientY) / (s.H - HEAD)) * 100));
+      }
+      return;
+    }
     if (!s.drag) return;
     s.drag = false;
     s.goal = Math.max(0, Math.min(100, Math.round(s.goal)));
@@ -194,6 +210,7 @@ export function WaterLevelMeter({
           {text("maito-water-level-meter-below")}
         </g>
       </svg>
+      <span ref={grip} className="maito-water-level-meter-grip" aria-hidden="true" />
     </div>
   );
 }

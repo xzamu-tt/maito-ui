@@ -37,7 +37,9 @@
   position: relative; width: 44px; height: 44px; display: grid; place-items: center;
   transition: transform 420ms var(--sc-spring);
 }
-.maito-stage-circuit-node:hover .maito-stage-circuit-dot { transform: translateY(-1px); }
+@media (hover: hover) {
+  .maito-stage-circuit-node:hover .maito-stage-circuit-dot { transform: translateY(-1px); }
+}
 .maito-stage-circuit-node:active .maito-stage-circuit-dot { transform: scale(.97); transition: transform 140ms var(--sc-ease); }
 
 /* aurora ring: only on the active stage */

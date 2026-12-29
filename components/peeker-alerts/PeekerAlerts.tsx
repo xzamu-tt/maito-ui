@@ -52,6 +52,8 @@ export function PeekerAlerts({ size = "full", count = 5, add = 0, alerts: POOL =
   const uid = useRef(count);
   const poolIx = useRef(count);
   const btns = useRef(new Map<number, HTMLButtonElement>());
+  const [touch, setTouch] = useState(false);
+  const swipe = useRef<{ x: number; on: boolean; was: number; at: number } | null>(null);
   const down = useRef<{ id: number; y: number; moved: boolean; ly: number; lt: number; v: number } | null>(null);
   const reduced = useRef(false);
   const firstCount = useRef(true);
@@ -124,6 +126,32 @@ export function PeekerAlerts({ size = "full", count = 5, add = 0, alerts: POOL =
     }
   }
 
+  /* a thumb on the den picks the closest alert; sliding sideways browses them */
+  const nearest = (clientX: number) => {
+    const px = clientX - (stage.current?.getBoundingClientRect().left ?? 0);
+    let best = 0;
+    let gap = Infinity;
+    for (const [id, x] of xs) {
+      const d = Math.abs(x + s / 2 - px);
+      if (d < gap) {
+        best = id;
+        gap = d;
+      }
+    }
+    return best;
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => {
+      if (!stage.current?.contains(e.target as Node)) setOpen(0);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+
+  const openItem = live.find((i) => i.id === open);
+
   const onKey = (e: KeyboardEvent, it: Item) => {
     const i = live.indexOf(it);
     if (e.key === "Enter" || e.key === " ") {
@@ -144,7 +172,34 @@ export function PeekerAlerts({ size = "full", count = 5, add = 0, alerts: POOL =
 
   return (
     <section ref={stage} className="maito-peeker-alerts" data-size={size} aria-label={`${n} unread alerts`}>
-      <div className="maito-peeker-alerts-den" role="list">
+      <div
+        className="maito-peeker-alerts-den"
+        role="list"
+        onPointerDown={(ev) => {
+          setTouch(ev.pointerType === "touch");
+          if (ev.pointerType !== "touch") return;
+          const at = nearest(ev.clientX);
+          swipe.current = { x: ev.clientX, on: false, was: open, at };
+        }}
+        onPointerMove={(ev) => {
+          const g = swipe.current;
+          if (!g || (!g.on && Math.abs(ev.clientX - g.x) < 8)) return;
+          g.on = true;
+          setOpen(nearest(ev.clientX));
+        }}
+        onPointerUp={() => {
+          const g = swipe.current;
+          swipe.current = null;
+          if (!g || g.on) return;
+          const it = live.find((i) => i.id === g.at);
+          if (!it) return;
+          if (g.was === it.id) remove(it, "read");
+          else setOpen(it.id);
+        }}
+        onPointerCancel={() => {
+          swipe.current = null;
+        }}
+      >
         {items.map((it) => {
           const x = xs.get(it.id) ?? lastX.current.get(it.id) ?? 0;
           const cx = x + s / 2;
@@ -183,8 +238,11 @@ export function PeekerAlerts({ size = "full", count = 5, add = 0, alerts: POOL =
                 onFocus={() => {
                   if (!it.gone) setOpen(it.id);
                 }}
-                onBlur={() => setOpen((o) => (o === it.id ? 0 : o))}
+                onBlur={(ev) => {
+                  if (!stage.current?.contains(ev.relatedTarget)) setOpen((o) => (o === it.id && !touch ? 0 : o));
+                }}
                 onPointerDown={(ev) => {
+                  if (ev.pointerType === "touch") return;
                   down.current = { id: it.id, y: ev.clientY, moved: false, ly: ev.clientY, lt: ev.timeStamp, v: 0 };
                   ev.currentTarget.setPointerCapture(ev.pointerId);
                 }}
@@ -212,8 +270,7 @@ export function PeekerAlerts({ size = "full", count = 5, add = 0, alerts: POOL =
                     else setDrag(null);
                     return;
                   }
-                  if (ev.pointerType !== "mouse" && open !== it.id) setOpen(it.id);
-                  else remove(it, "read");
+                  remove(it, "read");
                 }}
                 onPointerCancel={() => {
                   down.current = null;
@@ -235,6 +292,16 @@ export function PeekerAlerts({ size = "full", count = 5, add = 0, alerts: POOL =
         })}
       </div>
       <span key={bump} className="maito-peeker-alerts-ledge" data-dip={bump ? "" : undefined} aria-hidden="true" />
+      {touch && openItem && (
+        <div className="maito-peeker-alerts-actions">
+          <button type="button" className="maito-peeker-alerts-action" onClick={() => remove(openItem, "dismiss")}>
+            Dismiss
+          </button>
+          <button type="button" className="maito-peeker-alerts-action" data-main="" onClick={() => remove(openItem, "read")}>
+            Read
+          </button>
+        </div>
+      )}
       <div className="maito-peeker-alerts-sr" aria-live="polite">
         {polite}
       </div>

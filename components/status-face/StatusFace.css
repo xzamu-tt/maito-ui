@@ -12,20 +12,31 @@
   font:inherit;font-weight:600;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
 }
 
-/* the face: a vertical slider */
-.maito-status-face-tile{
-  position:relative;box-sizing:border-box;width:112px;height:112px;padding:0;border:0;background:none;border-radius:16px;
-  color:inherit;font:inherit;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
-  -webkit-tap-highlight-color:transparent;transition:transform 420ms var(--sf-spring);
+/* the face */
+.maito-status-face-tile{position:relative;display:block;width:112px;height:112px;border-radius:16px}
+.maito-status-face-tile::before{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent),0 10px 28px -10px color-mix(in oklch, #000 22%, transparent)}
+
+/* the track: a horizontal slider, 44px tall, marks at the state limits */
+.maito-status-face-track{
+  display:block;box-sizing:border-box;width:100%;max-width:300px;height:44px;margin:0;padding:0 14px;border:0;border-radius:999px;background:none;
+  cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
 }
-.maito-status-face-tile::before,.maito-status-face-tile::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none}
-.maito-status-face-tile::before{box-shadow:0 1px 2px color-mix(in oklch, #000 8%, transparent)}
-.maito-status-face-tile::after{box-shadow:0 10px 28px -10px color-mix(in oklch, #000 22%, transparent);transition:opacity 160ms var(--sf-feedback)}
-.maito-status-face-tile:focus{outline:none}
-.maito-status-face-tile:focus-visible{outline:2px solid var(--sf-accent);outline-offset:4px}
-@media (hover:hover){.maito-status-face-tile:hover{transform:translateY(-1px)}}
-.maito-status-face-tile:active{transform:scale(.97);transition:transform 140ms var(--sf-feedback);cursor:grabbing}
-.maito-status-face-tile:active::after{opacity:.35}
+.maito-status-face-track:focus{outline:none}
+.maito-status-face-track:focus-visible{outline:2px solid var(--sf-accent);outline-offset:2px}
+.maito-status-face-rail{position:relative;display:block;height:8px;border-radius:999px;background:var(--sf-line)}
+.maito-status-face-fill{position:absolute;inset:0;border-radius:999px;background:var(--sf-accent);transform-origin:left;transition:transform 120ms var(--sf-feedback)}
+.maito-status-face-tick{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--sf-bg)}
+/* the lane clips the sliding layer, so it never widens the page */
+.maito-status-face-lane{position:absolute;inset:-18px -16px;overflow:hidden;pointer-events:none}
+.maito-status-face-slide{position:absolute;inset:18px 16px;pointer-events:none;transition:transform 120ms var(--sf-feedback)}
+.maito-status-face-thumb{
+  position:absolute;left:-14px;top:-10px;box-sizing:border-box;width:28px;height:28px;border-radius:999px;border:2px solid var(--sf-bg);
+  background:linear-gradient(135deg, var(--sf-bg) 0%, var(--sf-haze) 28%, var(--sf-orchid) 64%, var(--sf-indigo) 100%);
+  box-shadow:0 1px 2px color-mix(in oklch, #000 30%, transparent),0 4px 10px -2px color-mix(in oklch, #000 28%, transparent);
+  transition:transform 140ms var(--sf-feedback);
+}
+@media (hover:hover){.maito-status-face-track:hover .maito-status-face-thumb{transform:translateY(-1px)}}
+.maito-status-face-track:active .maito-status-face-thumb{transform:scale(1.12)}
 
 .maito-status-face-pull,.maito-status-face-body{position:relative;z-index:1;display:block;width:100%;height:100%}
 .maito-status-face-pull{transition:transform 460ms var(--sf-spring)}
@@ -63,8 +74,7 @@
 .maito-status-face-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 @media (prefers-reduced-motion:reduce){
-  .maito-status-face-tile,.maito-status-face-tile::after,.maito-status-face-pull,.maito-status-face-layer,
+  .maito-status-face-pull,.maito-status-face-layer,.maito-status-face-fill,.maito-status-face-slide,.maito-status-face-thumb,
   .maito-status-face-face-g,.maito-status-face-layer.maito-status-face-on .maito-status-face-face-g,
   .maito-status-face-strip{transition:none}
-  .maito-status-face-tile:hover,.maito-status-face-tile:active{transform:none}
 }

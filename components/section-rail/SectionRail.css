@@ -67,11 +67,18 @@
   content:"";position:absolute;inset:7px;border-radius:inherit;background:var(--sr-accent);
   transition:transform 460ms var(--sr-spring);
 }
+@media (hover: hover) {
 .maito-section-rail-rail:hover .maito-section-rail-thumb{transform:translateY(-1px)}
-/* press commits: the knob sinks and its dot gathers, release springs both back */
-.maito-section-rail-drag .maito-section-rail-thumb,
-.maito-section-rail-rail.maito-section-rail-drag:hover .maito-section-rail-thumb{
+}
+/* press commits: the knob sinks and its dot gathers,
+release springs both back */
+.maito-section-rail-drag .maito-section-rail-thumb {
   transform:scale(.92);transition:transform 140ms var(--sr-snap);
+}
+@media (hover: hover) {
+  .maito-section-rail-rail.maito-section-rail-drag:hover .maito-section-rail-thumb {
+  transform:scale(.92);transition:transform 140ms var(--sr-snap);
+}
 }
 .maito-section-rail-drag .maito-section-rail-thumb::before{opacity:.35}
 .maito-section-rail-drag .maito-section-rail-thumb::after{transform:scale(1.5);transition:transform 140ms var(--sr-snap)}
@@ -87,6 +94,10 @@
 
 .maito-section-rail-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+/* a finger covers what is under it: the section name goes above the rail */
+@media (pointer:coarse){
+  .maito-section-rail{display:flex;flex-direction:column-reverse}
+}
 @media (prefers-reduced-motion:reduce){
   .maito-section-rail-bar,.maito-section-rail-glow,.maito-section-rail-cur .maito-section-rail-glow,
   .maito-section-rail-thumb,.maito-section-rail-thumb::before,.maito-section-rail-thumb::after,

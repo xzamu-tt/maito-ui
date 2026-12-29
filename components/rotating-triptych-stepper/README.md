@@ -1,6 +1,6 @@
 # Rotating Dial Stepper
 
-A step dial for React: turn it or press it to move through five steps, with a spring turn and a rolling number.
+A step dial for React: turn, swipe or tap it to move through five steps, with a spring turn and a rolling number.
 
 [Live demo](https://maito.dev/components/rotating-triptych-stepper) · Drag interaction
 

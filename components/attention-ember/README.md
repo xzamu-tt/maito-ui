@@ -2,7 +2,7 @@
 
 A waiting queue for React where an accent marker sits on the most urgent row and springs to the next one when you mark it done.
 
-[Live demo](https://maito.dev/components/attention-ember) · Drag interaction
+[Live demo](https://maito.dev/components/attention-ember) · Press interaction
 
 ## Usage
 

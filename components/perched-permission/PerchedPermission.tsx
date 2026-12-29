@@ -51,7 +51,7 @@ export type PerchedPermissionHandle = {
 type Phase = "idle" | "open" | "waiting" | "denied" | "blocked" | "granted";
 type Move = "land" | "catch" | "nudge";
 type State = { phase: Phase; move: Move; pulse: number };
-type Action = { type: "press" } | { type: "wait" } | { type: "deny" } | { type: "grant" } | { type: "block" } | { type: "reset" };
+type Action = { type: "press" } | { type: "fold" } | { type: "wait" } | { type: "deny" } | { type: "grant" } | { type: "block" } | { type: "reset" };
 
 function reducer(state: State, action: Action): State {
   const { phase, pulse } = state;
@@ -62,6 +62,8 @@ function reducer(state: State, action: Action): State {
       if (phase === "granted") return { ...state, move: "land", pulse: pulse + 1 };
       if (phase === "blocked") return { ...state, move: "nudge", pulse: pulse + 1 };
       return state;
+    case "fold":
+      return phase === "open" ? { ...state, phase: "idle" } : state;
     case "wait":
       return phase === "open" ? { ...state, phase: "waiting" } : state;
     case "deny":
@@ -153,8 +155,30 @@ export const PerchedPermission = forwardRef<PerchedPermissionHandle, PerchedPerm
     return () => anim.cancel();
   }, [state.pulse, state.move]);
 
-  // Focus follows the sheet: Allow when it opens, the pill when it folds.
   const open = phase === "open" || phase === "waiting";
+  const rootRef = useRef<HTMLSpanElement>(null);
+  // A pill near the screen edge would push the sheet off it: slide the sheet back inside.
+  useEffect(() => {
+    const root = rootRef.current;
+    const sheet = sheetRef.current;
+    if (!open || !root || !sheet) return;
+    const box = root.getBoundingClientRect();
+    const left = box.left + box.width / 2 - sheet.offsetWidth / 2;
+    const max = document.documentElement.clientWidth - 8 - sheet.offsetWidth;
+    sheet.style.setProperty("--pp-shift", `${Math.max(8, Math.min(left, max)) - left}px`);
+  }, [open]);
+
+  // A tap outside folds the sheet unanswered. A scroll ends in pointercancel, so it leaves the sheet open.
+  useEffect(() => {
+    if (phase !== "open") return;
+    const out = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) dispatch({ type: "fold" });
+    };
+    document.addEventListener("pointerup", out);
+    return () => document.removeEventListener("pointerup", out);
+  }, [phase]);
+
+  // Focus follows the sheet: Allow when it opens, the pill when it folds.
   const wasOpen = useRef(open);
   useEffect(() => {
     if (wasOpen.current === open) return;
@@ -185,7 +209,7 @@ export const PerchedPermission = forwardRef<PerchedPermissionHandle, PerchedPerm
   const live = status === "granted" ? `${resource} allowed` : status === "denied" ? `${resource} denied` : status === "blocked" ? `${resource} blocked in system settings` : "";
 
   return (
-    <span className={className ? `${s.root} ${className}` : s.root} style={style} data-phase={phase}>
+    <span ref={rootRef} className={className ? `${s.root} ${className}` : s.root} style={style} data-phase={phase}>
       <span ref={perchRef} className={s.perch}>
         <button
           ref={pillRef}

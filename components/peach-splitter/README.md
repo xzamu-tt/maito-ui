@@ -1,6 +1,6 @@
 # Pill Splitter
 
-A secret reveal for React: a pill that splits in two while held and shows the hidden value in the gap.
+A secret reveal for React: a pill that splits in two on tap or hold and shows the hidden value in the gap.
 
 [Live demo](https://maito.dev/components/peach-splitter) · Press interaction
 
@@ -28,7 +28,7 @@ import { PeachSplitter } from "@/components/maito/peach-splitter/PeachSplitter";
 |---|---|---|---|---|---|
 | `secret` | Secret | `string` | `"4F9A-K27Q"` | up to 12 characters | The value hidden inside. Up to 12 characters. |
 | `label` | Label | `string` | `"API key"` | up to 20 characters | Text on the pill. Up to 20 characters. |
-| `openTime` | Open time | `number` | `8` | 3–15 | Seconds the pill stays open after Enter. From 3 to 15. |
+| `openTime` | Open time | `number` | `8` | 3–15 | Seconds the pill stays open after a tap or Enter. From 3 to 15. |
 | `className` | — | `string` | `""` | — |  |
 
 ## Tokens

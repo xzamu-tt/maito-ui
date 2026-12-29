@@ -64,7 +64,7 @@ export function GrooveScrubber({
   const [live, setLive] = useState("");
 
   const sim = useRef({ pos: u, vel: 0, target: null as number | null });
-  const drag = useRef<{ a: number; raw: number; ms: number } | null>(null);
+  const drag = useRef<{ a: number; raw: number; ms: number; x: number; touch: boolean; moved: boolean } | null>(null);
   const raf = useRef(0);
   const reduce = useRef(false);
   const dialRef = useRef<HTMLDivElement>(null);
@@ -127,7 +127,7 @@ export function GrooveScrubber({
   }, [value]);
   useEffect(() => { first.current = false; }, []);
 
-  /* ---- pointer: the disc turns 1:1 under the finger ---- */
+  /* ---- pointer: a mouse turns the disc 1:1; a finger slides sideways, so the page still scrolls ---- */
   const polar = (e: { clientX: number; clientY: number }) => {
     const b = dialRef.current?.getBoundingClientRect();
     if (!b) return { a: 0, r: 0, max: 0 };
@@ -141,7 +141,7 @@ export function GrooveScrubber({
     e.currentTarget.setPointerCapture(e.pointerId);
     const m = sim.current;
     m.vel = 0; m.target = null;
-    drag.current = { a: p.a, raw: m.pos, ms: e.timeStamp };
+    drag.current = { a: p.a, raw: m.pos, ms: e.timeStamp, x: e.clientX, touch: e.pointerType === "touch", moved: false };
     setDragging(true);
     e.currentTarget.focus({ preventScroll: true });
   };
@@ -150,12 +150,23 @@ export function GrooveScrubber({
     const dr = drag.current;
     if (!dr) return;
     const p = polar(e);
-    if (p.r < p.max * 0.08) { dr.a = p.a; return; }
-    let d = p.a - dr.a;
-    if (d > Math.PI) d -= 2 * Math.PI;
-    if (d < -Math.PI) d += 2 * Math.PI;
-    dr.a = p.a;
-    const du = d / (2 * Math.PI * TURNS), dt = Math.max(1, e.timeStamp - dr.ms) / 1000, m = sim.current;
+    let du: number;
+    if (dr.touch) {
+      /* a full slide across the disc covers half the groove */
+      if (!dr.moved && Math.abs(e.clientX - dr.x) < 6) return;
+      du = (e.clientX - dr.x) / (p.max * 4);
+    } else {
+      if (p.r < p.max * 0.08) { dr.a = p.a; return; }
+      let d = p.a - dr.a;
+      if (d > Math.PI) d -= 2 * Math.PI;
+      if (d < -Math.PI) d += 2 * Math.PI;
+      dr.a = p.a;
+      du = d / (2 * Math.PI * TURNS);
+      if (!dr.moved && Math.abs(e.clientX - dr.x) < 3 && Math.abs(du) < 0.002) return;
+    }
+    dr.x = e.clientX;
+    dr.moved = true;
+    const dt = Math.max(1, e.timeStamp - dr.ms) / 1000, m = sim.current;
     dr.ms = e.timeStamp;
     dr.raw += du;
     m.vel = m.vel * 0.6 + (du / dt) * 0.4;
@@ -169,6 +180,11 @@ export function GrooveScrubber({
     drag.current = null;
     setDragging(false);
     const m = sim.current;
+    /* a tap drops the needle on the ring under it: rim is 0, center is 100 */
+    if (!dr.moved && e.type === "pointerup") {
+      const p = polar(e), r = (p.r / p.max) * C;
+      if (r >= RI - 14) { goTo(clamp01(Math.round(((R0 - r) / (R0 - RI)) * 100) / 100)); return; }
+    }
     if (reduce.current) { m.pos = clamp01(m.pos); m.vel = 0; setU(m.pos); return; }
     if (e.timeStamp - dr.ms > 80) m.vel = 0;
     m.vel = Math.max(-1.4, Math.min(1.4, m.vel));

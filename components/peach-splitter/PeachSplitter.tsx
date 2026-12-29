@@ -12,7 +12,7 @@ export type PeachSplitterProps = {
   secret?: string;
   /** Text on the pill. */
   label?: string;
-  /** Seconds the pill stays open after Enter. */
+  /** Seconds the pill stays open after a tap or Enter. */
   openTime?: number;
   className?: string;
 };
@@ -86,17 +86,39 @@ function engine(e: Els, opt: Opts) {
     go();
   }
 
-  let startX = 0, pid: number | null = null;
-  const down = (ev: PointerEvent) => {
-    pid = ev.pointerId;
-    startX = ev.clientX;
-    pill.setPointerCapture(pid);
+  /* a finger covers the gap, so a tap latches it open; a mouse or a long touch holds it */
+  let startX = 0, startY = 0, pid: number | null = null, touch = false, tap = false, wait = 0;
+  const hold = () => {
+    tap = false;
     s.held = true;
     s.stretch = 0;
     open();
   };
+  const latch = (on: boolean) => {
+    clearTimeout(timer);
+    s.timed = on;
+    if (!on) return go();
+    timer = window.setTimeout(() => { s.timed = false; go(); }, opt.openTime * 1000);
+    open();
+  };
+  const down = (ev: PointerEvent) => {
+    if (pid !== null) return;
+    pid = ev.pointerId;
+    startX = ev.clientX;
+    startY = ev.clientY;
+    touch = ev.pointerType === "touch";
+    pill.setPointerCapture(pid);
+    /* a short wait keeps the value hidden when the finger is only scrolling past */
+    if (touch) { tap = true; wait = window.setTimeout(hold, 260); }
+    else hold();
+  };
   const move = (ev: PointerEvent) => {
     if (ev.pointerId !== pid) return;
+    if (tap && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 10) {
+      tap = false;
+      clearTimeout(wait);
+    }
+    if (!s.held) return;
     const a = Math.abs(ev.clientX - startX) / travel;
     s.stretch = (0.25 * a) / (a + 1); /* pulling sideways stretches the gap, with resistance */
     go();
@@ -104,20 +126,22 @@ function engine(e: Els, opt: Opts) {
   const release = (ev: PointerEvent) => {
     if (ev.pointerId !== pid) return;
     pid = null;
+    clearTimeout(wait);
+    const tapped = tap && ev.type === "pointerup";
+    tap = false;
     s.held = false;
     s.stretch = 0;
-    go();
+    if (tapped) latch(!s.timed);
+    else go();
   };
+  const menu = (ev: Event) => { if (touch) ev.preventDefault(); };
   const keyDown = (ev: KeyboardEvent) => {
     if (ev.key === " ") {
       ev.preventDefault();
       if (!ev.repeat) { s.held = true; open(); }
     } else if (ev.key === "Enter") {
       ev.preventDefault();
-      s.timed = true;
-      clearTimeout(timer);
-      timer = window.setTimeout(() => { s.timed = false; go(); }, opt.openTime * 1000);
-      open();
+      latch(true);
     } else if (ev.key === "Escape") {
       clearTimeout(timer);
       s.timed = false;
@@ -135,11 +159,13 @@ function engine(e: Els, opt: Opts) {
   pill.addEventListener("keydown", keyDown);
   pill.addEventListener("keyup", keyUp);
   pill.addEventListener("blur", blur);
+  pill.addEventListener("contextmenu", menu);
   paint();
 
   return () => {
     cancelAnimationFrame(raf);
     clearTimeout(timer);
+    clearTimeout(wait);
     pill.removeEventListener("pointerdown", down);
     pill.removeEventListener("pointermove", move);
     pill.removeEventListener("pointerup", release);
@@ -147,6 +173,7 @@ function engine(e: Els, opt: Opts) {
     pill.removeEventListener("keydown", keyDown);
     pill.removeEventListener("keyup", keyUp);
     pill.removeEventListener("blur", blur);
+    pill.removeEventListener("contextmenu", menu);
   };
 }
 
@@ -207,7 +234,7 @@ export function PeachSplitter({ secret = "4F9A-K27Q", label = "API key", openTim
           <span ref={refs.faceR} className={P + "face"} />
         </span>
       </div>
-      <p id={hintId} className={P + "sr"}>Hold to reveal. Enter keeps it open.</p>
+      <p id={hintId} className={P + "sr"}>Tap to open and tap to close, or hold to peek. Enter keeps it open.</p>
       <p ref={refs.live} className={P + "sr"} aria-live="polite" />
     </div>
   );

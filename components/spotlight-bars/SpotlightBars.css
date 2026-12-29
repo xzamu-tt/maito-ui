@@ -97,13 +97,14 @@
   transition: transform .44s var(--sb-spring);
 }
 
+/* the rail is one column wide, so it never pushes the page sideways */
 .maito-spotlight-bars-rail {
-  transform: translateX(calc((100% + var(--sb-gap)) / var(--sb-n) * var(--sb-k)));
+  right: auto;
+  width: calc((100% - var(--sb-gap) * (var(--sb-n) - 1)) / var(--sb-n));
+  transform: translateX(calc((100% + var(--sb-gap)) * var(--sb-k)));
 }
 
 .maito-spotlight-bars-rise {
-  right: auto;
-  width: calc((100% - var(--sb-gap) * (var(--sb-n) - 1)) / var(--sb-n));
   display: flex;
   justify-content: center;
   align-items: flex-start;

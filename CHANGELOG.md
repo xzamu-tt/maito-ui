@@ -4,82 +4,113 @@ Every version below stays installable at its own URL, `https://maito.dev/r/v/<ve
 
 ## 2026-12-28
 
+- activity-tunnel 2.4.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - activity-tunnel 2.3.0 (minor): Built for one thumb: a day strip flies through the tunnel, a tap picks the nearest tile and a sideways drag scrubs across hours.
 - card-toss-toasts 2.3.0 (minor): Built for a phone: tap the pile to fan it open, tap outside to close, a dismiss button on each card and Clear all.
 - color-loupe 2.3.0 (minor): Built for a thumb: tap to place the lens, slide sideways to drag it, zoom buttons on touch, and the page still scrolls.
 - iso-meter 2.3.0 (minor): Built for one thumb: big count on top, sideways slide to scrub, large minus and plus buttons, and page scrolling is no longer blocked.
+- peek-over-profile 2.4.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - peek-over-profile 2.3.0 (minor): Built for a thumb: larger faces on touch, slide across the row to browse, tap again to close.
+- plump-sheet 2.4.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - plump-sheet 2.3.0 (minor): Built for one thumb: tap the top to raise it, a second handle at the bottom lowers it, and a swipe beside the grip scrolls the page.
 - sparkle-fan-menu 2.3.0 (minor): Hold and flick toward a tool without reaching it, the active tool is named above the fan, and swiping the button scrolls the page.
 - thermal-map 2.3.0 (minor): Built for one thumb: the value sits above the map, taps pick the nearest region, and a rail of bars lets you slide through every region.
 - tick-outline 2.3.0 (minor): Built for one thumb: taller ticks on touch screens, names that open on tap and close outside, and a thumb you can drag.
+- wake-track 2.4.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - wake-track 2.3.0 (minor): Built for a phone: the day wraps into six rows, swiping sideways paints, the page still scrolls, and Undo reverts a stroke.
+- warp-breadcrumb 2.3.0 (minor): On phones the tunnel is larger with its label below, dots have wider targets and an Up button climbs a level.
 
 ## 2026-12-09
 
+- activity-thread 2.3.0 (minor): On phones a tap opens the lens and it stays; a grip beside the thread walks event by event. Scrolling is never blocked.
 - activity-thread 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - activity-thread 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - activity-tunnel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - activity-tunnel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- amber-budget 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - amber-budget 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - amber-budget 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- annotated-line-chart 2.3.0 (minor): Phone: the marker stays after you lift, its pill rides the top edge clear of the thumb, a tap outside closes it.
 - annotated-line-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - annotated-line-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- annotated-setup-ring 2.3.0 (minor): Wider touch band on each segment, and the tapped step is named inside the ring.
 - annotated-setup-ring 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - annotated-setup-ring 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- answering-wall 2.3.0 (minor): Taller tiles for thumbs; Enter picks the first match and closes the phone keyboard.
 - answering-wall 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - answering-wall 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- arch-odometer 2.3.0 (minor): Phone: slide the number sideways so the page still scrolls; buttons are larger and step on release.
 - arch-odometer 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - arch-odometer 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- archimedes-estimate 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - archimedes-estimate 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - archimedes-estimate 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - archimedes-estimate 2.0.0 (added): Reduced to the two-polygon estimate meter in the light purple base style, with the corner-cut motion, a rolling number and an aurora fill when the range closes.
+- arrival-headlight 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - arrival-headlight 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - arrival-headlight 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - asterisk-permissions 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - asterisk-permissions 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- attention-ember 2.3.0 (minor): Phone: every Done button is visible and 44px tall, and tapping a row moves the marker to it.
 - attention-ember 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - attention-ember 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- attentive-drop 2.3.0 (minor): Made for thumbs: the eye follows a finger sliding sideways over it, and tap-anywhere gaze is documented.
 - attentive-drop 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - attentive-drop 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- audiobook-player 2.3.0 (minor): Chapter lengths are now 12px so they read on a phone; hover lift only on devices that hover.
 - audiobook-player 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - audiobook-player 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- backtrack-board 2.3.0 (minor): Slide anywhere on the pill to scrub, not only on the marker; the page still scrolls.
 - backtrack-board 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - backtrack-board 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- balance-carousel 2.3.0 (minor): Tap the right half of the card for the next account or the left half for the previous one; swiping still works.
 - balance-carousel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - balance-carousel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - ball-in-court 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ball-in-court 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- baseline-line 2.3.0 (minor): On a phone, tap to jump or slide sideways; the value rides above the chart, clear of your thumb, and scrolling no longer moves the marker.
 - baseline-line 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - baseline-line 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- basket-chart 2.3.0 (minor): Phone: tap or slide across the bars; the pill stays at the top; tap again or outside to clear.
 - basket-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - basket-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- basket-replies 2.3.0 (minor): Chips are 44px tall for thumbs; the hover lift no longer sticks after a tap.
 - basket-replies 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - basket-replies 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- bell-bloom 2.3.0 (minor): Phone use: the first tap fans the pile open; then a tap or a sideways swipe dismisses. A tap outside closes it.
 - bell-bloom 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - bell-bloom 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - bend-path 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - bend-path 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- billow-headline 2.3.0 (minor): The hover lift only applies to real pointers, so the wedge no longer stays raised after a tap.
 - billow-headline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - billow-headline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- blink-copy-field 2.3.0 (minor): On a phone, tapping the value copies it too; the eye has a taller touch area and the text no longer triggers input zoom.
 - blink-copy-field 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - blink-copy-field 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- blob-mixer 2.3.0 (minor): On touch, tap a blob then slide sideways or use plus and minus; the page still scrolls.
 - blob-mixer 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - blob-mixer 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- breakaway-ticket 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - breakaway-ticket 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - breakaway-ticket 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- breathing-folder 2.3.0 (minor): Phone: the folder no longer stays half open after a tap.
 - breathing-folder 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - breathing-folder 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- brim-shade 2.3.0 (minor): On touch, only the brim drags; a swipe elsewhere on the card scrolls the page.
 - brim-shade 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - brim-shade 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- brow-verdict 2.3.0 (minor): On touch, swipe sideways or tap a mood; the score sits above the face.
 - brow-verdict 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - brow-verdict 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- burst-check 2.3.0 (minor): The hover lift only applies to real pointers, so it no longer sticks after a tap.
 - burst-check 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - burst-check 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - calm-bubble 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - calm-bubble 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - canopy-focus-text 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - canopy-focus-text 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- capacity-pillars 2.3.0 (minor): Made for thumbs: tap a seat or slide sideways, plus and minus buttons below; the page still scrolls.
 - capacity-pillars 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - capacity-pillars 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - card-fan 2.2.1 (patch): Decorative edge stays inside a 320px container.
@@ -87,390 +118,558 @@ Every version below stays installable at its own URL, `https://maito.dev/r/v/<ve
 - card-fan 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - card-toss-toasts 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - card-toss-toasts 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- catalog-slip-pile 2.3.0 (minor): Phone: pills are 44px tall; tap to feature, swipe sideways to shove the pile.
 - catalog-slip-pile 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - catalog-slip-pile 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- chalk-lasso 2.3.0 (minor): Phone use: the page scrolls over the grid; start a loop sideways, or swipe through tiles to pick them.
 - chalk-lasso 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - chalk-lasso 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- chalk-roll-call 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - chalk-roll-call 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - chalk-roll-call 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- chalk-witness 2.3.0 (minor): On a phone, rub sideways to see the past above your finger, or tap to step back a version; vertical swipes now scroll.
 - chalk-witness 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - chalk-witness 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- chip-bunch 2.3.0 (minor): On a phone the pill takes a 44px touch area, and its hover lift no longer sticks after a tap.
 - chip-bunch 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - chip-bunch 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- chrysalis-beacon 2.3.0 (minor): The dot takes a 44px touch area and the hint card slides sideways to stay on screen near an edge.
 - chrysalis-beacon 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - chrysalis-beacon 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- circuit-filter 2.3.0 (minor): Touch screens get 44px chips; compact chips keep their size with a 44px touch area.
 - circuit-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - circuit-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- clean-record-badge 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - clean-record-badge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - clean-record-badge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- clearing-glass 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - clearing-glass 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - clearing-glass 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- clearing-search 2.3.0 (minor): Option chips have a larger touch area and their hover lift only applies to pointers that hover.
 - clearing-search 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - clearing-search 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- clock-dial-picker 2.3.0 (minor): Phone use: the page scrolls over the face, a larger knob drags, a tap sets the time, and step and AM/PM buttons sit below.
 - clock-dial-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - clock-dial-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- clone-trail-undo 2.3.0 (minor): Swipe anywhere on the row to scrub; the cube rises above the finger and taps pick the nearest step.
 - clone-trail-undo 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - clone-trail-undo 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cloud-search 2.3.0 (minor): Tapping the faded rest of the place name completes it; 44px field.
 - cloud-search 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - cloud-search 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cloud-veil-stack 2.3.0 (minor): Phone use: swiping right brings the previous card back, and scrolling the page over the stack no longer moves it.
 - cloud-veil-stack 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - cloud-veil-stack 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- coin-flip-toggle 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - coin-flip-toggle 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - coin-flip-toggle 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - collision-converter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - collision-converter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - color-loupe 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - color-loupe 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- coloring-progress 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - coloring-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - coloring-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - coloring-progress 2.0.0 (added): Reduced to one segmented progress row in the light purple base style, with a pull-back-and-land fill and an aurora finish.
+- condensation-countdown 2.3.0 (minor): Phone: the tile no longer keeps its hover style after a tap.
 - condensation-countdown 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - condensation-countdown 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- condense-form 2.3.0 (minor): Compact minus and plus take a 44px touch area, and the hover lift no longer sticks after a tap.
 - condense-form 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - condense-form 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- confidence-halo 2.3.0 (minor): Hover lift only applies to real pointers, so it no longer sticks after a tap on a phone.
 - confidence-halo 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - confidence-halo 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- connector-grid-meter 2.3.0 (minor): On a phone, scrolling over the grid no longer changes the count; tap or slide sideways, and the count shows above while you drag.
 - connector-grid-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - connector-grid-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- constellation-search 2.3.0 (minor): Touch: slide across the dots to read names, lift to open; top results become buttons.
 - constellation-search 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - constellation-search 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cooling-embers 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - cooling-embers 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - cooling-embers 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- corner-door 2.3.0 (minor): On touch screens the first tap names a person and the second removes them; 44px targets.
 - corner-door 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - corner-door 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cradle-dropzone 2.3.0 (minor): On touch the label says Tap to add and the core leans toward the thumb; hover lift only with a mouse.
 - cradle-dropzone 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - cradle-dropzone 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - crayon-correction 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - crayon-correction 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - crayon-correction 2.0.0 (added): Reduced to one pressable figure: the old value is struck in aurora and the corrected value springs in.
+- crayon-fill-loader 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - crayon-fill-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - crayon-fill-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - crayon-fill-loader 2.0.0 (added): Reduced to a single white sheet that fills with crayon rows as it loads, restyled to the light purple base with an aurora finish.
+- credit-tag 2.3.0 (minor): The copy button is 44px for thumbs.
 - credit-tag 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - credit-tag 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- crescent-quota-moon 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - crescent-quota-moon 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - crescent-quota-moon 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - curl-scale 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - curl-scale 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - curl-upload-mane 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - curl-upload-mane 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cutout-diff 2.3.0 (minor): Accept and reject are 44px; the hover lift only happens with a mouse.
 - cutout-diff 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - cutout-diff 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - cutout-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - cutout-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- cycle-coil 2.3.0 (minor): A vertical swipe that scrolls the page no longer changes the cycle; on touch the picked cycle shows above the coil while held.
 - cycle-coil 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - cycle-coil 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- darkroom-skeleton 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - darkroom-skeleton 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - darkroom-skeleton 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - darkroom-skeleton 2.0.0 (added): Reduced to one white skeleton card that develops into focus, with the op-art fields, grain, aging, corners and progress rule removed.
+- day-budget-ribbon 2.3.0 (minor): Phone: taller touch area, taps beside a run pick it, and a scroll no longer leaves a tooltip open.
 - day-budget-ribbon 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - day-budget-ribbon 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- deadline-runway 2.3.0 (minor): A tap picks the closest pill; a Done button and step arrows below replace completing by tapping the pill.
 - deadline-runway 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - deadline-runway 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- density-switch 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - density-switch 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - density-switch 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- depth-field-list 2.3.0 (minor): Phone: swiping the list scrolls the page; drag from the grip, or tap a row for nearer and farther arrows.
 - depth-field-list 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - depth-field-list 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - depth-field-list 2.0.0 (added): Reduced to the draggable depth rows in the light purple base style, with a spring landing and an aurora edge on the held row.
+- depth-skyline 2.3.0 (minor): Phone use: a tap picks the closest bar, and scrolling the page over the chart no longer changes the week.
 - depth-skyline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - depth-skyline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- diagonal-compare 2.3.0 (minor): A tap on the frame now sends the cut to that point and catches the middle.
 - diagonal-compare 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - diagonal-compare 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- die-cut-sticker 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - die-cut-sticker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - die-cut-sticker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dig-history 2.3.0 (minor): Phone: taller rows and knob, and a Restore tag on the previewed version so one tap restores it.
 - dig-history 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - dig-history 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - dig-history 2.0.0 (added): Reduced to a single version list with a drag knob, restyled in the light purple base style with a spring restore.
+- discard-trail 2.3.0 (minor): Crosses and chips take a 44px touch; hover styles only happen with a mouse.
 - discard-trail 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - discard-trail 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- discard-well 2.3.0 (minor): Phone: a grip drags the file, which rides above the finger; a tap discards and swipes elsewhere scroll.
 - discard-well 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - discard-well 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dive-line-tree 2.3.0 (minor): On narrow screens the tree stacks into one indented column with full labels and 44px nodes.
 - dive-line-tree 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - dive-line-tree 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - dog-ear-step-node 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - dog-ear-step-node 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dog-ear-version-peel 2.3.0 (minor): On phones swipe the page left or right to go to the older or newer version.
 - dog-ear-version-peel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - dog-ear-version-peel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dot-rail-progress 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - dot-rail-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - dot-rail-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- draft-sky 2.3.0 (minor): Pills and send are 44px for thumbs. A new cross button discards the draft in the field with one tap.
 - draft-sky 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - draft-sky 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- drift-countdown 2.3.0 (minor): Phone use: drag sideways instead of up and down, so the page scrolls, and new minus and plus buttons step one unit.
 - drift-countdown 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - drift-countdown 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- drip-queue 2.3.0 (minor): Hover styles apply only to devices with a real pointer, so they no longer stick after a tap.
 - drip-queue 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - drip-queue 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- droplet-tab-bar 2.3.0 (minor): Tab names are 12px, and hover no longer sticks on touch screens.
 - droplet-tab-bar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - droplet-tab-bar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- drum-picker 2.3.0 (minor): Phone use: tapping a neighbouring value turns the drum to it.
 - drum-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - drum-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- dye-roll-picker 2.3.0 (minor): Phone use: the page scrolls when a swipe starts on the roll, without changing the color, and the hex value sits above the finger.
 - dye-roll-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - dye-roll-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- echo-history 2.3.0 (minor): Touch: slide across the disc to preview a version, lift to roll back.
 - echo-history 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - echo-history 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- eclipse-tour 2.3.0 (minor): Each step takes a 56px touch area, and hover no longer sticks on touch screens.
 - eclipse-tour 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - eclipse-tour 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- effector-lens-calendar 2.3.0 (minor): On touch, a thumb rail under the grid steers the lens and the total stays above it.
 - effector-lens-calendar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - effector-lens-calendar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- endpaper-balance 2.3.0 (minor): While peeking on touch the amount also shows above the thumb; hover lift only with a mouse.
 - endpaper-balance 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - endpaper-balance 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- escape-desk 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - escape-desk 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - escape-desk 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- etymology-versions 2.3.0 (minor): Larger tap area on the track, no sideways overflow on phones, and a page scroll no longer moves the version.
 - etymology-versions 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - etymology-versions 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- evaporating-trial 2.3.0 (minor): On touch, one tap keeps the word solid until a tap outside; hover only where a pointer hovers.
 - evaporating-trial 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - evaporating-trial 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - evaporating-trial 2.0.0 (added): Reduced to the evaporating word alone, restyled in the light purple base style, with a hold-to-condense spring.
+- event-horizon-bin 2.3.0 (minor): Phone: tap an item to throw it into the well; items are 44px tall and vertical swipes scroll the page.
 - event-horizon-bin 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - event-horizon-bin 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- exhale-progress 2.3.0 (minor): On touch, the page scrolls over the bar; taller touch area.
 - exhale-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - exhale-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- fabric-roll-slider 2.3.0 (minor): Phone use: a finger takes hold only when it moves sideways or taps, so scrolling the page no longer changes the amount.
 - fabric-roll-slider 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - fabric-roll-slider 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- facet-heatmap 2.3.0 (minor): On touch, tap or slide across the wall to read the nearest day; the pill stays above the wall.
 - facet-heatmap 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - facet-heatmap 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- facet-memory-wall 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - facet-memory-wall 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - facet-memory-wall 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- fan-out-picker 2.3.0 (minor): Destination names are 12px, and hover no longer sticks on touch screens.
 - fan-out-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - fan-out-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- fingering-filter 2.3.0 (minor): Keys sit in a two-column grid of 48px targets. Holding a key keeps only that key, the touch version of Shift with a press.
 - fingering-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - fingering-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- flash-freeze-dropzone 2.3.0 (minor): A remove button clears the file by touch; hover lift only with a mouse.
 - flash-freeze-dropzone 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - flash-freeze-dropzone 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- flashcard-deck 2.3.0 (minor): Phone use: Again and Known buttons under the card, and scrolling the page over the card no longer flips it.
 - flashcard-deck 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - flashcard-deck 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- floor-glow 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - floor-glow 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - floor-glow 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- focus-pull-filter 2.3.0 (minor): Chips have 44px touch targets and the field uses 16px text.
 - focus-pull-filter 2.2.1 (patch): Decorative edge stays inside a 320px container.
 - focus-pull-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - focus-pull-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - focus-pull-filter 2.0.0 (added): Reduced to a search field over chips that pull into focus, in the light base style.
+- fold-out-action-panel 2.3.0 (minor): Phone first: the button and rows are thumb sized and hover styles stay on mouse screens.
 - fold-out-action-panel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - fold-out-action-panel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- folio-prompt 2.3.0 (minor): Phone first: vertical swipes scroll the page; a tap or a sideways drag sets the effort.
 - folio-prompt 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - folio-prompt 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- follow-along-text 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - follow-along-text 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - follow-along-text 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- frame-break-chart 2.3.0 (minor): Phone: drag the goal pill or tap near it; the rest of the chart scrolls the page and the value shows while dragging.
 - frame-break-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - frame-break-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- game-track-format-bar 2.3.0 (minor): On touch screens every button is 44px, in both sizes.
 - game-track-format-bar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - game-track-format-bar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- gang-run-grid 2.3.0 (minor): On touch the blobs grow, a tap or sideways drag picks the nearest run and its name shows above it.
 - gang-run-grid 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - gang-run-grid 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- gaze-citations 2.3.0 (minor): On touch the pupil looks at each tap and returns; the compact eye has a 44px touch area.
 - gaze-citations 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - gaze-citations 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- gel-window-lens 2.3.0 (minor): Phone: tap a row to bring the lens to it; a short grip drags it up and down, so swipes still scroll the page.
 - gel-window-lens 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - gel-window-lens 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ghost-add-row 2.3.0 (minor): The input and save button have 44px touch targets.
 - ghost-add-row 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ghost-add-row 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - ghost-frame-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ghost-frame-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - ghost-toasts 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ghost-toasts 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- gilded-heir 2.3.0 (minor): Phone use: a finger drags the frame by its label handle, so swiping the cover scrolls the page.
 - gilded-heir 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - gilded-heir 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- glass-word-field 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - glass-word-field 2.2.1 (patch): Decorative edge stays inside a 320px container.
 - glass-word-field 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - glass-word-field 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - glass-word-field 2.0.0 (added): Reduced to the typed word alone on a light field, with an aurora fill for strength and a wave at full strength.
+- grain-horizon-progress 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - grain-horizon-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - grain-horizon-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- graph-paper-planner 2.3.0 (minor): Phone: tap a cell to set the size, drag from the corner handle, and see the total above the board.
 - graph-paper-planner 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - graph-paper-planner 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - graph-paper-planner 2.0.0 (added): Reduced to one stretchable block on a cell grid with a spring snap, in the light purple base style.
+- graphite-date-sheet 2.3.0 (minor): Month arrows and sideways swipe inside the card; the chosen date shows at the top.
 - graphite-date-sheet 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - graphite-date-sheet 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- groove-scrubber 2.3.0 (minor): Phone: a finger slides sideways to spin, a tap drops the needle on a ring, and vertical swipes scroll the page.
 - groove-scrubber 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - groove-scrubber 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- gulp-pipeline 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - gulp-pipeline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - gulp-pipeline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - halftone-breath-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - halftone-breath-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- halftone-ledger 2.3.0 (minor): On touch a scroll no longer changes the steps, and the count moves aside from the finger.
 - halftone-ledger 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - halftone-ledger 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- handle-gauge-calendar 2.3.0 (minor): On touch, the nearest day is picked, with the date and day steps above the grid.
 - handle-gauge-calendar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - handle-gauge-calendar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- handshake-loader 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - handshake-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - handshake-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- hanging-weight-grid 2.3.0 (minor): Tap under the rail to hang the weight there; on touch the value shows in the corner while held.
 - hanging-weight-grid 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - hanging-weight-grid 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - hanging-weight-grid 2.0.0 (added): Reduced to one hanging weight on an elastic thread that works as a slider and swings to rest when released.
 - hatch-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - hatch-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- heat-gauge 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - heat-gauge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - heat-gauge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- heat-ring-phone-field 2.3.0 (minor): Tapping anywhere on the pill focuses the number; the input is 44px tall.
 - heat-ring-phone-field 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - heat-ring-phone-field 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- heat-share-pill 2.3.0 (minor): On phones the compact pill takes touches on a 44px tall area while looking the same; the hover lift only applies to pointers that can hover.
 - heat-share-pill 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - heat-share-pill 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- homeward-globe 2.3.0 (minor): Phone first: swipes scroll the page, sideways drags spin, and arrows beside the city name move home.
 - homeward-globe 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - homeward-globe 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- hoop-filters 2.3.0 (minor): Phone use: taller 44px chips, a wider touch area on each hoop, and hover styles only for a mouse.
 - hoop-filters 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - hoop-filters 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- hotspot-pin 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - hotspot-pin 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - hotspot-pin 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- huddle-presence 2.3.0 (minor): On touch, the first tap fans the huddle out, then tap or slide picks the nearest person and shows their name.
 - huddle-presence 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - huddle-presence 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- hug-carousel 2.3.0 (minor): A vertical swipe that starts on a side card scrolls the page without moving the carousel.
 - hug-carousel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - hug-carousel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- hug-filter 2.3.0 (minor): Chips have 44px touch targets.
 - hug-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - hug-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ice-core-breadcrumb 2.3.0 (minor): 44px touch targets; a long path scrolls to keep the current level in view.
 - ice-core-breadcrumb 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ice-core-breadcrumb 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- in-flight-undo 2.3.0 (minor): Hover styles apply only to devices with a real pointer, so they no longer stick after a tap.
 - in-flight-undo 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - in-flight-undo 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - in-flight-undo 2.0.0 (added): Reduced to a single send pill whose ball flies the undo window and can be caught mid-air, restyled to the light purple base.
+- index-rearranger 2.3.0 (minor): On touch, tap a block then a spot, or hold to drag; wider columns and 12px labels.
 - index-rearranger 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - index-rearranger 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ink-promise-empty-state 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - ink-promise-empty-state 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ink-promise-empty-state 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ink-seal-confirm 2.3.0 (minor): On touch screens the seal is larger, the label sits above it and a ring around the thumb shows the hold; swiping scrolls the page and no longer undoes a confirmed seal.
 - ink-seal-confirm 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ink-seal-confirm 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - ink-seep-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ink-seep-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ink-weight-calendar 2.3.0 (minor): On phones a sideways swipe changes the month, the picked day and its busy time show in the header, and day cells stay at least 44px wide at 360px.
 - ink-weight-calendar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ink-weight-calendar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- iso-heatmap 2.3.0 (minor): Phone first: a finger picks the closest day, scrubs sideways and reads it above the field.
 - iso-heatmap 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - iso-heatmap 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - iso-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - iso-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- jargon-tip 2.3.0 (minor): The term has a 44px touch target and the tip stays inside narrow screens.
 - jargon-tip 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - jargon-tip 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- jelly-lens 2.3.0 (minor): Touch: drag or tap anywhere on the card; the converted amount shows above the price.
 - jelly-lens 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - jelly-lens 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- journey-ribbon 2.3.0 (minor): Station names in the compact ribbon are now 12px so they read on a phone.
 - journey-ribbon 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - journey-ribbon 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- keycap-legend 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - keycap-legend 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - keycap-legend 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- kickoff-checklist 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - kickoff-checklist 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - kickoff-checklist 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- landmark-goal 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - landmark-goal 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - landmark-goal 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lava-queue 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - lava-queue 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - lava-queue 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- legible-halo 2.3.0 (minor): On touch, a tap hides the halo and another brings it back; no holding.
 - legible-halo 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - legible-halo 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- length-whisker 2.3.0 (minor): The text field uses 16px type so phones do not zoom on focus; the hover lift only applies to pointers.
 - length-whisker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - length-whisker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lens-plan-ribbon 2.3.0 (minor): On touch, a tap anywhere on the card picks the closest plan; names are 44px tall and the lens fits long names on a phone.
 - lens-plan-ribbon 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - lens-plan-ribbon 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lenticular-compare 2.3.0 (minor): Phone: a tap flips every pleat from where you tap; a sideways swipe turns the ones it passes.
 - lenticular-compare 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - lenticular-compare 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lettered-level-meter 2.3.0 (minor): On touch, scrolling over the button no longer starts or stops a take; tap toggles and a short hold talks.
 - lettered-level-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - lettered-level-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- light-drift-inbox 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - light-drift-inbox 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - light-drift-inbox 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - light-drift-inbox 2.0.0 (added): Reduced to a single notification stack on the light base style: new cards land on top with a spring and the top card is thrown off by drag, click or keys.
+- light-frame-lens 2.3.0 (minor): On phones the frame drags sideways without trapping scroll, grips are wider and the dates sit on top.
 - light-frame-lens 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - light-frame-lens 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - light-frame-lens 2.0.0 (added): Reduced to the draggable focus frame alone, restyled light with a spring release.
+- light-pillar-qr 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - light-pillar-qr 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - light-pillar-qr 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- light-trail-signature 2.3.0 (minor): Phone first: the pad lets the page scroll until a tap opens it for signing; larger undo.
 - light-trail-signature 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - light-trail-signature 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lightbar-dialog 2.3.0 (minor): On phones the dialog is a bottom sheet with full-width actions; bigger touch targets.
 - lightbar-dialog 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - lightbar-dialog 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- liquid-metric-mosaic 2.3.0 (minor): Phone: pressing the chosen tile again raises its value by one step.
 - liquid-metric-mosaic 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - liquid-metric-mosaic 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- listen-tile 2.3.0 (minor): Swipes over the waveform scroll the page; tap or slide sideways to seek, with the time above the finger.
 - listen-tile 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - listen-tile 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lit-swap-card 2.3.0 (minor): On touch, tapping anywhere on the card inverts it; the button is 44px.
 - lit-swap-card 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - lit-swap-card 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- living-digits 2.3.0 (minor): The whole row is one touch area: tap near a digit or slide your thumb across to make the digits hop in a wave.
 - living-digits 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - living-digits 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- load-bearing-tide 2.3.0 (minor): On phones the handle is the only drag target, a tap sets the level and the tank no longer traps scrolling.
 - load-bearing-tide 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - load-bearing-tide 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - load-bearing-tide 2.0.0 (added): Reduced to a single vertical tide slider with a spring release, a surface that ripples with speed and a rolling value.
+- loop-track-dial 2.3.0 (minor): On touch, drag the thumb or slide sideways; vertical swipes scroll. Adds one-step buttons.
 - loop-track-dial 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - loop-track-dial 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- loose-plate-trial 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - loose-plate-trial 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - loose-plate-trial 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- low-tide-sidebar 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - low-tide-sidebar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - low-tide-sidebar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- lucky-pick 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - lucky-pick 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - lucky-pick 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- marbled-book-stack 2.3.0 (minor): Spines are at least 44 px tall so a thumb picks the right book.
 - marbled-book-stack 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - marbled-book-stack 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- margin-proof 2.3.0 (minor): Term names are 12px and the hover lift only applies to pointers that hover.
 - margin-proof 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - margin-proof 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- mascot-stage 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - mascot-stage 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - mascot-stage 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- melt-merge 2.3.0 (minor): On phones a tap melts the blobs and a tap splits them; a sideways drag merges and vertical swipes scroll the page.
 - melt-merge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - melt-merge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- mirrorball-picker 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - mirrorball-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - mirrorball-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- misregister 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - misregister 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - misregister 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- mode-dock 2.3.0 (minor): Mode buttons are 44 px tall for thumbs.
 - mode-dock 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - mode-dock 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- moire-filter 2.3.0 (minor): On touch screens the hover lift no longer stays stuck after a tap.
 - moire-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - moire-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- momentum-number 2.3.0 (minor): Hover styles apply only to devices with a real pointer, so they no longer stick after a tap.
 - momentum-number 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - momentum-number 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - momentum-number 2.0.0 (added): Reduced to the number alone in the shared light purple style, with digits that roll and a spring hop on each new reading.
+- money-figure 2.3.0 (minor): On touch screens the hover lift no longer stays stuck after a tap.
 - money-figure 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - money-figure 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- monogram-tile 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - monogram-tile 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - monogram-tile 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- mural-brush 2.3.0 (minor): On phones a tap paints one wave across the photo; drag sideways to paint by hand.
 - mural-brush 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - mural-brush 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- nap-guard 2.3.0 (minor): The pill has a 44px touch area and its hover lift only applies to pointers that hover.
 - nap-guard 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - nap-guard 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- napkin-map 2.3.0 (minor): On touch screens the hover lift no longer stays stuck after a tap.
 - napkin-map 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - napkin-map 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- neon-arch-gauge 2.3.0 (minor): On a phone a vertical swipe now scrolls the page. Tap the line, slide sideways, or drag the knob to set the value.
 - neon-arch-gauge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - neon-arch-gauge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- neon-turn-sign 2.3.0 (minor): Phone: a minus button in the corner goes back one turn.
 - neon-turn-sign 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - neon-turn-sign 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- nigiri-tray 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - nigiri-tray 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - nigiri-tray 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- odds-grid 2.3.0 (minor): On a phone a vertical swipe scrolls the page without changing the count. A tap or a sideways slide sets it.
 - odds-grid 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - odds-grid 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- omakase-branch-tree 2.3.0 (minor): Compact pieces now have a 44px touch area.
 - omakase-branch-tree 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - omakase-branch-tree 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- onion-trail 2.3.0 (minor): On a phone, slide across the trail to pick a version, its number shows above, and let go to restore it.
 - onion-trail 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - onion-trail 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- open-chest-kpi 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - open-chest-kpi 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - open-chest-kpi 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- orbit-brackets 2.3.0 (minor): A tap turns the brackets to face that spot, so phones get the same play as a pointer.
 - orbit-brackets 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - orbit-brackets 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pace-slider 2.3.0 (minor): On a phone a vertical swipe now scrolls the page. The value changes on a tap or a sideways slide.
 - pace-slider 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - pace-slider 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pace-streaks 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - pace-streaks 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - pace-streaks 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- paper-gauge-skeleton 2.3.0 (minor): On touch screens the hover lift no longer stays stuck after a tap.
 - paper-gauge-skeleton 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - paper-gauge-skeleton 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- paper-overlap-filter 2.3.0 (minor): Phone use: one tap joins a disc with the others or sends it home; vertical swipes scroll the page.
 - paper-overlap-filter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - paper-overlap-filter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peach-splitter 2.3.0 (minor): On touch, a tap opens it and a tap closes it; the page scrolls when a swipe starts on the pill.
 - peach-splitter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - peach-splitter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peak-callout-chart 2.3.0 (minor): On a phone a tap or sideways slide leaves the callout on that day; tap outside to send it back to the peak.
 - peak-callout-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - peak-callout-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - peek-over-profile 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - peek-over-profile 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peek-period-switcher 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - peek-period-switcher 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - peek-period-switcher 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peeker-alerts 2.3.0 (minor): Made for thumbs: slide along the ledge to browse, Read and Dismiss buttons below; the page still scrolls.
 - peeker-alerts 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - peeker-alerts 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peeking-drafts 2.3.0 (minor): On touch screens a row of version buttons under the card restores any draft with one tap.
 - peeking-drafts 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - peeking-drafts 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - peeking-drafts 2.0.0 (added): Reduced to one white card with peeking edges that you pull over to restore, in the light purple base style.
+- peel-forward-stepper 2.3.0 (minor): Phone: the sticker and every slot now have touch areas of at least 44px.
 - peel-forward-stepper 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - peel-forward-stepper 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - peel-forward-stepper 2.0.0 (added): Reduced to a single sticker stepper in the shared light purple style, with a spring-driven peel, fly and land motion.
+- peel-stack 2.3.0 (minor): A tap on the top disc now flings it, and a Back button returns the last one.
 - peel-stack 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - peel-stack 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- peel-sticker-card 2.3.0 (minor): On phones the page scrolls over the sticker; pull the curled corner or swipe sideways to peel, or just tap.
 - peel-sticker-card 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - peel-sticker-card 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pending-puddle 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - pending-puddle 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - pending-puddle 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- perched-permission 2.3.0 (minor): Phone: pill and buttons are 44 px tall; a tap outside folds the sheet without answering.
 - perched-permission 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - perched-permission 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - pile-counter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - pile-counter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pixel-tide-caption 2.3.0 (minor): On touch, a tap outside closes the caption and the hover lift no longer sticks.
 - pixel-tide-caption 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - pixel-tide-caption 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pixel-upload-queue 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - pixel-upload-queue 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - pixel-upload-queue 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- pleat-history 2.3.0 (minor): Made for thumbs: slide sideways to spin the ring, tap a pleat or use the new arrow buttons; the page still scrolls.
 - pleat-history 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - pleat-history 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - plump-sheet 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
@@ -479,271 +678,388 @@ Every version below stays installable at its own URL, `https://maito.dev/r/v/<ve
 - plush-segmented-control 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - ponder-button 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ponder-button 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- postmark-progress 2.3.0 (minor): Month labels are 12px for phone screens.
 - postmark-progress 2.2.1 (patch): Decorative edge stays inside a 320px container.
 - postmark-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - postmark-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- presence-bowl 2.3.0 (minor): On touch, tap or slide in the bowl to hold the closest person; the name stays above it.
 - presence-bowl 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - presence-bowl 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- presence-penumbra 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - presence-penumbra 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - presence-penumbra 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- press-proof-image 2.3.0 (minor): Phone first: a thumb sized Retry button and hover lift only on mouse screens.
 - press-proof-image 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - press-proof-image 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- print-stack 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - print-stack 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - print-stack 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- prism-lens 2.3.0 (minor): The whole fan is one touch surface: tap near a ray or sweep across it to read each part.
 - prism-lens 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - prism-lens 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- projection-cursor 2.3.0 (minor): Phone: the Send button also starts the run with a tap; the ring has a 44 px target and compact text is 12 px.
 - projection-cursor 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - projection-cursor 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- quadrant-bloom 2.3.0 (minor): On a phone, tap a dot to pick it and tap a spot to move it; the page now scrolls over the matrix.
 - quadrant-bloom 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - quadrant-bloom 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- quest-card 2.3.0 (minor): Hover lift only on devices that hover, so it no longer sticks after a tap.
 - quest-card 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - quest-card 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- quota-mouth 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - quota-mouth 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - quota-mouth 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- rail-loop 2.3.0 (minor): The whole ring is tappable: tap toward a segment, tap the middle for the next one, or swipe sideways.
 - rail-loop 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - rail-loop 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- range-capsule 2.3.0 (minor): On a phone a vertical swipe now scrolls the page. Thumbs move on a tap or a sideways slide.
 - range-capsule 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - range-capsule 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- redaction-veil 2.3.0 (minor): Phone: the pill no longer stays lifted after a tap.
 - redaction-veil 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - redaction-veil 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - redaction-veil 2.0.1 (patch): Reduced to a single veiled pill: the eye and copy buttons, timer bar and red card are gone, and the pill itself now reveals on press.
+- refraction-beam 2.3.0 (minor): On phones a tap anywhere on the fan picks the nearest band, and a tap outside closes it.
 - refraction-beam 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - refraction-beam 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - relay-grid-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - relay-grid-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - relay-grid-loader 2.0.0 (major): Reduced to the wired node grid alone, restyled light and purple, with a pulse that now travels both ways and rests when it arrives.
+- relay-hairlines 2.3.0 (minor): The whole row is now the tap target, and every row is at least 44px tall.
 - relay-hairlines 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - relay-hairlines 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- relay-pillars 2.3.0 (minor): Hover lift only on devices that hover, so it no longer sticks after a tap.
 - relay-pillars 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - relay-pillars 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- relay-river 2.3.0 (minor): Phone: tap anywhere on the river to send the baton to the nearest stop; vertical swipes scroll the page.
 - relay-river 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - relay-river 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- relevance-iris 2.3.0 (minor): On touch, a finger aims at the closest dot and names it in the pupil before running it.
 - relevance-iris 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - relevance-iris 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- rewind-roll-toast 2.3.0 (minor): The Undo button is 44px tall on touch screens.
 - rewind-roll-toast 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - rewind-roll-toast 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ribbon-typed-headline 2.3.0 (minor): Hover lift only on devices that hover, so it no longer sticks after a tap.
 - ribbon-typed-headline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ribbon-typed-headline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- ridgeline-stepper 2.3.0 (minor): On phones, step names are 12px and six or seven alternate on two rows.
 - ridgeline-stepper 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ridgeline-stepper 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - ridgeline-stepper 2.0.0 (added): Reduced to the ridge itself: a light step indicator where a marker springs along the crest to the current peak.
+- ripeness-dial 2.3.0 (minor): On a phone, slide sideways to preview coming days or tap a tick to hold one; vertical swipes now scroll the page.
 - ripeness-dial 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - ripeness-dial 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- riso-crop-picker 2.3.0 (minor): On touch, the page still scrolls over the picker; a tap moves the region, and a center grip and larger corners drag it.
 - riso-crop-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - riso-crop-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- riso-ink-meter 2.3.0 (minor): On a phone the page scrolls over the tank: tap to set the level or drag the pill handle.
 - riso-ink-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - riso-ink-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- rotating-triptych-stepper 2.3.0 (minor): Touch: swipe sideways to turn, tap a mark to jump; the page still scrolls.
 - rotating-triptych-stepper 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - rotating-triptych-stepper 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- rotation-ring 2.3.0 (minor): A tap beside a thin side tile now picks the nearest person.
 - rotation-ring 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - rotation-ring 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- route-choice 2.3.0 (minor): Phone: every route pill and line has a 44px touch area.
 - route-choice 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - route-choice 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- rule-callout 2.3.0 (minor): Scrolling the page over the ticks no longer changes the value.
 - rule-callout 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - rule-callout 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- satin-wrap-button 2.3.0 (minor): The compact size now has a 44px touch area without looking any bigger.
 - satin-wrap-button 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - satin-wrap-button 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- scissor-cutout-tour 2.3.0 (minor): Hover lift only where a pointer hovers, so a tap leaves no stuck state.
 - scissor-cutout-tour 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - scissor-cutout-tour 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- scratch-history 2.3.0 (minor): On touch a sideways swipe turns the disc and the page scrolls; step buttons sit below.
 - scratch-history 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - scratch-history 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- scribble-meter 2.3.0 (minor): Phone: sideways rubbing colors while vertical swipes scroll; quick taps keep adding; new minus and Clear buttons.
 - scribble-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - scribble-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - scribble-meter 2.0.0 (added): Reduced to the single rub-to-fill shape with a rolling value, in the light purple base style with a spring landing.
+- scribble-select 2.3.0 (minor): Each option has a taller touch area on touch screens.
 - scribble-select 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - scribble-select 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- scribble-todo 2.3.0 (minor): Hover lift only with a mouse, so it no longer sticks after a tap.
 - scribble-todo 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - scribble-todo 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- section-rail 2.3.0 (minor): Scrolling over the rail no longer moves it, and on touch the section name sits above the finger.
 - section-rail 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - section-rail 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- senses-search 2.3.0 (minor): Phone: hover only applies to a mouse, and the phone keyboard shows a search key.
 - senses-search 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - senses-search 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- serve-select 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - serve-select 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - serve-select 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- setup-checklist 2.3.0 (minor): Hover lift only with a mouse, so it no longer sticks after a tap.
 - setup-checklist 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - setup-checklist 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- shadowbox-card 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - shadowbox-card 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - shadowbox-card 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- share-splitter 2.3.0 (minor): Phone: minus and plus buttons move the selected share by five points with one tap.
 - share-splitter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - share-splitter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- share-trail 2.3.0 (minor): Initials raised to 12px so they read on a phone.
 - share-trail 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - share-trail 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- shore-inbox 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - shore-inbox 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - shore-inbox 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- signal-pane 2.3.0 (minor): Larger 44px lights; a tap shows the name until a tap elsewhere.
 - signal-pane 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - signal-pane 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - signal-pane 2.0.0 (added): Reduced to a single row of status lights with a spring that brings trouble to the front, in the light purple style.
+- signal-tab-carousel 2.3.0 (minor): On a phone the segment bar is one touch strip: tap or slide along it to reach any card.
 - signal-tab-carousel 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - signal-tab-carousel 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- signal-text 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - signal-text 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - signal-text 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- silk-loom-uploader 2.3.0 (minor): The whole cloth is one touch surface: a tap picks the closest thread, names it above and retries it if snapped.
 - silk-loom-uploader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - silk-loom-uploader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - silk-loom-uploader 2.0.0 (added): Reduced to the woven cloth of file threads in the light purple base style, with a beat-and-aurora finish.
+- silk-merge 2.3.0 (minor): On phones tap a half to keep that branch, or swipe sideways to pull it; the page still scrolls over the ribbons.
 - silk-merge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - silk-merge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- single-stroke-hub 2.3.0 (minor): Tapping a petal or a name now picks that connection; nodes have 44px targets and hover no longer sticks after a tap.
 - single-stroke-hub 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - single-stroke-hub 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- slat-reveal 2.3.0 (minor): Hover lift only with a mouse, so it no longer sticks after a tap.
 - slat-reveal 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - slat-reveal 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- snap-fit-kanban 2.3.0 (minor): Phone: a finger drags cards by a grip so the page can scroll, or taps a card and then its new place.
 - snap-fit-kanban 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - snap-fit-kanban 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - sparkle-fan-menu 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - sparkle-fan-menu 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- sparrow-day-sheet 2.3.0 (minor): Hover lift only with a mouse, so it no longer sticks after a tap.
 - sparrow-day-sheet 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - sparrow-day-sheet 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - specimen-app-frame 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - specimen-app-frame 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- spotlight-bars 2.3.0 (minor): A page scroll keeps the chosen day, and the chart no longer overflows a narrow screen.
 - spotlight-bars 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - spotlight-bars 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- spotlight-handoff 2.3.0 (minor): Phone: a tap right after a finger drag now hands control over; hover lift is mouse only.
 - spotlight-handoff 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - spotlight-handoff 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stage-circuit 2.3.0 (minor): Hover lift only applies to devices with a pointer, so it no longer sticks after a tap.
 - stage-circuit 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - stage-circuit 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- staged-price 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - staged-price 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - staged-price 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stair-stack-notifications 2.3.0 (minor): Phone: the Dismiss button has a 44px touch area.
 - stair-stack-notifications 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - stair-stack-notifications 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stale-ghost-loader 2.3.0 (minor): Hover styles apply only to devices with a real pointer, so they no longer stick after a tap.
 - stale-ghost-loader 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - stale-ghost-loader 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stamp-streak 2.3.0 (minor): Hover lift and shadow only apply to devices with a pointer, so they no longer stick after a tap.
 - stamp-streak 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - stamp-streak 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- star-rating 2.3.0 (minor): The small row is now 44px tall, and hover lift only applies to a mouse.
 - star-rating 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - star-rating 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- star-wave-path 2.3.0 (minor): Each step name now has a 44px touch area; the pill looks the same.
 - star-wave-path 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - star-wave-path 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- status-face 2.3.0 (minor): Made for thumbs: a horizontal track under the face replaces the vertical drag, so the page scrolls; tap or slide to set health.
 - status-face 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - status-face 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stepped-curtain-timeout 2.3.0 (minor): Hover lift only applies to devices with a pointer, so it no longer sticks after a tap.
 - stepped-curtain-timeout 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - stepped-curtain-timeout 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - stepped-curtain-timeout 2.0.0 (added): Reduced to one countdown pill with stepped violet bands, in the light purple base style.
+- sticker-reactions 2.3.0 (minor): The compact pill is 44px tall so a thumb can hit it.
 - sticker-reactions 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - sticker-reactions 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- sticker-undo-sheet 2.3.0 (minor): On phones the page scrolls over the sticker; pull the lifted corner or swipe sideways to undo, or just tap.
 - sticker-undo-sheet 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - sticker-undo-sheet 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - sticker-undo-sheet 2.0.0 (added): Reduced to a single sticker that peels off to undo and slaps back to redo, in the light purple base style.
+- stilt-chart 2.3.0 (minor): The hover lift only applies with a cursor, so it no longer sticks after a tap.
 - stilt-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - stilt-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- stride-stepper 2.3.0 (minor): On a phone, tap or slide along the steps: 44px targets, the steps spread to the width and the name shows above the finger.
 - stride-stepper 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - stride-stepper 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- sunray-availability 2.3.0 (minor): On a phone, vertical swipes over the dial now scroll the page, and the touched hour shows in the centre.
 - sunray-availability 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - sunray-availability 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- suspended-quota 2.3.0 (minor): Touch: tap or slide along the bar to pick a file, then press Remove.
 - suspended-quota 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - suspended-quota 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- sustained-note 2.3.0 (minor): The label keeps a light halo so it stays readable over the fill while you hold.
 - sustained-note 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - sustained-note 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- syllable-progress 2.3.0 (minor): Phone: hover only applies to a mouse, so it no longer sticks after a tap.
 - syllable-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - syllable-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- task-tray 2.3.0 (minor): Compact rings keep a 44px touch target; the hover lift only applies with a cursor.
 - task-tray 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - task-tray 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tenure-rings 2.3.0 (minor): Phone: the page scrolls over the rings, a tap picks the nearest ring, a sideways swipe scrubs, and the value sits above.
 - tenure-rings 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tenure-rings 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tether-select 2.3.0 (minor): Every item now has a 44px touch target, and hover lift only applies to a mouse.
 - tether-select 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tether-select 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - thermal-map 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - thermal-map 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- thermal-print 2.3.0 (minor): The page scrolls from the pad, a tap on a set print steps its level, and the level word sits above the finger.
 - thermal-print 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - thermal-print 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - thermal-print 2.0.0 (added): Reduced to a single press-and-hold fingerprint pad in the light purple base style.
+- thought-hand 2.3.0 (minor): On a phone, slide a finger across the fan to lift each card; the hover lift no longer sticks after a tap.
 - thought-hand 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - thought-hand 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- thread-connect 2.3.0 (minor): The hover lift only applies with a cursor, so it no longer sticks after a tap.
 - thread-connect 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - thread-connect 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - tick-outline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tick-outline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tide-gauge 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - tide-gauge 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tide-gauge 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tide-inbox 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - tide-inbox 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tide-inbox 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tile-avatar 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - tile-avatar 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tile-avatar 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tile-fold-accordion 2.3.0 (minor): Compact section rows take a 44px touch target.
 - tile-fold-accordion 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tile-fold-accordion 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tilted-card-wall 2.3.0 (minor): On phones the cards are taller, so each one is a full thumb target, and card numbers are at least 12px. Every card now receives its own tap.
 - tilted-card-wall 2.2.1 (patch): Decorative edge stays inside a 320px container.
 - tilted-card-wall 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tilted-card-wall 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- time-scrub-headline 2.3.0 (minor): On a phone: tap the rail to jump to a period or tap beside the number to step, and a page scroll no longer changes the value.
 - time-scrub-headline 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - time-scrub-headline 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tip-deck 2.3.0 (minor): On a phone the Got it button is 44px tall.
 - tip-deck 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tip-deck 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- title-bar-field 2.3.0 (minor): The field is 46px tall and types at 16px, so iOS no longer zooms on focus.
 - title-bar-field 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - title-bar-field 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tower-stepper 2.3.0 (minor): Floors are 44px tall and the tower is wider, so a thumb can pick any built floor. Hover styles only apply to pointers that hover.
 - tower-stepper 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tower-stepper 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - tower-stepper 2.0.0 (added): Reduced to the tower alone: a stack of tapering pill floors in the light purple base style, with a new landing motion for each built floor.
+- track-switch-visibility 2.3.0 (minor): A tap on the track now applies on release, so a page scroll that starts there no longer changes the reach; the thumb no longer widens the page.
 - track-switch-visibility 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - track-switch-visibility 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tractor-beam-select 2.3.0 (minor): 44px counter pill, 12px tile names, hover lift only with a mouse.
 - tractor-beam-select 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tractor-beam-select 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- trail-number 2.3.0 (minor): Tap the number to lay the earlier values out beside it; no hover needed.
 - trail-number 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - trail-number 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- train-track-chart 2.3.0 (minor): A tap anywhere near the track picks the closest segment, and a tap in the middle moves to the next one.
 - train-track-chart 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - train-track-chart 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tube-rewind 2.3.0 (minor): Phone: one tap on a tube rewinds to that step.
 - tube-rewind 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tube-rewind 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- tunnel-render 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - tunnel-render 2.2.1 (patch): Decorative edge stays inside a 320px container.
 - tunnel-render 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - tunnel-render 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- unboxing-progress 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - unboxing-progress 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - unboxing-progress 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- unplugged-fragment 2.3.0 (minor): The fragment has a 44px touch area around the same pill, and hover only applies with a mouse.
 - unplugged-fragment 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - unplugged-fragment 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- unraveling-stripes-countdown 2.3.0 (minor): Hover lift only where a pointer hovers, so a tap leaves no stuck state.
 - unraveling-stripes-countdown 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - unraveling-stripes-countdown 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- valve-router 2.3.0 (minor): Hover lift no longer sticks after a tap on touch screens.
 - valve-router 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - valve-router 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- variant-tile-picker 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - variant-tile-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - variant-tile-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- vein-map 2.3.0 (minor): Tap picks the nearest task and shows its name and state above the map.
 - vein-map 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - vein-map 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - viewfinder-select 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - viewfinder-select 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - viewfinder-select 2.0.0 (added): Reduced to the viewfinder grid alone: light purple style, the film strip, total and product art are gone, and release now fires a corner-pinch shutter.
+- vine-form 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - vine-form 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - vine-form 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - vine-thread 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - vine-thread 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- vogue-frame-tour 2.3.0 (minor): Phone: hover only applies to a mouse, so it no longer sticks after a tap.
 - vogue-frame-tour 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - vogue-frame-tour 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - vogue-frame-tour 2.0.0 (added): Reduced to the travelling bracket frame on a plain toolbar, in the light purple base style.
+- voice-iris 2.3.0 (minor): The inline size has a 44px touch area.
 - voice-iris 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - voice-iris 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- voice-ring-recorder 2.3.0 (minor): Tap mode no longer blocks page scrolling from the button; only hold mode keeps the finger on it.
 - voice-ring-recorder 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - voice-ring-recorder 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- void-lens 2.3.0 (minor): Phone: tap or swipe sideways to move the lens, vertical swipes scroll, and a readout with step and Select buttons was added.
 - void-lens 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - void-lens 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- voxel-seek 2.3.0 (minor): Phone: no stuck hover, 16px input text, and a 44px target in the compact size.
 - voxel-seek 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - voxel-seek 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - wake-track 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - wake-track 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- warm-up-frame 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - warm-up-frame 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - warm-up-frame 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - warp-breadcrumb 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - warp-breadcrumb 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- warp-metric 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - warp-metric 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - warp-metric 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- watcher-creatures 2.3.0 (minor): Larger touch areas around each creature.
 - watcher-creatures 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - watcher-creatures 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- watchful-login 2.3.0 (minor): The eyes have a light rim so they stay visible on the dark button.
 - watchful-login 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - watchful-login 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- water-drop-dial 2.3.0 (minor): A tap on a side number picks it.
 - water-drop-dial 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - water-drop-dial 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- water-level-meter 2.3.0 (minor): On touch, tap to set the level or drag the grip on the surface; the page still scrolls.
 - water-level-meter 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - water-level-meter 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wedge-slider 2.3.0 (minor): On touch, vertical scrolls leave the value alone and the wedge rises above the finger.
 - wedge-slider 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - wedge-slider 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- week-strip 2.3.0 (minor): Hover styles apply only on devices that can hover, so a tap never leaves them stuck.
 - week-strip 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - week-strip 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wheatpaste-feed 2.3.0 (minor): On a phone, swipe sideways on the card or tap its corner to dismiss; vertical swipes now scroll the page.
 - wheatpaste-feed 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - wheatpaste-feed 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wind-up-ring 2.3.0 (minor): Phone: hover only applies to a mouse, so it no longer sticks after a tap.
 - wind-up-ring 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - wind-up-ring 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wingspan-comparator 2.3.0 (minor): Rows are 44px tall on narrow screens and labels are 12px.
 - wingspan-comparator 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - wingspan-comparator 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wireframe-lanes 2.3.0 (minor): On touch, a tap or sideways swipe anywhere on the joint merges or splits; vertical scroll stays free.
 - wireframe-lanes 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - wireframe-lanes 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- word-search-picker 2.3.0 (minor): Phone: rows are 44px tall for a comfortable thumb.
 - word-search-picker 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - word-search-picker 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
+- wrench-ring 2.3.0 (minor): Phone: hover only applies to a mouse; touch, pointer and keyboard inputs are declared.
 - wrench-ring 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.
 - wrench-ring 2.1.0 (minor): Colors follow the site: role tokens and one accent, neutral by default.
 - zero-g-slide 2.2.0 (minor): Sizes to its container; content comes in through props; shadows stay dark in dark mode.

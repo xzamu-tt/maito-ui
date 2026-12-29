@@ -2,7 +2,7 @@
 
 A stacked bar chart for React whose picked bar dips, springs up and fills with an accent gradient while a value pill glides to it.
 
-[Live demo](https://maito.dev/components/basket-chart) · Hover interaction
+[Live demo](https://maito.dev/components/basket-chart) · Slide interaction
 
 ## Usage
 

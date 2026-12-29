@@ -47,7 +47,7 @@ export function PleatHistory({ count = 28 }: PleatHistoryProps) {
   const [said, setSaid] = useState("");
   const svgRef = useRef<SVGSVGElement>(null);
   const ringRef = useRef<SVGGElement>(null);
-  const r = useRef({ drag: null as null | { a: number; x: number; y: number; moved: boolean; v: number; t: number; fin: number }, spin: 0, rot: 0, sel: 0 });
+  const r = useRef({ drag: null as null | { a: number; x: number; y: number; moved: boolean; v: number; t: number; fin: number; touch: boolean }, spin: 0, rot: 0, sel: 0 });
   r.current.rot = rot;
   r.current.sel = sel;
 
@@ -79,8 +79,8 @@ export function PleatHistory({ count = 28 }: PleatHistoryProps) {
     if (i !== r.current.sel) setSel(i);
   };
   const onDown = (e: PointerEvent<SVGSVGElement>) => {
-    const R = r.current, g = geo(e);
-    if (g.rad < 22) return;
+    const R = r.current, g = geo(e), touch = e.pointerType === "touch";
+    if (e.button !== 0 || (!touch && g.rad < 22)) return;
     cancelAnimationFrame(R.spin);
     /* grab the ring where it is, even in the middle of a snap */
     if (ringRef.current) {
@@ -91,20 +91,31 @@ export function PleatHistory({ count = 28 }: PleatHistoryProps) {
       }
     }
     svgRef.current?.setPointerCapture(e.pointerId);
-    const s = (e.target as Element).closest?.(".maito-pleat-history-slot");
-    R.drag = { a: g.a, x: e.clientX, y: e.clientY, moved: false, v: 0, t: e.timeStamp, fin: s ? Number(s.getAttribute("data-i")) : -1 };
+    /* the pleat under the pointer is the one at the closest angle; the gap rounds to an end */
+    const turn = (((g.a - R.rot) % 360) + 360) % 360;
+    const fin = g.rad < 50 ? -1 : turn > (n - 1 + 1.6) * step ? 0 : clamp(Math.round(turn / step));
+    R.drag = { a: g.a, x: e.clientX, y: e.clientY, moved: false, v: 0, t: e.timeStamp, fin, touch };
     setDragging(true); setSnap(false); setRot(R.rot);
   };
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
     const R = r.current, d = R.drag;
     if (!d) return;
-    if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4) return;
+    let da: number;
+    if (d.touch) {
+      /* a thumb spins the ring sideways, so up and down stays with the page */
+      const dx = e.clientX - d.x;
+      if (!d.moved && (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - d.y))) return;
+      da = d.moved ? dx * 0.6 : 0;
+      d.x = e.clientX;
+    } else {
+      if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4) return;
+      const a = geo(e).a;
+      da = a - d.a;
+      d.a = a;
+      if (da > 180) da -= 360;
+      if (da < -180) da += 360;
+    }
     d.moved = true;
-    const a = geo(e).a;
-    let da = a - d.a;
-    d.a = a;
-    if (da > 180) da -= 360;
-    if (da < -180) da += 360;
     const lo = rotFor(n - 1);
     const over = R.rot > 0 ? R.rot : R.rot < lo ? lo - R.rot : 0;
     if (over > 0) da *= 1 / (1 + over * 0.12);
@@ -136,6 +147,13 @@ export function PleatHistory({ count = 28 }: PleatHistoryProps) {
     else select(nearest(R.rot));
   };
 
+  /* the page took the gesture to scroll: keep the version that was chosen */
+  const onCancel = () => {
+    if (!r.current.drag) return;
+    if (r.current.drag.moved) return onUp();
+    r.current.drag = null; setDragging(false); select(r.current.sel);
+  };
+
   const onKey = (e: KeyboardEvent<SVGSVGElement>) => {
     const k = e.key;
     if (k === "ArrowLeft" || k === "ArrowDown") select(sel - 1);
@@ -154,6 +172,7 @@ export function PleatHistory({ count = 28 }: PleatHistoryProps) {
 
   return (
     <div className={`${p}root${dragging ? ` ${p}drag` : ""}`}>
+      <div className={`${p}wheel`}>
       <svg
         ref={svgRef}
         viewBox="0 0 240 240"
@@ -168,7 +187,7 @@ export function PleatHistory({ count = 28 }: PleatHistoryProps) {
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={onCancel}
         onKeyDown={onKey}
       >
         <defs>
@@ -215,6 +234,21 @@ export function PleatHistory({ count = 28 }: PleatHistoryProps) {
           ))}
         </div>
         <div className={`${p}of`}>of {n}</div>
+      </div>
+      </div>
+      <div className={`${p}steps`}>
+        {([-1, 1] as const).map((by) => (
+          <button
+            key={by}
+            type="button"
+            className={`${p}step`}
+            aria-label={by < 0 ? "Older version" : "Newer version"}
+            aria-disabled={clamp(sel + by) === sel}
+            onClick={() => { cancelAnimationFrame(r.current.spin); select(sel + by); }}
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d={by < 0 ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5"} /></svg>
+          </button>
+        ))}
       </div>
       <p className={`${p}sr`} aria-live="polite">{said}</p>
     </div>

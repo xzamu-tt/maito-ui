@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import "./PresenceBowl.css";
 import "../../tokens.css";
 
@@ -142,6 +142,9 @@ export function PresenceBowl({
 
   const bowlRef = useRef<HTMLUListElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
+  const touched = useRef(false);
+  const finger = useRef<{ x: number; y: number; slide: boolean } | null>(null);
+  const picked = useRef<Person["id"] | null>(null);
   const fish = useRef(new Map<Person["id"], Fish>()).current;
   const dimsRef = useRef(dims);
   const reduced = useRef(false);
@@ -254,7 +257,9 @@ export function PresenceBowl({
   const placeTip = (f: Fish) => {
     const bowl = bowlRef.current, tip = tipRef.current;
     if (!bowl || !tip) return;
-    const x = bowl.offsetLeft + bowl.clientLeft + f.x, y = bowl.offsetTop + bowl.clientTop + f.y - fishR * f.s - 8;
+    const x = bowl.offsetLeft + bowl.clientLeft + f.x;
+    /* under a finger the name sits above the bowl, where the hand does not hide it */
+    const y = touched.current ? bowl.offsetTop - 6 : bowl.offsetTop + bowl.clientTop + f.y - fishR * f.s - 8;
     tip.style.transform = `translate(${x}px, ${y}px)`;
   };
 
@@ -331,6 +336,48 @@ export function PresenceBowl({
     kick.current();
   };
 
+  const release = () => {
+    if (picked.current != null) hold(picked.current, false);
+    picked.current = null;
+  };
+  /* one finger target for the whole bowl: the closest avatar or dot wins */
+  const pick = (clientX: number, clientY: number) => {
+    const bowl = bowlRef.current!, b = bowl.getBoundingClientRect();
+    const x = clientX - b.left - bowl.clientLeft, y = clientY - b.top - bowl.clientTop;
+    let best: Fish | null = null, near = 44;
+    fish.forEach(f => {
+      const d = Math.hypot(f.x - x, f.y - y);
+      if (!f.leaving && d < near) { near = d; best = f; }
+    });
+    const hit = best as Fish | null;
+    if (!hit) { release(); return false; }
+    if (picked.current !== hit.p.id) { release(); picked.current = hit.p.id; hold(hit.p.id, true); }
+    return true;
+  };
+  const onDown = (e: ReactPointerEvent<HTMLUListElement>) => {
+    touched.current = e.pointerType !== "mouse";
+    if (touched.current) finger.current = { x: e.clientX, y: e.clientY, slide: false };
+  };
+  const onMove = (e: ReactPointerEvent<HTMLUListElement>) => {
+    const d = finger.current;
+    if (!d) return;
+    const dx = Math.abs(e.clientX - d.x);
+    if (dx > 8 && dx > Math.abs(e.clientY - d.y)) d.slide = true;
+    if (d.slide) pick(e.clientX, e.clientY);
+  };
+  const onUp = (e: ReactPointerEvent<HTMLUListElement>) => {
+    if (!finger.current) return;
+    finger.current = null;
+    if (!pick(e.clientX, e.clientY)) kick.current(true);
+  };
+
+  useEffect(() => {
+    if (heldId == null) return;
+    const outside = (e: Event) => { if (!bowlRef.current?.contains(e.target as Node)) release(); };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [heldId]);
+
   const renderFish = (p: Person, gone: boolean) => {
     const dot = !gone && dots.has(p.id);
     const cls = [
@@ -346,12 +393,12 @@ export function PresenceBowl({
           style={{ transform: f ? `translate(${f.x.toFixed(1)}px, ${f.y.toFixed(1)}px) scale(${f.s.toFixed(3)})` : undefined }}
           tabIndex={gone ? -1 : 0}
           aria-label={p.name}
-          onPointerEnter={() => hold(p.id, true)}
-          onPointerLeave={() => hold(p.id, false)}
-          onPointerDown={() => press(p.id, true)}
+          onPointerEnter={e => { if (e.pointerType === "mouse") { touched.current = false; release(); hold(p.id, true); } }}
+          onPointerLeave={e => { if (e.pointerType === "mouse") hold(p.id, false); }}
+          onPointerDown={e => { if (e.pointerType === "mouse") press(p.id, true); }}
           onPointerUp={() => press(p.id, false)}
           onPointerCancel={() => press(p.id, false)}
-          onFocus={() => hold(p.id, true)}
+          onFocus={e => { if (e.currentTarget.matches(":focus-visible")) touched.current = false; hold(p.id, true); }}
           onBlur={() => hold(p.id, false)}
         >
           <span className={s.face} aria-hidden="true">{initialsOf(p)}</span>
@@ -373,7 +420,12 @@ export function PresenceBowl({
         ref={bowlRef}
         className={s.bowl}
         aria-label={ariaLabel}
-        onPointerEnter={() => kick.current(true)}
+        onPointerEnter={e => { if (e.pointerType === "mouse") kick.current(true); }}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={() => { finger.current = null; }}
+        onMouseDown={e => { if (touched.current) e.preventDefault(); }}
         onFocus={() => { pausedRef.current = true; }}
         onBlur={() => { pausedRef.current = false; kick.current(); }}
       >

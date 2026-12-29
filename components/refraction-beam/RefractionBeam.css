@@ -56,7 +56,7 @@
 }
 .maito-refraction-beam-open .maito-refraction-beam-ribbon { pointer-events: auto; }
 .maito-refraction-beam-filtered .maito-refraction-beam-ribbon { opacity: 0.4; }
-.maito-refraction-beam-ribbon:hover { transform: scale(1.02); }
+@media (hover: hover) { .maito-refraction-beam-ribbon:hover { transform: scale(1.02); } }
 .maito-refraction-beam-ribbon:active { transform: scale(0.97); }
 .maito-refraction-beam-filtered .maito-refraction-beam-on {
   opacity: 1;
@@ -93,7 +93,7 @@
   cursor: pointer;
   transition: transform 420ms var(--mrb-spring), box-shadow 180ms var(--mrb-snap);
 }
-.maito-refraction-beam-pill:hover { transform: translateY(-1px); }
+@media (hover: hover) { .maito-refraction-beam-pill:hover { transform: translateY(-1px); } }
 .maito-refraction-beam-pill:active {
   transform: scale(0.97);
   box-shadow: 0 1px 2px color-mix(in oklch, #000 10%, transparent), 0 3px 8px -4px color-mix(in oklch, #000 22%, transparent);
@@ -135,26 +135,33 @@
   transform: none;
   transition: transform 420ms var(--mrb-spring) calc(330ms + var(--mrb-i) * 40ms), opacity 180ms var(--mrb-snap) calc(330ms + var(--mrb-i) * 40ms);
 }
-.maito-refraction-beam-open .maito-refraction-beam-item:hover { transform: translateX(2px); transition: transform 160ms var(--mrb-snap); }
+@media (hover: hover) { .maito-refraction-beam-open .maito-refraction-beam-item:hover { transform: translateX(2px); transition: transform 160ms var(--mrb-snap); } }
 .maito-refraction-beam-open .maito-refraction-beam-item:active { transform: scale(0.97); transition: transform 120ms var(--mrb-snap); }
 .maito-refraction-beam-count { color: var(--mrb-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .maito-refraction-beam-item[aria-pressed="true"] { color: var(--mrb-ink); }
 .maito-refraction-beam-item[aria-pressed="true"] .maito-refraction-beam-count { color: var(--mrb-accent); }
 
+.maito-refraction-beam-catch { display: none; position: absolute; left: 100px; right: 0; top: 0; bottom: 0; }
+@media (pointer: coarse) {
+  .maito-refraction-beam-open .maito-refraction-beam-catch { display: block; z-index: 1; cursor: pointer; }
+}
+
 .maito-refraction-beam-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
   .maito-refraction-beam-ray,
-  .maito-refraction-beam-open .maito-refraction-beam-ray,
-  .maito-refraction-beam-band,
-  .maito-refraction-beam-open .maito-refraction-beam-band,
-  .maito-refraction-beam-ribbon,
-  .maito-refraction-beam-filtered .maito-refraction-beam-on,
-  .maito-refraction-beam-aurora,
-  .maito-refraction-beam-pill,
-  .maito-refraction-beam-pill:active,
-  .maito-refraction-beam-item,
-  .maito-refraction-beam-open .maito-refraction-beam-item,
-  .maito-refraction-beam-open .maito-refraction-beam-item:hover,
-  .maito-refraction-beam-open .maito-refraction-beam-item:active { transition: none; }
+.maito-refraction-beam-open .maito-refraction-beam-ray,
+.maito-refraction-beam-band,
+.maito-refraction-beam-open .maito-refraction-beam-band,
+.maito-refraction-beam-ribbon,
+.maito-refraction-beam-filtered .maito-refraction-beam-on,
+.maito-refraction-beam-aurora,
+.maito-refraction-beam-pill,
+.maito-refraction-beam-pill:active,
+.maito-refraction-beam-item,
+.maito-refraction-beam-open .maito-refraction-beam-item,
+.maito-refraction-beam-open .maito-refraction-beam-item:active { transition: none; }
+@media (hover: hover) {
+  .maito-refraction-beam-open .maito-refraction-beam-item:hover { transition: none; }
+}
 }

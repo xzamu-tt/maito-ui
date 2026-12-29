@@ -1,6 +1,6 @@
 # Bloom Stack
 
-A notification stack for React that fans open on hover, springs each new notice onto the top and dismisses a notice on press.
+A notification stack for React that fans open on tap or hover, springs new notices onto the top and dismisses by tap or swipe.
 
 [Live demo](https://maito.dev/components/bell-bloom) · Press interaction
 
